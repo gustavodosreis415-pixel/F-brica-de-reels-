@@ -1,0 +1,381 @@
+{
+  "estilo": "Cinematic 35mm film still, near-future city, cold blue and teal color grade with alarming red accents, moody low-key light, shallow depth of field, subtle film grain, tense atmosphere.",
+  "color_resalte": "#FF453A",
+  "escenas": [
+    {
+      "id": 1,
+      "inicio": 0,
+      "fin": 2.82,
+      "movimiento": "acercar",
+      "prompt": "Dark bedroom before dawn, a smartphone on a wooden nightstand glowing intense red, its light spilling over the sleeping face of a man in his early thirties with short dark wavy hair, light stubble and tan skin, close-up, ominous",
+      "texto": "6:37",
+      "dice": "A las seis y treinta y siete de la mañana."
+    },
+    {
+      "id": 2,
+      "inicio": 2.82,
+      "fin": 4.84,
+      "movimiento": "derecha",
+      "prompt": "Close-up of a man in his early thirties with short dark wavy hair, light stubble and tan skin deeply asleep on a white pillow, cold blue pre-dawn light from the window, peaceful face",
+      "dice": "Estás profundamente dormido"
+    },
+    {
+      "id": 3,
+      "inicio": 4.84,
+      "fin": 8.17,
+      "movimiento": "acercar",
+      "prompt": "Macro shot of a smartphone vibrating on a wooden nightstand next to a glass of water, ripples in the water, dark bedroom",
+      "dice": "cuando tu teléfono comienza a vibrar sobre la mesa de noche."
+    },
+    {
+      "id": 4,
+      "inicio": 8.17,
+      "fin": 10.61,
+      "movimiento": "acercar",
+      "prompt": "The smartphone screen suddenly lights up the dark bedroom, a single glowing notification card, blurred unreadable interface, cold light on the wall",
+      "dice": "Una notificación aparece en la pantalla."
+    },
+    {
+      "id": 5,
+      "inicio": 10.61,
+      "fin": 13.52,
+      "movimiento": "alejar",
+      "prompt": "Smartphone on a nightstand with its screen flooded by stacked glowing notification cards, blurred unreadable interface, light pulsing in the dark room",
+      "dice": "Luego otra. Y otra más."
+    },
+    {
+      "id": 6,
+      "inicio": 13.52,
+      "fin": 15.15,
+      "movimiento": "acercar",
+      "prompt": "Extreme close-up of the eye of a man in his early thirties with short dark wavy hair, light stubble and tan skin opening, lit by the cold glow of a phone screen, dark bedroom",
+      "dice": "Abres los ojos, tomas el"
+    },
+    {
+      "id": 7,
+      "inicio": 15.15,
+      "fin": 17.12,
+      "movimiento": "subir",
+      "prompt": "Over-the-shoulder shot of a man in his early thirties with short dark wavy hair, light stubble and tan skin lying in bed holding a smartphone close to his face, screen glow illuminating him, blurred unreadable interface",
+      "dice": "celular y descubres un mensaje"
+    },
+    {
+      "id": 8,
+      "inicio": 17.12,
+      "fin": 20.58,
+      "movimiento": "alejar",
+      "prompt": "Wide aerial view of a vast near-future city at dawn, glass towers and highways connected by faint glowing data lines, mist, cold blue light",
+      "dice": "del sistema de inteligencia artificial que administra tu ciudad."
+    },
+    {
+      "id": 9,
+      "inicio": 20.58,
+      "fin": 23.31,
+      "movimiento": "acercar",
+      "prompt": "Close-up of a smartphone screen glowing alarming red with a large abstract warning triangle symbol, no letters, held by a hand with five fingers in a dark bedroom",
+      "texto": "ATENCIÓN",
+      "dice": "Atención: se recomienda permanecer en"
+    },
+    {
+      "id": 10,
+      "inicio": 23.31,
+      "fin": 24.82,
+      "movimiento": "izquierda",
+      "prompt": "Inside a modern apartment at dawn, view of a locked front door with the deadbolt engaged, empty hallway, quiet, cold light",
+      "dice": "casa hasta nuevo aviso."
+    },
+    {
+      "id": 11,
+      "inicio": 24.82,
+      "fin": 26.74,
+      "movimiento": "acercar",
+      "prompt": "a man in his early thirties with short dark wavy hair, light stubble and tan skin sitting up in bed, frozen, staring at his phone, red glow fading on his face, dark bedroom",
+      "dice": "Pero apenas unos segundos después"
+    },
+    {
+      "id": 12,
+      "inicio": 26.74,
+      "fin": 28.58,
+      "movimiento": "acercar",
+      "prompt": "Close-up of a smartphone screen now glowing calm green with a large abstract check mark symbol, no letters, dark bedroom",
+      "dice": "aparece otra notificación."
+    },
+    {
+      "id": 13,
+      "inicio": 28.58,
+      "fin": 30.23,
+      "movimiento": "derecha",
+      "prompt": "Near-future city street at dawn running perfectly, driverless trams gliding, traffic lights green, clean sidewalks, soft cold light",
+      "dice": "Todos los servicios funcionan"
+    },
+    {
+      "id": 14,
+      "inicio": 30.23,
+      "fin": 33.35,
+      "movimiento": "alejar",
+      "prompt": "Commuters walking calmly into a modern metro station at dawn, orderly, everything working normally, cold morning light, anonymous people seen from behind",
+      "dice": "normalmente, puede continuar con sus actividades."
+    },
+    {
+      "id": 15,
+      "inicio": 33.35,
+      "fin": 35.54,
+      "movimiento": "acercar",
+      "prompt": "Close-up of a man in his early thirties with short dark wavy hair, light stubble and tan skin sitting on the edge of his bed, confused, staring at the phone in his hands, two-colored glow of red and green on his face",
+      "dice": "Te quedas mirando la pantalla."
+    },
+    {
+      "id": 16,
+      "inicio": 35.54,
+      "fin": 38.42,
+      "movimiento": "izquierda",
+      "prompt": "Two smartphones side by side on a dark bed sheet, one glowing red with a warning triangle, the other glowing green with a check mark, no letters, top-down shot",
+      "texto": "DOS ÓRDENES",
+      "dice": "Dos instrucciones completamente diferentes"
+    },
+    {
+      "id": 17,
+      "inicio": 38.42,
+      "fin": 40.89,
+      "movimiento": "acercar",
+      "prompt": "Futuristic server hall with a single tall glowing core of blue light at the center, endless rows of servers, cold, no people",
+      "dice": "enviadas por el mismo sistema con apenas"
+    },
+    {
+      "id": 18,
+      "inicio": 40.89,
+      "fin": 42.46,
+      "movimiento": "acercar",
+      "prompt": "Extreme close-up of a digital clock display on a nightstand showing glowing seconds, shallow depth of field, dark bedroom, no letters",
+      "dice": "segundos de diferencia."
+    },
+    {
+      "id": 19,
+      "inicio": 42.46,
+      "fin": 44.85,
+      "movimiento": "derecha",
+      "prompt": "a man in his early thirties with short dark wavy hair, light stubble and tan skin sitting on the edge of his bed rubbing his tired face with both hands, five fingers on each hand, skeptical, dim dawn light",
+      "dice": "Piensas que debe tratarse de un error."
+    },
+    {
+      "id": 20,
+      "inicio": 44.85,
+      "fin": 47.29,
+      "movimiento": "alejar",
+      "prompt": "a man in his early thirties with short dark wavy hair, light stubble and tan skin standing at a large apartment window looking out at a near-future city skyline at dawn, seen from behind, cold blue light",
+      "texto": "3 AÑOS",
+      "dice": "Después de todo, llevas tres años viviendo"
+    },
+    {
+      "id": 21,
+      "inicio": 47.29,
+      "fin": 50.02,
+      "movimiento": "derecha",
+      "prompt": "Near-future city avenue where everything is automated: driverless cars in perfect lines, delivery drones overhead, glass towers, early morning haze",
+      "dice": "en una ciudad donde casi todo funciona gracias"
+    },
+    {
+      "id": 22,
+      "inicio": 50.02,
+      "fin": 52.91,
+      "movimiento": "acercar",
+      "prompt": "Monumental artificial intelligence core inside a dark data center, a huge sphere of glowing blue light suspended above rows of servers, awe-inspiring, low angle",
+      "texto": "NEXUS",
+      "dice": "a una inteligencia artificial llamada Nexus."
+    },
+    {
+      "id": 23,
+      "inicio": 52.91,
+      "fin": 55.46,
+      "movimiento": "izquierda",
+      "prompt": "Close-up of a sleek modern traffic light glowing green above a street where a driverless tram passes, near-future city, dawn",
+      "dice": "Los semáforos, el transporte público,"
+    },
+    {
+      "id": 24,
+      "inicio": 55.46,
+      "fin": 56.98,
+      "movimiento": "derecha",
+      "prompt": "Wide shot of a high-voltage electrical substation at dawn with glowing blue power lines stretching toward the city, mist",
+      "dice": "la distribución de electricidad"
+    },
+    {
+      "id": 25,
+      "inicio": 56.98,
+      "fin": 58.92,
+      "movimiento": "acercar",
+      "prompt": "A driverless ambulance with no markings and flashing lights racing through an empty near-future street at dawn, motion blur",
+      "dice": "y parte de los servicios de emergencia"
+    },
+    {
+      "id": 26,
+      "inicio": 58.92,
+      "fin": 61.74,
+      "movimiento": "alejar",
+      "prompt": "Vast automated control room with walls of abstract glowing data visualizations and no humans, empty chairs, cold blue light",
+      "dice": "dependen de sus decisiones automatizadas."
+    },
+    {
+      "id": 27,
+      "inicio": 61.74,
+      "fin": 65.34,
+      "movimiento": "derecha",
+      "prompt": "Calm near-future city morning, anonymous commuters crossing a clean street, soft light, everything orderly and quiet",
+      "dice": "Hasta ahora todo había funcionado relativamente bien."
+    },
+    {
+      "id": 28,
+      "inicio": 65.34,
+      "fin": 66.99,
+      "movimiento": "acercar",
+      "prompt": "Ominous dark sky over the near-future city skyline at dawn, heavy clouds, a few tower lights beginning to flicker, tension",
+      "dice": "Pero esa mañana algo"
+    },
+    {
+      "id": 29,
+      "inicio": 66.99,
+      "fin": 68.94,
+      "movimiento": "acercar",
+      "prompt": "Close-up of a street lamp flickering and glitching in the morning haze, sparks, near-future city, unsettling",
+      "dice": "está cambiando."
+    },
+    {
+      "id": 30,
+      "inicio": 68.94,
+      "fin": 72.08,
+      "movimiento": "subir",
+      "prompt": "a man in his early thirties with short dark wavy hair, light stubble and tan skin buttoning a white shirt in front of a bathroom mirror, morning light, getting ready for work",
+      "texto": "7:15",
+      "dice": "Son las siete y quince, te preparas para trabajar."
+    },
+    {
+      "id": 31,
+      "inicio": 72.08,
+      "fin": 74.68,
+      "movimiento": "derecha",
+      "prompt": "a man in his early thirties with short dark wavy hair, light stubble and tan skin sitting at a small kitchen table with a cup of coffee, pointing a remote at a TV, morning light",
+      "dice": "Mientras desayunas enciendes la televisión."
+    },
+    {
+      "id": 32,
+      "inicio": 74.68,
+      "fin": 77.43,
+      "movimiento": "acercar",
+      "prompt": "A flat TV on a kitchen wall showing an anonymous news reporter standing in front of a city skyline, screen with no text or logos, dim kitchen",
+      "dice": "Un periodista informa que Nexus está presentando"
+    },
+    {
+      "id": 33,
+      "inicio": 77.43,
+      "fin": 80.02,
+      "movimiento": "alejar",
+      "prompt": "Aerial view of the near-future city at morning where several districts have gone completely dark while others still glow, blackout patches",
+      "dice": "fallas en varios sectores de la ciudad."
+    },
+    {
+      "id": 34,
+      "inicio": 80.02,
+      "fin": 82.03,
+      "movimiento": "acercar",
+      "prompt": "Anonymous government officials in dark suits speaking at a plain podium with microphones, no logos or flags, flash photography, tense",
+      "dice": "Las autoridades aseguran que los técnicos"
+    },
+    {
+      "id": 35,
+      "inicio": 82.03,
+      "fin": 83.83,
+      "movimiento": "izquierda",
+      "prompt": "Technicians in grey uniforms with flashlights inspecting rows of servers in a dark data center, red warning lights blinking",
+      "dice": "están investigando el problema."
+    },
+    {
+      "id": 36,
+      "inicio": 83.83,
+      "fin": 86.9,
+      "movimiento": "acercar",
+      "prompt": "Close-up of a worried technician staring up at a giant flickering blue AI core in a dark data center, confused, red light on his face",
+      "dice": "Sin embargo todavía no conocen en su origen."
+    },
+    {
+      "id": 37,
+      "inicio": 86.9,
+      "fin": 89.63,
+      "movimiento": "derecha",
+      "prompt": "a man in his early thirties with short dark wavy hair, light stubble and tan skin, wearing a navy blue jacket, finishing a cup of coffee in one gulp while pulling on his navy blue jacket in a small apartment entryway",
+      "dice": "Terminas tu café, tomas tu campera azul y"
+    },
+    {
+      "id": 38,
+      "inicio": 89.63,
+      "fin": 92.23,
+      "movimiento": "alejar",
+      "prompt": "a man in his early thirties with short dark wavy hair, light stubble and tan skin, wearing a navy blue jacket, walking out of an apartment building onto a near-future city sidewalk toward a street corner, morning light, seen from behind",
+      "dice": "sales de casa. Apenas llegas a la esquina,"
+    },
+    {
+      "id": 39,
+      "inicio": 92.23,
+      "fin": 93.78,
+      "movimiento": "acercar",
+      "prompt": "Close-up of a man in his early thirties with short dark wavy hair, light stubble and tan skin, wearing a navy blue jacket, stopping at a street corner and frowning, something is wrong, morning city behind him blurred",
+      "dice": "notas algo extraño."
+    },
+    {
+      "id": 40,
+      "inicio": 93.78,
+      "fin": 96.43,
+      "movimiento": "acercar",
+      "prompt": "Row of modern traffic lights over a wide avenue all glowing red at the same time, morning haze, low angle, ominous",
+      "dice": "Los semáforos de la avenida permanecen en rojo."
+    },
+    {
+      "id": 41,
+      "inicio": 96.43,
+      "fin": 99.02,
+      "movimiento": "alejar",
+      "prompt": "Top-down aerial view of a big city intersection with traffic lights red in all four directions and cars stopped on every side, gridlock",
+      "texto": "TODOS EN ROJO",
+      "dice": "Todos, en las cuatro direcciones."
+    },
+    {
+      "id": 42,
+      "inicio": 99.02,
+      "fin": 101.54,
+      "movimiento": "acercar",
+      "prompt": "Close-up of a frustrated anonymous driver pressing the steering wheel horn with his palm, five fingers, angry face, inside a car stuck in traffic",
+      "dice": "Los conductores comienzan a tocar las bocinas."
+    },
+    {
+      "id": 43,
+      "inicio": 101.54,
+      "fin": 103.84,
+      "movimiento": "derecha",
+      "prompt": "Cars slowly and hesitantly creeping into a busy intersection under red traffic lights, morning, tension, near-future city",
+      "dice": "Algunos, intentan avanzar lentamente."
+    },
+    {
+      "id": 44,
+      "inicio": 103.84,
+      "fin": 106.44,
+      "movimiento": "izquierda",
+      "prompt": "Long line of stopped cars waiting at a red light on a wide avenue, drivers anonymous behind windshields, morning haze",
+      "dice": "Mientras otros permanecen en detenidos esperando"
+    },
+    {
+      "id": 45,
+      "inicio": 106.44,
+      "fin": 108.46,
+      "movimiento": "acercar",
+      "prompt": "Extreme close-up of a red traffic light glowing that never changes, droplets of morning mist on the lens, dark background",
+      "dice": "una señal que nunca cambia."
+    },
+    {
+      "id": 46,
+      "inicio": 108.46,
+      "fin": 111.49,
+      "movimiento": "acercar",
+      "prompt": "A sleek driverless autonomous car with nobody inside stopped dead in the middle of an empty avenue, interior glowing red, morning haze, cinematic wide low angle",
+      "dice": "Un auto autónomo está parado en medio de la calle."
+    }
+  ]
+}
