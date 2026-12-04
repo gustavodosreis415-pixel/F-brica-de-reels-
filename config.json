@@ -1,5 +1,6 @@
 {
   "proveedor": "cloudflare",
+  "idioma": "pt",
   "cloudflare_account_id": "3d54ddc01bbcb05d65aebea809e1687e",
   "cloudflare_modelo": "@cf/black-forest-labs/flux-2-klein-9b",
   "gemini_modelo": "gemini-3.1-flash-image",
@@ -8,5 +9,6 @@
     "@cf/black-forest-labs/flux-2-dev": "máxima calidad, lento (~22 s), gasta más cupo",
     "@cf/leonardo/lucid-origin": "alternativa rápida",
     "@cf/black-forest-labs/flux-1-schnell": "solo cuadrado; mete letreros con letras raras"
-  }
+  },
+  "estilo_base": "Editorial vector cinematic illustration with 2.5D depth, like a premium animated documentary: clean vector shapes, crisp consistent outlines, controlled soft gradients, subtle painted texture, clear foreground, midground and background layers. Mature adult look, balanced mid-brightness cinematic lighting with readable shadows. Palette guided by sky blue #6EACD5, medium jacket blue #478AC5, warm ivory #F2E9D8, muted teal #4D8C89, ochre #D2A458, terracotta #B97563, deep slate #35465B; moderately colorful, no neon, no crushed blacks. People are recognizably human adults with realistic proportions (about 7 heads tall), necks, shoulders, arms, five-fingered hands, legs and feet, restrained expressive faces, wearing real constructed clothing with visible collars, seams, cuffs and folds. Vertical 9:16 composition. Not photorealistic, not 3D render, not a children's cartoon, not chibi, never bean-shaped, blob or potato characters, no stick figures, no faceless silhouettes. No text, no letters, no captions, no logos, no watermarks."
 }
