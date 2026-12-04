@@ -8,16 +8,16 @@
 3. Fugiu de Hiroshima… direto para Nagasaki
 
 ## Ganchos para teste
-1. **(recomendado)** "Ele sobreviveu a uma bomba atômica… e, três dias depois, viu outra."
+1. "Ele sobreviveu a uma bomba atômica… e, três dias depois, viu outra."
 2. "Ele fugiu de Hiroshima… e voltou para Nagasaki."
-3. "Um homem. Duas cidades. Duas bombas atômicas."
+3. **(escolhido)** "Um homem. Duas cidades. Duas bombas atômicas."
 
 ## GANCHO VISUAL / FRAME ZERO
 Plano médio, de costas: um homem de terno claro e bolsa de couro numa rua de Hiroshima, 1945. Ao fundo, o céu já está branco, com a luz crescendo. Em 0,0 s a luz se expande e projeta a sombra longa dele no chão; o paletó balança. Sem cogumelo, sem destruição gráfica.
 
 ## ROTEIRO PARA NARRAÇÃO — COLAR NO ELEVENLABS
 
-Ele sobreviveu a uma bomba atômica… e, três dias depois, viu outra.
+Um homem. Duas cidades. Duas bombas atômicas.
 
 Agosto de mil novecentos e quarenta e cinco. Tsutomu Yamaguchi, engenheiro naval de vinte e nove anos, estava em Hiroshima a trabalho.
 
@@ -35,13 +35,13 @@ Yamaguchi sobreviveu outra vez. Viveu até os noventa e três anos. E só em doi
 
 Ele viu aquele clarão duas vezes… e viveu para contar.
 
-**Contagem e duração:** 152 palavras → ~58–65 s estimados. A duração real é a do áudio.
+**Contagem e duração:** 147 palavras → ~56–63 s estimados. A duração real é a do áudio.
 
 ## MAPA DE CENAS
 | Nº | Narração | Tempo est. | Local | Personagens | Ação / prop | Plano e câmera | Transição |
 |---|---|---|---|---|---|---|---|
-| 0 | "Ele sobreviveu a uma bomba atômica…" | 0–3 s | Rua de Hiroshima, 1945 | YAMAGUCHI (terno claro) | Luz branca cresce, sombra longa no chão | Médio de costas, câmera recua devagar | Luz estoura para branco |
-| 1 | "…e, três dias depois, viu outra." | 3–5 s | Mapa do Japão estilizado | — | Dois pontos se acendem: Hiroshima e Nagasaki | Plano zenital, parallax de nuvens | Corte no 2º ponto |
+| 0 | "Um homem. Duas cidades." | 0–2 s | Rua de Hiroshima, 1945 | YAMAGUCHI (terno claro) | Luz branca cresce, sombra longa no chão | Médio de costas, câmera recua devagar | Luz estoura para branco |
+| 1 | "Duas bombas atômicas." | 2–4 s | Mapa do Japão estilizado | — | Dois pontos se acendem: Hiroshima e Nagasaki | Plano zenital, parallax de nuvens | Corte no 2º ponto |
 | 2 | "Agosto de 1945… engenheiro naval de vinte e nove anos…" | 5–11 s | Estaleiro Mitsubishi, Nagasaki (antes) | YAMAGUCHI com plantas de navio | Desenrola uma planta de navio-tanque | Médio, parallax guindastes ao fundo | Planta vira janela do trem |
 | 3 | "…estava em Hiroshima a trabalho." | 11–14 s | Rua de Hiroshima, manhã | YAMAGUCHI | Caminha com a pasta, céu azul limpo | Aberto, travelling lateral | Olhar para cima |
 | 4 | "Às oito e quinze da manhã, uma luz branca encheu o céu." | 14–19 s | Hiroshima | YAMAGUCHI | Relógio de bolso 8:15; luz invade tudo | Insert no relógio → aberto | Branco |
