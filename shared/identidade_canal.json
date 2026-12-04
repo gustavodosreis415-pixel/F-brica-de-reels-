@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "brand": {
+    "working_niche": "Histórias reais tão incríveis que parecem inventadas",
+    "language": "pt-BR",
+    "audience": "general adult curiosity",
+    "channels": ["YouTube Shorts", "Instagram Reels", "TikTok"],
+    "creative_goal": "reconhecível, envolvente, original e factual",
+    "never_claim_viral_guarantee": true
+  },
+  "format": {
+    "aspect_ratio": "9:16",
+    "resolution": [1080, 1920],
+    "fps": 30,
+    "standard_duration_seconds": [45, 65],
+    "short_duration_seconds": [30, 35],
+    "no_default_titles_or_subtitles": true,
+    "audio_is_final_timeline": true
+  },
+  "editorial": {
+    "default_mode": "B_REAL_VERIFIED",
+    "fictional_fable_mode": "A_ONLY_IF_REQUESTED_AND_LABELED",
+    "hypothetical_mode": "C_ONLY_IF_REQUESTED_AND_LABELED",
+    "hook": {
+      "first_frame": "an immediate surprising object, anomaly or consequence is already visible",
+      "first_spoken_seconds": [0, 3],
+      "recommended_hook_words": [5, 9],
+      "avoid_openers": ["Você sabia que", "Hoje eu vou contar", "Imagina", "Nesse vídeo", "Pouca gente sabe"],
+      "promise_must_be_factual": true
+    },
+    "beat_pattern": ["visual_anomaly", "minimum_context", "specific_tension", "causal_escalation", "documented_reveal", "honest_payoff_or_loop"],
+    "reveal_target_fraction_of_duration": [0.65, 0.85],
+    "rule_of_three": "use only when appropriate and true; never invent repetitions",
+    "tone": ["curious", "clear", "surprising", "lightly_witty_when_respectful", "not_childish", "not_needlessly_dark"],
+    "fact_rules": ["verify central claim", "source dates numbers", "never fabricate quotes or villains", "disclose dramatization", "fiction clearly labeled"]
+  },
+  "art_direction": {
+    "medium": "layered vector 2D illustration with convincing 2.5D parallax",
+    "aesthetic": "mature cinematic educational illustration with clear readable lighting",
+    "character_anatomy": "recognizably human adults with neck shoulders torso arms hands legs feet, faces and expressive gestures",
+    "character_prohibitions": ["bean", "potato", "blob", "featureless oval", "stick figure", "chibi", "dark faceless silhouette", "preschool proportions"],
+    "clothing": "real constructed jackets and coats with collars sleeves cuffs seams folds, plus trousers and shoes",
+    "palette": {
+      "lead_jacket_blue": "#478AC5",
+      "sky_blue": "#6EACD5",
+      "warm_ivory": "#F2E9D8",
+      "muted_teal": "#4D8C89",
+      "ochre": "#D2A458",
+      "terracotta": "#B97563",
+      "deep_slate": "#35465B"
+    },
+    "color_policy": "moderately colorful adult look; no crushed shadows or preschool rainbow saturation",
+    "recurring_guide_character_ids": ["GUIA_A", "GUIA_B"],
+    "historical_integrity": "respect historically appropriate clothes; guide characters must not masquerade as real witnesses",
+    "shot_average_seconds": [3, 6],
+    "camera": ["motivated wide-medium-close variation", "action in each shot", "foreground-midground-background parallax", "transition on cause or movement", "no slideshow zoom-only"],
+    "reference_policy": "extract general storytelling principles, never directly clone a creator's frames or exact signature"
+  },
+  "video_pipeline": {
+    "script_tool": "roteirista-historias-incriveis",
+    "voice_tool": "ElevenLabs or user-chosen voice source",
+    "animation_tool": "illustrated-audio-video",
+    "source_audio_must_remain_unchanged": true,
+    "contact_sheet_before_long_render": true,
+    "final_export": "H.264 MP4, AAC audio",
+    "respect_real_audio_timing": true
+  }
+}

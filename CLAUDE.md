@@ -6,6 +6,19 @@ reel vertical 1080x1920 listo para Instagram/TikTok.
 
 Habla con el usuario en español rioplatense/neutro, corto y claro.
 
+## Canal actual: "Histórias reais tão incríveis que parecem inventadas"
+
+Las skills del usuario mandan sobre todo este archivo (ver `reglas/README.md`):
+
+- Guion: `.claude/skills/roteirista-historias-incriveis/SKILL.md` (pt-BR, historias reales
+  verificadas, guion limpio para ElevenLabs + mapa de escenas).
+- Video: `.claude/skills/illustrated-audio-video/SKILL.md` (ilustración vectorial 2D/2.5D con
+  parallax, humanos adultos con chaquetas, 9:16 1080x1920 30 fps, sin subtítulos por defecto).
+- Identidad: `shared/identidade_canal.json`.
+
+Donde choquen con el flujo de abajo (fotos realistas, subtítulos palabra por palabra, escenas de
+1,5–3 s), gana la skill.
+
 ## Al empezar una sesión
 
 ```bash
