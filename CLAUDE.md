@@ -102,6 +102,9 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 - `.claude/skills/` — skills de video instaladas de GitHub (FFmpeg, Ghost Editor, Claude Shorts,
   HyperFrames, motion graphics, Three.js, TikTok). Se cargan solas en cada sesión. `yt-dlp` queda
   instalado por `npm run setup` para bajar videos de referencia.
+- `herramientas/OpenMontage/` — OpenMontage (lo instala `npm run setup`, no va a git): sistema de
+  producción de video con pipelines, subtítulos, recorte de silencios y montaje. Tiene su propio
+  `CLAUDE.md` y `AGENT_GUIDE.md`; úsalo desde esa carpeta. Imágenes, video y voz piden claves en su `.env`.
 - `reels/<slug>/` — cada reel. Se suben a git `entrada/`, `palabras.json` y `escenas.json`;
   `imagenes/`, `video/` y el MP4 no (son pesados y se regeneran).
 - La documentación de HyperFrames está en `node_modules/hyperframes/dist/skills/` (sobre todo

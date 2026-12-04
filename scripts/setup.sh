@@ -9,4 +9,9 @@ command -v yt-dlp >/dev/null || pip install -q yt-dlp   # bajar videos de refere
 export NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1
 npx hyperframes models list | grep -qE "^parakeet +[^ ]+ +[^ ]+ +installed" || npx hyperframes models install parakeet
 npx hyperframes doctor | tail -3
+# OpenMontage: sistema de producción de video (pipelines, subtítulos, montaje). Ignorado por git.
+if [ ! -d herramientas/OpenMontage ]; then
+  mkdir -p herramientas && git clone -q --depth 1 https://github.com/OpenMontageInc/OpenMontage.git herramientas/OpenMontage
+  (cd herramientas/OpenMontage && make setup >/dev/null) || echo "Aviso: OpenMontage no se pudo instalar"
+fi
 echo "Listo. Clave de Gemini: variable GEMINI_API_KEY, archivo .gemini_key, o Network secret del entorno."
