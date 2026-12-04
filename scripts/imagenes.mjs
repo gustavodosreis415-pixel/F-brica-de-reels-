@@ -3,7 +3,7 @@
 // Se elige con "proveedor" en escenas.json, en config.json o con --proveedor.
 // Lee reels/<slug>/escenas.json y escribe reels/<slug>/imagenes/escena-XX.png (1080x1920).
 // Las imágenes que ya existen no se regeneran, salvo --rehacer 3,5.
-import { existsSync, mkdirSync, writeFileSync, unlinkSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, unlinkSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -39,7 +39,10 @@ const PROVEEDORES = {
     const cuenta = process.env.CLOUDFLARE_ACCOUNT_ID || cfg.cloudflare_account_id;
     if (!cuenta) salir("Falta el Account ID de Cloudflare (config.json → cloudflare_account_id).");
     // El token va como Network secret del entorno (el proxy lo inyecta) o en CLOUDFLARE_API_TOKEN.
-    const token = process.env.CLOUDFLARE_API_TOKEN || "proxy-injected";
+    const fTok = join(RAIZ, ".cloudflare_token");
+    const token =
+      process.env.CLOUDFLARE_API_TOKEN ||
+      (existsSync(fTok) ? readFileSync(fTok, "utf8").trim() : "proxy-injected");
     const modelo = plan.modelo_imagen || cfg.cloudflare_modelo || "@cf/black-forest-labs/flux-1-schnell";
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cuenta}/ai/run/${modelo}`, {
       method: "POST",
