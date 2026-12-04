@@ -14,9 +14,15 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 
 - En la nube de Claude Code, Node necesita `NODE_USE_ENV_PROXY=1` para salir por el proxy (los
   scripts de npm ya lo ponen).
-- Clave de Gemini: variable `GEMINI_API_KEY`, archivo `.gemini_key` en la raíz (está en
-  `.gitignore`, nunca la subas), o Network secret del entorno para
-  `generativelanguage.googleapis.com` con cabecera `x-goog-api-key`.
+- Imágenes: proveedor en `config.json` (`cloudflare` por defecto, o `gemini`).
+  - **Cloudflare Workers AI** (gratis con cupo diario): `cloudflare_account_id` en `config.json`
+    (no es secreto) y el token como **Network secret** del entorno para `api.cloudflare.com`
+    (cabecera Authorization, Bearer), o en la variable `CLOUDFLARE_API_TOKEN`.
+  - **Gemini** (de pago; el plan gratuito no genera imágenes): variable `GEMINI_API_KEY`, archivo
+    `.gemini_key` en la raíz, o Network secret para `generativelanguage.googleapis.com` con
+    cabecera `x-goog-api-key`.
+  - Nunca subas tokens ni claves a git (`.gemini_key` y `.env` están en `.gitignore`).
+  - Pollinations sin cuenta se probó y se descartó: baja resolución y marca de agua.
 - Lee **`reglas/`** completo antes de planear un reel. Son las reglas del usuario y mandan sobre
   todo lo de este archivo.
 - Mira **`referencias/`**: describe el estilo al que apuntamos.

@@ -1,0 +1,6 @@
+{
+  "proveedor": "cloudflare",
+  "cloudflare_account_id": "",
+  "cloudflare_modelo": "@cf/black-forest-labs/flux-1-schnell",
+  "gemini_modelo": "gemini-3.1-flash-image"
+}
