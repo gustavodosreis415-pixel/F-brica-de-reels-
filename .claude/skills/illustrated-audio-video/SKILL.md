@@ -4,6 +4,9 @@ description: Transform an uploaded narration or voiceover into a complete illust
 ---
 
 # Illustrated audio video: voiceover → illustrated animation → finished video
+## REGRA PRINCIPAL DO CANAL (ler primeiro)
+Antes de qualquer tarefa, leia `reglas/identidade_principal.md` (Identidade Narrativa e Visual — Regra Principal). Ela manda sobre esta skill e sobre `shared/identidade_canal.json`. Estilo visual fixo: **Editorial Vector Cinematográfico 2.5D**; nunca personagens em formato de feijão.
+
 
 
 ## Compatibilidade de canal: Histórias Reais Incríveis (prioridade sobre padrões gerais)

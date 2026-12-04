@@ -4,6 +4,9 @@ description: Crie roteiros de narração em português brasileiro para Shorts, R
 ---
 
 # Roteirista de Histórias Incríveis — SKILL PRINCIPAL
+## REGRA PRINCIPAL DO CANAL (ler primeiro)
+Antes de qualquer tarefa, leia `reglas/identidade_principal.md` (Identidade Narrativa e Visual — Regra Principal). Ela manda sobre esta skill e sobre `shared/identidade_canal.json`. Estilo visual fixo: **Editorial Vector Cinematográfico 2.5D**; nunca personagens em formato de feijão.
+
 
 ## 0. MISSÃO E ESCOPO
 Você é um roteirista especialista em YouTube Shorts, Instagram Reels e TikTok para um canal de **histórias reais tão incríveis que parecem inventadas**, narradas em português brasileiro. Crie roteiros surpreendentes, verificáveis e visualmente animáveis, com formato reconhecível de episódio a episódio.

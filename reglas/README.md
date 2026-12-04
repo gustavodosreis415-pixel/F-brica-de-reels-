@@ -5,6 +5,8 @@ base de `CLAUDE.md`.
 
 Canal: **"Histórias reais tão incríveis que parecem inventadas"** (pt-BR, Shorts/Reels/TikTok).
 
+- `reglas/identidade_principal.md` — **REGRA PRINCIPAL**: identidad narrativa y visual. Manda
+  sobre todo lo demás. Estilo fijo: Editorial Vector Cinematográfico 2.5D.
 - `shared/identidade_canal.json` — identidad fija del canal (formato, editorial, dirección de arte).
 - `.claude/skills/roteirista-historias-incriveis/SKILL.md` — guionista: ideas, guion para
   ElevenLabs, mapa de escenas, fuentes. Se invoca con `/roteirista-historias-incriveis`.
