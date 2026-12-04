@@ -14,10 +14,10 @@ A mano:
 npm run setup
 npm run nuevo -- mi-reel          # pon audio y guion.txt en reels/mi-reel/entrada/
 npm run transcribir -- mi-reel
-# escribir reels/mi-reel/escenas.json (lo hace Claude)
+npm run esqueleto -- mi-reel      # propone escenas; Claude escribe los prompts
 npm run imagenes -- mi-reel
-npm run montar -- mi-reel
-npm run render -- mi-reel         # → reels/mi-reel/mi-reel.mp4
+npm run hoja -- mi-reel           # revisar todas las imágenes de un vistazo
+npm run reel -- mi-reel           # montar + render → reels/mi-reel/mi-reel.mp4
 ```
 
 Requisitos: Node 22+, ffmpeg, Chrome/Chromium y una clave de la API de Gemini con facturación activada.

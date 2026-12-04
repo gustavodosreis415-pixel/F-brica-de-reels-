@@ -28,14 +28,19 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 2. `npm run transcribir -- <slug>` → `palabras.json` con tiempo por palabra. Compara con
    `guion.txt` y corrige en `palabras.json` las palabras mal transcritas (nombres, cifras),
    **sin tocar los tiempos**.
-3. **Claude escribe `reels/<slug>/escenas.json`** (ver formato y reglas abajo).
+3. `npm run esqueleto -- <slug>` → propone cortes (1,5–3 s, en fin de frase o pausa) y escribe
+   `escenas.json` con lo que dice la voz en cada escena (`dice`) y prompts vacíos.
+   **Claude revisa los cortes** (une o parte escenas según las ideas del guion) y rellena
+   `estilo`, `prompt`, `movimiento` y `texto` (ver formato y reglas abajo).
 4. `npm run imagenes -- <slug>` → una foto por escena en `imagenes/`. Para rehacer algunas:
    `npm run imagenes -- <slug> --rehacer 3,7`.
-5. **Revisa cada imagen** (ábrela con Read): manos con cinco dedos, ojos bien puestos, nada de
+5. `npm run hoja -- <slug>` → `hoja.jpg` con todas las imágenes numeradas. **Revísala** (y
+   abre con Read las dudosas): manos con cinco dedos, ojos bien puestos, nada de
    texto/logos, coherencia del personaje entre escenas. Rehaz las que fallen.
-6. `npm run montar -- <slug>` → proyecto HyperFrames en `reels/<slug>/video/`.
-7. `npm run render -- <slug> --fotos 0.2,3,8` para revisar fotogramas; luego
-   `npm run render -- <slug>` → `reels/<slug>/<slug>.mp4`. Envía el MP4 al usuario.
+6. `npm run reel -- <slug>` → monta el proyecto HyperFrames en `reels/<slug>/video/`, lo valida
+   y renderiza `reels/<slug>/<slug>.mp4`. (Por separado: `npm run montar` y `npm run render`;
+   `npm run render -- <slug> --fotos 0.2,3,8` saca capturas de esos segundos.)
+7. Mira 3–4 fotogramas del MP4 (ffmpeg -ss) antes de entregarlo y envíale el MP4 al usuario.
 
 ## Formato de `escenas.json`
 
@@ -51,6 +56,7 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 }
 ```
 
+- `dice`: lo escribe el esqueleto como ayuda; el montador lo ignora.
 - `inicio`/`fin` en segundos, sacados de `palabras.json`. Escenas contiguas, sin huecos: la
   primera empieza en 0 y la última termina exactamente en la duración del audio (el montador lo
   valida).

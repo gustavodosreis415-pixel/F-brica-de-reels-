@@ -6,3 +6,4 @@ reels/*/video/
 reels/*/imagenes/
 reels/*/*.mp4
 !reels/_ejemplo/
+reels/*/hoja.jpg

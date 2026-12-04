@@ -13,6 +13,8 @@ const rehacer = iRe > 0 ? process.argv[iRe + 1].split(",").map(Number) : [];
 const pEsc = join(dir, "escenas.json");
 if (!existsSync(pEsc)) salir("Falta escenas.json (lo escribe Claude a partir del guion y la transcripción).");
 const plan = leerJSON(pEsc);
+const vacias = plan.escenas.filter((e) => !e.prompt?.trim()).map((e) => e.id);
+if (vacias.length) salir(`Escenas sin prompt: ${vacias.join(", ")}`);
 const modelo = plan.modelo_imagen || process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image";
 const clave = claveGemini();
 const outDir = join(dir, "imagenes");
