@@ -9,6 +9,7 @@
     "transcribir": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/transcribir.mjs",
     "esqueleto": "node scripts/esqueleto.mjs",
     "imagenes": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/imagenes.mjs",
+    "vertical": "node scripts/vertical.mjs",
     "hoja": "node scripts/hoja.mjs",
     "montar": "node scripts/montar.mjs",
     "render": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/render.mjs",

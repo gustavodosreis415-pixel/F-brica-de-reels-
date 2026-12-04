@@ -1,5 +1,5 @@
 {
-  "estilo": "Historical Western Australia, 1932. Warm golden-hour palette of ochre wheat, sky blue and terracotta dust, with khaki uniforms.",
+  "estilo": "Imágenes propias del usuario (pintura semirrealista), llevadas a vertical con fondo desenfocado (npm run vertical).",
   "subtitulos": false,
   "golpe": false,
   "atmosfera": "polvo",
@@ -7,130 +7,130 @@
     {
       "id": 1,
       "inicio": 0,
-      "fin": 3.86,
+      "fin": 5.44,
+      "original": "01",
       "movimiento": "alejar",
-      "transicion": "fundido",
-      "prompt": "Over-the-shoulder medium shot from behind two Australian soldiers in khaki 1930s uniforms and slouch hats with one side of the brim pinned up, one red-haired and one dark-haired crouching in a vast golden wheat field in Western Australia in 1932 at golden hour, a 1930s Lewis machine gun with a round drum magazine and a cylindrical cooling barrel, mounted on a low tripod in the foreground. In the middle of the frame a tall grey-brown emu with shaggy feathers, long neck and bright curious eyes raises its head above the wheat and stares straight at the soldiers. Long warm light, dust in the air."
+      "transicion": "corte"
     },
     {
       "id": 2,
-      "inicio": 3.86,
-      "fin": 5.44,
-      "movimiento": "alejar",
-      "transicion": "corte",
-      "prompt": "Wide reverse shot of a vast golden wheat field in Western Australia in 1932: dozens of emu heads and necks popping up above the wheat across the whole field, all looking toward the camera, warm late afternoon light, distant eucalyptus trees on the horizon."
+      "inicio": 5.44,
+      "fin": 7.2,
+      "original": "02",
+      "movimiento": "acercar",
+      "transicion": "corte"
     },
     {
       "id": 3,
-      "inicio": 5.44,
+      "inicio": 7.2,
       "fin": 10.71,
+      "original": "03",
       "movimiento": "bajar",
-      "transicion": "fundido",
-      "prompt": "High aerial view of a huge flock of thousands of emus crossing golden wheat fields in Western Australia in 1932, trampling paths through the crops, small farmhouses and fences, long shadows, blue sky with soft clouds."
+      "transicion": "fundido"
     },
     {
       "id": 4,
       "inicio": 10.71,
       "fin": 16.0,
+      "original": "04",
       "movimiento": "acercar",
-      "transicion": "fundido",
-      "prompt": "Medium shot of a 35-year-old wheat farmer with a sunburned face, wearing a terracotta canvas work jacket with collar, seams and rolled cuffs, a white shirt, brown trousers, a straw hat and a small war medal pinned on his chest, standing in a trampled, flattened wheat field next to a wooden fence, holding broken wheat stalks in his hands, worried expression, a small 1930s farmhouse and a windmill behind him, soft afternoon light."
+      "transicion": "fundido"
     },
     {
       "id": 5,
       "inicio": 16.0,
       "fin": 18.63,
+      "original": "05",
       "movimiento": "derecha",
-      "transicion": "corte",
-      "prompt": "1930s rural railway platform in Western Australia: wooden crates of army equipment being unloaded from a steam train freight car, one crate open showing a 1930s Lewis machine gun with a round drum magazine and a cylindrical cooling barrel, mounted on a low tripod packed in straw, khaki-uniformed soldiers carrying boxes of ammunition, clear morning light."
+      "transicion": "corte"
     },
     {
       "id": 6,
       "inicio": 18.63,
       "fin": 23.51,
-      "movimiento": "izquierda",
-      "transicion": "fundido",
-      "prompt": "Medium-wide shot on a red dirt road: a 40-year-old Australian army major with a thin dark moustache, wearing a khaki 1930s artillery officer tunic with collar, brass buttons and breast pockets, a brown leather belt with shoulder strap, and a peaked officer cap stands confidently between two Australian soldiers in khaki 1930s uniforms and slouch hats with one side of the brim pinned up, one red-haired and one dark-haired, next to two 1930s Lewis machine guns with a round drum magazine and a cylindrical cooling barrel, mounted on a low tripod and stacked wooden ammunition crates beside a 1930s army truck, golden wheat fields behind, bright morning light."
+      "original": "06",
+      "movimiento": "alejar",
+      "transicion": "fundido"
     },
     {
       "id": 7,
       "inicio": 23.51,
       "fin": 27.47,
+      "original": "07",
       "movimiento": "acercar",
-      "transicion": "fundido",
-      "prompt": "Wide low shot from inside tall wheat: a flock of tall grey-brown emus with shaggy feathers, long neck and bright curious eyes drinking at a small farm dam, one emu in front lifts its head and turns it sideways toward the camera, calm water reflections, late afternoon light."
+      "transicion": "fundido"
     },
     {
       "id": 8,
       "inicio": 27.47,
       "fin": 33.35,
+      "original": "09",
       "movimiento": "subir",
-      "transicion": "corte",
-      "prompt": "Top-down aerial view of a golden wheat field where a large flock of emus explodes outward in many small groups running in every direction, puffs of dust rising behind them, long shadows, dynamic composition."
+      "transicion": "corte"
     },
     {
       "id": 9,
       "inicio": 33.35,
       "fin": 36.66,
+      "original": "08",
       "movimiento": "acercar",
-      "transicion": "corte",
-      "prompt": "Close-up of the hands and face of a red-haired Australian soldier in a khaki 1930s uniform and slouch hat, frustrated, hitting the jammed mechanism of a 1930s Lewis machine gun with a round drum magazine and a cylindrical cooling barrel, mounted on a low tripod, a wisp of grey smoke, wheat field blurred behind, five fingers on each hand."
+      "transicion": "corte"
     },
     {
       "id": 10,
       "inicio": 36.66,
       "fin": 38.91,
+      "original": "10",
       "movimiento": "derecha",
-      "transicion": "corte",
-      "prompt": "Side view of a 1930s army flatbed truck bouncing along a bumpy red dirt track, two Australian soldiers in khaki 1930s uniforms and slouch hats with one side of the brim pinned up, one red-haired and one dark-haired on the back struggling to hold balance next to a 1930s Lewis machine gun with a round drum magazine and a cylindrical cooling barrel, mounted on a low tripod, dust clouds behind the wheels, wheat fields, motion and energy."
+      "transicion": "corte"
     },
     {
       "id": 11,
       "inicio": 38.91,
       "fin": 43.31,
+      "original": "11",
       "movimiento": "izquierda",
-      "transicion": "fundido",
-      "prompt": "Wide side tracking shot: several emus sprinting alongside and overtaking a 1930s army truck on a dirt road, their long legs in full stride, the truck lagging behind in a cloud of dust, golden fields, late afternoon sun."
+      "transicion": "corte"
     },
     {
       "id": 12,
       "inicio": 43.31,
       "fin": 46.51,
+      "original": "12",
       "movimiento": "acercar",
-      "transicion": "fundido",
-      "prompt": "Night inside a canvas army tent lit by a warm kerosene lamp: a 40-year-old Australian army major with a thin dark moustache, wearing a khaki 1930s artillery officer tunic with collar, brass buttons and breast pockets, a brown leather belt with shoulder strap, and a peaked officer cap sits at a small wooden folding table writing a handwritten report with a fountain pen, thoughtful tired expression, map pinned on the tent wall."
+      "transicion": "fundido"
     },
     {
       "id": 13,
       "inicio": 46.51,
       "fin": 49.91,
+      "original": "14",
       "movimiento": "bajar",
-      "transicion": "corte",
-      "prompt": "Close-up insert on a wooden table at night: a large pile of spent brass rifle cartridges next to a single grey-brown emu feather, warm kerosene lamp light, shallow depth of field, a handwritten report page blurred behind."
+      "transicion": "corte"
     },
     {
       "id": 14,
       "inicio": 49.91,
       "fin": 52.8,
-      "movimiento": "subir",
-      "transicion": "corte",
-      "prompt": "Heroic low-angle shot of a tall grey-brown emu with shaggy feathers, long neck and bright curious eyes striding forward through the wheat toward the camera like an armored tank, backlit by the setting sun with a glowing rim light, dust swirling around its legs, dramatic sky."
+      "original": "13",
+      "movimiento": "acercar",
+      "transicion": "corte"
     },
     {
       "id": 15,
       "inicio": 52.8,
       "fin": 56.24,
+      "original": "15",
       "movimiento": "alejar",
-      "transicion": "fundido",
-      "prompt": "Wide shot of a 1930s army truck driving away along a long red dirt road toward the horizon, carrying soldiers and crated machine guns; in the foreground an emu stands calmly by a wooden fence post watching it leave, golden hour."
+      "transicion": "fundido"
     },
     {
       "id": 16,
       "inicio": 56.24,
       "fin": 59.01,
+      "original": "16",
       "movimiento": "alejar",
-      "transicion": "fundido",
-      "prompt": "Medium shot of a vast golden wheat field in Western Australia in 1932 at golden hour, the same framing as the opening: an empty abandoned tripod stands in the foreground where the soldiers were, and a tall grey-brown emu with shaggy feathers, long neck and bright curious eyes calmly eats wheat ears, chewing, looking at the camera. Peaceful warm light, dust in the air."
+      "transicion": "fundido"
     }
   ]
 }
