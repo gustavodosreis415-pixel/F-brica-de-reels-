@@ -43,11 +43,25 @@ const PROVEEDORES = {
     const token =
       process.env.CLOUDFLARE_API_TOKEN ||
       (existsSync(fTok) ? readFileSync(fTok, "utf8").trim() : "proxy-injected");
-    const modelo = plan.modelo_imagen || cfg.cloudflare_modelo || "@cf/black-forest-labs/flux-1-schnell";
+    const modelo = plan.modelo_imagen || cfg.cloudflare_modelo || "@cf/black-forest-labs/flux-2-klein-9b";
+    // Cada familia de modelos pide los datos de una forma distinta.
+    let body, headers = { Authorization: `Bearer ${token}` };
+    if (modelo.includes("flux-2")) {
+      body = new FormData(); // multipart; tamaño vertical nativo
+      body.append("prompt", prompt);
+      body.append("width", "1088");
+      body.append("height", "1920");
+    } else if (modelo.includes("lucid-origin") || modelo.includes("phoenix")) {
+      headers["Content-Type"] = "application/json";
+      body = JSON.stringify({ prompt, width: 1088, height: 1920, steps: 25 });
+    } else {
+      headers["Content-Type"] = "application/json"; // flux-1-schnell: solo cuadrado
+      body = JSON.stringify({ prompt, steps: 8 });
+    }
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cuenta}/ai/run/${modelo}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ prompt, steps: 8, width: 768, height: 1344, num_steps: 8 }),
+      headers,
+      body,
     });
     if (r.headers.get("content-type")?.startsWith("image/")) return Buffer.from(await r.arrayBuffer());
     const d = await r.json().catch(() => ({}));

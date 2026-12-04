@@ -1,6 +1,12 @@
 {
   "proveedor": "cloudflare",
-  "cloudflare_account_id": "",
-  "cloudflare_modelo": "@cf/black-forest-labs/flux-1-schnell",
-  "gemini_modelo": "gemini-3.1-flash-image"
+  "cloudflare_account_id": "3d54ddc01bbcb05d65aebea809e1687e",
+  "cloudflare_modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+  "gemini_modelo": "gemini-3.1-flash-image",
+  "_modelos_cloudflare": {
+    "@cf/black-forest-labs/flux-2-klein-9b": "por defecto: rápido (~8 s) y muy realista",
+    "@cf/black-forest-labs/flux-2-dev": "máxima calidad, lento (~22 s), gasta más cupo",
+    "@cf/leonardo/lucid-origin": "alternativa rápida",
+    "@cf/black-forest-labs/flux-1-schnell": "solo cuadrado; mete letreros con letras raras"
+  }
 }

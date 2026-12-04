@@ -8,3 +8,4 @@ reels/*/*.mp4
 !reels/_ejemplo/
 reels/*/hoja.jpg
 .cloudflare_token
+reels/demo-tutorial/
