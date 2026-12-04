@@ -1,0 +1,17 @@
+{
+  "name": "fabrica-de-reels",
+  "private": true,
+  "type": "module",
+  "description": "Audio + guion -> imágenes realistas con IA + montaje con HyperFrames -> reel vertical",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "nuevo": "node scripts/nuevo.mjs",
+    "transcribir": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/transcribir.mjs",
+    "imagenes": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/imagenes.mjs",
+    "montar": "node scripts/montar.mjs",
+    "render": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/render.mjs"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.11"
+  }
+}

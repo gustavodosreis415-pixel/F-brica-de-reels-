@@ -1,0 +1,92 @@
+# Fábrica de reels
+
+El usuario entrega **audio de voz + guion**. Claude hace todo lo demás: transcribe, divide en
+escenas, escribe los prompts, genera las fotos realistas, monta con HyperFrames y renderiza un
+reel vertical 1080x1920 listo para Instagram/TikTok.
+
+Habla con el usuario en español rioplatense/neutro, corto y claro.
+
+## Al empezar una sesión
+
+```bash
+npm run setup        # npm install + modelo de transcripción Parakeet (una vez por máquina)
+```
+
+- En la nube de Claude Code, Node necesita `NODE_USE_ENV_PROXY=1` para salir por el proxy (los
+  scripts de npm ya lo ponen).
+- Clave de Gemini: variable `GEMINI_API_KEY`, archivo `.gemini_key` en la raíz (está en
+  `.gitignore`, nunca la subas), o Network secret del entorno para
+  `generativelanguage.googleapis.com` con cabecera `x-goog-api-key`.
+- Lee **`reglas/`** completo antes de planear un reel. Son las reglas del usuario y mandan sobre
+  todo lo de este archivo.
+- Mira **`referencias/`**: describe el estilo al que apuntamos.
+
+## Flujo por reel
+
+1. `npm run nuevo -- <slug>` → crea `reels/<slug>/entrada/`. El usuario pone ahí el audio
+   (`voz.mp3` o cualquier audio) y `guion.txt`. Música opcional: `entrada/musica.mp3`.
+2. `npm run transcribir -- <slug>` → `palabras.json` con tiempo por palabra. Compara con
+   `guion.txt` y corrige en `palabras.json` las palabras mal transcritas (nombres, cifras),
+   **sin tocar los tiempos**.
+3. **Claude escribe `reels/<slug>/escenas.json`** (ver formato y reglas abajo).
+4. `npm run imagenes -- <slug>` → una foto por escena en `imagenes/`. Para rehacer algunas:
+   `npm run imagenes -- <slug> --rehacer 3,7`.
+5. **Revisa cada imagen** (ábrela con Read): manos con cinco dedos, ojos bien puestos, nada de
+   texto/logos, coherencia del personaje entre escenas. Rehaz las que fallen.
+6. `npm run montar -- <slug>` → proyecto HyperFrames en `reels/<slug>/video/`.
+7. `npm run render -- <slug> --fotos 0.2,3,8` para revisar fotogramas; luego
+   `npm run render -- <slug>` → `reels/<slug>/<slug>.mp4`. Envía el MP4 al usuario.
+
+## Formato de `escenas.json`
+
+```json
+{
+  "estilo": "Dark cinematic color grade, deep reds and blacks, overcast light, Brazilian street realism.",
+  "color_resalte": "#FFD60A",
+  "escenas": [
+    { "id": 1, "inicio": 0, "fin": 1.8, "movimiento": "acercar",
+      "prompt": "Close-up of an exhausted elderly guardian angel with dirty grey wings ...",
+      "texto": "¿SABÍAS?" }
+  ]
+}
+```
+
+- `inicio`/`fin` en segundos, sacados de `palabras.json`. Escenas contiguas, sin huecos: la
+  primera empieza en 0 y la última termina exactamente en la duración del audio (el montador lo
+  valida).
+- Corta en el **inicio de una palabra**, idealmente donde arranca una idea nueva.
+- `movimiento`: `acercar`, `alejar`, `izquierda`, `derecha`, `subir`, `bajar` (opcional; si
+  falta, alterna solo). La cámara se mueve con intención: acercar en momentos de tensión,
+  alejar para revelar.
+- `prompt` en inglés, concreto: sujeto, acción, lugar, luz, encuadre (close-up / wide / low
+  angle). Repite la descripción física del protagonista en cada escena para que sea el mismo.
+  `estilo` se añade a todos los prompts; el script ya añade fotorrealismo, manos, ojos, sin
+  texto y sin personas reales.
+- `texto` (opcional): rótulo grande arriba, solo para cifras o golpes clave (pocas palabras).
+- `color_resalte` (opcional): color de la palabra que se está diciendo. `volumen_musica`
+  (opcional, por defecto 0.12).
+
+## Reglas base (las de `reglas/` mandan sobre estas)
+
+- **Primer segundo**: la imagen más fuerte del reel va primero. Nada de introducciones.
+- **Cada cambio de escena engancha**: corte con golpe de zoom (lo hace el montador). Escenas de
+  1,5 a 3 s; nunca más de 4 s con la misma imagen.
+- Una idea, una imagen: la foto ilustra exactamente lo que dice la voz en ese momento.
+- Cifras: que se sientan (rótulo con `texto`, imagen que muestre la magnitud).
+- Texto en pantalla: medio segundo como mínimo (el montador lo asegura).
+- Nunca 2 s sin sonido: si el audio tiene silencios largos, avisa al usuario o pide música.
+- El final enlaza con el principio (la última imagen rima con la primera) para que el reel
+  se repita en bucle.
+- **Nunca personas reales ni famosas**, ni logos o marcas reconocibles. Personajes anónimos.
+- Personas: cinco dedos en cada mano, ojos dentro de la cara, proporciones correctas.
+
+## Archivos
+
+- `scripts/` — un script por paso (`lib.mjs` tiene utilidades comunes).
+- `plantilla/` — configuración base del proyecto HyperFrames.
+- `reglas/` — reglas/skill del usuario (léelas siempre).
+- `referencias/` — notas y fotogramas de los reels de referencia.
+- `reels/<slug>/` — cada reel. Se suben a git `entrada/`, `palabras.json` y `escenas.json`;
+  `imagenes/`, `video/` y el MP4 no (son pesados y se regeneran).
+- La documentación de HyperFrames está en `node_modules/hyperframes/dist/skills/` (sobre todo
+  `hyperframes/references/format.md`) y en `npx hyperframes docs <tema>`.

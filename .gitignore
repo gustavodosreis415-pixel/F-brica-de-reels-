@@ -1,0 +1,8 @@
+node_modules/
+.gemini_key
+.env
+.hyperframes/
+reels/*/video/
+reels/*/imagenes/
+reels/*/*.mp4
+!reels/_ejemplo/
