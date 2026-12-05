@@ -1,10 +1,11 @@
 // Genera una imagen fotorrealista vertical por escena.
-// Proveedores: "cloudflare" (Workers AI, gratis con cupo diario; por defecto) y "gemini".
+// Proveedores: "omniroute" (por defecto: pasa por el router OmniRoute en localhost:20128,
+// que reparte entre los proveedores conectados), "cloudflare" (directo) y "gemini".
 // Se elige con "proveedor" en escenas.json, en config.json o con --proveedor.
 // Lee reels/<slug>/escenas.json y escribe reels/<slug>/imagenes/escena-XX.png (1080x1920).
 // Las imágenes que ya existen no se regeneran, salvo --rehacer 3,5.
 import { existsSync, mkdirSync, writeFileSync, unlinkSync, readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { RAIZ, carpetaReel, leerJSON, claveGemini, salir } from "./lib.mjs";
@@ -22,7 +23,7 @@ const plan = leerJSON(pEsc);
 const vacias = plan.escenas.filter((e) => !e.prompt?.trim()).map((e) => e.id);
 if (vacias.length) salir(`Escenas sin prompt: ${vacias.join(", ")}`);
 const cfg = existsSync(join(RAIZ, "config.json")) ? leerJSON(join(RAIZ, "config.json")) : {};
-const proveedor = arg("--proveedor") || plan.proveedor || cfg.proveedor || "cloudflare";
+const proveedor = arg("--proveedor") || plan.proveedor || cfg.proveedor || "omniroute";
 const outDir = join(dir, "imagenes");
 mkdirSync(outDir, { recursive: true });
 
@@ -35,6 +36,25 @@ const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 // ---- proveedores: devuelven un Buffer con la imagen (png/jpg) ----
 const PROVEEDORES = {
+  async omniroute(prompt) {
+    const base = process.env.OMNIROUTE_BASE_URL || cfg.omniroute_url || "http://127.0.0.1:20128/v1";
+    const modelo = plan.modelo_imagen || cfg.omniroute_modelo || "cloudflare-ai/@cf/leonardo/lucid-origin";
+    const headers = { "Content-Type": "application/json" };
+    if (process.env.OMNIROUTE_API_KEY) headers.Authorization = `Bearer ${process.env.OMNIROUTE_API_KEY}`;
+    const r = await fetch(`${base}/images/generations`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ model: modelo, prompt, size: "1088x1920", n: 1, response_format: "b64_json" }),
+    });
+    const d = await r.json().catch(() => ({}));
+    const img = d.data?.[0];
+    if (r.ok && img?.b64_json) return Buffer.from(img.b64_json, "base64");
+    if (r.ok && img?.url) return Buffer.from(await (await fetch(img.url)).arrayBuffer());
+    const err = new Error(`OmniRoute: ${d.error?.message ?? `HTTP ${r.status}`} (${d.error?.code ?? "?"})`);
+    err.reintentar = r.status === 429 || r.status >= 500;
+    throw err;
+  },
+
   async cloudflare(prompt) {
     const cuenta = process.env.CLOUDFLARE_ACCOUNT_ID || cfg.cloudflare_account_id;
     if (!cuenta) salir("Falta el Account ID de Cloudflare (config.json → cloudflare_account_id).");
@@ -99,6 +119,8 @@ const PROVEEDORES = {
   },
 };
 if (!PROVEEDORES[proveedor]) salir(`Proveedor desconocido: ${proveedor}`);
+// OmniRoute vive solo mientras dura el contenedor: si no está corriendo, se arranca solo.
+if (proveedor === "omniroute") execSync(`bash "${join(RAIZ, "scripts", "omniroute.sh")}"`, { stdio: "inherit" });
 
 async function generar(esc) {
   const prompt = [esc.prompt, plan.estilo, estiloBase].filter(Boolean).join(" ");

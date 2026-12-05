@@ -14,7 +14,15 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 
 - En la nube de Claude Code, Node necesita `NODE_USE_ENV_PROXY=1` para salir por el proxy (los
   scripts de npm ya lo ponen).
-- Imágenes: proveedor en `config.json` (`cloudflare` por defecto, o `gemini`).
+- Imágenes: proveedor en `config.json`. **Por defecto `omniroute`**: el router OmniRoute
+  (instalado con npm global, API compatible con OpenAI en `http://127.0.0.1:20128/v1`) recibe
+  el pedido y lo manda al proveedor conectado (hoy Cloudflare). `npm run omniroute` lo instala,
+  lo arranca y conecta Cloudflare; `npm run setup` y `npm run imagenes` lo llaman solos. El
+  modelo va en `omniroute_modelo` (`<proveedor>/<modelo>`, por defecto
+  `cloudflare-ai/@cf/leonardo/lucid-origin`: OmniRoute manda JSON y no sirve para Flux 2,
+  que pide multipart). Para más proveedores: `omniroute providers add <id>` (ver
+  `omniroute providers available`). Alternativas directas: `cloudflare` (permite Flux 2 Klein)
+  y `gemini`.
   - **Cloudflare Workers AI** (gratis con cupo diario): `cloudflare_account_id` en `config.json`
     (no es secreto) y el token como **Network secret** del entorno para `api.cloudflare.com`
     (cabecera Authorization, Bearer), en la variable `CLOUDFLARE_API_TOKEN` o en el archivo
