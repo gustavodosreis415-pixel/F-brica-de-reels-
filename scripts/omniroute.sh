@@ -20,15 +20,23 @@ if ! curl -s -o /dev/null "http://127.0.0.1:$PUERTO/"; then
   for _ in $(seq 1 60); do curl -s -o /dev/null "http://127.0.0.1:$PUERTO/" && break; sleep 1; done
 fi
 
-# Conecta Cloudflare con el Account ID de config.json. El token lo pone el proxy (Network
-# secret) o sale de CLOUDFLARE_API_TOKEN / .cloudflare_token; nunca se guarda en git.
-if ! omniroute providers list 2>/dev/null | grep -q cloudflare-ai; then
-  CUENTA=$(node -p "require('./config.json').cloudflare_account_id || ''")
-  TOKEN=${CLOUDFLARE_API_TOKEN:-$( [ -f .cloudflare_token ] && cat .cloudflare_token || echo proxy-injected )}
-  if [ -n "$CUENTA" ]; then
-    printf '%s' "$TOKEN" | omniroute providers add cloudflare-ai --credential-stdin --yes \
-      --provider-specific-data "{\"accountId\":\"$CUENTA\"}" >/dev/null 2>&1
-    omniroute providers test cloudflare-ai >/dev/null 2>&1 || true
+# Conecta cada proveedor de config.json → omniroute_cadena (imagenes.mjs los prueba en orden
+# y salta al siguiente cuando uno falla o se queda sin cupo).
+# Las claves las pone el proxy (Network secret del entorno para el host del proveedor) o salen
+# de la variable <PROVEEDOR>_API_KEY (ej. NVIDIA_API_KEY); nunca se guardan en git.
+CADENA=$(node -p "(require('./config.json').omniroute_cadena || []).join(',')")
+YA=$(omniroute providers list 2>/dev/null || true)
+for PROV in $(node -p "[...new Set('$CADENA'.split(',').filter(Boolean).map(m => m.split('/')[0]))].join(' ')"); do
+  grep -q " $PROV " <<<"$YA" && continue
+  VAR="$(tr 'a-z-' 'A-Z_' <<<"$PROV")_API_KEY"
+  CLAVE=${!VAR:-proxy-injected}
+  EXTRA=()
+  if [ "$PROV" = cloudflare-ai ]; then
+    CLAVE=${CLOUDFLARE_API_TOKEN:-$( [ -f .cloudflare_token ] && cat .cloudflare_token || echo proxy-injected )}
+    CUENTA=$(node -p "require('./config.json').cloudflare_account_id || ''")
+    EXTRA=(--provider-specific-data "{\"accountId\":\"$CUENTA\"}")
   fi
-fi
-echo "OmniRoute listo en http://127.0.0.1:$PUERTO/v1"
+  printf '%s' "$CLAVE" | omniroute providers add "$PROV" --credential-stdin --yes "${EXTRA[@]}" >/dev/null 2>&1 \
+    && echo "  conectado: $PROV" || echo "  ✗ no se pudo conectar $PROV"
+done
+echo "OmniRoute listo en http://127.0.0.1:$PUERTO/v1 (imágenes: $CADENA)"

@@ -32,26 +32,40 @@ const estiloBase =
   "natural skin texture, anatomically correct hands with five fingers, realistic eyes, subtle film grain. " +
   "No text, no captions, no logos, no watermarks. Fictional anonymous people only, no real or famous people.";
 
+const agotados = new Set(); // modelos de OmniRoute que fallaron en esta corrida
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 // ---- proveedores: devuelven un Buffer con la imagen (png/jpg) ----
 const PROVEEDORES = {
+  // Prueba los modelos de config.json → omniroute_cadena en orden. Si uno se queda sin cupo,
+  // no tiene cuenta o falla, salta al siguiente y no lo vuelve a usar en esta corrida.
   async omniroute(prompt) {
     const base = process.env.OMNIROUTE_BASE_URL || cfg.omniroute_url || "http://127.0.0.1:20128/v1";
-    const modelo = plan.modelo_imagen || cfg.omniroute_modelo || "cloudflare-ai/@cf/leonardo/lucid-origin";
+    const cadena = plan.modelo_imagen ? [plan.modelo_imagen] : cfg.omniroute_cadena || [];
+    if (!cadena.length) salir("config.json → omniroute_cadena está vacía.");
     const headers = { "Content-Type": "application/json" };
     if (process.env.OMNIROUTE_API_KEY) headers.Authorization = `Bearer ${process.env.OMNIROUTE_API_KEY}`;
-    const r = await fetch(`${base}/images/generations`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ model: modelo, prompt, size: "1088x1920", n: 1, response_format: "b64_json" }),
-    });
-    const d = await r.json().catch(() => ({}));
-    const img = d.data?.[0];
-    if (r.ok && img?.b64_json) return Buffer.from(img.b64_json, "base64");
-    if (r.ok && img?.url) return Buffer.from(await (await fetch(img.url)).arrayBuffer());
-    const err = new Error(`OmniRoute: ${d.error?.message ?? `HTTP ${r.status}`} (${d.error?.code ?? "?"})`);
-    err.reintentar = r.status === 429 || r.status >= 500;
+    const errores = [];
+    for (const modelo of cadena) {
+      if (agotados.has(modelo)) continue;
+      const r = await fetch(`${base}/images/generations`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ model: modelo, prompt, size: "1088x1920", n: 1, response_format: "b64_json" }),
+      }).catch((e) => ({ ok: false, status: 0, json: async () => ({ error: { message: e.message } }) }));
+      const d = await r.json().catch(() => ({}));
+      const img = d.data?.[0];
+      if (r.ok && img?.b64_json) return Buffer.from(img.b64_json, "base64");
+      if (r.ok && img?.url) return Buffer.from(await (await fetch(img.url)).arrayBuffer());
+      errores.push(`${modelo}: ${d.error?.code ?? d.error?.message ?? `HTTP ${r.status}`}`);
+      // Sin cupo, sin cuenta o pedido inválido: no tiene sentido insistir con ese modelo.
+      if ([400, 401, 402, 403, 404, 429].includes(r.status)) {
+        if (!agotados.has(modelo)) console.log(`  ↪ ${modelo} no disponible (${d.error?.code ?? r.status}), sigo con el próximo`);
+        agotados.add(modelo);
+      }
+    }
+    const err = new Error(`OmniRoute: ningún proveedor pudo generar la imagen (${errores.join("; ")})`);
+    err.reintentar = cadena.some((m) => !agotados.has(m)); // quedan proveedores con fallas pasajeras
     throw err;
   },
 
