@@ -17,6 +17,6 @@
     "reel": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/reel.mjs"
   },
   "devDependencies": {
-    "hyperframes": "0.10.11"
+    "hyperframes": "^0.10.15"
   }
 }
