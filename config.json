@@ -1,5 +1,6 @@
 {
-  "proveedor": "cloudflare",
+  "proveedor": "omniroute",
+  "omniroute_modelo": "cloudflare-ai/@cf/leonardo/lucid-origin",
   "cloudflare_account_id": "3d54ddc01bbcb05d65aebea809e1687e",
   "cloudflare_modelo": "@cf/black-forest-labs/flux-2-klein-9b",
   "gemini_modelo": "gemini-3.1-flash-image",
@@ -8,5 +9,10 @@
     "@cf/black-forest-labs/flux-2-dev": "máxima calidad, lento (~22 s), gasta más cupo",
     "@cf/leonardo/lucid-origin": "alternativa rápida",
     "@cf/black-forest-labs/flux-1-schnell": "solo cuadrado; mete letreros con letras raras"
+  },
+  "_proveedores": {
+    "omniroute": "por defecto: todo pasa por OmniRoute (npm run omniroute lo instala y arranca)",
+    "cloudflare": "directo a Cloudflare (permite Flux 2 Klein)",
+    "gemini": "de pago"
   }
 }
