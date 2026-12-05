@@ -107,6 +107,14 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 - `plantilla/` — configuración base del proyecto HyperFrames.
 - `reglas/` — reglas/skill del usuario (léelas siempre).
 - `referencias/` — notas y fotogramas de los reels de referencia.
+- `.claude/skills/yt-*` — YouTube agent skill (github.com/Jakeschincariol/youtube-agent-skill, MIT):
+  `/yt-script` (ganchos con 21 fórmulas + puntaje), `/yt-package` (título + miniatura), `/yt-shorts`,
+  `/yt-retention` (CSV de retención de YouTube Studio), `/yt-edit` (silencios y muletillas), `/yt-seo`,
+  `/yt-chapters`, `/yt-viral`, `/yt-plan`, `/yt-comment`, `/yt-audit`. Herramientas Python sin
+  dependencias, p. ej. `python3 .claude/skills/yt-script/hookscore.py --hook "..."`. Ojo: puntúan
+  con heurísticas en inglés; en pt-BR/español tómalo como orientación. Leen el perfil de voz
+  `reglas/voice.md` (enlazado a `~/.claude/youtube/voice.md` por `npm run setup`); está sin llenar.
+  Útil sobre todo para el gancho del primer segundo y el texto de publicación del reel.
 - `reels/<slug>/` — cada reel. Se suben a git `entrada/`, `palabras.json` y `escenas.json`;
   `imagenes/`, `video/` y el MP4 no (son pesados y se regeneran).
 - La documentación de HyperFrames está en `node_modules/hyperframes/dist/skills/` (sobre todo
