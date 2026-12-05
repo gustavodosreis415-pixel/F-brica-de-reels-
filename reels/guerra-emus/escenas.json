@@ -23,14 +23,14 @@
     {
       "id": 3,
       "inicio": 10.71,
-      "fin": 16.0,
+      "fin": 16,
       "original": "03",
       "movimiento": "acercar",
       "transicion": "fundido"
     },
     {
       "id": 4,
-      "inicio": 16.0,
+      "inicio": 16,
       "fin": 18.63,
       "original": "04",
       "movimiento": "acercar",
@@ -58,7 +58,8 @@
       "fin": 33.35,
       "original": "08",
       "movimiento": "subir",
-      "transicion": "corte"
+      "transicion": "corte",
+      "prompt": "High aerial view straight down over a vast flattened wheat field: hundreds of emus splitting into many small groups that run away in every direction, leaving diverging trails through the pale trampled wheat like cracks in glass. In one corner, two tiny soldiers in khaki stand beside a machine gun on a tripod, dwarfed. Faint drifting dust, no gunfire visible."
     },
     {
       "id": 8,
@@ -74,7 +75,8 @@
       "fin": 36.66,
       "original": "09",
       "movimiento": "acercar",
-      "transicion": "corte"
+      "transicion": "corte",
+      "prompt": "Extreme close-up of the round cooling barrel and drum magazine of a 1930s Lewis machine gun, jammed and silent, dull oiled metal with scratches. In the curved metal, the stunned face of a young soldier in a khaki slouch hat is reflected, distorted. Far behind, out of focus between dry wheat stalks, a single emu stands watching. Shallow depth of field."
     },
     {
       "id": 10,
@@ -82,7 +84,8 @@
       "fin": 40.64,
       "original": "10",
       "movimiento": "derecha",
-      "transicion": "corte"
+      "transicion": "corte",
+      "prompt": "Point of view from inside the cab of a 1930s army truck bouncing along a dirt track: a frightened driver in khaki grips the thin steering wheel, the side window is open, and right outside, running neck and neck with the truck, a tall emu with its shaggy grey-brown feathers streaming, legs blurred with speed. Dust in the air, worn leather seat, dashboard gauges without readable markings."
     },
     {
       "id": 11,
@@ -90,7 +93,8 @@
       "fin": 43.31,
       "original": "11",
       "movimiento": "bajar",
-      "transicion": "corte"
+      "transicion": "corte",
+      "prompt": "Low close shot of the spoked wooden wheel and mudguard of an old 1930s army truck slamming into a pothole on a rutted dirt road, the whole frame shaking with motion blur, clods of earth and dust exploding up, loose ammunition boxes and a canvas tarp jumping in the truck bed. In the blurred background, several emus running away across the paddock."
     },
     {
       "id": 12,
@@ -98,7 +102,8 @@
       "fin": 46.51,
       "original": "12",
       "movimiento": "acercar",
-      "transicion": "fundido"
+      "transicion": "fundido",
+      "prompt": "Intimate interior at night inside an army canvas tent: a weary army major of about forty with a thin moustache, khaki officer tunic unbuttoned at the collar, sits alone at a cluttered folding table writing a report by hand under a kerosene lamp, sunken tired eyes, warm small pool of lamplight against cold blue darkness, maps and a tin mug on the table. No birds."
     },
     {
       "id": 13,
@@ -106,7 +111,8 @@
       "fin": 49.91,
       "original": "13",
       "movimiento": "bajar",
-      "transicion": "fundido"
+      "transicion": "fundido",
+      "prompt": "Dramatic abstract still life on a rough wooden table: ten empty brass rifle cartridge cases standing in a neat row in the foreground, and behind them, resting alone on a sheet of handwritten paper whose writing is illegible and blurred, a single soft grey-brown emu feather. Low raking light, deep shadows, heavy film grain."
     },
     {
       "id": 14,
@@ -114,7 +120,8 @@
       "fin": 52.8,
       "original": "14",
       "movimiento": "subir",
-      "transicion": "corte"
+      "transicion": "corte",
+      "prompt": "Inside a dim weathered wooden barn: on the plank wall, the colossal elongated shadow of an emu, cast by low light from the doorway, looks like the hulking silhouette of an armoured tank. In the foreground, an army major in a khaki tunic and peaked cap stands seen from behind and slightly to the side, frozen, staring at the shadow in disbelief. The bird itself is only a small ordinary emu at the doorway. No armour on the bird."
     },
     {
       "id": 15,
@@ -122,7 +129,8 @@
       "fin": 56.24,
       "original": "15",
       "movimiento": "alejar",
-      "transicion": "fundido"
+      "transicion": "fundido",
+      "prompt": "View from deep inside a wheat field, stalks in soft focus framing the shot: a long empty wet dirt road under heavy grey clouds, and far away on the horizon a tiny 1930s army truck driving off, almost swallowed by the landscape. Puddles reflect the cold sky. Melancholic, quiet retreat."
     },
     {
       "id": 16,
@@ -130,7 +138,9 @@
       "fin": 59.01,
       "original": "16",
       "movimiento": "alejar",
-      "transicion": "fundido"
+      "transicion": "fundido",
+      "prompt": "Close-up of a single emu calmly pecking and eating wheat ears in a field, unbothered, its eye looking toward the camera, under a cold pale blue sky. No soldiers, no people. Still, uncomfortably quiet mood, echo of the first frame."
     }
-  ]
+  ],
+  "estilo_base": "Imperfect historical documentary photograph, Western Australia wheatbelt, 1932, shot on 35mm film with visible grain, slight softness and faded emulsion. Muted palette of blue-grey, olive grey and faded brown; overcast cold light; no saturated yellow, no orange sunset. Vertical 9:16 composition, one central idea per image. Real adult proportions, anatomically correct hands with five fingers, natural eyes. Anonymous fictional people only, no real or famous people. Uncanny, quietly absurd mood, never childish or cartoonish. No blood, no injured animals. No text, no letters, no numbers, no captions, no logos, no watermarks."
 }

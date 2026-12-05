@@ -20,15 +20,16 @@ const rehacer = (arg("--rehacer") ?? "").split(",").filter(Boolean).map(Number);
 const pEsc = join(dir, "escenas.json");
 if (!existsSync(pEsc)) salir("Falta escenas.json (npm run esqueleto y luego rellenar los prompts).");
 const plan = leerJSON(pEsc);
-const vacias = plan.escenas.filter((e) => !e.prompt?.trim()).map((e) => e.id);
+// Escenas con "original" y sin prompt usan una imagen propia del usuario (npm run vertical).
+const vacias = plan.escenas.filter((e) => !e.prompt?.trim() && e.original == null).map((e) => e.id);
 if (vacias.length) salir(`Escenas sin prompt: ${vacias.join(", ")}`);
 const cfg = existsSync(join(RAIZ, "config.json")) ? leerJSON(join(RAIZ, "config.json")) : {};
 const proveedor = arg("--proveedor") || plan.proveedor || cfg.proveedor || "omniroute";
 const outDir = join(dir, "imagenes");
 mkdirSync(outDir, { recursive: true });
 
-// config.json → "estilo_base" manda (estilo del canal); si no hay, fotorrealismo.
-const estiloBase = cfg.estilo_base ||
+// "estilo_base" de escenas.json (estilo propio de un reel) o de config.json (estilo del canal); si no hay, fotorrealismo.
+const estiloBase = plan.estilo_base || cfg.estilo_base ||
   "Photorealistic cinematic photograph, vertical portrait composition with the subject centered, shot on 35mm film, " +
   "natural skin texture, anatomically correct hands with five fingers, realistic eyes, subtle film grain. " +
   "No text, no captions, no logos, no watermarks. Fictional anonymous people only, no real or famous people.";
@@ -165,8 +166,15 @@ function guardarVertical(buf, destino) {
   unlinkSync(tmp);
 }
 
+// Escenas con "original": la imagen generada va a originales/NN.png, junto a las del usuario.
+const destino = (e) =>
+  e.original != null
+    ? join(dir, "originales", `${String(e.original).padStart(2, "0")}.png`)
+    : join(outDir, `escena-${String(e.id).padStart(2, "0")}.png`);
+if (plan.escenas.some((e) => e.original != null)) mkdirSync(join(dir, "originales"), { recursive: true });
 const pendientes = plan.escenas.filter((e) => {
-  const f = join(outDir, `escena-${String(e.id).padStart(2, "0")}.png`);
+  if (!e.prompt?.trim()) return false;
+  const f = destino(e);
   if (rehacer.includes(e.id) && existsSync(f)) unlinkSync(f);
   return !existsSync(f);
 });
@@ -177,7 +185,7 @@ const fallos = [];
 for (let i = 0; i < pendientes.length; i += 3) {
   await Promise.allSettled(
     pendientes.slice(i, i + 3).map(async (e) => {
-      const f = join(outDir, `escena-${String(e.id).padStart(2, "0")}.png`);
+      const f = destino(e);
       try {
         guardarVertical(await generar(e), f);
         console.log(`  ✓ escena ${e.id}`);
