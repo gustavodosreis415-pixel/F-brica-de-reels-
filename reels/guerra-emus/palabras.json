@@ -1,0 +1,878 @@
+[
+ {
+  "text": "Em",
+  "start": 0.11,
+  "end": 0.18,
+  "id": "w0"
+ },
+ {
+  "text": "1932,",
+  "start": 0.18,
+  "end": 1.38,
+  "id": "w1"
+ },
+ {
+  "text": "a",
+  "start": 1.47,
+  "end": 1.55,
+  "id": "w2"
+ },
+ {
+  "text": "Austrália",
+  "start": 1.71,
+  "end": 2.37,
+  "id": "w3"
+ },
+ {
+  "text": "mandou",
+  "start": 2.37,
+  "end": 2.92,
+  "id": "w4"
+ },
+ {
+  "text": "o",
+  "start": 2.92,
+  "end": 3.01,
+  "id": "w5"
+ },
+ {
+  "text": "exército",
+  "start": 3.01,
+  "end": 3.37,
+  "id": "w6"
+ },
+ {
+  "text": "contra",
+  "start": 3.86,
+  "end": 4.19,
+  "id": "w7"
+ },
+ {
+  "text": "pássaros.",
+  "start": 4.38,
+  "end": 5.36,
+  "id": "w8"
+ },
+ {
+  "text": "Eram",
+  "start": 5.44,
+  "end": 5.68,
+  "id": "w9"
+ },
+ {
+  "text": "emus,",
+  "start": 5.68,
+  "end": 6.23,
+  "id": "w10"
+ },
+ {
+  "text": "uns",
+  "start": 6.24,
+  "end": 6.48,
+  "id": "w11"
+ },
+ {
+  "text": "20",
+  "start": 6.48,
+  "end": 6.76,
+  "id": "w12"
+ },
+ {
+  "text": "mil",
+  "start": 7.07,
+  "end": 7.2,
+  "id": "w13"
+ },
+ {
+  "text": "invadindo",
+  "start": 7.2,
+  "end": 7.96,
+  "id": "w14"
+ },
+ {
+  "text": "as",
+  "start": 7.96,
+  "end": 8.05,
+  "id": "w15"
+ },
+ {
+  "text": "plantações",
+  "start": 8.05,
+  "end": 8.47,
+  "id": "w16"
+ },
+ {
+  "text": "de",
+  "start": 8.5,
+  "end": 8.65,
+  "id": "w17"
+ },
+ {
+  "text": "trigo",
+  "start": 8.65,
+  "end": 9.04,
+  "id": "w18"
+ },
+ {
+  "text": "no",
+  "start": 9.22,
+  "end": 9.23,
+  "id": "w19"
+ },
+ {
+  "text": "oeste",
+  "start": 9.23,
+  "end": 9.55,
+  "id": "w20"
+ },
+ {
+  "text": "do",
+  "start": 9.74,
+  "end": 9.89,
+  "id": "w21"
+ },
+ {
+  "text": "país.",
+  "start": 9.89,
+  "end": 10.31,
+  "id": "w22"
+ },
+ {
+  "text": "Os",
+  "start": 10.71,
+  "end": 10.72,
+  "id": "w23"
+ },
+ {
+  "text": "agricultores,",
+  "start": 10.72,
+  "end": 11.56,
+  "id": "w24"
+ },
+ {
+  "text": "muitos",
+  "start": 11.6,
+  "end": 11.92,
+  "id": "w25"
+ },
+ {
+  "text": "deles,",
+  "start": 11.95,
+  "end": 12.38,
+  "id": "w26"
+ },
+ {
+  "text": "veteranos",
+  "start": 12.38,
+  "end": 12.94,
+  "id": "w27"
+ },
+ {
+  "text": "da",
+  "start": 12.94,
+  "end": 13.06,
+  "id": "w28"
+ },
+ {
+  "text": "Primeira",
+  "start": 13.06,
+  "end": 13.55,
+  "id": "w29"
+ },
+ {
+  "text": "Guerra,",
+  "start": 13.55,
+  "end": 13.97,
+  "id": "w30"
+ },
+ {
+  "text": "pediram",
+  "start": 14.46,
+  "end": 14.72,
+  "id": "w31"
+ },
+ {
+  "text": "ajuda",
+  "start": 14.72,
+  "end": 15.14,
+  "id": "w32"
+ },
+ {
+  "text": "ao",
+  "start": 15.14,
+  "end": 15.3,
+  "id": "w33"
+ },
+ {
+  "text": "governo.",
+  "start": 15.3,
+  "end": 15.92,
+  "id": "w34"
+ },
+ {
+  "text": "E o",
+  "start": 16,
+  "end": 16.08,
+  "id": "w35"
+ },
+ {
+  "text": "governo",
+  "start": 16.08,
+  "end": 16.64,
+  "id": "w36"
+ },
+ {
+  "text": "mandou",
+  "start": 16.66,
+  "end": 17.15,
+  "id": "w37"
+ },
+ {
+  "text": "metralhadoras.",
+  "start": 17.15,
+  "end": 18.52,
+  "id": "w38"
+ },
+ {
+  "text": "Um",
+  "start": 18.63,
+  "end": 18.69,
+  "id": "w39"
+ },
+ {
+  "text": "major,",
+  "start": 18.69,
+  "end": 19.3,
+  "id": "w40"
+ },
+ {
+  "text": "dois",
+  "start": 19.3,
+  "end": 19.65,
+  "id": "w41"
+ },
+ {
+  "text": "soldados,",
+  "start": 19.65,
+  "end": 20.38,
+  "id": "w42"
+ },
+ {
+  "text": "duas",
+  "start": 20.52,
+  "end": 20.87,
+  "id": "w43"
+ },
+ {
+  "text": "metralhadoras",
+  "start": 20.87,
+  "end": 21.89,
+  "id": "w44"
+ },
+ {
+  "text": "e",
+  "start": 21.89,
+  "end": 22.135,
+  "id": "w45"
+ },
+ {
+  "text": "dez",
+  "start": 22.135,
+  "end": 22.38,
+  "id": "w46"
+ },
+ {
+  "text": "mil",
+  "start": 22.38,
+  "end": 22.56,
+  "id": "w47"
+ },
+ {
+  "text": "balas.",
+  "start": 22.61,
+  "end": 23.28,
+  "id": "w48"
+ },
+ {
+  "text": "Mas",
+  "start": 23.51,
+  "end": 23.59,
+  "id": "w49"
+ },
+ {
+  "text": "havia",
+  "start": 23.59,
+  "end": 23.91,
+  "id": "w50"
+ },
+ {
+  "text": "um",
+  "start": 23.91,
+  "end": 24.03,
+  "id": "w51"
+ },
+ {
+  "text": "problema.",
+  "start": 24.03,
+  "end": 24.72,
+  "id": "w52"
+ },
+ {
+  "text": "Os",
+  "start": 24.87,
+  "end": 24.9,
+  "id": "w53"
+ },
+ {
+  "text": "emus",
+  "start": 24.9,
+  "end": 25.26,
+  "id": "w54"
+ },
+ {
+  "text": "não",
+  "start": 25.26,
+  "end": 25.48,
+  "id": "w55"
+ },
+ {
+  "text": "lutavam",
+  "start": 25.48,
+  "end": 25.99,
+  "id": "w56"
+ },
+ {
+  "text": "do",
+  "start": 25.99,
+  "end": 26.12,
+  "id": "w57"
+ },
+ {
+  "text": "jeito",
+  "start": 26.13,
+  "end": 26.5,
+  "id": "w58"
+ },
+ {
+  "text": "esperado.",
+  "start": 26.5,
+  "end": 27.36,
+  "id": "w59"
+ },
+ {
+  "text": "Quando",
+  "start": 27.47,
+  "end": 27.74,
+  "id": "w60"
+ },
+ {
+  "text": "os",
+  "start": 27.74,
+  "end": 27.86,
+  "id": "w61"
+ },
+ {
+  "text": "tiros",
+  "start": 27.86,
+  "end": 28.14,
+  "id": "w62"
+ },
+ {
+  "text": "começavam,",
+  "start": 28.21,
+  "end": 28.76,
+  "id": "w63"
+ },
+ {
+  "text": "o",
+  "start": 28.82,
+  "end": 28.92,
+  "id": "w64"
+ },
+ {
+  "text": "bando",
+  "start": 28.98,
+  "end": 29.23,
+  "id": "w65"
+ },
+ {
+  "text": "se",
+  "start": 29.23,
+  "end": 29.36,
+  "id": "w66"
+ },
+ {
+  "text": "dividia",
+  "start": 29.36,
+  "end": 29.79,
+  "id": "w67"
+ },
+ {
+  "text": "em",
+  "start": 29.79,
+  "end": 29.91,
+  "id": "w68"
+ },
+ {
+  "text": "pequenos",
+  "start": 29.91,
+  "end": 30.4,
+  "id": "w69"
+ },
+ {
+  "text": "grupos",
+  "start": 30.4,
+  "end": 30.72,
+  "id": "w70"
+ },
+ {
+  "text": "e",
+  "start": 30.86,
+  "end": 30.89,
+  "id": "w71"
+ },
+ {
+  "text": "corria",
+  "start": 31.2,
+  "end": 31.4,
+  "id": "w72"
+ },
+ {
+  "text": "para",
+  "start": 31.45,
+  "end": 31.55,
+  "id": "w73"
+ },
+ {
+  "text": "todos",
+  "start": 31.74,
+  "end": 32.12,
+  "id": "w74"
+ },
+ {
+  "text": "os",
+  "start": 32.12,
+  "end": 32.29,
+  "id": "w75"
+ },
+ {
+  "text": "lados.",
+  "start": 32.82,
+  "end": 33.24,
+  "id": "w76"
+ },
+ {
+  "text": "Na",
+  "start": 33.35,
+  "end": 33.37,
+  "id": "w77"
+ },
+ {
+  "text": "primeira",
+  "start": 33.37,
+  "end": 33.91,
+  "id": "w78"
+ },
+ {
+  "text": "emboscada,",
+  "start": 33.91,
+  "end": 34.61,
+  "id": "w79"
+ },
+ {
+  "text": "uma",
+  "start": 34.61,
+  "end": 34.64,
+  "id": "w80"
+ },
+ {
+  "text": "das",
+  "start": 34.95,
+  "end": 35.04,
+  "id": "w81"
+ },
+ {
+  "text": "metralhadoras",
+  "start": 35.04,
+  "end": 35.9,
+  "id": "w82"
+ },
+ {
+  "text": "travou.",
+  "start": 35.9,
+  "end": 36.6,
+  "id": "w83"
+ },
+ {
+  "text": "Tentaram",
+  "start": 36.66,
+  "end": 37.09,
+  "id": "w84"
+ },
+ {
+  "text": "atirar",
+  "start": 37.09,
+  "end": 37.38,
+  "id": "w85"
+ },
+ {
+  "text": "de",
+  "start": 37.45,
+  "end": 37.56,
+  "id": "w86"
+ },
+ {
+  "text": "cima",
+  "start": 37.6,
+  "end": 37.82,
+  "id": "w87"
+ },
+ {
+  "text": "de",
+  "start": 37.82,
+  "end": 37.92,
+  "id": "w88"
+ },
+ {
+  "text": "um",
+  "start": 37.92,
+  "end": 38,
+  "id": "w89"
+ },
+ {
+  "text": "caminhão.",
+  "start": 38.24,
+  "end": 38.8,
+  "id": "w90"
+ },
+ {
+  "text": "Mas",
+  "start": 38.91,
+  "end": 39,
+  "id": "w91"
+ },
+ {
+  "text": "os",
+  "start": 39,
+  "end": 39.13,
+  "id": "w92"
+ },
+ {
+  "text": "emus",
+  "start": 39.13,
+  "end": 39.46,
+  "id": "w93"
+ },
+ {
+  "text": "corriam",
+  "start": 39.46,
+  "end": 39.92,
+  "id": "w94"
+ },
+ {
+  "text": "mais",
+  "start": 39.92,
+  "end": 40.18,
+  "id": "w95"
+ },
+ {
+  "text": "rápido",
+  "start": 40.19,
+  "end": 40.64,
+  "id": "w96"
+ },
+ {
+  "text": "e",
+  "start": 40.64,
+  "end": 40.66,
+  "id": "w97"
+ },
+ {
+  "text": "o",
+  "start": 40.66,
+  "end": 40.8,
+  "id": "w98"
+ },
+ {
+  "text": "caminhão",
+  "start": 40.8,
+  "end": 41.34,
+  "id": "w99"
+ },
+ {
+  "text": "sacudia",
+  "start": 41.34,
+  "end": 41.81,
+  "id": "w100"
+ },
+ {
+  "text": "demais",
+  "start": 41.83,
+  "end": 42.16,
+  "id": "w101"
+ },
+ {
+  "text": "para",
+  "start": 42.16,
+  "end": 42.66,
+  "id": "w102"
+ },
+ {
+  "text": "mirar.",
+  "start": 42.66,
+  "end": 43.2,
+  "id": "w103"
+ },
+ {
+  "text": "No",
+  "start": 43.31,
+  "end": 43.34,
+  "id": "w104"
+ },
+ {
+  "text": "fim,",
+  "start": 43.34,
+  "end": 43.7,
+  "id": "w105"
+ },
+ {
+  "text": "o",
+  "start": 43.7,
+  "end": 43.73,
+  "id": "w106"
+ },
+ {
+  "text": "próprio",
+  "start": 43.76,
+  "end": 44.29,
+  "id": "w107"
+ },
+ {
+  "text": "relatório",
+  "start": 44.29,
+  "end": 44.95,
+  "id": "w108"
+ },
+ {
+  "text": "do",
+  "start": 44.95,
+  "end": 45.06,
+  "id": "w109"
+ },
+ {
+  "text": "major",
+  "start": 45.2,
+  "end": 45.46,
+  "id": "w110"
+ },
+ {
+  "text": "fez",
+  "start": 45.46,
+  "end": 45.68,
+  "id": "w111"
+ },
+ {
+  "text": "a",
+  "start": 45.68,
+  "end": 45.75,
+  "id": "w112"
+ },
+ {
+  "text": "conta.",
+  "start": 45.75,
+  "end": 46.37,
+  "id": "w113"
+ },
+ {
+  "text": "Cerca",
+  "start": 46.51,
+  "end": 46.86,
+  "id": "w114"
+ },
+ {
+  "text": "de",
+  "start": 46.86,
+  "end": 47.04,
+  "id": "w115"
+ },
+ {
+  "text": "dez",
+  "start": 47.04,
+  "end": 47.32,
+  "id": "w116"
+ },
+ {
+  "text": "balas",
+  "start": 47.32,
+  "end": 47.77,
+  "id": "w117"
+ },
+ {
+  "text": "para",
+  "start": 47.78,
+  "end": 48.15,
+  "id": "w118"
+ },
+ {
+  "text": "cada",
+  "start": 48.15,
+  "end": 48.52,
+  "id": "w119"
+ },
+ {
+  "text": "emu",
+  "start": 48.52,
+  "end": 48.88,
+  "id": "w120"
+ },
+ {
+  "text": "abatido.",
+  "start": 48.88,
+  "end": 49.76,
+  "id": "w121"
+ },
+ {
+  "text": "Ele",
+  "start": 49.91,
+  "end": 50,
+  "id": "w122"
+ },
+ {
+  "text": "chegou",
+  "start": 50,
+  "end": 50.32,
+  "id": "w123"
+ },
+ {
+  "text": "a",
+  "start": 50.41,
+  "end": 50.48,
+  "id": "w124"
+ },
+ {
+  "text": "comparar",
+  "start": 50.48,
+  "end": 51.02,
+  "id": "w125"
+ },
+ {
+  "text": "as",
+  "start": 51.02,
+  "end": 51.12,
+  "id": "w126"
+ },
+ {
+  "text": "aves",
+  "start": 51.14,
+  "end": 51.42,
+  "id": "w127"
+ },
+ {
+  "text": "a",
+  "start": 51.42,
+  "end": 51.51,
+  "id": "w128"
+ },
+ {
+  "text": "tanques",
+  "start": 51.51,
+  "end": 51.96,
+  "id": "w129"
+ },
+ {
+  "text": "de",
+  "start": 51.96,
+  "end": 52.09,
+  "id": "w130"
+ },
+ {
+  "text": "guerra.",
+  "start": 52.09,
+  "end": 52.8,
+  "id": "w131"
+ },
+ {
+  "text": "O",
+  "start": 52.8,
+  "end": 52.91,
+  "id": "w132"
+ },
+ {
+  "text": "exército",
+  "start": 52.91,
+  "end": 53.51,
+  "id": "w133"
+ },
+ {
+  "text": "recolheu",
+  "start": 53.51,
+  "end": 54.12,
+  "id": "w134"
+ },
+ {
+  "text": "as",
+  "start": 54.12,
+  "end": 54.2,
+  "id": "w135"
+ },
+ {
+  "text": "armas",
+  "start": 54.51,
+  "end": 54.67,
+  "id": "w136"
+ },
+ {
+  "text": "e",
+  "start": 54.67,
+  "end": 54.8,
+  "id": "w137"
+ },
+ {
+  "text": "voltou",
+  "start": 54.8,
+  "end": 55.23,
+  "id": "w138"
+ },
+ {
+  "text": "para",
+  "start": 55.23,
+  "end": 55.52,
+  "id": "w139"
+ },
+ {
+  "text": "casa.",
+  "start": 55.6,
+  "end": 56.16,
+  "id": "w140"
+ },
+ {
+  "text": "E os",
+  "start": 56.24,
+  "end": 56.41,
+  "id": "w141"
+ },
+ {
+  "text": "emus",
+  "start": 56.41,
+  "end": 56.69,
+  "id": "w142"
+ },
+ {
+  "text": "continuaram",
+  "start": 56.75,
+  "end": 57.56,
+  "id": "w143"
+ },
+ {
+  "text": "comendo",
+  "start": 57.87,
+  "end": 58.32,
+  "id": "w144"
+ },
+ {
+  "text": "trigo.",
+  "start": 58.32,
+  "end": 59.06,
+  "id": "w145"
+ }
+]

@@ -1,0 +1,136 @@
+{
+  "estilo": "Documental histórico de absurdo inquietante: fotografía imperfecta 35 mm, azul grisáceo, oliva y marrón desteñido (ver MAPA_VISUAL.md).",
+  "subtitulos": false,
+  "golpe": false,
+  "atmosfera": "polvo",
+  "escenas": [
+    {
+      "id": 1,
+      "inicio": 0,
+      "fin": 5.44,
+      "original": "01",
+      "movimiento": "acercar",
+      "transicion": "corte"
+    },
+    {
+      "id": 2,
+      "inicio": 5.44,
+      "fin": 10.71,
+      "original": "02",
+      "movimiento": "alejar",
+      "transicion": "fundido"
+    },
+    {
+      "id": 3,
+      "inicio": 10.71,
+      "fin": 16.0,
+      "original": "03",
+      "movimiento": "acercar",
+      "transicion": "fundido"
+    },
+    {
+      "id": 4,
+      "inicio": 16.0,
+      "fin": 18.63,
+      "original": "04",
+      "movimiento": "acercar",
+      "transicion": "corte"
+    },
+    {
+      "id": 5,
+      "inicio": 18.63,
+      "fin": 23.51,
+      "original": "05",
+      "movimiento": "izquierda",
+      "transicion": "fundido"
+    },
+    {
+      "id": 6,
+      "inicio": 23.51,
+      "fin": 27.47,
+      "original": "06",
+      "movimiento": "acercar",
+      "transicion": "fundido"
+    },
+    {
+      "id": 7,
+      "inicio": 27.47,
+      "fin": 33.35,
+      "original": "08",
+      "movimiento": "subir",
+      "transicion": "corte"
+    },
+    {
+      "id": 8,
+      "inicio": 33.35,
+      "fin": 34.95,
+      "original": "07",
+      "movimiento": "acercar",
+      "transicion": "corte"
+    },
+    {
+      "id": 9,
+      "inicio": 34.95,
+      "fin": 36.66,
+      "original": "09",
+      "movimiento": "acercar",
+      "transicion": "corte"
+    },
+    {
+      "id": 10,
+      "inicio": 36.66,
+      "fin": 40.64,
+      "original": "10",
+      "movimiento": "derecha",
+      "transicion": "corte"
+    },
+    {
+      "id": 11,
+      "inicio": 40.64,
+      "fin": 43.31,
+      "original": "11",
+      "movimiento": "bajar",
+      "transicion": "corte"
+    },
+    {
+      "id": 12,
+      "inicio": 43.31,
+      "fin": 46.51,
+      "original": "12",
+      "movimiento": "acercar",
+      "transicion": "fundido"
+    },
+    {
+      "id": 13,
+      "inicio": 46.51,
+      "fin": 49.91,
+      "original": "13",
+      "movimiento": "bajar",
+      "transicion": "fundido"
+    },
+    {
+      "id": 14,
+      "inicio": 49.91,
+      "fin": 52.8,
+      "original": "14",
+      "movimiento": "subir",
+      "transicion": "corte"
+    },
+    {
+      "id": 15,
+      "inicio": 52.8,
+      "fin": 56.24,
+      "original": "15",
+      "movimiento": "alejar",
+      "transicion": "fundido"
+    },
+    {
+      "id": 16,
+      "inicio": 56.24,
+      "fin": 59.01,
+      "original": "16",
+      "movimiento": "alejar",
+      "transicion": "fundido"
+    }
+  ]
+}

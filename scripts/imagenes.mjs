@@ -27,7 +27,8 @@ const proveedor = arg("--proveedor") || plan.proveedor || cfg.proveedor || "omni
 const outDir = join(dir, "imagenes");
 mkdirSync(outDir, { recursive: true });
 
-const estiloBase =
+// config.json → "estilo_base" manda (estilo del canal); si no hay, fotorrealismo.
+const estiloBase = cfg.estilo_base ||
   "Photorealistic cinematic photograph, vertical portrait composition with the subject centered, shot on 35mm film, " +
   "natural skin texture, anatomically correct hands with five fingers, realistic eyes, subtle film grain. " +
   "No text, no captions, no logos, no watermarks. Fictional anonymous people only, no real or famous people.";

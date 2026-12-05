@@ -14,7 +14,13 @@ const wav = join(tmp, "voz.wav");
 execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", audio, "-vn", "-ac", "1", "-ar", "16000", wav]);
 
 const hf = join(RAIZ, "node_modules", ".bin", "hyperframes");
-const out = execFileSync(hf, ["transcribe", wav, "--dir", tmp, "--json"], {
+// Idioma: --idioma pt, o "idioma" en config.json (el canal actual es pt-BR). Sin idioma, whisper usa
+// un modelo solo inglés y transcribe basura en portugués.
+const cfg = leerJSON(join(RAIZ, "config.json"));
+const iArg = process.argv.indexOf("--idioma");
+const idioma = iArg > 0 ? process.argv[iArg + 1] : cfg.idioma;
+const extra = idioma ? ["--language", idioma] : [];
+const out = execFileSync(hf, ["transcribe", wav, "--dir", tmp, "--json", ...extra], {
   stdio: ["ignore", "pipe", "inherit"],
 }).toString();
 const res = JSON.parse(out.trim().split("\n").pop());

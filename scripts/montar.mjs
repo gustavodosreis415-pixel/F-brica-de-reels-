@@ -54,7 +54,8 @@ const corte = new Set(escenas.slice(1).map((e) => e.inicio));
 const escenaDe = (t) => escenas.findIndex((e) => t >= e.inicio - 0.001 && t < e.fin);
 const bloques = [];
 let actual = [];
-palabras.forEach((w, i) => {
+// "subtitulos": false en escenas.json → sin subtítulos (canal Histórias Reais Incríveis).
+if (plan.subtitulos !== false) palabras.forEach((w, i) => {
   actual.push({ ...w, i });
   const sig = palabras[i + 1];
   const fin =
@@ -88,20 +89,34 @@ const MOV = {
 const ciclo = ["acercar", "izquierda", "alejar", "derecha", "subir", "acercar", "bajar"];
 
 let hEsc = "", jEsc = "", hSub = "", jSub = "";
+// "golpe": false → sin golpe de zoom; movimiento de cámara suave en toda la escena.
+// "transicion" por escena: "fundido" (la escena entra fundiéndose sobre la anterior) o "corte".
+const FUNDIDO = 0.4;
 escenas.forEach((e, k) => {
-  const id = `esc-${e.id}`, d = r(e.fin - e.inicio);
+  const id = `esc-${e.id}`;
+  const sig = escenas[k + 1];
+  const solape = sig && sig.transicion === "fundido" ? FUNDIDO : 0;
+  const d = r(e.fin - e.inicio + solape);
   const n = `escena-${String(e.id).padStart(2, "0")}.png`;
   hEsc += `
-    <div id="${id}" class="clip escena" data-start="${r(e.inicio)}" data-duration="${d}" data-track-index="0" style="z-index:${k + 1}">
+    <div id="${id}" class="clip escena" data-start="${r(e.inicio)}" data-duration="${d}" data-track-index="${k % 2}" style="z-index:${k + 1}">
       <img class="foto" src="assets/${n}" alt="" />
     </div>`;
   const m = MOV[e.movimiento] ?? MOV[ciclo[k % ciclo.length]];
-  const golpe = r(Math.min(0.35, d / 3));
-  // Golpe de entrada (enganche en cada cambio de escena) y luego movimiento de cámara continuo.
-  const desde = { ...m.from, scale: (m.from.scale ?? 1) + 0.07 };
-  jEsc += `
+  if (k > 0 && e.transicion === "fundido")
+    jEsc += `
+    tl.fromTo("#${id}", { opacity: 0 }, { opacity: 1, duration: ${FUNDIDO}, ease: "sine.inOut" }, ${r(e.inicio)});`;
+  if (plan.golpe === false) {
+    jEsc += `
+    tl.fromTo("#${id} .foto", ${JSON.stringify(m.from)}, { ...${JSON.stringify(m.to)}, duration: ${d}, ease: "sine.inOut" }, ${r(e.inicio)});`;
+  } else {
+    const golpe = r(Math.min(0.35, d / 3));
+    // Golpe de entrada (enganche en cada cambio de escena) y luego movimiento de cámara continuo.
+    const desde = { ...m.from, scale: (m.from.scale ?? 1) + 0.07 };
+    jEsc += `
     tl.fromTo("#${id} .foto", ${JSON.stringify(desde)}, { ...${JSON.stringify(m.from)}, duration: ${golpe}, ease: "power3.out" }, ${r(e.inicio)});
     tl.fromTo("#${id} .foto", ${JSON.stringify(m.from)}, { ...${JSON.stringify(m.to)}, duration: ${r(d - golpe)}, ease: "none", immediateRender: false }, ${r(e.inicio + golpe)});`;
+  }
   if (e.texto) {
     hSub += `
     <div id="rot-${e.id}" class="clip rotulo" data-start="${r(e.inicio)}" data-duration="${r(Math.max(0.5, d))}" data-track-index="1"><span>${esc(e.texto)}</span></div>`;
@@ -123,6 +138,19 @@ subs.forEach((s, k) => {
     tl.set("#pal-${w.i}", { color: "${plan.color_resalte || "#FFD60A"}", scale: 1.08 }, ${r(w.start)}); tl.set("#pal-${w.i}", { color: "#fff", scale: 1 }, ${r(Math.min(w.end, s.fin))});`;
   });
 });
+
+// "atmosfera": "polvo" → partículas de polvo flotando con luz (profundidad 2.5D).
+let hAtm = "", jAtm = "";
+if (plan.atmosfera === "polvo") {
+  let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 34; i++) {
+    const z = rnd(), tam = r(3 + z * 8), x = r(rnd() * W), y = r(rnd() * H);
+    hAtm += `
+      <div id="mota-${i}" class="mota" style="left:${x}px;top:${y}px;width:${tam}px;height:${tam}px;opacity:${r(0.2 + z * 0.45)};box-shadow:0 0 ${r(tam * 1.5)}px ${r(tam * 0.6)}px rgba(255,226,170,0.45)"></div>`;
+    jAtm += `
+    tl.to("#mota-${i}", { x: ${r((rnd() - 0.3) * 260 * (0.4 + z))}, y: ${r(-(60 + rnd() * 220) * (0.4 + z))}, duration: ${D}, ease: "none" }, 0);`;
+  }
+}
 
 const audioHtml =
   `
@@ -161,6 +189,10 @@ writeFileSync(join(vid, "compositions", "subtitulos.html"), escena("subtitulos",
       color: #fff; text-transform: uppercase; -webkit-text-stroke: 4px #000; paint-order: stroke fill;
       text-shadow: 0 8px 30px rgba(0,0,0,0.8); }`, hSub, jSub));
 
+if (hAtm)
+  writeFileSync(join(vid, "compositions", "atmosfera.html"), escena("atmosfera", `
+    .mota { position: absolute; border-radius: 50%; background: rgba(255,240,205,0.9); pointer-events: none; }`, hAtm, jAtm));
+
 const index = `<!doctype html>
 <html lang="es">
   <head>
@@ -182,7 +214,8 @@ const index = `<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${D}" data-width="${W}" data-height="${H}">
       <div id="fondo"></div>
       <div id="escenas" data-composition-id="escenas" data-composition-src="compositions/escenas.html" data-start="0" data-duration="${D}" data-track-index="0" data-width="${W}" data-height="${H}" style="z-index:1"></div>
-      <div id="vineta" class="clip" data-start="0" data-duration="${D}" data-track-index="1" data-layout-ignore style="z-index:2"></div>
+      <div id="vineta" class="clip" data-start="0" data-duration="${D}" data-track-index="1" data-layout-ignore style="z-index:2"></div>${hAtm ? `
+      <div id="atmosfera" data-composition-id="atmosfera" data-composition-src="compositions/atmosfera.html" data-start="0" data-duration="${D}" data-track-index="5" data-width="${W}" data-height="${H}" style="z-index:2"></div>` : ""}
       <div id="subtitulos" data-composition-id="subtitulos" data-composition-src="compositions/subtitulos.html" data-track-kind="captions" data-start="0" data-duration="${D}" data-track-index="2" data-width="${W}" data-height="${H}" style="z-index:3"></div>${audioHtml}
     </div>
     <script>
