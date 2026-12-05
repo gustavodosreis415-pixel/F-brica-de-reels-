@@ -1,6 +1,13 @@
 {
   "proveedor": "omniroute",
-  "omniroute_modelo": "cloudflare-ai/@cf/leonardo/lucid-origin",
+  "omniroute_cadena": [
+    "cloudflare-ai/@cf/leonardo/lucid-origin",
+    {
+      "modelo": "nvidia/black-forest-labs/flux.1-dev",
+      "tamano": "768x1344"
+    }
+  ],
+  "_omniroute_cadena": "Proveedores de imágenes en orden: si uno falla o se queda sin cupo, OmniRoute salta solo al siguiente. Formato \"<proveedor>/<modelo>\", o {\"modelo\": ..., \"tamano\": \"768x1344\"} si el proveedor no acepta 1088x1920. Para sumar uno: guardar su clave como Network secret (o en la variable que diga omniroute.sh) y agregarlo acá.",
   "cloudflare_account_id": "3d54ddc01bbcb05d65aebea809e1687e",
   "cloudflare_modelo": "@cf/black-forest-labs/flux-2-klein-9b",
   "gemini_modelo": "gemini-3.1-flash-image",
