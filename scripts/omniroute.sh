@@ -24,7 +24,7 @@ fi
 # y salta al siguiente cuando uno falla o se queda sin cupo).
 # Las claves las pone el proxy (Network secret del entorno para el host del proveedor) o salen
 # de la variable <PROVEEDOR>_API_KEY (ej. NVIDIA_API_KEY); nunca se guardan en git.
-CADENA=$(node -p "(require('./config.json').omniroute_cadena || []).join(',')")
+CADENA=$(node -p "(require('./config.json').omniroute_cadena || []).map(p => p.modelo || p).join(',')")
 YA=$(omniroute providers list 2>/dev/null || true)
 for PROV in $(node -p "[...new Set('$CADENA'.split(',').filter(Boolean).map(m => m.split('/')[0]))].join(' ')"); do
   grep -q " $PROV " <<<"$YA" && continue

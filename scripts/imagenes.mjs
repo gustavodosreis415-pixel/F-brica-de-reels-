@@ -46,12 +46,16 @@ const PROVEEDORES = {
     const headers = { "Content-Type": "application/json" };
     if (process.env.OMNIROUTE_API_KEY) headers.Authorization = `Bearer ${process.env.OMNIROUTE_API_KEY}`;
     const errores = [];
-    for (const modelo of cadena) {
+    // Cada paso es "<proveedor>/<modelo>" o { "modelo": ..., "tamano": "768x1344" } si el
+    // proveedor no acepta 1088x1920 (después se recorta a 1080x1920 igual).
+    for (const paso of cadena) {
+      const modelo = typeof paso === "string" ? paso : paso.modelo;
+      const tamano = (typeof paso === "object" && paso.tamano) || "1088x1920";
       if (agotados.has(modelo)) continue;
       const r = await fetch(`${base}/images/generations`, {
         method: "POST",
         headers,
-        body: JSON.stringify({ model: modelo, prompt, size: "1088x1920", n: 1, response_format: "b64_json" }),
+        body: JSON.stringify({ model: modelo, prompt, size: tamano, n: 1, response_format: "b64_json" }),
       }).catch((e) => ({ ok: false, status: 0, json: async () => ({ error: { message: e.message } }) }));
       const d = await r.json().catch(() => ({}));
       const img = d.data?.[0];
@@ -65,7 +69,7 @@ const PROVEEDORES = {
       }
     }
     const err = new Error(`OmniRoute: ningún proveedor pudo generar la imagen (${errores.join("; ")})`);
-    err.reintentar = cadena.some((m) => !agotados.has(m)); // quedan proveedores con fallas pasajeras
+    err.reintentar = cadena.some((p) => !agotados.has(typeof p === "string" ? p : p.modelo)); // quedan proveedores con fallas pasajeras
     throw err;
   },
 
