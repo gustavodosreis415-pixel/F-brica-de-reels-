@@ -1,0 +1,560 @@
+[
+ {
+  "text": "A",
+  "start": 0.03,
+  "end": 0.09,
+  "id": "w0"
+ },
+ {
+  "text": "11",
+  "start": 0.09,
+  "end": 0.63,
+  "id": "w1"
+ },
+ {
+  "text": "quilômetros",
+  "start": 0.63,
+  "end": 0.76,
+  "id": "w2"
+ },
+ {
+  "text": "de",
+  "start": 0.84,
+  "end": 0.97,
+  "id": "w3"
+ },
+ {
+  "text": "profundidade",
+  "start": 1.01,
+  "end": 1.93,
+  "id": "w4"
+ },
+ {
+  "text": "tem",
+  "start": 2.17,
+  "end": 2.34,
+  "id": "w5"
+ },
+ {
+  "text": "luz",
+  "start": 2.34,
+  "end": 2.61,
+  "id": "w6"
+ },
+ {
+  "text": "onde",
+  "start": 2.61,
+  "end": 2.97,
+  "id": "w7"
+ },
+ {
+  "text": "não",
+  "start": 2.97,
+  "end": 3.24,
+  "id": "w8"
+ },
+ {
+  "text": "devia",
+  "start": 3.24,
+  "end": 3.68,
+  "id": "w9"
+ },
+ {
+  "text": "ter.",
+  "start": 4,
+  "end": 4.04,
+  "id": "w10"
+ },
+ {
+  "text": "O",
+  "start": 4.07,
+  "end": 4.11,
+  "id": "w11"
+ },
+ {
+  "text": "faroleiro",
+  "start": 4.11,
+  "end": 4.8,
+  "id": "w12"
+ },
+ {
+  "text": "achou",
+  "start": 4.8,
+  "end": 5.11,
+  "id": "w13"
+ },
+ {
+  "text": "um",
+  "start": 5.18,
+  "end": 5.26,
+  "id": "w14"
+ },
+ {
+  "text": "peixe",
+  "start": 5.33,
+  "end": 5.71,
+  "id": "w15"
+ },
+ {
+  "text": "na",
+  "start": 5.71,
+  "end": 5.86,
+  "id": "w16"
+ },
+ {
+  "text": "praia",
+  "start": 5.86,
+  "end": 6.24,
+  "id": "w17"
+ },
+ {
+  "text": "de",
+  "start": 6.24,
+  "end": 6.39,
+  "id": "w18"
+ },
+ {
+  "text": "manhã",
+  "start": 6.39,
+  "end": 6.77,
+  "id": "w19"
+ },
+ {
+  "text": "depois",
+  "start": 6.77,
+  "end": 7.19,
+  "id": "w20"
+ },
+ {
+  "text": "da",
+  "start": 7.24,
+  "end": 7.38,
+  "id": "w21"
+ },
+ {
+  "text": "tempestade.",
+  "start": 7.38,
+  "end": 8.2,
+  "id": "w22"
+ },
+ {
+  "text": "Um",
+  "start": 8.23,
+  "end": 8.34,
+  "id": "w23"
+ },
+ {
+  "text": "peixe",
+  "start": 8.34,
+  "end": 8.68,
+  "id": "w24"
+ },
+ {
+  "text": "que",
+  "start": 8.68,
+  "end": 8.89,
+  "id": "w25"
+ },
+ {
+  "text": "ninguém",
+  "start": 8.89,
+  "end": 9.37,
+  "id": "w26"
+ },
+ {
+  "text": "conhecia",
+  "start": 9.37,
+  "end": 9.91,
+  "id": "w27"
+ },
+ {
+  "text": "com",
+  "start": 9.91,
+  "end": 10.12,
+  "id": "w28"
+ },
+ {
+  "text": "uma",
+  "start": 10.12,
+  "end": 10.13,
+  "id": "w29"
+ },
+ {
+  "text": "luzinha",
+  "start": 10.37,
+  "end": 10.81,
+  "id": "w30"
+ },
+ {
+  "text": "na",
+  "start": 10.81,
+  "end": 10.94,
+  "id": "w31"
+ },
+ {
+  "text": "cabeça",
+  "start": 10.95,
+  "end": 11.35,
+  "id": "w32"
+ },
+ {
+  "text": "como",
+  "start": 11.35,
+  "end": 11.57,
+  "id": "w33"
+ },
+ {
+  "text": "uma",
+  "start": 11.65,
+  "end": 11.83,
+  "id": "w34"
+ },
+ {
+  "text": "lanterna.",
+  "start": 11.83,
+  "end": 12.68,
+  "id": "w35"
+ },
+ {
+  "text": "Lá",
+  "start": 12.71,
+  "end": 12.82,
+  "id": "w36"
+ },
+ {
+  "text": "embaixo",
+  "start": 12.82,
+  "end": 13.31,
+  "id": "w37"
+ },
+ {
+  "text": "não",
+  "start": 13.31,
+  "end": 13.44,
+  "id": "w38"
+ },
+ {
+  "text": "chega",
+  "start": 13.52,
+  "end": 13.87,
+  "id": "w39"
+ },
+ {
+  "text": "sol",
+  "start": 13.87,
+  "end": 14.08,
+  "id": "w40"
+ },
+ {
+  "text": "nenhum,",
+  "start": 14.08,
+  "end": 14.61,
+  "id": "w41"
+ },
+ {
+  "text": "então",
+  "start": 14.85,
+  "end": 15.06,
+  "id": "w42"
+ },
+ {
+  "text": "por que",
+  "start": 15.06,
+  "end": 15.51,
+  "id": "w43"
+ },
+ {
+  "text": "um",
+  "start": 15.51,
+  "end": 15.66,
+  "id": "w44"
+ },
+ {
+  "text": "peixe",
+  "start": 15.66,
+  "end": 16.03,
+  "id": "w45"
+ },
+ {
+  "text": "precisa",
+  "start": 16.03,
+  "end": 16.31,
+  "id": "w46"
+ },
+ {
+  "text": "de",
+  "start": 16.31,
+  "end": 16.75,
+  "id": "w47"
+ },
+ {
+  "text": "luz?",
+  "start": 16.75,
+  "end": 17.2,
+  "id": "w48"
+ },
+ {
+  "text": "Para",
+  "start": 17.23,
+  "end": 17.45,
+  "id": "w49"
+ },
+ {
+  "text": "caçar,",
+  "start": 17.45,
+  "end": 17.87,
+  "id": "w50"
+ },
+ {
+  "text": "para",
+  "start": 17.87,
+  "end": 18.12,
+  "id": "w51"
+ },
+ {
+  "text": "se",
+  "start": 18.12,
+  "end": 18.24,
+  "id": "w52"
+ },
+ {
+  "text": "esconder,",
+  "start": 18.24,
+  "end": 18.86,
+  "id": "w53"
+ },
+ {
+  "text": "para",
+  "start": 18.86,
+  "end": 19.11,
+  "id": "w54"
+ },
+ {
+  "text": "falar",
+  "start": 19.11,
+  "end": 19.42,
+  "id": "w55"
+ },
+ {
+  "text": "com",
+  "start": 19.42,
+  "end": 19.61,
+  "id": "w56"
+ },
+ {
+  "text": "os",
+  "start": 19.61,
+  "end": 19.73,
+  "id": "w57"
+ },
+ {
+  "text": "outros",
+  "start": 19.73,
+  "end": 20.11,
+  "id": "w58"
+ },
+ {
+  "text": "no",
+  "start": 20.11,
+  "end": 20.23,
+  "id": "w59"
+ },
+ {
+  "text": "escuro.",
+  "start": 20.23,
+  "end": 20.83,
+  "id": "w60"
+ },
+ {
+  "text": "O",
+  "start": 20.91,
+  "end": 20.94,
+  "id": "w61"
+ },
+ {
+  "text": "faroleiro",
+  "start": 20.94,
+  "end": 21.54,
+  "id": "w62"
+ },
+ {
+  "text": "devolveu",
+  "start": 21.54,
+  "end": 22.06,
+  "id": "w63"
+ },
+ {
+  "text": "o",
+  "start": 22.06,
+  "end": 22.1,
+  "id": "w64"
+ },
+ {
+  "text": "peixe",
+  "start": 22.17,
+  "end": 22.41,
+  "id": "w65"
+ },
+ {
+  "text": "ao",
+  "start": 22.45,
+  "end": 22.58,
+  "id": "w66"
+ },
+ {
+  "text": "mar",
+  "start": 22.58,
+  "end": 22.81,
+  "id": "w67"
+ },
+ {
+  "text": "e",
+  "start": 22.81,
+  "end": 23.03,
+  "id": "w68"
+ },
+ {
+  "text": "naquela",
+  "start": 23.03,
+  "end": 23.36,
+  "id": "w69"
+ },
+ {
+  "text": "noite",
+  "start": 23.36,
+  "end": 23.69,
+  "id": "w70"
+ },
+ {
+  "text": "acendeu",
+  "start": 23.69,
+  "end": 24.15,
+  "id": "w71"
+ },
+ {
+  "text": "a",
+  "start": 24.15,
+  "end": 24.21,
+  "id": "w72"
+ },
+ {
+  "text": "luz",
+  "start": 24.21,
+  "end": 24.41,
+  "id": "w73"
+ },
+ {
+  "text": "do",
+  "start": 24.41,
+  "end": 24.54,
+  "id": "w74"
+ },
+ {
+  "text": "farol,",
+  "start": 24.54,
+  "end": 25.08,
+  "id": "w75"
+ },
+ {
+  "text": "de",
+  "start": 25.08,
+  "end": 25.29,
+  "id": "w76"
+ },
+ {
+  "text": "novo.",
+  "start": 25.29,
+  "end": 26.04,
+  "id": "w77"
+ },
+ {
+  "text": "O",
+  "start": 26.07,
+  "end": 26.1,
+  "id": "w78"
+ },
+ {
+  "text": "que",
+  "start": 26.1,
+  "end": 26.3,
+  "id": "w79"
+ },
+ {
+  "text": "mais",
+  "start": 26.3,
+  "end": 26.57,
+  "id": "w80"
+ },
+ {
+  "text": "vive",
+  "start": 26.57,
+  "end": 26.8,
+  "id": "w81"
+ },
+ {
+  "text": "lá",
+  "start": 26.88,
+  "end": 26.97,
+  "id": "w82"
+ },
+ {
+  "text": "embaixo,",
+  "start": 26.97,
+  "end": 27.57,
+  "id": "w83"
+ },
+ {
+  "text": "onde",
+  "start": 27.61,
+  "end": 27.82,
+  "id": "w84"
+ },
+ {
+  "text": "a",
+  "start": 27.85,
+  "end": 27.9,
+  "id": "w85"
+ },
+ {
+  "text": "luz",
+  "start": 27.9,
+  "end": 27.97,
+  "id": "w86"
+ },
+ {
+  "text": "do",
+  "start": 27.97,
+  "end": 28.22,
+  "id": "w87"
+ },
+ {
+  "text": "sol",
+  "start": 28.22,
+  "end": 28.38,
+  "id": "w88"
+ },
+ {
+  "text": "nunca",
+  "start": 28.38,
+  "end": 28.69,
+  "id": "w89"
+ },
+ {
+  "text": "chega?",
+  "start": 28.69,
+  "end": 29.16,
+  "id": "w90"
+ },
+ {
+  "text": "comenta",
+  "start": 29.16,
+  "end": 29.58,
+  "id": "w91"
+ },
+ {
+  "text": "aqui.",
+  "start": 29.58,
+  "end": 29.96,
+  "id": "w92"
+ }
+]
