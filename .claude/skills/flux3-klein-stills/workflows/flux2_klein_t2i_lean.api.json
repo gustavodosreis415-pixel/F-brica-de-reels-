@@ -9,7 +9,7 @@
  "71": {
   "class_type": "CLIPLoader",
   "inputs": {
-   "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+   "clip_name": "qwen_3_4b.safetensors",
    "type": "flux2",
    "device": "default"
   }

@@ -10,3 +10,4 @@ reels/*/hoja.jpg
 .cloudflare_token
 reels/demo-tutorial/
 __pycache__/
+reels/*/higgsfield/dist/

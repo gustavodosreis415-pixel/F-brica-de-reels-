@@ -1749,6 +1749,23 @@
    "bytes": 630997322,
    "gated": false,
    "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/ee6f4a40737a995bf5818954cfce6d59443b0f04/split_files/audio_encoders/wav2vec2_large_english_fp16.safetensors"
+  },
+  "qwen_3_4b.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "flux3-klein-stills",
+    "relighting"
+   ],
+   "loaders": [
+    "CLIPLoader.clip_name"
+   ],
+   "license": "apache-2.0 (Qwen3-4B; confirm before commercial use)",
+   "url": "https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors",
+   "repo": "Comfy-Org/Flux-2-Klein-4B",
+   "path": "split_files/text_encoders/qwen_3_4b.safetensors",
+   "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+   "bytes": 8044982048,
+   "gated": false
   }
  }
 }
