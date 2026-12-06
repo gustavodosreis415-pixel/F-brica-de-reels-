@@ -13,7 +13,8 @@
     "hoja": "node scripts/hoja.mjs",
     "montar": "node scripts/montar.mjs",
     "render": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/render.mjs",
-    "reel": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/reel.mjs"
+    "reel": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node scripts/reel.mjs",
+    "importar": "node scripts/importar.mjs"
   },
   "devDependencies": {
     "hyperframes": "0.10.11"

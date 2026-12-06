@@ -121,3 +121,12 @@ Pack gratis (MIT) de 37 skills de [open-higgsfield-skills](https://github.com/mo
   con GPU. Opción gratis: Google Colab (skill `google-colab-runner`), que abre el usuario con su
   cuenta; la GPU gratis T4 (16 GB) solo da para el nivel "draft".
 - La voz sigue siendo Kokoro pt-BR salvo que el usuario pida otra.
+
+## Imágenes en Google Colab (cuando se acaba el cupo de Cloudflare)
+
+`colab/imagenes.ipynb` genera las imágenes de un capítulo con FLUX.2 Klein 4B (Apache-2.0, sin token)
+en la GPU gratis T4. Lee `reels/<slug>/escenas.json` desde GitHub (rama del parámetro `RAMA`), así que
+**primero commitea y sube `escenas.json`**. El usuario lo abre en Colab (link abajo o Archivo → Subir
+cuaderno), pone el capítulo, "Ejecutar todas", y manda el zip. Luego:
+`npm run importar -- <slug> <zip>` y se sigue con `npm run hoja`.
+Link: https://colab.research.google.com/github/gustavodosreis415-pixel/F-brica-de-reels-/blob/claude/optimistic-planck-zbpgvq/colab/imagenes.ipynb
