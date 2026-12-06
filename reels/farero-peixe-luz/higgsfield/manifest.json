@@ -1,0 +1,549 @@
+{
+ "schema_version": "1.0",
+ "created": "2026-12-06T19:30:00",
+ "id": "farero-peixe-luz",
+ "brief": {
+  "prompt": "Capítulo 2 de O faroleiro: o peixe com luz",
+  "kind": "story",
+  "length_s": 30.64,
+  "aspect": "9:16",
+  "fps": 24,
+  "style": "Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism.",
+  "audio": {
+   "narration": false,
+   "music": true,
+   "sfx": true,
+   "lip_sync": false,
+   "music_file": null,
+   "language": "pt"
+  },
+  "captions": "off",
+  "deliverables": [
+   "9:16"
+  ],
+  "commercial_use": false,
+  "defaults_used": [
+   "narração Kokoro própria (fora do pack)",
+   "legendas e montagem na Fábrica de reels"
+  ]
+ },
+ "target": {
+  "kind": "google_colab",
+  "url": "https://<tunnel>.trycloudflare.com",
+  "gpu": "T4",
+  "vram_gb": 16,
+  "budget": {
+   "max_gpu_minutes": 90,
+   "max_credits": 30,
+   "credit_unit": "Google Colab compute units",
+   "deadline_minutes": 180
+  }
+ },
+ "tier": "draft",
+ "tier_reason": "Colab grátis: T4 16 GB",
+ "caps": {
+  "still_retries": 1,
+  "still_variants": 1,
+  "video_retries": 0,
+  "continuity_regens": 0,
+  "max_renders": 40,
+  "max_gpu_minutes": 90,
+  "pass_mean": 3.0,
+  "pass_min": 2
+ },
+ "gates": {
+  "bible": "auto",
+  "plan": "auto",
+  "spend": "human",
+  "final": "auto"
+ },
+ "stages": {
+  "intake": "done",
+  "preflight": "pending",
+  "bible": "pending",
+  "plan": "pending",
+  "stills": "pending",
+  "video": "pending",
+  "continuity": "pending",
+  "audio": "pending",
+  "post": "pending",
+  "assembly": "pending",
+  "critique": "pending"
+ },
+ "bible": {
+  "path": "series/farero/biblia.md",
+  "logline": "O faroleiro encontra um peixe abissal com luz própria.",
+  "cast": [
+   {
+    "id": "faroleiro",
+    "descriptor": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater",
+    "ref_image": null,
+    "seed": null
+   }
+  ],
+  "style": "Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism.",
+  "lut": null,
+  "voice": "Kokoro pm_alex pt-BR"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "beat": "11 KM DE PROFUNDIDADE",
+   "start_s": 0,
+   "duration_s": 2.17,
+   "type": "character",
+   "framing": "as prompted",
+   "camera": "Slow push-in",
+   "cast": [
+    "faroleiro"
+   ],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater, standing on the rocks at night staring at the dark ocean, the white lighthouse lit behind him, warm golden light on his face, mysterious mood, medium close-up Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1001
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow push-in. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2001
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s02",
+   "beat": "TEM LUZ LÁ EMBAIXO",
+   "start_s": 2.17,
+   "duration_s": 1.9,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow tilt down",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "The pitch-black abyss of the deep ocean, a single tiny glowing light far below in the darkness, faint floating particles, eerie and mysterious, underwater photography Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1002
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow tilt down. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2002
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s03",
+   "beat": "O MAR TROUXE UM PEIXE",
+   "start_s": 4.07,
+   "duration_s": 2.17,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow push-in",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure, lying on wet sand between black rocks on a beach, waves and grey stormy morning sky behind, low angle close-up Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1003
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow push-in. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2003
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s04",
+   "beat": "cena 4",
+   "start_s": 6.24,
+   "duration_s": 1.99,
+   "type": "character",
+   "framing": "as prompted",
+   "camera": "Slow pan left",
+   "cast": [
+    "faroleiro"
+   ],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater walking on an empty beach on a grey morning after a storm, seaweed and debris on the sand, crouching to look at something on the ground, white lighthouse in the distance, wide shot Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1004
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow pan left. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2004
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s05",
+   "beat": "cena 5",
+   "start_s": 8.23,
+   "duration_s": 1.89,
+   "type": "character",
+   "framing": "as prompted",
+   "camera": "Slow push-in",
+   "cast": [
+    "faroleiro"
+   ],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Close-up of the weathered hands of a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater holding a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure, curious amazed expression partly visible, grey morning light Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1005
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow push-in. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2005
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s06",
+   "beat": "UM PEIXE COM LUZ PRÓPRIA",
+   "start_s": 10.12,
+   "duration_s": 2.59,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow push-in",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Extreme close-up of a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure held in an old man's hands, its glowing lure shining like a tiny lantern, the lighthouse light blurred in the background at dusk, shallow depth of field Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1006
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow push-in. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2006
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s07",
+   "beat": "LÁ EMBAIXO NÃO CHEGA SOL",
+   "start_s": 12.71,
+   "duration_s": 2.14,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow tilt down",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Deep ocean darkness where no sunlight reaches, deep navy to black water, faint marine snow particles, sun rays fading far above, underwater photography Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1007
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow tilt down. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2007
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s08",
+   "beat": "cena 8",
+   "start_s": 14.85,
+   "duration_s": 2.38,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow pan right",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure swimming in total darkness of the deep sea, only its glowing lure lighting the water around it, underwater photography Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1008
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow pan right. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2008
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s09",
+   "beat": "PARA CAÇAR. PARA SE ESCONDER.",
+   "start_s": 17.23,
+   "duration_s": 1.63,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow push-in",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure lunging with open jaws at a small silver fish attracted by its glowing lure, deep sea darkness, faint blue light, dramatic underwater photography Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1009
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow push-in. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2009
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s10",
+   "beat": "cena 10",
+   "start_s": 18.86,
+   "duration_s": 2.05,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow pull-back",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Several deep-sea creatures glowing with bioluminescent blue and green lights in the dark abyss, signaling to each other, jellyfish and small glowing fish, underwater photography Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1010
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow pull-back. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2010
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s11",
+   "beat": "ELE DEVOLVEU AO MAR",
+   "start_s": 20.91,
+   "duration_s": 2.12,
+   "type": "character",
+   "framing": "as prompted",
+   "camera": "Slow tilt down",
+   "cast": [
+    "faroleiro"
+   ],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater kneeling at the edge of the sea at night, gently releasing a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure into the dark water, the lighthouse lit behind him, warm light cutting the darkness Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1011
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow tilt down. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2011
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s12",
+   "beat": "ACENDEU A LUZ DE NOVO",
+   "start_s": 23.03,
+   "duration_s": 3.04,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow pull-back",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Wide shot of a white stone lighthouse on black rocks at night, its powerful warm beam cutting through the darkness over the ocean, stars, a small figure of an old man at the top gallery Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1012
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow pull-back. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2012
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s13",
+   "beat": "O QUE MAIS VIVE LÁ EMBAIXO?",
+   "start_s": 26.07,
+   "duration_s": 3.09,
+   "type": "broll",
+   "framing": "as prompted",
+   "camera": "Slow tilt down",
+   "cast": [],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "The vast dark abyss of the deep ocean filled with many mysterious faint glowing lights of unknown creatures, huge shadowy shapes, underwater photography, sense of mystery Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1013
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow tilt down. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2013
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s14",
+   "beat": "COMENTA AQUI",
+   "start_s": 29.16,
+   "duration_s": 1.48,
+   "type": "character",
+   "framing": "as prompted",
+   "camera": "Slow push-in",
+   "cast": [
+    "faroleiro"
+   ],
+   "location": "coast",
+   "narration": null,
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater looking directly at the camera, calm knowing expression, at night on the rocks, the lighthouse lit behind him, dark sea, warm light on his face, medium close-up Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism. Vertical 9:16 composition, no text, no logos.",
+    "seed": 1014
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow push-in. Subtle natural motion: water moves, light flickers, the subject breathes and moves slightly. No cuts.",
+    "seed": 2014
+   },
+   "status": "pending"
+  }
+ ],
+ "audio": {
+  "voiceover": {
+   "route": "audio.voice",
+   "status": "skipped",
+   "params": {},
+   "seed": 7
+  },
+  "music": {
+   "route": "audio.music",
+   "status": "pending",
+   "params": {
+    "tags": "dark ambient underwater drone, soft cello and piano, mysterious then warm, 60 bpm, no vocals",
+    "lyrics": "[instrumental]"
+   }
+  },
+  "sfx": [
+   {
+    "route": "audio.sfx",
+    "status": "pending",
+    "params": {
+     "prompt": "deep underwater rumble with soft bubbles",
+     "seconds": 5
+    }
+   },
+   {
+    "route": "audio.sfx",
+    "status": "pending",
+    "params": {
+     "prompt": "waves on a rocky beach at night, distant wind",
+     "seconds": 5
+    }
+   }
+  ]
+ },
+ "post": [],
+ "assembly": {
+  "status": "pending",
+  "xfade": 0.3,
+  "beats_file": null,
+  "captions": "off",
+  "exports": [
+   {
+    "aspect": "9:16",
+    "method": "crop",
+    "file": null
+   }
+  ],
+  "output": null
+ },
+ "cost": {
+  "renders": 0,
+  "estimate_gpu_minutes": null,
+  "actual_gpu_minutes": 0,
+  "rates_s_per_render": {},
+  "rates_note": "default rates in direct.py are unverified assumptions"
+ },
+ "log": []
+}
