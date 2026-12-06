@@ -1,0 +1,1 @@
+Origen: https://github.com/mojomast/open-higgsfield-skills (commit 5a1a2d4). MIT.

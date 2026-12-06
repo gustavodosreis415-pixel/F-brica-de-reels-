@@ -111,3 +111,13 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
   `imagenes/`, `video/` y el MP4 no (son pesados y se regeneran).
 - La documentación de HyperFrames está en `node_modules/hyperframes/dist/skills/` (sobre todo
   `hyperframes/references/format.md`) y en `npx hyperframes docs <tema>`.
+
+## Skills open-higgsfield (`.claude/skills/`)
+
+Pack gratis (MIT) de 37 skills de [open-higgsfield-skills](https://github.com/mojomast/open-higgsfield-skills).
+- Funcionan acá, sin GPU: `story-bible`, `shot-planning`, `shot-qc`, `continuity-check` (plan),
+  `film-assembly`, `subtitles-captions` (parte ffmpeg). Úsalas para planear y revisar los reels.
+- El resto (animar fotos, lip-sync, voz Chatterbox, música, upscale…) necesita un servidor ComfyUI
+  con GPU. Opción gratis: Google Colab (skill `google-colab-runner`), que abre el usuario con su
+  cuenta; la GPU gratis T4 (16 GB) solo da para el nivel "draft".
+- La voz sigue siendo Kokoro pt-BR salvo que el usuario pida otra.
