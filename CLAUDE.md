@@ -46,7 +46,8 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 3. `npm run esqueleto -- <slug>` → propone cortes (1,5–3 s, en fin de frase o pausa) y escribe
    `escenas.json` con lo que dice la voz en cada escena (`dice`) y prompts vacíos.
    **Claude revisa los cortes** (une o parte escenas según las ideas del guion) y rellena
-   `estilo`, `prompt`, `movimiento` y `texto` (ver formato y reglas abajo).
+   `estilo`, `personajes`, `idea`, `prompt`, `movimiento` y `texto` siguiendo **`guias/prompts.md`**
+   (ver formato y reglas abajo).
 4. `npm run imagenes -- <slug>` → una foto por escena en `imagenes/`. Para rehacer algunas:
    `npm run imagenes -- <slug> --rehacer 3,7`.
 5. `npm run hoja -- <slug>` → `hoja.jpg` con todas las imágenes numeradas. **Revísala** (y
@@ -63,15 +64,20 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 {
   "estilo": "Dark cinematic color grade, deep reds and blacks, overcast light, Brazilian street realism.",
   "color_resalte": "#FFD60A",
+  "personajes": { "anjo": "an exhausted elderly guardian angel with dirty grey wings, ..." },
   "escenas": [
     { "id": 1, "inicio": 0, "fin": 1.8, "movimiento": "acercar",
-      "prompt": "Close-up of an exhausted elderly guardian angel with dirty grey wings ...",
+      "idea": "el ángel está agotado",
+      "prompt": "Close-up of {anjo} sitting on a curb ...",
       "texto": "¿SABÍAS?" }
   ]
 }
 ```
 
 - `dice`: lo escribe el esqueleto como ayuda; el montador lo ignora.
+- `idea`: qué tiene que entender quien mira en esa escena (se escribe antes del prompt).
+- `personajes`: descripción fija de cada personaje; en los prompts se escribe `{id}` y el script la pega
+  tal cual (también el cuaderno de Colab).
 - `inicio`/`fin` en segundos, sacados de `palabras.json`. Escenas contiguas, sin huecos: la
   primera empieza en 0 y la última termina exactamente en la duración del audio (el montador lo
   valida).
@@ -80,7 +86,7 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
   falta, alterna solo). La cámara se mueve con intención: acercar en momentos de tensión,
   alejar para revelar.
 - `prompt` en inglés, concreto: sujeto, acción, lugar, luz, encuadre (close-up / wide / low
-  angle). Repite la descripción física del protagonista en cada escena para que sea el mismo.
+  angle), en el orden de `guias/prompts.md`. El protagonista va como `{id}` para que sea el mismo.
   `estilo` se añade a todos los prompts; el script ya añade fotorrealismo, manos, ojos, sin
   texto y sin personas reales.
 - `texto` (opcional): rótulo grande arriba, solo para cifras o golpes clave (pocas palabras).

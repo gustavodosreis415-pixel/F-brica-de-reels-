@@ -1,5 +1,9 @@
 {
   "estilo": "Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism.",
+  "personajes": {
+    "faroleiro": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater",
+    "peixe": "a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure"
+  },
   "color_resalte": "#FFC94A",
   "proveedor": "cloudflare",
   "escenas": [
@@ -8,7 +12,7 @@
       "inicio": 0,
       "fin": 2.17,
       "movimiento": "acercar",
-      "prompt": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater, standing on the rocks at night staring at the dark ocean, the white lighthouse lit behind him, warm golden light on his face, mysterious mood, medium close-up",
+      "prompt": "{faroleiro}, standing on the rocks at night staring at the dark ocean, the white lighthouse lit behind him, warm golden light on his face, mysterious mood, medium close-up",
       "texto": "11 KM DE PROFUNDIDADE"
     },
     {
@@ -16,7 +20,7 @@
       "inicio": 2.17,
       "fin": 4.07,
       "movimiento": "bajar",
-      "prompt": "The pitch-black abyss of the deep ocean, a single tiny glowing light far below in the darkness, faint floating particles, eerie and mysterious, underwater photography",
+      "prompt": "Wide underwater shot looking down: the pitch-black abyss of the deep ocean, a single tiny glowing light far below in the darkness, faint floating particles, eerie and mysterious, underwater photography",
       "texto": "TEM LUZ LÁ EMBAIXO"
     },
     {
@@ -24,7 +28,7 @@
       "inicio": 4.07,
       "fin": 6.24,
       "movimiento": "acercar",
-      "prompt": "a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure, lying on wet sand between black rocks on a beach, waves and grey stormy morning sky behind, low angle close-up",
+      "prompt": "{peixe}, lying on wet sand between black rocks on a beach, waves and grey stormy morning sky behind, low angle close-up",
       "texto": "O MAR TROUXE UM PEIXE"
     },
     {
@@ -32,21 +36,21 @@
       "inicio": 6.24,
       "fin": 8.23,
       "movimiento": "izquierda",
-      "prompt": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater walking on an empty beach on a grey morning after a storm, seaweed and debris on the sand, crouching to look at something on the ground, white lighthouse in the distance, wide shot"
+      "prompt": "{faroleiro} walking on an empty beach on a grey morning after a storm, seaweed and debris on the sand, crouching to look at something on the ground, white lighthouse in the distance, wide shot"
     },
     {
       "id": 5,
       "inicio": 8.23,
       "fin": 10.12,
       "movimiento": "acercar",
-      "prompt": "Close-up of the weathered hands of a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater holding a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure, curious amazed expression partly visible, grey morning light"
+      "prompt": "Close-up of the weathered hands of {faroleiro} holding {peixe}, curious amazed expression partly visible, grey morning light"
     },
     {
       "id": 6,
       "inicio": 10.12,
       "fin": 12.71,
       "movimiento": "acercar",
-      "prompt": "Extreme close-up of a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure held in an old man's hands, its glowing lure shining like a tiny lantern, the lighthouse light blurred in the background at dusk, shallow depth of field",
+      "prompt": "Extreme close-up of {peixe} held in an old man's hands, its glowing lure shining like a tiny lantern, the lighthouse light blurred in the background at dusk, shallow depth of field",
       "texto": "UM PEIXE COM LUZ PRÓPRIA"
     },
     {
@@ -54,7 +58,7 @@
       "inicio": 12.71,
       "fin": 14.85,
       "movimiento": "bajar",
-      "prompt": "Deep ocean darkness where no sunlight reaches, deep navy to black water, faint marine snow particles, sun rays fading far above, underwater photography",
+      "prompt": "Wide underwater shot: deep ocean darkness where no sunlight reaches, deep navy to black water, faint marine snow particles, sun rays fading far above, underwater photography",
       "texto": "LÁ EMBAIXO NÃO CHEGA SOL"
     },
     {
@@ -62,14 +66,14 @@
       "inicio": 14.85,
       "fin": 17.23,
       "movimiento": "derecha",
-      "prompt": "a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure swimming in total darkness of the deep sea, only its glowing lure lighting the water around it, underwater photography"
+      "prompt": "Medium underwater shot, side view: {peixe} swimming in total darkness of the deep sea, only its glowing lure lighting the water around it, underwater photography"
     },
     {
       "id": 9,
       "inicio": 17.23,
       "fin": 18.86,
       "movimiento": "acercar",
-      "prompt": "a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure lunging with open jaws at a small silver fish attracted by its glowing lure, deep sea darkness, faint blue light, dramatic underwater photography",
+      "prompt": "Close-up underwater action shot: {peixe} lunging with open jaws at a small silver fish attracted by its glowing lure, deep sea darkness, faint blue light, dramatic underwater photography",
       "texto": "PARA CAÇAR. PARA SE ESCONDER."
     },
     {
@@ -77,14 +81,14 @@
       "inicio": 18.86,
       "fin": 20.91,
       "movimiento": "alejar",
-      "prompt": "Several deep-sea creatures glowing with bioluminescent blue and green lights in the dark abyss, signaling to each other, jellyfish and small glowing fish, underwater photography"
+      "prompt": "Wide underwater shot: several deep-sea creatures glowing with bioluminescent blue and green lights in the dark abyss, signaling to each other, jellyfish and small glowing fish, underwater photography"
     },
     {
       "id": 11,
       "inicio": 20.91,
       "fin": 23.03,
       "movimiento": "bajar",
-      "prompt": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater kneeling at the edge of the sea at night, gently releasing a strange deep-sea anglerfish, dark brown-black skin, small sharp teeth, a thin stalk on its head ending in a small glowing blue-white light bulb lure into the dark water, the lighthouse lit behind him, warm light cutting the darkness",
+      "prompt": "Medium shot, low angle from the waterline: {faroleiro} kneeling at the edge of the sea at night, gently releasing {peixe} into the dark water, the lighthouse lit behind him, warm light cutting the darkness",
       "texto": "ELE DEVOLVEU AO MAR"
     },
     {
@@ -100,7 +104,7 @@
       "inicio": 26.07,
       "fin": 29.16,
       "movimiento": "bajar",
-      "prompt": "The vast dark abyss of the deep ocean filled with many mysterious faint glowing lights of unknown creatures, huge shadowy shapes, underwater photography, sense of mystery",
+      "prompt": "Extreme wide underwater shot looking down into the abyss: the vast dark abyss of the deep ocean filled with many mysterious faint glowing lights of unknown creatures, huge shadowy shapes, underwater photography, sense of mystery",
       "texto": "O QUE MAIS VIVE LÁ EMBAIXO?"
     },
     {
@@ -108,7 +112,7 @@
       "inicio": 29.16,
       "fin": 30.64,
       "movimiento": "acercar",
-      "prompt": "a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit beanie cap, thick navy wool sweater looking directly at the camera, calm knowing expression, at night on the rocks, the lighthouse lit behind him, dark sea, warm light on his face, medium close-up",
+      "prompt": "{faroleiro} looking directly at the camera, calm knowing expression, at night on the rocks, the lighthouse lit behind him, dark sea, warm light on his face, medium close-up",
       "texto": "COMENTA AQUI"
     }
   ]

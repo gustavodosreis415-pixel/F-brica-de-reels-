@@ -54,9 +54,10 @@ const escenas = cortes.slice(0, -1).map((ini, k) => ({
   inicio: ini,
   fin: cortes[k + 1],
   dice: pal.filter((w) => w.start >= ini - 0.001 && w.start < cortes[k + 1]).map((w) => w.text).join(" "),
+  idea: "",
   movimiento: "",
   prompt: "",
 }));
-writeFileSync(pEsc, JSON.stringify({ estilo: "", escenas }, null, 2) + "\n");
+writeFileSync(pEsc, JSON.stringify({ estilo: "", personajes: {}, escenas }, null, 2) + "\n");
 console.log(`✓ ${escenas.length} escenas propuestas (${MIN}–${MAX} s) en ${pEsc}`);
 for (const e of escenas) console.log(`  ${String(e.id).padStart(2)}  ${e.inicio.toFixed(2)}–${e.fin.toFixed(2)}  ${e.dice}`);

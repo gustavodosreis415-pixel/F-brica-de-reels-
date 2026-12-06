@@ -22,6 +22,22 @@ if (!existsSync(pEsc)) salir("Falta escenas.json (npm run esqueleto y luego rell
 const plan = leerJSON(pEsc);
 const vacias = plan.escenas.filter((e) => !e.prompt?.trim()).map((e) => e.id);
 if (vacias.length) salir(`Escenas sin prompt: ${vacias.join(", ")}`);
+
+// Personajes: "{faroleiro}" en un prompt se reemplaza por la descripción fija de plan.personajes,
+// así el personaje es idéntico en todas las escenas (guias/prompts.md).
+const personajes = plan.personajes ?? {};
+const expandir = (txt) =>
+  txt.replace(/\{([\w-]+)\}/g, (m, id) => {
+    if (!(id in personajes)) salir(`Personaje {${id}} no está en "personajes" de escenas.json`);
+    return personajes[id];
+  });
+// Avisos de calidad del prompt (no bloquean).
+const ENCUADRE = /close-up|close up|wide|medium|low angle|high angle|overhead|aerial|portrait|full shot|shot\b/i;
+for (const e of plan.escenas) {
+  const p = expandir(e.prompt);
+  if (!ENCUADRE.test(p)) console.warn(`  ⚠ escena ${e.id}: sin encuadre (close-up, wide, low angle...)`);
+  if (p.split(/\s+/).length < 15) console.warn(`  ⚠ escena ${e.id}: prompt muy corto, sé más concreto`);
+}
 const cfg = existsSync(join(RAIZ, "config.json")) ? leerJSON(join(RAIZ, "config.json")) : {};
 const proveedor = arg("--proveedor") || plan.proveedor || cfg.proveedor || "omniroute";
 const outDir = join(dir, "imagenes");
@@ -123,7 +139,7 @@ if (!PROVEEDORES[proveedor]) salir(`Proveedor desconocido: ${proveedor}`);
 if (proveedor === "omniroute") execSync(`bash "${join(RAIZ, "scripts", "omniroute.sh")}"`, { stdio: "inherit" });
 
 async function generar(esc) {
-  const prompt = [esc.prompt, plan.estilo, estiloBase].filter(Boolean).join(" ");
+  const prompt = [expandir(esc.prompt), plan.estilo, estiloBase].filter(Boolean).join(" ");
   for (let intento = 1; ; intento++) {
     try {
       return await PROVEEDORES[proveedor](prompt);
