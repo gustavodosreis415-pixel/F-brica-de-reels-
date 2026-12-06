@@ -1,0 +1,115 @@
+{
+  "estilo": "Cinematic 35mm film still, moody coastal atmosphere, cold blue-grey sea tones contrasted with warm golden lamp light, Atlantic coast realism.",
+  "color_resalte": "#FFC94A",
+  "proveedor": "cloudflare",
+  "escenas": [
+    {
+      "id": 1,
+      "inicio": 0,
+      "fin": 2.07,
+      "movimiento": "acercar",
+      "prompt": "Extreme close-up of a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit cap, thick navy wool sweater, his weathered hands lighting the great brass lighthouse lamp at night, warm golden glow on his face, dark lamp room, glass prism lens around",
+      "texto": "40 ANOS"
+    },
+    {
+      "id": 2,
+      "inicio": 2.07,
+      "fin": 3.59,
+      "movimiento": "alejar",
+      "prompt": "Wide shot of a lonely white stone lighthouse on black rocks at night, a powerful beam of light cutting through the dark over a rough ocean, stars and low clouds"
+    },
+    {
+      "id": 3,
+      "inicio": 3.59,
+      "fin": 5.41,
+      "movimiento": "derecha",
+      "prompt": "Medium shot of a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit cap, thick navy wool sweater eating alone at a small wooden table in a bare stone room, one plate, one cup, a small window showing the grey sea, loneliness, dim lamp light"
+    },
+    {
+      "id": 4,
+      "inicio": 5.41,
+      "fin": 7.46,
+      "movimiento": "izquierda",
+      "prompt": "Empty deserted coast, no people at all. Wide shot of a violent storm at grey dawn, huge waves crashing against black rocks at the foot of a single white lighthouse, sea spray, dark heavy clouds"
+    },
+    {
+      "id": 5,
+      "inicio": 7.46,
+      "fin": 9.05,
+      "movimiento": "acercar",
+      "prompt": "Close-up low angle of an old green glass bottle with a cork, washed up between wet black rocks, sea foam around it, a rolled paper visible inside, stormy morning light"
+    },
+    {
+      "id": 6,
+      "inicio": 9.05,
+      "fin": 11.81,
+      "movimiento": "bajar",
+      "prompt": "Close-up of the hands of a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit cap, thick navy wool sweater wearing a grey knit beanie cap (not a flat cap), unrolling a yellowed old paper taken from a glass bottle, faded illegible handwriting, wet rocks behind, soft grey light"
+    },
+    {
+      "id": 7,
+      "inicio": 11.81,
+      "fin": 13.32,
+      "movimiento": "acercar",
+      "prompt": "Tight close-up of the face of a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit cap, thick navy wool sweater reading a letter, eyes widening, lips parted in shock, morning light from the sea, shallow depth of field"
+    },
+    {
+      "id": 8,
+      "inicio": 13.32,
+      "fin": 16.57,
+      "movimiento": "subir",
+      "prompt": "A small wooden fishing boat tossed by giant waves in a night storm, a lighthouse beam in the distance cutting through the rain, 1980s color film look, dramatic",
+      "texto": "1982"
+    },
+    {
+      "id": 9,
+      "inicio": 16.57,
+      "fin": 19.57,
+      "movimiento": "alejar",
+      "prompt": "A weathered elderly lighthouse keeper in his seventies, short white beard, grey knit beanie cap, thick navy wool sweater, sitting alone on wet black rocks by the sea, eyes closed, crying, visible tears running down his wrinkled cheeks, holding an old yellowed letter against his chest, a single white lighthouse blurred behind him, overcast light, close medium shot"
+    },
+    {
+      "id": 10,
+      "inicio": 19.57,
+      "fin": 21.17,
+      "movimiento": "derecha",
+      "prompt": "the same lighthouse keeper forty years younger, in his thirties, short dark beard, grey knit cap, thick navy wool sweater, standing at the lighthouse window at night in 1982, looking out at a raging storm, rain on the glass, reflection of the lamp, 1980s film look"
+    },
+    {
+      "id": 11,
+      "inicio": 21.17,
+      "fin": 23.65,
+      "movimiento": "acercar",
+      "prompt": "Dark night storm at sea seen from the lighthouse, a tiny fishing boat almost swallowed by a huge black wave, the lighthouse beam hitting it, rain, 1980s film look"
+    },
+    {
+      "id": 12,
+      "inicio": 23.65,
+      "fin": 25.17,
+      "movimiento": "bajar",
+      "prompt": "the same lighthouse keeper forty years younger, in his thirties, short dark beard, grey knit cap, thick navy wool sweater, exhausted, slumped on a stool in the lamp room at night, rubbing his eyes, heavy eyelids, warm lamp glow, 1980s film look"
+    },
+    {
+      "id": 13,
+      "inicio": 25.17,
+      "fin": 27.57,
+      "movimiento": "acercar",
+      "prompt": "Night scene. Close-up of a man in his thirties with a short dark beard, grey knit beanie cap, navy wool sweater, his hand reaching for an old brass lever to switch off the glowing lighthouse lamp, fingers almost touching it, dark stormy night outside the window, warm lamp glow, tension, 1980s film look"
+    },
+    {
+      "id": 14,
+      "inicio": 27.57,
+      "fin": 30.35,
+      "movimiento": "alejar",
+      "prompt": "The great lighthouse lamp blazing brighter than ever inside its glass prism lens, light flooding the lamp room, a man's hand pulled back from the lever, 1980s film look",
+      "texto": "NÃO APAGOU"
+    },
+    {
+      "id": 15,
+      "inicio": 30.35,
+      "fin": 32.18,
+      "movimiento": "acercar",
+      "prompt": "Close-up of a weathered elderly lighthouse keeper in his seventies, short white beard, deep wrinkles, kind tired blue eyes, grey knit cap, thick navy wool sweater lighting the great brass lighthouse lamp at dusk, warm golden glow on his face, a small smile, glass prism lens around, sea at twilight through the window"
+    }
+  ]
+}
