@@ -115,7 +115,9 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 ## Voice AI Studio (`voice-studio/`)
 
 App web aparte (Next.js + Kokoro TTS abierto, CPU) para narrar guiones en pt-BR y español con
-historial, MP3 y estilos (natural, documental, misterio, terror). Ver `voice-studio/README.md`.
+historial, MP3 y estilos (natural, documental, misterio, terror). El servidor Python (`space/`)
+suma Piper y "Mi voz" (clon con Chatterbox a partir de una muestra). La muestra de voz del
+usuario **nunca** se sube al repositorio (es público). Ver `voice-studio/README.md`.
 Necesita `espeak-ng` y `ffmpeg`. Pruebas: `npm test`, `npm run test:voice` (audio real verificado
 con Whisper) y `npm run test:e2e`. Se publica en Hugging Face Spaces con
 `.github/workflows/voice-studio-deploy.yml`.

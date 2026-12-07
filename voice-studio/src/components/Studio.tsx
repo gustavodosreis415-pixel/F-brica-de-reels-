@@ -21,6 +21,8 @@ import { deleteHistory, listHistory, saveHistory, type HistoryItem } from "@/lib
 import { AudioPlayer } from "./AudioPlayer";
 import { Compare } from "./Compare";
 import { Controls } from "./Controls";
+import { MyVoicePanel } from "./MyVoicePanel";
+import { ensureReference, getMyVoice, type MyVoice } from "@/lib/client/myvoice";
 
 type Tab = "create" | "compare" | "history";
 const PENDING_KEY = "vas-pending-job";
@@ -83,7 +85,7 @@ export function Studio() {
   const [prefs] = useState(loadPrefs);
   const [tab, setTab] = useState<Tab>("create");
   const [language, setLanguage] = useState<Language>(prefs.language ?? "pt-br");
-  const [chosenVoiceId, setVoiceId] = useState(prefs.voiceId ?? "pm_alex");
+  const [chosenVoiceId, setVoiceId] = useState(prefs.voiceId ?? "mi-voz");
   const [style, setStyle] = useState<StyleId>(prefs.style ?? "documental");
   const [settings, setSettings] = useState<VoiceSettings>(
     () => prefs.settings ?? settingsFromStyle(prefs.style ?? "documental", prefs.speed ? { speed: prefs.speed } : {}),
@@ -102,6 +104,7 @@ export function Studio() {
   const [keyInput, setKeyInput] = useState("");
   const [previewing, setPreviewing] = useState<string | null>(null);
   const previewAudio = useRef<HTMLAudioElement | null>(null);
+  const [myVoice, setMyVoice] = useState<MyVoice | null>(null);
 
   const voices = useMemo(() => VOICES.filter((v) => v.language === language && engines.includes(v.engine)).sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite)),
     [language, engines],
@@ -114,6 +117,7 @@ export function Studio() {
   // --- Arranque: preferencias, historial, trabajo pendiente y clave ---
   useEffect(() => {
     listHistory().then(setHistory).catch(() => {});
+    getMyVoice().then(setMyVoice).catch(() => {});
     api<{ needsKey: boolean; authorized: boolean; engines?: EngineId[]; backend?: string }>("/api/health")
       .then((h) => {
         setNeedsKey(h.needsKey && !h.authorized);
@@ -201,8 +205,19 @@ export function Studio() {
   const generate = async () => {
     setError(null);
     try {
-      const body = { text, voiceId, style, ...requestSettings(settings, voice) };
-      const j = await api<JobView>("/api/jobs", { method: "POST", body: JSON.stringify(body) });
+      const body: Record<string, unknown> = { text, voiceId, style, ...requestSettings(settings, voice) };
+      const post = () => api<JobView>("/api/jobs", { method: "POST", body: JSON.stringify(body) });
+      let j: JobView;
+      if (voice?.needsReference) {
+        if (!myVoice) throw new Error("Primero subí una muestra de tu voz (abajo de las voces).");
+        body.referenceId = await ensureReference();
+        // Si el servidor se reinició y perdió la muestra, la subimos de nuevo y reintentamos.
+        j = await post().catch(async (e) => {
+          if ((e as { code?: string }).code !== "reference") throw e;
+          body.referenceId = await ensureReference(true);
+          return post();
+        });
+      } else j = await post();
       await launchJob(j.id);
       const p: Pending = { jobId: j.id, text, voiceId, style, speed, settings };
       localStorage.setItem(PENDING_KEY, JSON.stringify(p));
@@ -242,7 +257,8 @@ export function Studio() {
   const pickLanguage = (l: Language) => {
     setLanguage(l);
     const available = VOICES.filter((v) => v.language === l && engines.includes(v.engine));
-    const same = available.find((v) => v.favorite) ?? available.find((v) => v.gender === voice?.gender && v.engine === voice?.engine) ?? available.find((v) => v.gender === voice?.gender);
+    const same = (myVoice ? available.find((v) => v.engine === "clone") : undefined) ??
+      available.find((v) => v.favorite && !v.needsReference) ?? available.find((v) => v.gender === voice?.gender && v.engine === voice?.engine) ?? available.find((v) => v.gender === voice?.gender);
     setVoiceId((same ?? available[0]).id);
   };
 
@@ -337,6 +353,7 @@ export function Studio() {
           style={style}
           settings={settings}
           onUse={chooseVoice}
+          hasMyVoice={Boolean(myVoice)}
         />
       ) : tab === "create" ? (
         <main className="space-y-6 px-5 pt-5">
@@ -375,15 +392,15 @@ export function Studio() {
                       {v.name[0]}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold">{v.name}</span>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="whitespace-nowrap font-semibold">{v.name}</span>
                         {v.favorite && <span className="whitespace-nowrap rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200">⭐ Favorita</span>}
                         <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-white/60">{v.gender === "female" ? "Femenina" : "Masculina"}</span>
-                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${v.engine === "kokoro" ? "bg-violet-500/20 text-violet-200" : "bg-emerald-500/20 text-emerald-200"}`}>{ENGINES[v.engine].label}</span>
+                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${v.engine === "kokoro" ? "bg-violet-500/20 text-violet-200" : v.engine === "clone" ? "bg-amber-500/20 text-amber-200" : "bg-emerald-500/20 text-emerald-200"}`}>{ENGINES[v.engine].label}</span>
                       </div>
                       <p className="truncate text-xs text-white/50">Acento {v.accent} · {v.description}</p>
                     </div>
-                    <button
+                    {!v.needsReference && <button
                       onClick={(e) => {
                         e.stopPropagation();
                         preview(v.id);
@@ -396,11 +413,16 @@ export function Studio() {
                       ) : (
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
                       )}
-                    </button>
+                    </button>}
                   </div>
                 );
               })}
             </div>
+            {voice?.engine === "clone" && (
+              <div className="mt-2">
+                <MyVoicePanel voice={myVoice} onChange={setMyVoice} />
+              </div>
+            )}
           </section>
 
           {/* Estilo */}
@@ -518,7 +540,7 @@ export function Studio() {
           {tab === "create" && (
             <button
               onClick={generate}
-              disabled={busy || !text.trim() || tooLong || needsKey}
+              disabled={busy || !text.trim() || tooLong || needsKey || (voice?.needsReference && !myVoice)}
               className="mb-3 w-full rounded-2xl bg-gradient-to-r from-violet-500 to-fuchsia-500 py-4 text-base font-bold shadow-lg shadow-violet-500/25 transition active:scale-[0.98] disabled:opacity-40"
             >
               {busy ? "Generando…" : "Generar audio"}
@@ -546,7 +568,7 @@ function requestSettings(s: VoiceSettings, v: ReturnType<typeof getVoice>) {
   const { variation, ptPhonemes, ...rest } = s;
   return {
     ...rest,
-    ...(v?.engine === "piper" && variation !== undefined ? { variation } : {}),
+    ...((v?.engine === "piper" || v?.engine === "clone") && variation !== undefined ? { variation } : {}),
     ...(v?.engine === "kokoro" && v.language === "pt-br" && ptPhonemes ? { ptPhonemes } : {}),
   };
 }

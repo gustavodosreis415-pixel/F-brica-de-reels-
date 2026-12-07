@@ -42,7 +42,12 @@ ZERO_GPU = bool(os.environ.get("SPACES_ZERO_GPU"))
 FFMPEG = os.environ.get("FFMPEG_BIN", "ffmpeg")
 CACHE = Path(os.environ.get("TTS_CACHE_DIR", Path(tempfile.gettempdir()) / "voice-studio-cache"))
 CACHE.mkdir(parents=True, exist_ok=True)
-ENGINES = [e for e in ("kokoro", "piper") if e in CATALOG["engines"]]
+# "clone" (Chatterbox) se puede apagar con CLONE=0 si el servidor no tiene memoria para él.
+ENGINES = [e for e in ("kokoro", "piper", "clone") if e in CATALOG["engines"]
+           and (e != "clone" or os.environ.get("CLONE", "1") == "1")]
+CLONE_RATE = 24_000
+REFS = CACHE / "refs"
+REFS.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- opciones
 
@@ -57,6 +62,7 @@ class Options:
     eq: str = "flat"
     variation: float | None = None  # Piper: 0..1 -> noise_scale; None = valor del modelo
     pt_phonemes: str = "classic"  # Kokoro pt-BR: "classic" (misaki) | "brasil" (espeak rhasspy)
+    reference: str | None = None  # clon (Chatterbox): id de la muestra de voz subida
 
     @staticmethod
     def from_style(style_id: str, **overrides) -> "Options":
@@ -251,6 +257,108 @@ def kokoro_batch(phonemes: list[str], voice_id: str, speed: float, device: str) 
 # GPU: app.py lo reemplaza por una versión con @spaces.GPU cuando hay ZeroGPU.
 gpu_kokoro: Callable[[list[str], str, float], list[np.ndarray]] | None = None
 
+# ---------------------------------------------------------------- Clon de voz (Chatterbox, MIT)
+# Clona una voz a partir de una muestra de 5 a 30 s. El paquete chatterbox-tts fija versiones
+# viejas de torch/gradio, así que se instala sin dependencias (ya están en requirements.txt).
+
+CHATTERBOX_VERSION = "0.1.7"
+_clone_models: dict[str, object] = {}
+_clone_lock = threading.Lock()  # las condiciones de la voz viven en el modelo: una síntesis a la vez
+_clone_conds: dict[str, tuple[str, float]] = {}
+_REF_ID = re.compile(r"^[0-9a-f]{16}$")
+
+
+def ensure_chatterbox() -> None:
+    try:
+        import chatterbox  # noqa: F401
+    except ImportError:
+        import sys
+
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps",
+                        f"chatterbox-tts=={CHATTERBOX_VERSION}"], check=True)
+
+
+def _chatterbox(device: str):
+    with _model_lock:
+        m = _clone_models.get(device)
+        if m is None:
+            ensure_chatterbox()
+            from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+
+            m = _clone_models[device] = ChatterboxMultilingualTTS.from_pretrained(device=device)
+        return m
+
+
+def save_reference(data: bytes) -> str:
+    """Guarda una muestra de voz (cualquier formato de audio) como WAV 24 kHz mono, máx. 30 s."""
+    import hashlib
+
+    ref_id = hashlib.sha256(data).hexdigest()[:16]
+    dst = REFS / f"{ref_id}.wav"
+    if dst.exists():
+        return ref_id
+    src = REFS / f"{ref_id}.upload"
+    src.write_bytes(data)
+    try:
+        proc = subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-t", "30",
+                               "-ac", "1", "-ar", str(CLONE_RATE), "-af", "highpass=f=60,loudnorm=I=-18",
+                               str(dst)], capture_output=True)
+        if proc.returncode != 0:
+            raise ValueError("No se pudo leer el audio. Probá con MP3, M4A o WAV.")
+        seconds = dst.stat().st_size / 2 / CLONE_RATE
+        if seconds < 5:
+            dst.unlink(missing_ok=True)
+            raise ValueError("La muestra es muy corta: necesita al menos 5 segundos de voz.")
+    finally:
+        src.unlink(missing_ok=True)
+    return ref_id
+
+
+def reference_path(ref_id: str | None) -> Path | None:
+    if not ref_id or not _REF_ID.match(ref_id):
+        return None
+    p = REFS / f"{ref_id}.wav"
+    return p if p.exists() else None
+
+
+def clone_exaggeration(variation: float | None) -> float:
+    # "Variación" en la interfaz → exageración de Chatterbox (0.5 = neutra).
+    return 0.5 if variation is None else round(0.25 + 0.6 * _clamp("variation", variation), 3)
+
+
+def clone_batch(texts: list[str], language: str, ref_id: str, exaggeration: float, speed: float,
+                device: str) -> list[np.ndarray]:
+    path = reference_path(ref_id)
+    if path is None:
+        raise ValueError("La muestra de tu voz ya no está en el servidor. Volvé a subirla.")
+    model = _chatterbox(device)
+    lang = "pt" if language.startswith("pt") else "es"
+    out = []
+    with _clone_lock:
+        if _clone_conds.get(device) != (ref_id, exaggeration):
+            model.prepare_conditionals(str(path), exaggeration=exaggeration)
+            _clone_conds[device] = (ref_id, exaggeration)
+        for text in texts:
+            wav = model.generate(text, language_id=lang, exaggeration=exaggeration, cfg_weight=0.5,
+                                 temperature=0.8)
+            pcm = wav.squeeze(0).detach().float().cpu().numpy()
+            out.append(time_stretch(pcm.astype(np.float32), CLONE_RATE, speed))
+    return out
+
+
+def time_stretch(pcm: np.ndarray, rate: int, speed: float) -> np.ndarray:
+    """Chatterbox no tiene velocidad: atempo de ffmpeg (WSOLA) conserva el timbre.
+    (El vocoder de fase de librosa lo deformaba: similitud con la voz 0,95 → 0,83.)"""
+    if abs(speed - 1) <= 0.01 or pcm.size == 0:
+        return pcm
+    proc = subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1",
+                           "-i", "pipe:0", "-af", f"atempo={speed:.4f}", "-f", "f32le", "pipe:1"],
+                          input=pcm.tobytes(), capture_output=True, check=True)
+    return np.frombuffer(proc.stdout, dtype=np.float32).copy()
+
+
+gpu_clone: Callable[[list[str], str, str, float, float], list[np.ndarray]] | None = None
+
 # ---------------------------------------------------------------- Piper
 
 _piper: dict[str, object] = {}
@@ -366,6 +474,20 @@ def _default_synth(device_log: list[str], use_gpu: bool) -> Synth:
         if voice["engine"] == "piper":
             device_log.append("cpu")
             return [piper_synth(s.text, voice, opts) for s in batch]
+        if voice["engine"] == "clone":
+            args = ([s.text for s in batch], voice["language"], opts.reference or "",
+                    clone_exaggeration(opts.variation), opts.speed)
+            if use_gpu and gpu_clone is not None:
+                try:
+                    out = gpu_clone(*args)
+                    device_log.append("gpu")
+                    return out
+                except ValueError:
+                    raise
+                except Exception as exc:  # noqa: BLE001
+                    print(f"[tts] GPU no disponible para el clon, sigo en CPU: {exc}", flush=True)
+            device_log.append("cpu")
+            return clone_batch(*args, "cpu")
         phonemes = [phonemize(s.text, voice["language"], opts.pt_phonemes) for s in batch]
         if use_gpu and gpu_kokoro is not None:
             try:
@@ -382,6 +504,8 @@ def _default_synth(device_log: list[str], use_gpu: bool) -> Synth:
 
 
 def engine_rate(voice: dict) -> int:
+    if voice["engine"] == "clone":
+        return CLONE_RATE
     return piper_rate(voice) if voice["engine"] == "piper" else KOKORO_RATE
 
 
@@ -403,6 +527,10 @@ def narrate(
     if not segments:
         raise ValueError("El guion está vacío.")
     opts.speed = min(LIMITS["maxSpeed"], max(LIMITS["minSpeed"], opts.speed))
+    if voice["engine"] == "clone":
+        if synth is None and reference_path(opts.reference) is None:
+            raise ValueError("Falta la muestra de tu voz (o el servidor se reinició). Volvé a subirla.")
+        batch_size = min(batch_size, 4)  # el clon es más lento: progreso más frecuente
     pause_scale = _clamp("pauses", opts.pauses)
     base = CATALOG["pauses"]
     devices: list[str] = []
@@ -489,6 +617,10 @@ def preload(engines: list[str] | None = None) -> None:
         for v in VOICES.values():
             if v["engine"] == "piper":
                 _piper_voice(v)
+    if "clone" in engines:
+        _chatterbox("cpu")
+        if ZERO_GPU:
+            _chatterbox("cuda")
 
 
 if __name__ == "__main__":  # python tts.py <voz> <estilo> "Texto…" salida.mp3

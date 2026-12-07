@@ -83,7 +83,8 @@ jobs:
         run: cd space && python -m unittest discover -s tests -v
       - name: Arrancar el Space y probarlo en iPhone emulado
         run: |
-          (cd space && PORT=7860 python app.py > ../space.log 2>&1 &)
+          # CLONE=0: el modelo del clon (~3 GB) no se descarga en CI; sus pruebas usan un motor falso.
+          (cd space && CLONE=0 PORT=7860 python app.py > ../space.log 2>&1 &)
           for i in $(seq 1 120); do curl -sf localhost:7860/api/health && break; sleep 2; done
           npx playwright install --with-deps chromium
           npm i --no-save playwright

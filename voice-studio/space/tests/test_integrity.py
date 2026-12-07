@@ -263,5 +263,74 @@ class JobQueueTests(unittest.TestCase):
         self.assertIsInstance(self.app.validate({"text": "Oi", "voiceId": "pm_alex", "pitch": "x"}), str)
 
 
+class CloneVoiceTests(unittest.TestCase):
+    """Clon de voz: muestra con consentimiento, validación y cola (sin el modelo real)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import app  # noqa: PLC0415
+        from fastapi.testclient import TestClient  # noqa: PLC0415
+
+        cls.app = app
+        cls.client = TestClient(app.app)
+
+    def sample(self, seconds: float) -> bytes:
+        return subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i",
+                               f"sine=f=180:d={seconds}", "-f", "mp3", "pipe:1"], capture_output=True, check=True).stdout
+
+    def upload(self, data: bytes, consent=True):
+        import base64  # noqa: PLC0415
+
+        return self.client.post("/api/voice", json={"audio": base64.b64encode(data).decode(), "consent": consent})
+
+    def test_exige_consentimiento(self):
+        r = self.upload(self.sample(8), consent=False)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("permiso", r.json()["error"])
+
+    def test_muestra_corta_rechazada(self):
+        r = self.upload(self.sample(2))
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("5 segundos", r.json()["error"])
+
+    def test_subir_validar_y_narrar(self):
+        r = self.upload(self.sample(8))
+        self.assertEqual(r.status_code, 200)
+        ref = r.json()["referenceId"]
+        self.assertTrue(self.client.get(f"/api/voice/{ref}").json()["exists"])
+        self.assertEqual(self.upload(self.sample(8)).json()["referenceId"], ref)  # misma muestra, mismo id
+        # Sin muestra: error con código para que la web la vuelva a subir.
+        r = self.client.post("/api/jobs", json={"text": "Oi.", "voiceId": "mi-voz"})
+        self.assertEqual((r.status_code, r.json().get("code")), (400, "reference"))
+        p = self.app.validate({"text": "Oi.", "voiceId": "mi-voz", "referenceId": ref})
+        self.assertIsInstance(p, dict)
+        opts = self.app.make_options(p)
+        self.assertEqual(opts.reference, ref)
+        # El clon procesa en lotes chicos y conserva orden e integridad.
+        calls: list[int] = []
+        batches: list[int] = []
+
+        def synth(batch, voice, o):
+            batches.append(len(batch))
+            self.assertEqual(o.reference, ref)
+            return tone_synth(calls)(batch, voice, o)
+
+        text = long_script(3)
+        res = tts.narrate(text, "mi-voz", opts, synth=synth, rate=RATE)
+        self.assertEqual(res.order, list(range(res.segments)))
+        self.assertLessEqual(max(batches), 4)
+        self.assertEqual(res.engine, "clone")
+
+    def test_velocidad_del_clon_con_atempo(self):
+        pcm = np.sin(np.linspace(0, 2000, 24_000)).astype(np.float32)
+        self.assertEqual(len(tts.time_stretch(pcm, 24_000, 1.0)), 24_000)
+        slow = tts.time_stretch(pcm, 24_000, 0.9)
+        self.assertAlmostEqual(len(slow) / 24_000, 1 / 0.9, delta=0.03)
+
+    def test_id_de_muestra_invalido(self):
+        self.assertIsNone(tts.reference_path("../../etc/passwd"))
+        self.assertFalse(self.client.get("/api/voice/zzzz").json()["exists"])
+
+
 if __name__ == "__main__":
     unittest.main()

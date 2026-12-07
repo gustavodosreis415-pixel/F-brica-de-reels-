@@ -10,13 +10,14 @@
       "accent": "Brasil"
     },
     {
-      "id": "pm_alex", "favorite": true,
+      "id": "pm_alex",
       "name": "Alex",
       "language": "pt-br",
       "gender": "male",
       "description": "Masculina, grave e firme",
       "engine": "kokoro",
-      "accent": "Brasil"
+      "accent": "Brasil",
+      "favorite": true
     },
     {
       "id": "pm_santa",
@@ -85,7 +86,8 @@
       "accent": "Brasil"
     },
     {
-      "id": "piper-daniela", "favorite": true,
+      "id": "piper-daniela",
+      "favorite": true,
       "name": "Daniela",
       "language": "es",
       "gender": "female",
@@ -115,6 +117,27 @@
       "model": "es/es_ES/sharvard/medium/es_ES-sharvard-medium",
       "speaker": 0,
       "accent": "España"
+    },
+    {
+      "id": "mi-voz",
+      "name": "Mi voz",
+      "language": "pt-br",
+      "gender": "male",
+      "engine": "clone",
+      "accent": "Brasil (tu voz)",
+      "description": "Tu voz clonada a partir de la muestra que subiste",
+      "needsReference": true,
+      "favorite": true
+    },
+    {
+      "id": "mi-voz-es",
+      "name": "Mi voz",
+      "language": "es",
+      "gender": "male",
+      "engine": "clone",
+      "accent": "tu voz en español",
+      "description": "Tu voz clonada, leyendo en español",
+      "needsReference": true
     }
   ],
   "styles": [
@@ -182,6 +205,11 @@
       "label": "Piper",
       "license": "MIT (modelo) · GPL-3.0 (piper-tts)",
       "description": "VITS entrenado por idioma y hablante. Muy rápido; acento nativo."
+    },
+    "clone": {
+      "label": "Chatterbox · Mi voz",
+      "license": "MIT (Resemble AI)",
+      "description": "Clona una voz a partir de una muestra tuya de 5 a 30 s. Solo en el servidor Python; más lento en CPU."
     }
   },
   "pauses": {

@@ -4,7 +4,7 @@ import data from "./catalog.json";
 
 export type Language = "pt-br" | "es";
 export type Gender = "female" | "male";
-export type EngineId = "kokoro" | "piper";
+export type EngineId = "kokoro" | "piper" | "clone";
 
 export interface Voice {
   id: string;
@@ -16,6 +16,7 @@ export interface Voice {
   accent: string;
   model?: string; // Piper: ruta del modelo en rhasspy/piper-voices
   speaker?: number; // Piper multi-hablante
+  needsReference?: boolean; // clon: necesita la muestra de voz del usuario
   favorite?: boolean; // elegida por el usuario al comparar (va primero y viene preseleccionada)
 }
 

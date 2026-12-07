@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ENGINES, LANGUAGES, MAX_COMPARE_CHARS, STYLES, VOICES, type EngineId, type Language, type StyleId, type VoiceSettings } from "@/lib/tts/catalog";
 import { formatTime, postAudio } from "@/lib/client/api";
+import { ensureReference } from "@/lib/client/myvoice";
 
 // Comparación A/B: el mismo párrafo con varias voces y motores, para elegir de oído.
 // Cada muestra es una síntesis real (POST /api/compare), una tras otra.
@@ -35,10 +36,11 @@ interface Props {
   style: StyleId;
   settings: VoiceSettings;
   onUse: (voiceId: string, ptPhonemes?: "classic" | "brasil") => void;
+  hasMyVoice: boolean; // el clon solo aparece si hay muestra subida
 }
 
-export function Compare({ language, onLanguage, engines, brasilPhonemes, style, settings, onUse }: Props) {
-  const voices = VOICES.filter((v) => v.language === language && engines.includes(v.engine)).sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite));
+export function Compare({ language, onLanguage, engines, brasilPhonemes, style, settings, onUse, hasMyVoice }: Props) {
+  const voices = VOICES.filter((v) => v.language === language && engines.includes(v.engine) && (!v.needsReference || hasMyVoice)).sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite));
   const entries: Entry[] = voices.flatMap((v) =>
     v.engine === "kokoro" && v.language === "pt-br" && brasilPhonemes
       ? [
@@ -64,7 +66,7 @@ export function Compare({ language, onLanguage, engines, brasilPhonemes, style, 
     const other = entries.find((e) => e !== first && eng(e) !== eng(first)) ?? entries.find((e) => e !== first);
     setSelected([first, other].filter(Boolean).map((e) => e!.key));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [language, engines.join(), brasilPhonemes]);
+  }, [language, engines.join(), brasilPhonemes, hasMyVoice]);
 
   useEffect(() => () => audio.current?.pause(), []);
 
@@ -89,8 +91,14 @@ export function Compare({ language, onLanguage, engines, brasilPhonemes, style, 
       setResults((r) => ({ ...r, [e.key]: { status: "running" } }));
       const t0 = performance.now();
       try {
-        const body = { text, voiceId: e.voiceId, style, ...settings, ...(e.ptPhonemes ? { ptPhonemes: e.ptPhonemes } : { ptPhonemes: undefined }) };
-        const { blob, headers } = await postAudio("/api/compare", body);
+        const body: Record<string, unknown> = { text, voiceId: e.voiceId, style, ...settings, ...(e.ptPhonemes ? { ptPhonemes: e.ptPhonemes } : { ptPhonemes: undefined }) };
+        const isClone = VOICES.find((v) => v.id === e.voiceId)?.needsReference;
+        if (isClone) body.referenceId = await ensureReference();
+        const { blob, headers } = await postAudio("/api/compare", body).catch(async (err) => {
+          if (!isClone || (err as { code?: string }).code !== "reference") throw err;
+          body.referenceId = await ensureReference(true);
+          return postAudio("/api/compare", body);
+        });
         const url = URL.createObjectURL(blob);
         setResults((r) => ({ ...r, [e.key]: { status: "done", url, duration: Number(headers.get("x-duration")) || undefined, ms: performance.now() - t0 } }));
       } catch (err) {
@@ -173,7 +181,7 @@ export function Compare({ language, onLanguage, engines, brasilPhonemes, style, 
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-semibold">{v.name}</span>
                     {v.favorite && <Badge tone="amber">⭐ Favorita</Badge>}
-                    <Badge tone={v.engine === "kokoro" ? "violet" : "emerald"}>{ENGINES[v.engine].label}</Badge>
+                    <Badge tone={v.engine === "kokoro" ? "violet" : v.engine === "clone" ? "amber" : "emerald"}>{ENGINES[v.engine].label}</Badge>
                     <Badge>{v.gender === "female" ? "Femenina" : "Masculina"}</Badge>
                     {e.ptPhonemes && <Badge tone="amber">{e.ptPhonemes === "brasil" ? "Pronuncia Brasil" : "Pronuncia clásica"}</Badge>}
                   </div>

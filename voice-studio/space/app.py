@@ -51,8 +51,19 @@ def gpu_kokoro(phonemes: list[str], voice_id: str, speed: float):
     return tts.kokoro_batch(phonemes, voice_id, speed, "cuda")
 
 
+def _gpu_clone_duration(texts: list[str], language: str, ref_id: str, exaggeration: float, speed: float) -> int:
+    # Chatterbox es autorregresivo: ~1 s de GPU por cada 2 s de audio (≈ 15 caracteres por segundo).
+    return min(180, 30 + sum(len(t) for t in texts) // 25)
+
+
+@spaces.GPU(duration=_gpu_clone_duration)
+def gpu_clone(texts: list[str], language: str, ref_id: str, exaggeration: float, speed: float):
+    return tts.clone_batch(texts, language, ref_id, exaggeration, speed, "cuda")
+
+
 if tts.ZERO_GPU:
     tts.gpu_kokoro = gpu_kokoro
+    tts.gpu_clone = gpu_clone
 
 # ---------------------------------------------------------------- trabajos
 
@@ -108,6 +119,8 @@ def parse_options(body: dict) -> dict | str:
         if body["ptPhonemes"] not in ("classic", "brasil"):
             return "Pronuncia inválida."
         out["pt_phonemes"] = body["ptPhonemes"]
+    if body.get("referenceId") is not None:
+        out["reference"] = str(body["referenceId"])
     return out
 
 
@@ -133,7 +146,18 @@ def validate(body: dict, max_chars: int | None = None) -> dict | str:
     options = parse_options(body)
     if isinstance(options, str):
         return options
+    if tts.VOICES[voice]["engine"] not in tts.ENGINES:
+        return "Este servidor no tiene ese motor."
+    if tts.VOICES[voice].get("needsReference") and tts.reference_path(options.get("reference")) is None:
+        return "REFERENCIA: falta la muestra de tu voz (o el servidor se reinició). Volvé a subirla."
     return {"text": text, "voiceId": voice, "style": style, "speed": round(speed, 2), "options": options}
+
+
+def bad_request(msg: str) -> JSONResponse:
+    # code "reference": la web vuelve a subir la muestra de voz y reintenta sola.
+    if msg.startswith("REFERENCIA: "):
+        return JSONResponse({"error": msg.removeprefix("REFERENCIA: "), "code": "reference"}, status_code=400)
+    return JSONResponse({"error": msg}, status_code=400)
 
 
 def make_options(job: dict) -> tts.Options:
@@ -193,7 +217,7 @@ def gradio_narrate(text: str, voice_label: str, style_label: str, speed: float, 
     style = next(s["id"] for s in tts.STYLES.values() if s["label"] == style_label)
     params = validate({"text": text, "voiceId": voice, "style": style, "speed": speed})
     if isinstance(params, str):
-        raise gr.Error(params)
+        raise gr.Error(params.removeprefix("REFERENCIA: "))
     job = create_job(params)
     run_job(job["id"])
     if job["status"] != "done":
@@ -212,7 +236,8 @@ with gr.Blocks(title="Voice AI Studio") as demo:
     with gr.Row():
         with gr.Column():
             g_text = gr.Textbox(label="Guion", lines=8, max_length=tts.LIMITS["maxChars"])
-            g_voice = gr.Dropdown([_voice_label(v) for v in tts.VOICES.values()], label="Voz",
+            g_voice = gr.Dropdown([_voice_label(v) for v in tts.VOICES.values()
+                                   if v["engine"] in tts.ENGINES and not v.get("needsReference")], label="Voz",
                                   value=_voice_label(tts.VOICES["pm_alex"]))
             g_style = gr.Radio([s["label"] for s in tts.STYLES.values()], label="Estilo", value="Natural")
             g_speed = gr.Slider(tts.LIMITS["minSpeed"], tts.LIMITS["maxSpeed"], value=1, step=0.01, label="Velocidad")
@@ -242,7 +267,7 @@ def denied(req: Request) -> JSONResponse | None:
 def health(req: Request):
     return {"ok": True, "needsKey": bool(ACCESS_KEY), "authorized": denied(req) is None,
             "backend": "gradio", "gpu": tts.ZERO_GPU, "engines": tts.ENGINES,
-            "features": ["compare", "controls", "piper"]}
+            "features": ["compare", "controls", "piper"] + (["clone"] if "clone" in tts.ENGINES else [])}
 
 
 @app.post("/api/jobs")
@@ -255,7 +280,7 @@ async def post_job(req: Request):
         body = {}
     params = validate(body if isinstance(body, dict) else {})
     if isinstance(params, str):
-        return JSONResponse({"error": params}, status_code=400)
+        return bad_request(params)
     try:
         job = create_job(params)
     except RuntimeError as exc:
@@ -320,7 +345,7 @@ def preview(req: Request, voice: str = "", style: str = "neutral"):
     if (d := denied(req)) is not None:
         return d
     v, s = tts.VOICES.get(voice), tts.STYLES.get(style)
-    if not v or not s:
+    if not v or not s or v.get("needsReference") or v["engine"] not in tts.ENGINES:
         return JSONResponse({"error": "Voz o estilo inválido."}, status_code=400)
     key = f"{voice}:{style}"
     with _preview_lock:  # muestras cortas en CPU (fuera de un evento no hay GPU)
@@ -329,6 +354,49 @@ def preview(req: Request, voice: str = "", style: str = "neutral"):
                                               use_gpu=False).mp3
     return Response(_preview_cache[key], media_type="audio/mpeg",
                     headers={"cache-control": "private, max-age=86400"})
+
+
+MAX_REFERENCE_BYTES = 8 * 1024 * 1024
+
+
+@app.post("/api/voice")
+async def upload_voice(req: Request):
+    """Muestra para clonar una voz. Solo con consentimiento: la voz debe ser tuya o tener permiso."""
+    if (d := denied(req)) is not None:
+        return d
+    if "clone" not in tts.ENGINES:
+        return JSONResponse({"error": "Este servidor no tiene el clon de voz."}, status_code=400)
+    import base64
+    import binascii
+
+    try:
+        body = await req.json()
+    except Exception:  # noqa: BLE001
+        body = {}
+    if not isinstance(body, dict) or body.get("consent") is not True:
+        return JSONResponse({"error": "Confirmá que la voz es tuya o que tenés permiso para clonarla."},
+                            status_code=400)
+    try:
+        data = base64.b64decode(str(body.get("audio") or ""), validate=True)
+    except (binascii.Error, ValueError):
+        return JSONResponse({"error": "Audio inválido."}, status_code=400)
+    if not data or len(data) > MAX_REFERENCE_BYTES:
+        return JSONResponse({"error": "La muestra debe pesar menos de 8 MB (unos 30 s bastan)."},
+                            status_code=400)
+    import anyio
+
+    try:
+        ref_id = await anyio.to_thread.run_sync(tts.save_reference, data)
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return {"referenceId": ref_id}
+
+
+@app.get("/api/voice/{ref_id}")
+def voice_status(req: Request, ref_id: str):
+    if (d := denied(req)) is not None:
+        return d
+    return {"exists": tts.reference_path(ref_id) is not None}
 
 
 _compare_lock = threading.Lock()
@@ -345,7 +413,7 @@ async def compare(req: Request):
         body = {}
     params = validate(body if isinstance(body, dict) else {}, tts.LIMITS["maxCompareChars"])
     if isinstance(params, str):
-        return JSONResponse({"error": params}, status_code=400)
+        return bad_request(params)
 
     def run() -> tts.NarrationResult:
         with _compare_lock:  # una muestra a la vez: no satura la CPU

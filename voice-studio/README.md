@@ -23,6 +23,12 @@ Genera audio **real** en el servidor con un modelo abierto (sin APIs de pago).
     pronuncia de Kokoro pt-BR (clásica o "Brasil", con el espeak de Piper).
   - **Efectos de audio (posproducción)**: pausas, tono, sala, compresión y ecualización. Son
     efectos de ffmpeg sobre la voz ya generada, **no emociones del modelo**.
+- **Mi voz (clon)**: subí una muestra de 10 a 30 s de tu voz y narrá con ella en pt-BR o español
+  ([Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox), MIT, solo en el servidor
+  Python). Exige confirmar que la voz es tuya o que tenés permiso. La muestra queda **solo en el
+  dispositivo** (IndexedDB) y en el disco temporal del servidor; nunca en el repositorio, que es
+  público. Chatterbox marca el audio con una marca de agua inaudible (Perth) que identifica audio
+  sintético.
 - **Comparar (A/B)**: el mismo párrafo con varias voces y motores, con motor, idioma, acento y
   estilo a la vista, botón *Alternar A/B* y *Usar esta voz*.
 - Guiones de hasta **25 000 caracteres (~25 min)**, procesados en segundo plano con progreso.
@@ -51,6 +57,7 @@ Consejos de escritura: `…` hace una pausa de suspenso; una línea en blanco, u
 | Motor | Licencia | Voces pt-BR | Voces es | Notas |
 | --- | --- | --- | --- | --- |
 | Kokoro-82M | Apache 2.0 | Dora, Alex, Santos | Lucía, Mateo, Ramón (latinoamericano) | Más expresivo; pt-BR entrenado con pocos datos, por eso la opción de pronuncia "Brasil" |
+| Chatterbox (clon) | MIT | tu voz | tu voz | Clona a partir de una muestra; ~4–6× más lento que tiempo real en CPU, rápido con ZeroGPU. Para la velocidad usa `atempo` de ffmpeg (el vocoder de fase de librosa deformaba el timbre) |
 | Piper | piper-tts GPL-3.0 · voces con su propia licencia (ver `MODEL_CARD` de cada una) | Faber, Cadu, Jeff | Daniela (Argentina), Elena y Andrés (España) | Entrenado por hablante nativo: acento brasileño auténtico, muy rápido en CPU |
 
 El estilo Terror ya no usa eco múltiple (`aecho`), que repetía finales de palabra: ahora es una
@@ -74,6 +81,8 @@ confirma que cada párrafo aparece una vez y en orden (Whisper se corre en venta
 | `DELETE` | `/api/jobs/:id` | cancela |
 | `GET` | `/api/jobs/:id/audio` | MP3 terminado |
 | `GET` | `/api/preview?voice=&style=` | muestra corta de una voz |
+| `POST` | `/api/voice` | `{ audio: base64, consent: true }` → `{ referenceId }` (servidor Python) |
+| `GET` | `/api/voice/:id` | `{ exists }`: si el servidor todavía tiene la muestra |
 | `POST` | `/api/compare` | mismo cuerpo que `/api/jobs` (≤ 600 caracteres) → MP3 directo, cabeceras `x-engine`, `x-duration` |
 | `GET` | `/api/health` | estado y si hace falta clave |
 
@@ -92,6 +101,7 @@ npm run test:long      # guiones largos reales verificados con Whisper (WHISPER_
 npm run test:voice     # genera audio real y lo transcribe con Whisper (descarga ~200 MB)
 npm run build && npm start
 BASE_URL=http://localhost:3000 npm run test:e2e   # iPhone emulado con Playwright
+BASE_URL=http://localhost:7860 CLONE_SAMPLE=muestra.mp3 node tests/e2e-clone.mjs  # Mi voz (Space)
 npm run demo -- pm_alex terror salida.mp3 "Texto…"
 ```
 
@@ -127,6 +137,9 @@ añade el secreto `ACCESS_KEY` para que solo vos puedas usarlo.
 **Cuenta nueva:** Hugging Face responde 402 al crear un Space ZeroGPU si la cuenta tiene menos de
 30 días. No hay que pagar nada: basta esperar a que la cuenta cumpla 30 días y volver a lanzar el
 workflow de despliegue. Mientras tanto, la app funciona igual en local o con Docker.
+
+El clon se puede apagar con `CLONE=0` (no descarga su modelo de ~3 GB). `chatterbox-tts` se
+instala sin dependencias al arrancar porque fija versiones viejas de torch y gradio.
 
 Pruebas del servidor Python: `cd space && python -m unittest discover -s tests`.
 

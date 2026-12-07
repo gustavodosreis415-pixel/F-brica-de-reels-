@@ -18,7 +18,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw Object.assign(new Error(body.error || `Error ${res.status}`), { status: res.status });
+    throw Object.assign(new Error(body.error || `Error ${res.status}`), { status: res.status, code: body.code });
   }
   return res.json() as Promise<T>;
 }
@@ -78,7 +78,7 @@ export async function postAudio(path: string, body: unknown): Promise<{ blob: Bl
   });
   if (!res.ok) {
     const b = await res.json().catch(() => ({}));
-    throw Object.assign(new Error(b.error || `Error ${res.status}`), { status: res.status });
+    throw Object.assign(new Error(b.error || `Error ${res.status}`), { status: res.status, code: b.code });
   }
   return { blob: new Blob([await res.arrayBuffer()], { type: "audio/mpeg" }), headers: res.headers };
 }

@@ -20,6 +20,7 @@ export function Controls({ voice, settings, onChange, brasilPhonemes }: Props) {
   const [openFx, setOpenFx] = useState(false);
   const set = (patch: Partial<VoiceSettings>) => onChange({ ...settings, ...patch });
   const piper = voice?.engine === "piper";
+  const clone = voice?.engine === "clone";
   const kokoroPt = voice?.engine === "kokoro" && voice.language === "pt-br";
 
   return (
@@ -37,9 +38,9 @@ export function Controls({ voice, settings, onChange, brasilPhonemes }: Props) {
           onChange={(speed) => set({ speed })}
           ends={["Lenta", "Rápida"]}
         />
-        {piper && (
+        {(piper || clone) && (
           <Slider
-            label="Variación de entonación"
+            label={clone ? "Expresividad" : "Variación de entonación"}
             value={settings.variation ?? 0.5}
             min={CONTROLS.variation[0]}
             max={CONTROLS.variation[1]}
@@ -47,7 +48,7 @@ export function Controls({ voice, settings, onChange, brasilPhonemes }: Props) {
             format={(v) => `${Math.round(v * 100)}%`}
             onChange={(variation) => set({ variation })}
             ends={["Estable", "Más viva"]}
-            hint="Piper: ruido del modelo (prosodia menos monótona)."
+            hint={clone ? "Clon: exageración de Chatterbox (50% = como tu muestra)." : "Piper: ruido del modelo (prosodia menos monótona)."}
           />
         )}
         {kokoroPt && brasilPhonemes && (

@@ -7,3 +7,16 @@ uvicorn
 huggingface_hub
 spaces
 piper-tts==1.9.0
+# Clon de voz (Chatterbox Multilingual, MIT). El paquete chatterbox-tts se instala sin
+# dependencias al arrancar (fija torch 2.6 y gradio viejos); estas son las que usa de verdad.
+torchaudio==2.11.1  # la última; requiere torch>=2.11
+s3tokenizer
+conformer==0.3.2
+diffusers>=0.29
+resemble-perth>=1.0.0
+librosa
+pyloudnorm
+omegaconf
+einops
+soundfile
+setuptools<81
