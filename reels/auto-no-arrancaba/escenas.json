@@ -1,0 +1,121 @@
+{
+  "estilo": "Cinematic 35mm film look, natural early morning light, muted realistic warm tones, everyday Brazilian suburban realism, light film grain.",
+  "color_resalte": "#FFD60A",
+  "escenas": [
+    {
+      "id": 1,
+      "inicio": 0,
+      "fin": 2.4,
+      "dice": "Hoje de manhã, a rotina de sempre:",
+      "movimiento": "acercar",
+      "prompt": "Close-up from the passenger seat of a Brazilian man in his late 30s with short black hair, a neatly trimmed short beard, light-brown skin, wearing a navy blue polo shirt with his hand on the car ignition key, early morning golden light through the windshield, a Brazilian woman in her mid 30s with dark curly hair tied in a bun, warm brown skin, small gold hoop earrings, wearing a white blouse in the passenger seat slightly blurred in the foreground looking at him skeptically, inside an old silver compact hatchback car with no logos or badges"
+    },
+    {
+      "id": 2,
+      "inicio": 2.4,
+      "fin": 4.64,
+      "dice": "eu, minha esposa e as meninas,",
+      "movimiento": "derecha",
+      "prompt": "Wide shot of a family walking out of a simple Brazilian house with a small gate toward an old silver compact hatchback car with no logos or badges parked on the street at sunrise: a Brazilian man in his late 30s with short black hair, a neatly trimmed short beard, light-brown skin, wearing a navy blue polo shirt, a Brazilian woman in her mid 30s with dark curly hair tied in a bun, warm brown skin, small gold hoop earrings, wearing a white blouse and two little girls aged about 6 and 9 with dark hair in ponytails, wearing light blue school t-shirts without any print carrying school backpacks, quiet residential street"
+    },
+    {
+      "id": 3,
+      "inicio": 4.64,
+      "fin": 6.88,
+      "dice": "todo mundo no carro pra ir trabalhar.",
+      "movimiento": "alejar",
+      "prompt": "Interior view from the back seat of an old silver compact hatchback car with no logos or badges: two little girls aged about 6 and 9 with dark hair in ponytails, wearing light blue school t-shirts without any print sitting in the back seat with backpacks on their laps, and in front a Brazilian man in his late 30s with short black hair, a neatly trimmed short beard, light-brown skin, wearing a navy blue polo shirt in the driver seat and a Brazilian woman in her mid 30s with dark curly hair tied in a bun, warm brown skin, small gold hoop earrings, wearing a white blouse in the passenger seat, morning light"
+    },
+    {
+      "id": 4,
+      "inicio": 6.88,
+      "fin": 9.44,
+      "dice": "Girei a chave… e nada.",
+      "movimiento": "acercar",
+      "prompt": "Extreme close-up of a man's hand with five fingers turning a car key in the ignition of an old silver compact hatchback car with no logos or badges, dashboard with unlit gauges, dramatic morning side light, tension"
+    },
+    {
+      "id": 5,
+      "inicio": 9.44,
+      "fin": 10.92,
+      "dice": "O motor só girava,",
+      "movimiento": "subir",
+      "prompt": "Close-up of the instrument panel of an old silver compact hatchback car with no logos or badges: the tachometer needle at zero and a glowing battery warning light, shallow depth of field, morning light"
+    },
+    {
+      "id": 6,
+      "inicio": 10.92,
+      "fin": 13.12,
+      "dice": "girava, e não pegava.",
+      "movimiento": "izquierda",
+      "prompt": "Medium shot through the windshield of a Brazilian man in his late 30s with short black hair, a neatly trimmed short beard, light-brown skin, wearing a navy blue polo shirt in the driver seat of an old silver compact hatchback car with no logos or badges, frustrated, gripping the steering wheel with one hand while turning the key with the other, sweating slightly, morning light"
+    },
+    {
+      "id": 7,
+      "inicio": 13.12,
+      "fin": 15.68,
+      "dice": "Minha esposa me olhou com aquela cara de quem diz:",
+      "movimiento": "acercar",
+      "prompt": "Medium close-up of a Brazilian woman in her mid 30s with dark curly hair tied in a bun, warm brown skin, small gold hoop earrings, wearing a white blouse in the passenger seat of an old silver compact hatchback car with no logos or badges, arms crossed, turning her head slowly to give her husband an unimpressed side glance, soft morning light"
+    },
+    {
+      "id": 8,
+      "inicio": 15.68,
+      "fin": 18.24,
+      "dice": "\"essa porcaria que você comprou\".",
+      "movimiento": "acercar",
+      "prompt": "Extreme close-up of the face of a Brazilian woman in her mid 30s with dark curly hair tied in a bun, warm brown skin, small gold hoop earrings, wearing a white blouse with narrowed judging eyes and one raised eyebrow, lips pressed together, unimpressed, inside a car, morning light",
+      "texto": "PORCARIA?"
+    },
+    {
+      "id": 9,
+      "inicio": 18.24,
+      "fin": 20.44,
+      "dice": "Eu insisti. Uma vez,",
+      "movimiento": "acercar",
+      "prompt": "Close-up of a Brazilian man in his late 30s with short black hair, a neatly trimmed short beard, light-brown skin, wearing a navy blue polo shirt in the driver seat of an old silver compact hatchback car with no logos or badges, jaw clenched with determination, turning the ignition key again, a drop of sweat on his temple, morning light"
+    },
+    {
+      "id": 10,
+      "inicio": 20.44,
+      "fin": 22.4,
+      "dice": "duas, três…",
+      "movimiento": "bajar",
+      "prompt": "View from the back seat of an old silver compact hatchback car with no logos or badges: two little girls aged about 6 and 9 with dark hair in ponytails, wearing light blue school t-shirts without any print leaning forward curiously watching their father a Brazilian man in his late 30s with short black hair, a neatly trimmed short beard, light-brown skin, wearing a navy blue polo shirt try to start the car, the mother a Brazilian woman in her mid 30s with dark curly hair tied in a bun, warm brown skin, small gold hoop earrings, wearing a white blouse with arms crossed, morning light",
+      "texto": "1… 2… 3…"
+    },
+    {
+      "id": 11,
+      "inicio": 22.4,
+      "fin": 25.12,
+      "dice": "até que pegou. Porque tinha que pegar.",
+      "movimiento": "alejar",
+      "prompt": "Low angle rear view of an old silver compact hatchback car with no logos or badges parked on a quiet Brazilian residential street at sunrise, a puff of grey smoke coming from the exhaust pipe as the engine starts, brake lights glowing red",
+      "texto": "PEGOU!"
+    },
+    {
+      "id": 12,
+      "inicio": 25.12,
+      "fin": 27.76,
+      "dice": "Aí ela franziu a testa, como quem pergunta:",
+      "movimiento": "acercar",
+      "prompt": "Close-up of a Brazilian woman in her mid 30s with dark curly hair tied in a bun, warm brown skin, small gold hoop earrings, wearing a white blouse in the passenger seat of an old silver compact hatchback car with no logos or badges, frowning deeply, wrinkled forehead, suspicious expression, looking at the dashboard, soft morning light"
+    },
+    {
+      "id": 13,
+      "inicio": 27.76,
+      "fin": 29.92,
+      "dice": "\"ué, e agora funciona?\"",
+      "movimiento": "derecha",
+      "prompt": "Medium shot through the windshield of an old silver compact hatchback car with no logos or badges: a Brazilian woman in her mid 30s with dark curly hair tied in a bun, warm brown skin, small gold hoop earrings, wearing a white blouse with a puzzled questioning look and an open palm, and a Brazilian man in his late 30s with short black hair, a neatly trimmed short beard, light-brown skin, wearing a navy blue polo shirt in the driver seat shrugging with a sheepish grin, morning light"
+    },
+    {
+      "id": 14,
+      "inicio": 29.92,
+      "fin": 32.13,
+      "dice": "Mas tudo bem. Tá tudo tranquilo.",
+      "movimiento": "alejar",
+      "prompt": "Wide shot of an old silver compact hatchback car with no logos or badges driving away down a quiet Brazilian residential street at sunrise, golden morning light, long shadows, calm peaceful mood"
+    }
+  ]
+}
