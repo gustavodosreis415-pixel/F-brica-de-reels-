@@ -56,3 +56,36 @@ jobs:
           curl -sf -o out.mp3 localhost:7860/api/jobs/$ID/audio
           test $(stat -c%s out.mp3) -gt 10000
           docker logs vs
+
+  space:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: voice-studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: voice-studio/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: npm ci
+      - run: bash scripts/build-space.sh
+      - name: Dependencias del Space (torch CPU)
+        run: |
+          pip install -q torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r space/requirements.txt gradio==6.33.0
+      - name: Arrancar el Space y probarlo en iPhone emulado
+        run: |
+          (cd space && PORT=7860 python app.py > ../space.log 2>&1 &)
+          for i in $(seq 1 120); do curl -sf localhost:7860/api/health && break; sleep 2; done
+          npx playwright install --with-deps chromium
+          npm i --no-save playwright
+          BASE_URL=http://localhost:7860 node tests/e2e.mjs
+          curl -sf -o p.mp3 "localhost:7860/api/preview?voice=pm_alex&style=terror" && test $(stat -c%s p.mp3) -gt 10000
+      - if: failure()
+        run: cat space.log

@@ -68,17 +68,33 @@ npm run demo -- pm_alex terror salida.mp3 "Texto…"
 Variables opcionales: `ACCESS_KEY`, `KOKORO_DTYPE` (`fp32` por defecto; `q8` resultó más lento en
 CPU), `MODEL_CACHE_DIR`, `JOBS_DIR`, `JOB_TTL_HOURS`, `MAX_QUEUE`.
 
-## Publicar gratis (Hugging Face Spaces)
+## Publicar gratis (Hugging Face Spaces con ZeroGPU)
 
-1. Crea una cuenta gratis en huggingface.co y un token con permiso **write**
-   (Settings → Access Tokens).
-2. En GitHub: Settings → Secrets and variables → Actions:
-   - secreto `HF_TOKEN` = el token;
-   - variable `HF_SPACE` = `tu-usuario/voice-ai-studio`.
-3. Al fusionar en `main` (o con *Run workflow* en Actions → “publicar en Hugging Face”), la
-   carpeta se sube al Space, que construye la imagen Docker y la sirve por HTTPS en
-   `https://tu-usuario-voice-ai-studio.hf.space`.
-4. En el Space → Settings → *Variables and secrets*, añade el secreto `ACCESS_KEY`.
+Desde 2026, los Spaces **Docker** (y Gradio en CPU) requieren plan PRO en cuentas personales.
+Lo gratis es un **Space Gradio con ZeroGPU** (hasta 2 por cuenta; la cuenta necesita email
+verificado y más de 30 días). Por eso hay dos formas de servir la misma app:
 
-Rendimiento medido: ×4 tiempo real con 4 vCPU (3,5 min de audio en 52 s). En el plan gratis de
-Spaces (2 vCPU) se espera ~×2: un guion de 25 min tarda ~12 min.
+| | Docker (`Dockerfile`, servidor Node) | Space ZeroGPU (`space/`, servidor Python) |
+| --- | --- | --- |
+| Motor | Kokoro-82M ONNX en CPU | Kokoro-82M PyTorch en GPU (o CPU si no hay cupo) |
+| Interfaz | Next.js con API Node | La misma web exportada estática + API Python idéntica |
+| Coste en HF | PRO (US$ 9/mes) | Gratis |
+
+En ZeroGPU cada visitante tiene un cupo diario de GPU (2 min sin sesión, 5 min con cuenta
+gratis). Kokoro en GPU tarda segundos por minuto de audio, así que alcanza para mucho; si se
+agota, la narración sigue en CPU (más lenta) y nunca se pierde. Los audios del servidor se borran
+al reiniciar el Space; el historial vive en el dispositivo.
+
+```bash
+bash scripts/build-space.sh                       # web estática + catálogo → space/
+HF_TOKEN=... python space/deploy.py usuario/voice-ai-studio
+```
+
+O automáticamente con GitHub Actions (`voice-studio-deploy.yml`, al fusionar en `main`):
+secreto `HF_TOKEN` y variable `HF_SPACE`. En el Space → Settings → *Variables and secrets*,
+añade el secreto `ACCESS_KEY` para que solo vos puedas usarlo.
+
+Para probar el Space en local: `pip install -r space/requirements.txt gradio` y
+`cd space && python app.py` (http://localhost:7860).
+
+Rendimiento medido en CPU: ×4 tiempo real con 4 vCPU (3,5 min de audio en 52 s).

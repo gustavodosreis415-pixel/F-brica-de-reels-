@@ -32,6 +32,20 @@ export async function fetchAudio(path: string): Promise<Blob> {
   return new Blob([await res.arrayBuffer()], { type: "audio/mpeg" });
 }
 
+// En el Space de Hugging Face (ZeroGPU) los trabajos se ejecutan dentro de un evento de Gradio:
+// la web crea el trabajo por REST y lo lanza con la API de Gradio sin esperar la respuesta.
+export const BACKEND = process.env.NEXT_PUBLIC_BACKEND === "gradio" ? "gradio" : "next";
+
+export async function launchJob(id: string): Promise<void> {
+  if (BACKEND !== "gradio") return;
+  const res = await fetch("/gradio/gradio_api/call/run_job", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ data: [id] }),
+  });
+  if (!res.ok) throw new Error(`No se pudo lanzar el trabajo (${res.status})`);
+}
+
 export interface JobView {
   id: string;
   status: "queued" | "running" | "done" | "error" | "cancelled";
@@ -43,6 +57,8 @@ export interface JobView {
   startedAt?: number;
   durationSeconds?: number;
   error?: string;
+  stale?: boolean; // Space: el trabajo quedó en cola sin ejecutarse y hay que relanzarlo
+  device?: string; // Space: "gpu", "cpu" o "gpu+cpu"
 }
 
 export function formatTime(s: number): string {

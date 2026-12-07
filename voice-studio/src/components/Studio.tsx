@@ -14,7 +14,7 @@ import {
   type Language,
   type StyleId,
 } from "@/lib/tts/catalog";
-import { api, fetchAudio, formatTime, getAccessKey, setAccessKey, type JobView } from "@/lib/client/api";
+import { api, fetchAudio, formatTime, getAccessKey, launchJob, setAccessKey, type JobView } from "@/lib/client/api";
 import { deleteHistory, listHistory, saveHistory, type HistoryItem } from "@/lib/client/history";
 import { AudioPlayer } from "./AudioPlayer";
 
@@ -103,12 +103,17 @@ export function Studio() {
   useEffect(() => {
     if (!pending) return;
     let stop = false;
+    let lastLaunch = 0;
     let timer: ReturnType<typeof setTimeout>;
     const tick = async () => {
       try {
         const j = await api<JobView>(`/api/jobs/${pending.jobId}`);
         if (stop) return;
         setJob(j);
+        if (j.stale && Date.now() - lastLaunch > 10_000) {
+          lastLaunch = Date.now();
+          launchJob(j.id).catch(() => {});
+        }
         if (j.status === "running" && j.startedAt && j.progress >= 0.03) {
           const elapsed = (Date.now() - j.startedAt) / 1000;
           setEta(Math.max(0, elapsed / j.progress - elapsed));
@@ -165,6 +170,7 @@ export function Studio() {
     setError(null);
     try {
       const j = await api<JobView>("/api/jobs", { method: "POST", body: JSON.stringify({ text, voiceId, style, speed }) });
+      await launchJob(j.id);
       const p: Pending = { jobId: j.id, text, voiceId, style, speed };
       localStorage.setItem(PENDING_KEY, JSON.stringify(p));
       setJob(j);
@@ -408,7 +414,7 @@ export function Studio() {
             <section className="rounded-2xl bg-white/[0.04] p-4 ring-1 ring-white/10">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold">
-                  {job.status === "queued" ? `En cola (posición ${job.queuePosition})` : "Generando voz…"}
+                  {job.status === "queued" ? `En cola (posición ${job.queuePosition})` : `Generando voz…${job.device ? (job.device === "cpu" ? " (CPU)" : " (GPU)") : ""}`}
                 </span>
                 <span className="tabular-nums text-white/60">{Math.round(job.progress * 100)}%</span>
               </div>

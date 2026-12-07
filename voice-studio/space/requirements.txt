@@ -1,0 +1,8 @@
+kokoro==0.9.4
+misaki[en]==0.9.4
+torch==2.13.0
+numpy
+fastapi
+uvicorn
+huggingface_hub
+spaces

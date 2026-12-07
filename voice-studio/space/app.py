@@ -1,0 +1,301 @@
+"""Voice AI Studio en Hugging Face Spaces (Gradio + ZeroGPU).
+
+- "/"            interfaz web de Voice AI Studio (export estático de Next.js, carpeta static/)
+- "/api/..."     misma API REST que la versión Node: trabajos, estado, MP3, muestras, salud
+- "/gradio"      interfaz Gradio de respaldo + endpoint "run_job" que ejecuta los trabajos
+
+Los trabajos se ejecutan dentro de un evento de Gradio porque ZeroGPU solo entrega GPU en ese
+contexto. La web crea el trabajo por REST, lo lanza con la API de Gradio y consulta el estado por
+REST, así puede salir de Safari y volver: el servidor sigue trabajando.
+"""
+
+from __future__ import annotations
+
+import hmac
+import os
+import tempfile
+import threading
+import time
+import uuid
+from pathlib import Path
+
+os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+
+import spaces  # noqa: E402  (debe importarse antes que torch en ZeroGPU)
+import gradio as gr  # noqa: E402
+from fastapi import FastAPI, Request  # noqa: E402
+from fastapi.responses import JSONResponse, Response  # noqa: E402
+from fastapi.staticfiles import StaticFiles  # noqa: E402
+
+import tts  # noqa: E402
+
+HERE = Path(__file__).parent
+JOBS_DIR = Path(os.environ.get("JOBS_DIR", tempfile.gettempdir())) / "voice-studio-jobs"
+JOBS_DIR.mkdir(parents=True, exist_ok=True)
+TTL = float(os.environ.get("JOB_TTL_HOURS", 6)) * 3600
+MAX_QUEUE = int(os.environ.get("MAX_QUEUE", 20))
+ACCESS_KEY = os.environ.get("ACCESS_KEY", "")
+
+tts.preload()
+
+
+def _gpu_duration(phonemes: list[str], voice_id: str, speed: float) -> int:
+    # Kokoro en GPU tarda décimas por frase; pedimos poco para tener prioridad en la cola.
+    return min(120, 15 + sum(len(p) for p in phonemes) // 400)
+
+
+@spaces.GPU(duration=_gpu_duration)
+def gpu_synth(phonemes: list[str], voice_id: str, speed: float):
+    return tts.synth_batch(phonemes, voice_id, speed, "cuda")
+
+
+if tts.ZERO_GPU:
+    tts.gpu_synth = gpu_synth
+
+# ---------------------------------------------------------------- trabajos
+
+jobs: dict[str, dict] = {}
+lock = threading.Lock()
+
+
+def public(job: dict) -> dict:
+    queued = sorted((j for j in jobs.values() if j["status"] == "queued"), key=lambda j: j["createdAt"])
+    running = any(j["status"] == "running" for j in jobs.values())
+    pos = next((i + 1 for i, j in enumerate(queued) if j["id"] == job["id"]), 0)
+    keys = ("id", "status", "progress", "segmentsDone", "segmentsTotal", "createdAt", "startedAt",
+            "finishedAt", "durationSeconds", "error", "voiceId", "style", "speed", "device")
+    out = {k: job.get(k) for k in keys}
+    out["queuePosition"] = pos
+    # Si el visitante se fue antes de que el trabajo arrancara, Gradio puede descartarlo:
+    # la web lo relanza cuando ve "stale".
+    out["stale"] = job["status"] == "queued" and not running and time.time() * 1000 - job["createdAt"] > 15_000
+    return out
+
+
+def cleanup() -> None:
+    now = time.time()
+    for jid, job in list(jobs.items()):
+        if job.get("finishedAt") and now - job["finishedAt"] / 1000 > TTL:
+            Path(job.get("file") or "").unlink(missing_ok=True)
+            jobs.pop(jid, None)
+
+
+def validate(body: dict) -> dict | str:
+    text = str(body.get("text") or "").strip()
+    if not text:
+        return "Escribí o pegá un guion."
+    if len(text) > tts.LIMITS["maxChars"]:
+        return f"El guion supera {tts.LIMITS['maxChars']:,} caracteres (~25 min).".replace(",", ".")
+    voice = str(body.get("voiceId") or "")
+    if voice not in tts.VOICES:
+        return "Voz desconocida."
+    style = str(body.get("style") or "neutral")
+    if style not in tts.STYLES:
+        return "Estilo desconocido."
+    try:
+        speed = float(body.get("speed", 1))
+    except (TypeError, ValueError):
+        return "Velocidad inválida."
+    if not tts.LIMITS["minSpeed"] <= speed <= tts.LIMITS["maxSpeed"]:
+        return f"La velocidad debe estar entre {tts.LIMITS['minSpeed']} y {tts.LIMITS['maxSpeed']}."
+    return {"text": text, "voiceId": voice, "style": style, "speed": round(speed, 2)}
+
+
+def create_job(params: dict) -> dict:
+    with lock:
+        cleanup()
+        pending = sum(j["status"] in ("queued", "running") for j in jobs.values())
+        if pending >= MAX_QUEUE:
+            raise RuntimeError("Hay demasiados trabajos en cola. Probá en unos minutos.")
+        job = {**params, "id": str(uuid.uuid4()), "status": "queued", "progress": 0, "segmentsDone": 0,
+               "segmentsTotal": 0, "createdAt": time.time() * 1000, "cancel": False}
+        jobs[job["id"]] = job
+        return job
+
+
+def run_job(job_id: str) -> str:
+    """Ejecuta un trabajo creado por REST. Idempotente: si ya corrió, no hace nada."""
+    job = jobs.get(job_id)
+    if job is None:
+        raise gr.Error("Trabajo no encontrado.")
+    with lock:
+        if job["status"] != "queued":
+            return job["status"]
+        job["status"] = "running"
+        job["startedAt"] = time.time() * 1000
+
+    def progress(done: int, total: int, device: str) -> None:
+        job.update(segmentsDone=done, segmentsTotal=total, progress=done / total, device=device)
+
+    try:
+        mp3, duration, _ = tts.narrate(job["text"], job["voiceId"], job["style"], job["speed"],
+                                       on_progress=progress, cancelled=lambda: job["cancel"])
+        path = JOBS_DIR / f"{job_id}.mp3"
+        path.write_bytes(mp3)
+        job.update(file=str(path), durationSeconds=duration, progress=1, status="done")
+    except tts.Cancelled:
+        job["status"] = "cancelled"
+    except Exception as exc:  # noqa: BLE001
+        job.update(status="error", error=str(exc))
+        print(f"[job {job_id}] {exc!r}", flush=True)
+    finally:
+        job["finishedAt"] = time.time() * 1000
+    return job["status"]
+
+
+# ---------------------------------------------------------------- interfaz Gradio de respaldo
+
+
+def gradio_narrate(text: str, voice_label: str, style_label: str, speed: float, key: str):
+    if ACCESS_KEY and not hmac.compare_digest(key or "", ACCESS_KEY):
+        raise gr.Error("Clave de acceso incorrecta.")
+    voice = next(v["id"] for v in tts.VOICES.values() if _voice_label(v) == voice_label)
+    style = next(s["id"] for s in tts.STYLES.values() if s["label"] == style_label)
+    params = validate({"text": text, "voiceId": voice, "style": style, "speed": speed})
+    if isinstance(params, str):
+        raise gr.Error(params)
+    job = create_job(params)
+    run_job(job["id"])
+    if job["status"] != "done":
+        raise gr.Error(job.get("error") or "Falló la generación.")
+    return job["file"]
+
+
+def _voice_label(v: dict) -> str:
+    lang = "🇧🇷" if v["language"] == "pt-br" else "🇪🇸"
+    return f"{lang} {v['name']} — {v['description']}"
+
+
+with gr.Blocks(title="Voice AI Studio") as demo:
+    gr.Markdown("## Voice AI Studio · interfaz de respaldo\nLa interfaz principal está en la raíz del Space.")
+    with gr.Row():
+        with gr.Column():
+            g_text = gr.Textbox(label="Guion", lines=8, max_length=tts.LIMITS["maxChars"])
+            g_voice = gr.Dropdown([_voice_label(v) for v in tts.VOICES.values()], label="Voz",
+                                  value=_voice_label(tts.VOICES["pm_alex"]))
+            g_style = gr.Radio([s["label"] for s in tts.STYLES.values()], label="Estilo", value="Natural")
+            g_speed = gr.Slider(tts.LIMITS["minSpeed"], tts.LIMITS["maxSpeed"], value=1, step=0.01, label="Velocidad")
+            g_key = gr.Textbox(label="Clave de acceso", type="password", visible=bool(ACCESS_KEY))
+            g_btn = gr.Button("Generar audio", variant="primary")
+        g_out = gr.Audio(label="Resultado", type="filepath")
+    g_btn.click(gradio_narrate, [g_text, g_voice, g_style, g_speed, g_key], g_out, api_name="narrate")
+    gr.api(run_job, api_name="run_job")
+
+demo.queue(default_concurrency_limit=1, max_size=MAX_QUEUE)
+
+# ---------------------------------------------------------------- API REST + web
+
+app = FastAPI(title="Voice AI Studio")
+
+
+def denied(req: Request) -> JSONResponse | None:
+    if not ACCESS_KEY:
+        return None
+    given = req.headers.get("x-access-key") or req.query_params.get("key") or ""
+    if hmac.compare_digest(given, ACCESS_KEY):
+        return None
+    return JSONResponse({"error": "Clave de acceso incorrecta."}, status_code=401)
+
+
+@app.get("/api/health")
+def health(req: Request):
+    return {"ok": True, "needsKey": bool(ACCESS_KEY), "authorized": denied(req) is None,
+            "backend": "gradio", "gpu": tts.ZERO_GPU}
+
+
+@app.post("/api/jobs")
+async def post_job(req: Request):
+    if (d := denied(req)) is not None:
+        return d
+    try:
+        body = await req.json()
+    except Exception:  # noqa: BLE001
+        body = {}
+    params = validate(body if isinstance(body, dict) else {})
+    if isinstance(params, str):
+        return JSONResponse({"error": params}, status_code=400)
+    try:
+        job = create_job(params)
+    except RuntimeError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=429)
+    return JSONResponse(public(job), status_code=202)
+
+
+@app.get("/api/jobs/{job_id}")
+def get_job(job_id: str, req: Request):
+    if (d := denied(req)) is not None:
+        return d
+    job = jobs.get(job_id)
+    if job is None:
+        return JSONResponse({"error": "Trabajo no encontrado (puede haber expirado)."}, status_code=404)
+    return JSONResponse(public(job), headers={"cache-control": "no-store"})
+
+
+@app.delete("/api/jobs/{job_id}")
+def delete_job(job_id: str, req: Request):
+    if (d := denied(req)) is not None:
+        return d
+    job = jobs.get(job_id)
+    if not job or job["status"] not in ("queued", "running"):
+        return {"cancelled": False}
+    job["cancel"] = True
+    if job["status"] == "queued":
+        job.update(status="cancelled", finishedAt=time.time() * 1000)
+    return {"cancelled": True}
+
+
+@app.get("/api/jobs/{job_id}/audio")
+def get_audio(job_id: str, req: Request):
+    if (d := denied(req)) is not None:
+        return d
+    job = jobs.get(job_id)
+    if not job or job["status"] != "done" or not job.get("file"):
+        return JSONResponse({"error": "Audio no disponible."}, status_code=404)
+    path = Path(job["file"])
+    if not path.exists():
+        return JSONResponse({"error": "El audio expiró en el servidor."}, status_code=410)
+    data = path.read_bytes()
+    return Response(data, media_type="audio/mpeg", headers={
+        "content-disposition": f'attachment; filename="voice-ai-studio-{job_id[:8]}.mp3"',
+        "cache-control": "private, max-age=3600",
+    })
+
+
+SAMPLES = {
+    "pt-br": "Às vezes, a verdade é mais estranha do que qualquer ficção. E esta história… é real.",
+    "es": "A veces, la verdad es más extraña que cualquier ficción. Y esta historia… es real.",
+}
+_preview_cache: dict[str, bytes] = {}
+_preview_lock = threading.Lock()
+
+
+@app.get("/api/preview")
+def preview(req: Request, voice: str = "", style: str = "neutral"):
+    if (d := denied(req)) is not None:
+        return d
+    v, s = tts.VOICES.get(voice), tts.STYLES.get(style)
+    if not v or not s:
+        return JSONResponse({"error": "Voz o estilo inválido."}, status_code=400)
+    key = f"{voice}:{style}"
+    with _preview_lock:  # muestras cortas en CPU (fuera de un evento no hay GPU)
+        if key not in _preview_cache:
+            _preview_cache[key] = tts.narrate(SAMPLES[v["language"]], voice, style, s["speed"], use_gpu=False)[0]
+    return Response(_preview_cache[key], media_type="audio/mpeg",
+                    headers={"cache-control": "private, max-age=86400"})
+
+
+app = gr.mount_gradio_app(app, demo, path="/gradio")
+
+static_dir = HERE / "static"
+if static_dir.is_dir():
+    app.mount("/", StaticFiles(directory=static_dir, html=True), name="web")
+else:
+    @app.get("/")
+    def root():
+        return Response('<a href="/gradio">Voice AI Studio</a>', media_type="text/html")
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 7860)))

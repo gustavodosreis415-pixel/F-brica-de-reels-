@@ -1,37 +1,11 @@
 import { spawn } from "node:child_process";
-import { getStyle, getVoice, type StyleId } from "./catalog";
+import { LOUDNORM, getStyle, getVoice, type StyleId } from "./catalog";
 import { SAMPLE_RATE, synthesize } from "./engine";
 import { segmentText } from "./text";
 
 // Narración completa: guion → frases → voz → pausas → efectos del estilo → MP3.
 
 const FFMPEG_BIN = process.env.FFMPEG_BIN || "ffmpeg";
-
-// Cadena de efectos de ffmpeg por estilo. Siempre termina normalizando el volumen (-16 LUFS).
-const STYLE_FILTERS: Record<StyleId, string[]> = {
-  neutral: ["highpass=f=60"],
-  documental: [
-    "highpass=f=70",
-    "equalizer=f=180:t=q:w=1:g=2",
-    "equalizer=f=3500:t=q:w=1.2:g=2",
-    "acompressor=threshold=-20dB:ratio=3:attack=10:release=150:makeup=2",
-  ],
-  misterio: [
-    "highpass=f=60",
-    "equalizer=f=150:t=q:w=1:g=2",
-    "aecho=0.85:0.6:45|90:0.22|0.12",
-  ],
-  terror: [
-    // Baja el tono ~5 % sin cambiar la velocidad, oscurece y añade eco de sala grande.
-    `asetrate=${Math.round(SAMPLE_RATE * 0.95)}`,
-    `aresample=${SAMPLE_RATE}`,
-    "atempo=1.0526",
-    "highpass=f=50",
-    "lowpass=f=7500",
-    "equalizer=f=120:t=q:w=1:g=3",
-    "aecho=0.8:0.55:70|140|260:0.28|0.18|0.1",
-  ],
-};
 
 export interface NarrateOptions {
   text: string;
@@ -49,7 +23,7 @@ export interface NarrateResult {
 }
 
 export function filterChain(style: StyleId): string {
-  return [...STYLE_FILTERS[style], "loudnorm=I=-16:TP=-1.5:LRA=11"].join(",");
+  return [...getStyle(style)!.filters, LOUDNORM].join(",");
 }
 
 export async function narrate(opts: NarrateOptions): Promise<NarrateResult> {
