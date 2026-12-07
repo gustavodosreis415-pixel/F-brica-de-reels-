@@ -111,3 +111,11 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
   `imagenes/`, `video/` y el MP4 no (son pesados y se regeneran).
 - La documentación de HyperFrames está en `node_modules/hyperframes/dist/skills/` (sobre todo
   `hyperframes/references/format.md`) y en `npx hyperframes docs <tema>`.
+
+## Voice AI Studio (`voice-studio/`)
+
+App web aparte (Next.js + Kokoro TTS abierto, CPU) para narrar guiones en pt-BR y español con
+historial, MP3 y estilos (natural, documental, misterio, terror). Ver `voice-studio/README.md`.
+Necesita `espeak-ng` y `ffmpeg`. Pruebas: `npm test`, `npm run test:voice` (audio real verificado
+con Whisper) y `npm run test:e2e`. Se publica en Hugging Face Spaces con
+`.github/workflows/voice-studio-deploy.yml`.

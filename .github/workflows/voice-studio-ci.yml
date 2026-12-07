@@ -1,0 +1,58 @@
+name: Voice AI Studio · pruebas
+
+on:
+  push:
+    paths: ["voice-studio/**", ".github/workflows/voice-studio-*.yml"]
+  pull_request:
+    paths: ["voice-studio/**"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: voice-studio
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: voice-studio/package-lock.json
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: npm ci
+      - run: npx eslint
+      - run: npm run typecheck
+      - run: npm test
+      - uses: actions/cache@v4
+        with:
+          path: voice-studio/.models
+          key: models-kokoro-whisper-v1
+      - name: Voz real (genera audio y lo transcribe con Whisper)
+        run: npm run test:voice
+      - run: npm run build
+      - name: Prueba de punta a punta en iPhone emulado
+        run: |
+          npx playwright install --with-deps chromium
+          npm i --no-save playwright
+          PORT=3000 MODEL_CACHE_DIR=$PWD/.models node .next/standalone/server.js &
+          sleep 3
+          BASE_URL=http://localhost:3000 node tests/e2e.mjs
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir la imagen y probarla
+        run: |
+          docker build -t voice-studio .
+          docker run -d -p 7860:7860 --name vs voice-studio
+          for i in $(seq 1 30); do curl -sf localhost:7860/api/health && break; sleep 2; done
+          ID=$(curl -sf -X POST localhost:7860/api/jobs -H 'content-type: application/json' \
+            -d '{"text":"Olá! Este áudio foi gerado dentro do contêiner.","voiceId":"pf_dora","style":"terror","speed":1}' | jq -r .id)
+          for i in $(seq 1 60); do S=$(curl -sf localhost:7860/api/jobs/$ID | jq -r .status); [ "$S" = done ] && break; [ "$S" = error ] && exit 1; sleep 2; done
+          curl -sf -o out.mp3 localhost:7860/api/jobs/$ID/audio
+          test $(stat -c%s out.mp3) -gt 10000
+          docker logs vs

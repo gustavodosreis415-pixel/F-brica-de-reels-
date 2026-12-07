@@ -1,0 +1,7 @@
+node_modules
+.next
+.models
+.git
+tests
+*.mp3
+.env*
