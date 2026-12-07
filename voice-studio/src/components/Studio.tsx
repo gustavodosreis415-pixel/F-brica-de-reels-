@@ -84,9 +84,9 @@ export function Studio() {
   const [tab, setTab] = useState<Tab>("create");
   const [language, setLanguage] = useState<Language>(prefs.language ?? "pt-br");
   const [chosenVoiceId, setVoiceId] = useState(prefs.voiceId ?? "pm_alex");
-  const [style, setStyle] = useState<StyleId>(prefs.style ?? "neutral");
+  const [style, setStyle] = useState<StyleId>(prefs.style ?? "documental");
   const [settings, setSettings] = useState<VoiceSettings>(
-    () => prefs.settings ?? settingsFromStyle(prefs.style ?? "neutral", prefs.speed ? { speed: prefs.speed } : {}),
+    () => prefs.settings ?? settingsFromStyle(prefs.style ?? "documental", prefs.speed ? { speed: prefs.speed } : {}),
   );
   const speed = settings.speed;
   const [engines, setEngines] = useState<EngineId[]>(["kokoro"]);
@@ -103,7 +103,9 @@ export function Studio() {
   const [previewing, setPreviewing] = useState<string | null>(null);
   const previewAudio = useRef<HTMLAudioElement | null>(null);
 
-  const voices = useMemo(() => VOICES.filter((v) => v.language === language && engines.includes(v.engine)), [language, engines]);
+  const voices = useMemo(() => VOICES.filter((v) => v.language === language && engines.includes(v.engine)).sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite)),
+    [language, engines],
+  );
   // Si la voz guardada no existe en este servidor (p. ej. Piper sin el backend Python), usamos otra.
   const voiceId = voices.some((v) => v.id === chosenVoiceId) ? chosenVoiceId : (voices[0]?.id ?? chosenVoiceId);
   const voice = getVoice(voiceId);
@@ -240,7 +242,7 @@ export function Studio() {
   const pickLanguage = (l: Language) => {
     setLanguage(l);
     const available = VOICES.filter((v) => v.language === l && engines.includes(v.engine));
-    const same = available.find((v) => v.gender === voice?.gender && v.engine === voice?.engine) ?? available.find((v) => v.gender === voice?.gender);
+    const same = available.find((v) => v.favorite) ?? available.find((v) => v.gender === voice?.gender && v.engine === voice?.engine) ?? available.find((v) => v.gender === voice?.gender);
     setVoiceId((same ?? available[0]).id);
   };
 
@@ -375,6 +377,7 @@ export function Studio() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="font-semibold">{v.name}</span>
+                        {v.favorite && <span className="whitespace-nowrap rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200">⭐ Favorita</span>}
                         <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-white/60">{v.gender === "female" ? "Femenina" : "Masculina"}</span>
                         <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${v.engine === "kokoro" ? "bg-violet-500/20 text-violet-200" : "bg-emerald-500/20 text-emerald-200"}`}>{ENGINES[v.engine].label}</span>
                       </div>

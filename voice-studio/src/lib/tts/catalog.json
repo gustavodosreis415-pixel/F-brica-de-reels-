@@ -10,7 +10,7 @@
       "accent": "Brasil"
     },
     {
-      "id": "pm_alex",
+      "id": "pm_alex", "favorite": true,
       "name": "Alex",
       "language": "pt-br",
       "gender": "male",
@@ -85,7 +85,7 @@
       "accent": "Brasil"
     },
     {
-      "id": "piper-daniela",
+      "id": "piper-daniela", "favorite": true,
       "name": "Daniela",
       "language": "es",
       "gender": "female",
@@ -136,8 +136,8 @@
       "speed": 0.97,
       "pauses": 1.15,
       "pitch": 0,
-      "reverb": 0.04,
-      "compression": 0.5,
+      "reverb": 0,
+      "compression": 0.8,
       "eq": "presence"
     },
     {

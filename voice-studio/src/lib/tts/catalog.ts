@@ -16,6 +16,7 @@ export interface Voice {
   accent: string;
   model?: string; // Piper: ruta del modelo en rhasspy/piper-voices
   speaker?: number; // Piper multi-hablante
+  favorite?: boolean; // elegida por el usuario al comparar (va primero y viene preseleccionada)
 }
 
 export interface EngineInfo {

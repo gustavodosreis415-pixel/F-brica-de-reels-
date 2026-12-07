@@ -38,7 +38,7 @@ interface Props {
 }
 
 export function Compare({ language, onLanguage, engines, brasilPhonemes, style, settings, onUse }: Props) {
-  const voices = VOICES.filter((v) => v.language === language && engines.includes(v.engine));
+  const voices = VOICES.filter((v) => v.language === language && engines.includes(v.engine)).sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite));
   const entries: Entry[] = voices.flatMap((v) =>
     v.engine === "kokoro" && v.language === "pt-br" && brasilPhonemes
       ? [
@@ -58,8 +58,10 @@ export function Compare({ language, onLanguage, engines, brasilPhonemes, style, 
   // Al cambiar de idioma: texto de ejemplo y dos voces de motores distintos si hay.
   useEffect(() => {
     setText((t) => (Object.values(DEFAULT_TEXT).includes(t) || !t.trim() ? DEFAULT_TEXT[language] : t));
-    const first = entries.find((e) => VOICES.find((v) => v.id === e.voiceId)?.engine === "kokoro");
-    const other = entries.find((e) => VOICES.find((v) => v.id === e.voiceId)?.engine !== "kokoro") ?? entries.find((e) => e !== first);
+    const eng = (e?: Entry) => VOICES.find((v) => v.id === e?.voiceId)?.engine;
+    const fav = entries.filter((e) => VOICES.find((v) => v.id === e.voiceId)?.favorite && e.ptPhonemes !== "brasil");
+    const first = fav[0] ?? entries.find((e) => eng(e) === "kokoro");
+    const other = entries.find((e) => e !== first && eng(e) !== eng(first)) ?? entries.find((e) => e !== first);
     setSelected([first, other].filter(Boolean).map((e) => e!.key));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language, engines.join(), brasilPhonemes]);
@@ -170,6 +172,7 @@ export function Compare({ language, onLanguage, engines, brasilPhonemes, style, 
                 <div className="min-w-0 flex-1" onClick={() => toggle(e.key)}>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-semibold">{v.name}</span>
+                    {v.favorite && <Badge tone="amber">⭐ Favorita</Badge>}
                     <Badge tone={v.engine === "kokoro" ? "violet" : "emerald"}>{ENGINES[v.engine].label}</Badge>
                     <Badge>{v.gender === "female" ? "Femenina" : "Masculina"}</Badge>
                     {e.ptPhonemes && <Badge tone="amber">{e.ptPhonemes === "brasil" ? "Pronuncia Brasil" : "Pronuncia clásica"}</Badge>}
