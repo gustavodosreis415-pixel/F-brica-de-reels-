@@ -1,20 +1,29 @@
-"""Motor de narración de Voice AI Studio para Hugging Face Spaces (ZeroGPU).
+"""Motor de narración de Voice AI Studio (servidor Python: Hugging Face Spaces / ZeroGPU).
 
-Es el mismo pipeline que la versión Node (src/lib/tts): guion -> frases -> fonemas espeak-ng ->
-Kokoro-82M -> pausas del estilo -> efectos ffmpeg -> MP3. Aquí Kokoro corre con PyTorch: en la
-GPU de ZeroGPU cuando está disponible y, si no (cupo agotado, visitante desconectado o ejecución
-local), en la CPU. Las voces, estilos y límites salen de catalog.json, compartido con la web.
+Pipeline: guion -> frases -> motor TTS (Kokoro o Piper) -> pausas -> posproducción ffmpeg -> MP3.
+
+- Kokoro-82M (Apache 2.0) con PyTorch: en la GPU de ZeroGPU si hay cupo, si no en CPU.
+- Piper (modelos VITS entrenados por idioma/hablante, p. ej. voces brasileñas nativas) con
+  onnxruntime en CPU: muy rápido.
+
+Los controles se separan en dos grupos y se nombran por lo que realmente hacen:
+- Motor TTS: velocidad (ambos motores) y variación de entonación (solo Piper: noise_scale).
+- Posproducción (efectos de audio, no emociones del modelo): pausas, tono, reverberación,
+  compresión y ecualización.
+Voces, estilos (valores por defecto de esos controles) y límites salen de catalog.json.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
+import tempfile
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
@@ -25,10 +34,45 @@ CATALOG = json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))
 VOICES = {v["id"]: v for v in CATALOG["voices"]}
 STYLES = {s["id"]: s for s in CATALOG["styles"]}
 LIMITS = CATALOG["limits"]
-SAMPLE_RATE = 24_000
-REPO_ID = os.environ.get("KOKORO_REPO", "hexgrad/Kokoro-82M")
+CONTROLS = CATALOG["controls"]
+KOKORO_RATE = 24_000
+KOKORO_REPO = os.environ.get("KOKORO_REPO", "hexgrad/Kokoro-82M")
+PIPER_REPO = os.environ.get("PIPER_REPO", "rhasspy/piper-voices")
 ZERO_GPU = bool(os.environ.get("SPACES_ZERO_GPU"))
 FFMPEG = os.environ.get("FFMPEG_BIN", "ffmpeg")
+CACHE = Path(os.environ.get("TTS_CACHE_DIR", Path(tempfile.gettempdir()) / "voice-studio-cache"))
+CACHE.mkdir(parents=True, exist_ok=True)
+ENGINES = [e for e in ("kokoro", "piper") if e in CATALOG["engines"]]
+
+# ---------------------------------------------------------------- opciones
+
+
+@dataclass
+class Options:
+    speed: float = 1.0
+    pauses: float = 1.0  # multiplicador de los silencios entre frases
+    pitch: float = 0.0  # semitonos (efecto de posproducción)
+    reverb: float = 0.0  # proporción de sala (0 = seca)
+    compression: float = 0.2  # 0..1
+    eq: str = "flat"
+    variation: float | None = None  # Piper: 0..1 -> noise_scale; None = valor del modelo
+    pt_phonemes: str = "classic"  # Kokoro pt-BR: "classic" (misaki) | "brasil" (espeak rhasspy)
+
+    @staticmethod
+    def from_style(style_id: str, **overrides) -> "Options":
+        s = STYLES[style_id]
+        o = Options(speed=s["speed"], pauses=s["pauses"], pitch=s["pitch"], reverb=s["reverb"],
+                    compression=s["compression"], eq=s["eq"])
+        for k, v in overrides.items():
+            if v is not None:
+                setattr(o, k, v)
+        return o
+
+
+def _clamp(name: str, value: float) -> float:
+    lo, hi = CONTROLS[name]
+    return min(hi, max(lo, value))
+
 
 # ---------------------------------------------------------------- texto (igual que text.ts)
 
@@ -37,6 +81,8 @@ FFMPEG = os.environ.get("FFMPEG_BIN", "ffmpeg")
 class Segment:
     text: str
     pause_after: str  # sentence | paragraph | ellipsis | none
+    index: int = 0
+    paragraph: int = 0
 
 
 def normalize_text(text: str) -> str:
@@ -101,7 +147,8 @@ def _split_long(sentence: str, limit: int) -> list[str]:
 def segment_text(text: str) -> list[Segment]:
     limit = LIMITS["maxSegmentChars"]
     segments: list[Segment] = []
-    for paragraph in [p.strip() for p in normalize_text(text).split("\n") if p.strip()]:
+    paragraphs = [p.strip() for p in normalize_text(text).split("\n") if p.strip()]
+    for pi, paragraph in enumerate(paragraphs):
         sentences = [s for sent in _split_sentences(paragraph) for s in _split_long(sent, limit)]
         for i, s in enumerate(sentences):
             if not re.search(r"\w", s):
@@ -114,7 +161,7 @@ def segment_text(text: str) -> list[Segment]:
                 pause = "sentence"
             else:
                 pause = "none"
-            segments.append(Segment(s, pause))
+            segments.append(Segment(s, pause, len(segments), pi))
     if segments:
         segments[-1].pause_after = "none"
     return segments
@@ -124,61 +171,71 @@ def segment_text(text: str) -> list[Segment]:
 
 _g2p: dict[str, object] = {}
 _g2p_lock = threading.Lock()
+# Diptongos y africadas sin "tie" (espeak de rhasspy) -> símbolos de Kokoro.
+_CLUSTERS = [("aɪ", "I"), ("aʊ", "W"), ("eɪ", "A"), ("oʊ", "O"), ("ɔɪ", "Y"), ("tʃ", "ʧ"), ("dʒ", "ʤ")]
 
 
-def phonemize(text: str, language: str) -> str:
-    from misaki import espeak  # import diferido: carga espeak-ng
+def espeak_voice(language: str) -> str:
+    # Español: seseo latinoamericano (es-419) en lugar del castellano con θ.
+    return "es-419" if language == "es" else language
 
+
+def phonemize(text: str, language: str, variant: str = "classic") -> str:
+    if language == "pt-br" and variant == "brasil":
+        from piper_tts.phonemize_espeak import EspeakPhonemizer
+
+        with _g2p_lock:
+            ph = _g2p.get("rhasspy")
+            if ph is None:
+                ph = _g2p["rhasspy"] = EspeakPhonemizer()
+            sents = ph.phonemize("pt-br", text)  # type: ignore[attr-defined]
+        s = " ".join("".join(x) for x in sents)
+        for a, b in _CLUSTERS:
+            s = s.replace(a, b)
+        return s.strip()
+    from misaki import espeak
+
+    lang = espeak_voice(language)
     with _g2p_lock:
-        g2p = _g2p.get(language)
+        g2p = _g2p.get(lang)
         if g2p is None:
-            g2p = _g2p[language] = espeak.EspeakG2P(language=language)
+            g2p = _g2p[lang] = espeak.EspeakG2P(language=lang)
         ps, _ = g2p(text)  # type: ignore[operator]
     return ps.strip()
 
 
-# ---------------------------------------------------------------- modelo
+# ---------------------------------------------------------------- Kokoro
 
 _models: dict[str, object] = {}
-_voices: dict[str, object] = {}
+_packs: dict[str, object] = {}
 _model_lock = threading.Lock()
 
 
-def _model(device: str):
+def _kokoro(device: str):
     import torch
     from kokoro import KModel
 
     with _model_lock:
         m = _models.get(device)
         if m is None:
-            m = KModel(repo_id=REPO_ID).to(device).eval()
-            _models[device] = m
+            m = _models[device] = KModel(repo_id=KOKORO_REPO).to(device).eval()
         return m, torch
 
 
-def _voice_pack(voice_id: str):
+def _pack(voice_id: str):
     import torch
     from huggingface_hub import hf_hub_download
 
-    pack = _voices.get(voice_id)
+    pack = _packs.get(voice_id)
     if pack is None:
-        path = hf_hub_download(repo_id=REPO_ID, filename=f"voices/{voice_id}.pt")
-        pack = _voices[voice_id] = torch.load(path, weights_only=True)
+        path = hf_hub_download(repo_id=KOKORO_REPO, filename=f"voices/{voice_id}.pt")
+        pack = _packs[voice_id] = torch.load(path, weights_only=True)
     return pack
 
 
-def preload() -> None:
-    """Descarga modelo y voces. En ZeroGPU el modelo se crea en 'cuda' al importar (lo exige)."""
-    _model("cpu")
-    if ZERO_GPU:
-        _model("cuda")
-    for vid in VOICES:
-        _voice_pack(vid)
-
-
-def synth_batch(phonemes: list[str], voice_id: str, speed: float, device: str) -> list[np.ndarray]:
-    model, torch = _model(device)
-    pack = _voice_pack(voice_id)
+def kokoro_batch(phonemes: list[str], voice_id: str, speed: float, device: str) -> list[np.ndarray]:
+    model, torch = _kokoro(device)
+    pack = _pack(voice_id)
     out = []
     with torch.no_grad():
         for ps in phonemes:
@@ -186,22 +243,103 @@ def synth_batch(phonemes: list[str], voice_id: str, speed: float, device: str) -
                 out.append(np.zeros(0, dtype=np.float32))
                 continue
             ps = ps[:510]
-            ref = pack[len(ps) - 1].to(device)
-            audio = model(ps, ref, speed)
-            out.append(trim_silence(audio.detach().float().cpu().numpy()))
+            audio = model(ps, pack[len(ps) - 1].to(device), speed)
+            out.append(audio.detach().float().cpu().numpy())
     return out
 
 
-def trim_silence(pcm: np.ndarray, threshold: float = 0.004) -> np.ndarray:
+# GPU: app.py lo reemplaza por una versión con @spaces.GPU cuando hay ZeroGPU.
+gpu_kokoro: Callable[[list[str], str, float], list[np.ndarray]] | None = None
+
+# ---------------------------------------------------------------- Piper
+
+_piper: dict[str, object] = {}
+_piper_lock = threading.Lock()
+
+
+def _piper_voice(voice: dict):
+    from huggingface_hub import hf_hub_download
+    from piper_tts import PiperVoice
+
+    with _piper_lock:
+        v = _piper.get(voice["model"])
+        if v is None:
+            onnx = hf_hub_download(PIPER_REPO, voice["model"] + ".onnx")
+            cfg = hf_hub_download(PIPER_REPO, voice["model"] + ".onnx.json")
+            v = _piper[voice["model"]] = PiperVoice.load(onnx, cfg)
+        return v
+
+
+def piper_rate(voice: dict) -> int:
+    return _piper_voice(voice).config.sample_rate  # type: ignore[attr-defined]
+
+
+def piper_synth(text: str, voice: dict, opts: Options) -> np.ndarray:
+    from piper_tts import SynthesisConfig
+
+    v = _piper_voice(voice)
+    cfg = SynthesisConfig(speaker_id=voice.get("speaker"), length_scale=1.0 / opts.speed)
+    if opts.variation is not None:
+        x = _clamp("variation", opts.variation)
+        cfg.noise_scale = 0.3 + 0.6 * x  # variación de entonación del modelo
+        cfg.noise_w_scale = 0.4 + 0.6 * x  # variación del ritmo de fonemas
+    parts = []
+    for chunk in v.synthesize(text, cfg):  # type: ignore[attr-defined]
+        parts.append(chunk.audio_float_array * 0.9)
+        parts.append(np.zeros(int(v.config.sample_rate * 0.08), dtype=np.float32))  # type: ignore[attr-defined]
+    return np.concatenate(parts[:-1]) if parts else np.zeros(0, dtype=np.float32)
+
+
+# ---------------------------------------------------------------- utilidades de audio
+
+
+def trim_silence(pcm: np.ndarray, rate: int, threshold: float = 0.002) -> np.ndarray:
+    """Quita silencios del borde sin cortar finales suaves (margen + fundido)."""
     idx = np.flatnonzero(np.abs(pcm) >= threshold)
     if idx.size == 0:
         return np.zeros(0, dtype=np.float32)
-    pad = int(SAMPLE_RATE * 0.03)
-    return pcm[max(0, idx[0] - pad): min(pcm.size, idx[-1] + pad)].astype(np.float32)
+    head, tail = int(rate * 0.03), int(rate * 0.09)
+    out = pcm[max(0, idx[0] - head): min(pcm.size, idx[-1] + tail)].astype(np.float32).copy()
+    fade = min(out.size, int(rate * 0.02))
+    if fade:
+        out[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+        out[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+    return out
 
 
-# GPU: se reemplaza en app.py por una versión decorada con @spaces.GPU cuando hay ZeroGPU.
-gpu_synth: Callable[[list[str], str, float], list[np.ndarray]] | None = None
+def impulse_response(rate: int) -> Path:
+    """Respuesta al impulso sintética de sala (ruido rosa con caída exponencial y predelay)."""
+    path = CACHE / f"ir_{rate}.wav"
+    if not path.exists():
+        tmp = path.with_suffix(".tmp.wav")
+        subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+                        "-i", f"anoisesrc=d=1.4:c=pink:r={rate}:a=0.6:s=7",
+                        "-af", "afade=t=out:st=0:d=1.4:curve=exp,highpass=f=300,lowpass=f=4200,"
+                               "adelay=22,volume=0.6", "-ac", "1", str(tmp)], check=True)
+        tmp.replace(path)
+    return path
+
+
+def effects(rate: int, opts: Options) -> tuple[str, bool]:
+    """Cadena de posproducción. Devuelve (filter_complex, usa_respuesta_al_impulso)."""
+    chain: list[str] = []
+    pitch = _clamp("pitch", opts.pitch)
+    if abs(pitch) >= 0.05:
+        f = 2 ** (pitch / 12)
+        chain += [f"asetrate={round(rate * f)}", f"aresample={rate}", f"atempo={1 / f:.5f}"]
+    chain += CATALOG["eq"].get(opts.eq, CATALOG["eq"]["flat"])
+    comp = _clamp("compression", opts.compression)
+    if comp > 0:
+        chain.append(f"acompressor=threshold={-12 - 10 * comp:.1f}dB:ratio={1 + 2.5 * comp:.2f}"
+                     f":attack=20:release=250:knee=6:makeup={1 + 0.5 * comp:.2f}")
+    rev = _clamp("reverb", opts.reverb)
+    tail = f"{CATALOG['loudnorm']},aresample=44100"
+    if rev <= 0:
+        return f"[0:a]{','.join(chain)},{tail}[out]", False
+    return (f"[0:a]{','.join(chain)},asplit=2[dry][wsrc];"
+            f"[wsrc][1:a]afir=gtype=peak[wet];"
+            f"[dry][wet]amix=inputs=2:weights='1 {rev:.3f}':normalize=0:duration=first,{tail}[out]"), True
+
 
 # ---------------------------------------------------------------- narración completa
 
@@ -210,95 +348,154 @@ class Cancelled(Exception):
     pass
 
 
-def filter_chain(style_id: str) -> str:
-    return ",".join([*STYLES[style_id]["filters"], CATALOG["loudnorm"]])
+@dataclass
+class NarrationResult:
+    mp3: bytes
+    duration: float
+    segments: int
+    engine: str
+    device: str = "cpu"
+    order: list[int] = field(default_factory=list)  # índices sintetizados, en orden (pruebas)
+
+
+Synth = Callable[[list["Segment"], dict, Options], list[np.ndarray]]
+
+
+def _default_synth(device_log: list[str], use_gpu: bool) -> Synth:
+    def synth(batch: list[Segment], voice: dict, opts: Options) -> list[np.ndarray]:
+        if voice["engine"] == "piper":
+            device_log.append("cpu")
+            return [piper_synth(s.text, voice, opts) for s in batch]
+        phonemes = [phonemize(s.text, voice["language"], opts.pt_phonemes) for s in batch]
+        if use_gpu and gpu_kokoro is not None:
+            try:
+                out = gpu_kokoro(phonemes, voice["id"], opts.speed)
+                device_log.append("gpu")
+                return out
+            except Exception as exc:  # cupo agotado, cola llena, visitante desconectado…
+                print(f"[tts] GPU no disponible, sigo en CPU: {exc}", flush=True)
+        device_log.append("cpu")
+        return kokoro_batch(phonemes, voice["id"], opts.speed, "cpu")
+
+    return synth
+
+
+
+def engine_rate(voice: dict) -> int:
+    return piper_rate(voice) if voice["engine"] == "piper" else KOKORO_RATE
 
 
 def narrate(
     text: str,
     voice_id: str,
-    style_id: str,
-    speed: float,
+    opts: Options,
     on_progress: Callable[[int, int, str], None] | None = None,
     cancelled: Callable[[], bool] = lambda: False,
     batch_size: int = 24,
     use_gpu: bool = True,
-) -> tuple[bytes, float, int]:
-    """Devuelve (mp3, duración en segundos, frases)."""
+    synth: Synth | None = None,
+    rate: int | None = None,
+) -> NarrationResult:
     voice = VOICES.get(voice_id)
-    style = STYLES.get(style_id)
-    if not voice or not style:
-        raise ValueError("Voz o estilo desconocido.")
+    if not voice:
+        raise ValueError("Voz desconocida.")
     segments = segment_text(text)
     if not segments:
         raise ValueError("El guion está vacío.")
+    opts.speed = min(LIMITS["maxSpeed"], max(LIMITS["minSpeed"], opts.speed))
+    pause_scale = _clamp("pauses", opts.pauses)
+    base = CATALOG["pauses"]
+    devices: list[str] = []
+    synth = synth or _default_synth(devices, use_gpu)
+    rate = rate or engine_rate(voice)
 
-    pauses = {
-        "paragraph": style["pauseParagraph"],
-        "ellipsis": style["pauseEllipsis"],
-        "sentence": style["pauseSentence"],
-        "none": 0.12,
-    }
-    ff = subprocess.Popen(
-        [FFMPEG, "-hide_banner", "-loglevel", "error",
-         "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "pipe:0",
-         "-af", filter_chain(style_id), "-ar", "44100", "-ac", "1",
-         "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"],
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-    )
+    graph, needs_ir = effects(rate, opts)
+    cmd = [FFMPEG, "-hide_banner", "-loglevel", "error",
+           "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "pipe:0"]
+    if needs_ir:
+        cmd += ["-i", str(impulse_response(rate))]
+    cmd += ["-filter_complex", graph, "-map", "[out]", "-ac", "1",
+            "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"]
+    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     chunks: list[bytes] = []
+    errs: list[bytes] = []
     reader = threading.Thread(target=lambda: chunks.append(ff.stdout.read()), daemon=True)  # type: ignore[union-attr]
+    err_reader = threading.Thread(target=lambda: errs.append(ff.stderr.read()), daemon=True)  # type: ignore[union-attr]
     reader.start()
+    err_reader.start()
     samples = 0
+    order: list[int] = []
 
     def write(pcm: np.ndarray) -> None:
         nonlocal samples
         ff.stdin.write(pcm.astype(np.float32).tobytes())  # type: ignore[union-attr]
         samples += pcm.size
 
-    device_used = "cpu"
     try:
-        write(np.zeros(int(SAMPLE_RATE * 0.15), dtype=np.float32))
+        write(np.zeros(int(rate * 0.15), dtype=np.float32))
         done = 0
         for start in range(0, len(segments), batch_size):
             if cancelled():
                 raise Cancelled()
             batch = segments[start:start + batch_size]
-            phonemes = [phonemize(s.text, voice["language"]) for s in batch]
-            audio = None
-            if use_gpu and gpu_synth is not None:
-                try:
-                    audio = gpu_synth(phonemes, voice_id, speed)
-                    device_used = "gpu"
-                except Exception as exc:  # cupo agotado, cola llena, visitante desconectado…
-                    print(f"[tts] GPU no disponible, sigo en CPU: {exc}", flush=True)
-            if audio is None:
-                audio = synth_batch(phonemes, voice_id, speed, "cpu")
-                device_used = "cpu" if device_used != "gpu" else "gpu+cpu"
-            for i, (seg, pcm) in enumerate(zip(batch, audio)):
-                write(pcm)
-                last = start + i == len(segments) - 1
-                write(np.zeros(int(SAMPLE_RATE * (0.6 if last else pauses[seg.pause_after])), dtype=np.float32))
+            audio = synth(batch, voice, opts)
+            if len(audio) != len(batch):
+                raise RuntimeError("El motor devolvió un número de fragmentos distinto al pedido.")
+            for seg, pcm in zip(batch, audio):
+                order.append(seg.index)
+                write(trim_silence(np.asarray(pcm, dtype=np.float32), rate))
+                last = seg.index == len(segments) - 1
+                gap = 0.6 if last else base[seg.pause_after] * (pause_scale if seg.pause_after != "none" else 1)
+                write(np.zeros(int(rate * gap), dtype=np.float32))
             done += len(batch)
             if on_progress:
-                on_progress(done, len(segments), device_used)
+                on_progress(done, len(segments), _device_label(devices))
     except BaseException:
         ff.kill()
         ff.wait()
+        reader.join()
+        err_reader.join()
+        for pipe in (ff.stdin, ff.stdout, ff.stderr):
+            pipe.close()  # type: ignore[union-attr]
         raise
     ff.stdin.close()  # type: ignore[union-attr]
     ff.wait()
     reader.join()
+    err_reader.join()
+    ff.stdout.close()  # type: ignore[union-attr]
+    ff.stderr.close()  # type: ignore[union-attr]
     if ff.returncode != 0:
-        raise RuntimeError(f"ffmpeg falló: {ff.stderr.read().decode(errors='ignore')}")  # type: ignore[union-attr]
-    return b"".join(chunks), samples / SAMPLE_RATE, len(segments)
+        raise RuntimeError(f"ffmpeg falló: {b''.join(errs).decode(errors='ignore')}")
+    return NarrationResult(b"".join(chunks), samples / rate, len(segments), voice["engine"],
+                           _device_label(devices), order)
 
 
-if __name__ == "__main__":  # prueba rápida: python tts.py pf_dora terror "Texto…" salida.mp3
+def _device_label(devices: list[str]) -> str:
+    s = set(devices)
+    return "gpu+cpu" if s == {"gpu", "cpu"} else (devices[-1] if devices else "cpu")
+
+
+def preload(engines: list[str] | None = None) -> None:
+    """Descarga modelos y voces. En ZeroGPU Kokoro se crea en 'cuda' al importar (lo exige)."""
+    engines = engines or ENGINES
+    if "kokoro" in engines:
+        _kokoro("cpu")
+        if ZERO_GPU:
+            _kokoro("cuda")
+        for v in VOICES.values():
+            if v["engine"] == "kokoro":
+                _pack(v["id"])
+    if "piper" in engines:
+        for v in VOICES.values():
+            if v["engine"] == "piper":
+                _piper_voice(v)
+
+
+if __name__ == "__main__":  # python tts.py <voz> <estilo> "Texto…" salida.mp3
     import sys
 
     vid, sid, txt, dst = sys.argv[1:5]
     t0 = time.time()
-    mp3, dur, n = narrate(txt, vid, sid, STYLES[sid]["speed"], on_progress=lambda d, t, dev: print(f"{d}/{t} {dev}"))
-    Path(dst).write_bytes(mp3)
-    print(f"{dur:.1f} s de audio en {time.time() - t0:.1f} s")
+    r = narrate(txt, vid, Options.from_style(sid), on_progress=lambda d, t, dev: print(f"{d}/{t} {dev}"))
+    Path(dst).write_bytes(r.mp3)
+    print(f"{r.engine}: {r.duration:.1f} s de audio en {time.time() - t0:.1f} s")

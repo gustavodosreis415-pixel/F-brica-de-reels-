@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { narrate } from "../src/lib/tts/narrate.ts";
+import { settingsFromStyle } from "../src/lib/tts/catalog.ts";
 import { transcribe } from "../scripts/transcribe.mts";
 
 const words = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").match(/[a-z0-9]+/g) ?? [];
@@ -23,7 +24,7 @@ const cases = [
 
 for (const c of cases) {
   test(`${c.voiceId} (${c.style}) dice el texto`, { timeout: 300_000 }, async () => {
-    const r = await narrate({ text: c.text, voiceId: c.voiceId, style: c.style, speed: 1 });
+    const r = await narrate({ text: c.text, voiceId: c.voiceId, settings: settingsFromStyle(c.style, { speed: 1 }) });
     assert.ok(r.durationSeconds > 2, "audio demasiado corto");
     const file = path.join(os.tmpdir(), `vas-test-${c.voiceId}.mp3`);
     fs.writeFileSync(file, r.mp3);

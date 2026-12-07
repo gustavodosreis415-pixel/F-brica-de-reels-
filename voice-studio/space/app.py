@@ -12,6 +12,7 @@ REST, así puede salir de Safari y volver: el servidor sigue trabajando.
 from __future__ import annotations
 
 import hmac
+import math
 import os
 import tempfile
 import threading
@@ -36,7 +37,8 @@ TTL = float(os.environ.get("JOB_TTL_HOURS", 6)) * 3600
 MAX_QUEUE = int(os.environ.get("MAX_QUEUE", 20))
 ACCESS_KEY = os.environ.get("ACCESS_KEY", "")
 
-tts.preload()
+if os.environ.get("PRELOAD", "1") == "1":
+    tts.preload()
 
 
 def _gpu_duration(phonemes: list[str], voice_id: str, speed: float) -> int:
@@ -45,12 +47,12 @@ def _gpu_duration(phonemes: list[str], voice_id: str, speed: float) -> int:
 
 
 @spaces.GPU(duration=_gpu_duration)
-def gpu_synth(phonemes: list[str], voice_id: str, speed: float):
-    return tts.synth_batch(phonemes, voice_id, speed, "cuda")
+def gpu_kokoro(phonemes: list[str], voice_id: str, speed: float):
+    return tts.kokoro_batch(phonemes, voice_id, speed, "cuda")
 
 
 if tts.ZERO_GPU:
-    tts.gpu_synth = gpu_synth
+    tts.gpu_kokoro = gpu_kokoro
 
 # ---------------------------------------------------------------- trabajos
 
@@ -63,7 +65,8 @@ def public(job: dict) -> dict:
     running = any(j["status"] == "running" for j in jobs.values())
     pos = next((i + 1 for i, j in enumerate(queued) if j["id"] == job["id"]), 0)
     keys = ("id", "status", "progress", "segmentsDone", "segmentsTotal", "createdAt", "startedAt",
-            "finishedAt", "durationSeconds", "error", "voiceId", "style", "speed", "device")
+            "finishedAt", "durationSeconds", "error", "voiceId", "style", "speed", "device", "engine",
+            "options")
     out = {k: job.get(k) for k in keys}
     out["queuePosition"] = pos
     # Si el visitante se fue antes de que el trabajo arrancara, Gradio puede descartarlo:
@@ -80,12 +83,41 @@ def cleanup() -> None:
             jobs.pop(jid, None)
 
 
-def validate(body: dict) -> dict | str:
+OPTION_KEYS = ("pauses", "pitch", "reverb", "compression", "variation")
+
+
+def parse_options(body: dict) -> dict | str:
+    """Controles opcionales. Lo que no venga se toma del estilo."""
+    out: dict = {}
+    for key in OPTION_KEYS:
+        if body.get(key) is None:
+            continue
+        try:
+            val = float(body[key])
+        except (TypeError, ValueError):
+            return f"Valor inválido para {key}."
+        lo, hi = tts.CONTROLS[key]
+        if not lo <= val <= hi or math.isnan(val):
+            return f"{key} debe estar entre {lo} y {hi}."
+        out[key] = round(val, 3)
+    if body.get("eq") is not None:
+        if body["eq"] not in tts.CATALOG["eq"]:
+            return "Ecualización inválida."
+        out["eq"] = body["eq"]
+    if body.get("ptPhonemes") is not None:
+        if body["ptPhonemes"] not in ("classic", "brasil"):
+            return "Pronuncia inválida."
+        out["pt_phonemes"] = body["ptPhonemes"]
+    return out
+
+
+def validate(body: dict, max_chars: int | None = None) -> dict | str:
     text = str(body.get("text") or "").strip()
+    max_chars = max_chars or tts.LIMITS["maxChars"]
     if not text:
         return "Escribí o pegá un guion."
-    if len(text) > tts.LIMITS["maxChars"]:
-        return f"El guion supera {tts.LIMITS['maxChars']:,} caracteres (~25 min).".replace(",", ".")
+    if len(text) > max_chars:
+        return f"El texto supera {max_chars:,} caracteres.".replace(",", ".")
     voice = str(body.get("voiceId") or "")
     if voice not in tts.VOICES:
         return "Voz desconocida."
@@ -93,12 +125,19 @@ def validate(body: dict) -> dict | str:
     if style not in tts.STYLES:
         return "Estilo desconocido."
     try:
-        speed = float(body.get("speed", 1))
+        speed = float(body.get("speed", tts.STYLES[style]["speed"]))
     except (TypeError, ValueError):
         return "Velocidad inválida."
     if not tts.LIMITS["minSpeed"] <= speed <= tts.LIMITS["maxSpeed"]:
         return f"La velocidad debe estar entre {tts.LIMITS['minSpeed']} y {tts.LIMITS['maxSpeed']}."
-    return {"text": text, "voiceId": voice, "style": style, "speed": round(speed, 2)}
+    options = parse_options(body)
+    if isinstance(options, str):
+        return options
+    return {"text": text, "voiceId": voice, "style": style, "speed": round(speed, 2), "options": options}
+
+
+def make_options(job: dict) -> tts.Options:
+    return tts.Options.from_style(job["style"], speed=job["speed"], **job.get("options", {}))
 
 
 def create_job(params: dict) -> dict:
@@ -128,11 +167,12 @@ def run_job(job_id: str) -> str:
         job.update(segmentsDone=done, segmentsTotal=total, progress=done / total, device=device)
 
     try:
-        mp3, duration, _ = tts.narrate(job["text"], job["voiceId"], job["style"], job["speed"],
-                                       on_progress=progress, cancelled=lambda: job["cancel"])
+        r = tts.narrate(job["text"], job["voiceId"], make_options(job),
+                        on_progress=progress, cancelled=lambda: job["cancel"])
         path = JOBS_DIR / f"{job_id}.mp3"
-        path.write_bytes(mp3)
-        job.update(file=str(path), durationSeconds=duration, progress=1, status="done")
+        path.write_bytes(r.mp3)
+        job.update(file=str(path), durationSeconds=r.duration, progress=1, status="done",
+                   engine=r.engine, device=r.device)
     except tts.Cancelled:
         job["status"] = "cancelled"
     except Exception as exc:  # noqa: BLE001
@@ -163,7 +203,8 @@ def gradio_narrate(text: str, voice_label: str, style_label: str, speed: float, 
 
 def _voice_label(v: dict) -> str:
     lang = "🇧🇷" if v["language"] == "pt-br" else "🇪🇸"
-    return f"{lang} {v['name']} — {v['description']}"
+    engine = tts.CATALOG["engines"][v["engine"]]["label"]
+    return f"{lang} {v['name']} · {engine} — {v['description']}"
 
 
 with gr.Blocks(title="Voice AI Studio") as demo:
@@ -200,7 +241,8 @@ def denied(req: Request) -> JSONResponse | None:
 @app.get("/api/health")
 def health(req: Request):
     return {"ok": True, "needsKey": bool(ACCESS_KEY), "authorized": denied(req) is None,
-            "backend": "gradio", "gpu": tts.ZERO_GPU}
+            "backend": "gradio", "gpu": tts.ZERO_GPU, "engines": tts.ENGINES,
+            "features": ["compare", "controls", "piper"]}
 
 
 @app.post("/api/jobs")
@@ -231,17 +273,21 @@ def get_job(job_id: str, req: Request):
     return JSONResponse(public(job), headers={"cache-control": "no-store"})
 
 
+def cancel_job(job_id: str) -> bool:
+    job = jobs.get(job_id)
+    if not job or job["status"] not in ("queued", "running"):
+        return False
+    job["cancel"] = True
+    if job["status"] == "queued":
+        job.update(status="cancelled", finishedAt=time.time() * 1000)
+    return True
+
+
 @app.delete("/api/jobs/{job_id}")
 def delete_job(job_id: str, req: Request):
     if (d := denied(req)) is not None:
         return d
-    job = jobs.get(job_id)
-    if not job or job["status"] not in ("queued", "running"):
-        return {"cancelled": False}
-    job["cancel"] = True
-    if job["status"] == "queued":
-        job.update(status="cancelled", finishedAt=time.time() * 1000)
-    return {"cancelled": True}
+    return {"cancelled": cancel_job(job_id)}
 
 
 @app.get("/api/jobs/{job_id}/audio")
@@ -279,9 +325,43 @@ def preview(req: Request, voice: str = "", style: str = "neutral"):
     key = f"{voice}:{style}"
     with _preview_lock:  # muestras cortas en CPU (fuera de un evento no hay GPU)
         if key not in _preview_cache:
-            _preview_cache[key] = tts.narrate(SAMPLES[v["language"]], voice, style, s["speed"], use_gpu=False)[0]
+            _preview_cache[key] = tts.narrate(SAMPLES[v["language"]], voice, tts.Options.from_style(style),
+                                              use_gpu=False).mp3
     return Response(_preview_cache[key], media_type="audio/mpeg",
                     headers={"cache-control": "private, max-age=86400"})
+
+
+_compare_lock = threading.Lock()
+
+
+@app.post("/api/compare")
+async def compare(req: Request):
+    """Mismo párrafo con una voz/motor: muestra corta y síncrona para la comparación A/B."""
+    if (d := denied(req)) is not None:
+        return d
+    try:
+        body = await req.json()
+    except Exception:  # noqa: BLE001
+        body = {}
+    params = validate(body if isinstance(body, dict) else {}, tts.LIMITS["maxCompareChars"])
+    if isinstance(params, str):
+        return JSONResponse({"error": params}, status_code=400)
+
+    def run() -> tts.NarrationResult:
+        with _compare_lock:  # una muestra a la vez: no satura la CPU
+            return tts.narrate(params["text"], params["voiceId"], make_options(params), use_gpu=False)
+
+    import anyio
+
+    try:
+        r = await anyio.to_thread.run_sync(run)
+    except Exception as exc:  # noqa: BLE001
+        return JSONResponse({"error": str(exc)}, status_code=500)
+    v = tts.VOICES[params["voiceId"]]
+    return Response(r.mp3, media_type="audio/mpeg", headers={
+        "cache-control": "no-store",
+        "x-engine": r.engine, "x-voice": v["id"], "x-duration": f"{r.duration:.2f}",
+    })
 
 
 app = gr.mount_gradio_app(app, demo, path="/gradio")

@@ -1,5 +1,7 @@
 "use client";
 
+import type { VoiceSettings } from "@/lib/tts/catalog";
+
 // Historial guardado en el propio iPhone (IndexedDB): texto, ajustes y el MP3.
 // No depende del servidor, así que sobrevive a reinicios del backend gratuito.
 
@@ -11,6 +13,8 @@ export interface HistoryItem {
   voiceId: string;
   style: string;
   speed: number;
+  settings?: VoiceSettings; // ajustes completos (versiones nuevas)
+  engine?: string;
   durationSeconds: number;
   size: number;
   audio: Blob;

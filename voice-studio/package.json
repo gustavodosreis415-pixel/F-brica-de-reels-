@@ -9,11 +9,12 @@
     "start": "node .next/standalone/server.js",
     "lint": "eslint",
     "postbuild": "cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/",
-    "test": "tsx --test tests/unit.test.ts",
+    "test": "tsx --test tests/unit.test.ts tests/integrity.test.ts",
     "test:voice": "tsx --test --test-concurrency=1 tests/voice.test.ts",
     "test:e2e": "node tests/e2e.mjs",
     "typecheck": "next typegen && tsc --noEmit",
-    "demo": "tsx scripts/demo.mts"
+    "demo": "tsx scripts/demo.mts",
+    "test:long": "tsx --test --test-concurrency=1 tests/long.test.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

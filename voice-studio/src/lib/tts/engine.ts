@@ -74,17 +74,7 @@ export async function synthesize(text: string, voiceId: string, speed: number): 
     style: new Tensor("float32", ref, [1, 256]),
     speed: new Tensor("float32", [speed], [1]),
   });
-  return trimSilence(waveform.data as Float32Array);
-}
-
-// Quita el silencio que Kokoro deja al principio y al final (las pausas las ponemos nosotros).
-function trimSilence(pcm: Float32Array, threshold = 0.004): Float32Array {
-  let start = 0;
-  let end = pcm.length - 1;
-  while (start < end && Math.abs(pcm[start]) < threshold) start++;
-  while (end > start && Math.abs(pcm[end]) < threshold) end--;
-  const pad = Math.round(SAMPLE_RATE * 0.03);
-  return pcm.slice(Math.max(0, start - pad), Math.min(pcm.length, end + pad));
+  return waveform.data as Float32Array; // los bordes se recortan en narrate (effects.trimSilence)
 }
 
 /** Descarga el modelo y todas las voces (se usa al construir la imagen Docker). */

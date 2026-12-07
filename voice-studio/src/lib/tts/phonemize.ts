@@ -5,7 +5,8 @@ import type { Language } from "./catalog";
 // conservando la puntuación para que el modelo haga las pausas y la entonación.
 
 const ESPEAK_BIN = process.env.ESPEAK_BIN || "espeak-ng";
-const ESPEAK_VOICE: Record<Language, string> = { "pt-br": "pt-br", es: "es" };
+// Español: seseo latinoamericano (es-419) en lugar del castellano con θ.
+const ESPEAK_VOICE: Record<Language, string> = { "pt-br": "pt-br", es: "es-419" };
 
 // Puntuación que entiende el vocabulario de Kokoro.
 const KEEP_PUNCT = new Set([";", ":", ",", ".", "!", "?", "—", "…", '"', "(", ")"]);
@@ -49,6 +50,7 @@ export function espeakToKokoro(ipa: string): string {
   for (const [from, to] of E2M) ps = ps.split(from).join(to);
   return ps
     .replace(/\^/g, "")
+    .replace(/-/g, "") // igual que misaki (espeak < 2.0)
     .replace(/[‍̩̪]/g, "")
     .replace(/\s+/g, " ")
     .trim();

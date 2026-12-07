@@ -79,6 +79,8 @@ jobs:
         run: |
           pip install -q torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r space/requirements.txt gradio==6.33.0
+      - name: Pruebas de integridad del Space (orden, sin repeticiones, cancelación, cola)
+        run: cd space && python -m unittest discover -s tests -v
       - name: Arrancar el Space y probarlo en iPhone emulado
         run: |
           (cd space && PORT=7860 python app.py > ../space.log 2>&1 &)
@@ -87,5 +89,7 @@ jobs:
           npm i --no-save playwright
           BASE_URL=http://localhost:7860 node tests/e2e.mjs
           curl -sf -o p.mp3 "localhost:7860/api/preview?voice=pm_alex&style=terror" && test $(stat -c%s p.mp3) -gt 10000
+          curl -sf -o c.mp3 localhost:7860/api/compare -H 'content-type: application/json' \
+            -d '{"text":"Naquela noite, o farol da ilha apagou.","voiceId":"piper-faber","style":"terror"}' && test $(stat -c%s c.mp3) -gt 10000
       - if: failure()
         run: cat space.log

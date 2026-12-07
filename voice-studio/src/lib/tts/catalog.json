@@ -1,22 +1,236 @@
 {
   "voices": [
-    { "id": "pf_dora", "name": "Dora", "language": "pt-br", "gender": "female", "description": "Feminina, clara e calma" },
-    { "id": "pm_alex", "name": "Alex", "language": "pt-br", "gender": "male", "description": "Masculina, grave e firme" },
-    { "id": "pm_santa", "name": "Santos", "language": "pt-br", "gender": "male", "description": "Masculina, madura e lenta" },
-    { "id": "ef_dora", "name": "Lucía", "language": "es", "gender": "female", "description": "Femenina, cálida y cercana" },
-    { "id": "em_alex", "name": "Mateo", "language": "es", "gender": "male", "description": "Masculina, profunda y segura" },
-    { "id": "em_santa", "name": "Ramón", "language": "es", "gender": "male", "description": "Masculina, madura y pausada" }
+    {
+      "id": "pf_dora",
+      "name": "Dora",
+      "language": "pt-br",
+      "gender": "female",
+      "description": "Feminina, clara e calma",
+      "engine": "kokoro",
+      "accent": "Brasil"
+    },
+    {
+      "id": "pm_alex",
+      "name": "Alex",
+      "language": "pt-br",
+      "gender": "male",
+      "description": "Masculina, grave e firme",
+      "engine": "kokoro",
+      "accent": "Brasil"
+    },
+    {
+      "id": "pm_santa",
+      "name": "Santos",
+      "language": "pt-br",
+      "gender": "male",
+      "description": "Masculina, madura e lenta",
+      "engine": "kokoro",
+      "accent": "Brasil"
+    },
+    {
+      "id": "ef_dora",
+      "name": "Lucía",
+      "language": "es",
+      "gender": "female",
+      "description": "Femenina, cálida y cercana",
+      "engine": "kokoro",
+      "accent": "Latinoamérica"
+    },
+    {
+      "id": "em_alex",
+      "name": "Mateo",
+      "language": "es",
+      "gender": "male",
+      "description": "Masculina, profunda y segura",
+      "engine": "kokoro",
+      "accent": "Latinoamérica"
+    },
+    {
+      "id": "em_santa",
+      "name": "Ramón",
+      "language": "es",
+      "gender": "male",
+      "description": "Masculina, madura y pausada",
+      "engine": "kokoro",
+      "accent": "Latinoamérica"
+    },
+    {
+      "id": "piper-faber",
+      "name": "Faber",
+      "language": "pt-br",
+      "gender": "male",
+      "engine": "piper",
+      "description": "Masculina, treinada com voz brasileira",
+      "model": "pt/pt_BR/faber/medium/pt_BR-faber-medium",
+      "accent": "Brasil"
+    },
+    {
+      "id": "piper-cadu",
+      "name": "Cadu",
+      "language": "pt-br",
+      "gender": "male",
+      "engine": "piper",
+      "description": "Masculina, jovem, sotaque brasileiro",
+      "model": "pt/pt_BR/cadu/medium/pt_BR-cadu-medium",
+      "accent": "Brasil"
+    },
+    {
+      "id": "piper-jeff",
+      "name": "Jeff",
+      "language": "pt-br",
+      "gender": "male",
+      "engine": "piper",
+      "description": "Masculina, grave, sotaque brasileiro",
+      "model": "pt/pt_BR/jeff/medium/pt_BR-jeff-medium",
+      "accent": "Brasil"
+    },
+    {
+      "id": "piper-daniela",
+      "name": "Daniela",
+      "language": "es",
+      "gender": "female",
+      "engine": "piper",
+      "description": "Femenina, acento rioplatense (Argentina)",
+      "model": "es/es_AR/daniela/high/es_AR-daniela-high",
+      "accent": "Argentina"
+    },
+    {
+      "id": "piper-sharvard-f",
+      "name": "Elena",
+      "language": "es",
+      "gender": "female",
+      "engine": "piper",
+      "description": "Femenina, acento de España",
+      "model": "es/es_ES/sharvard/medium/es_ES-sharvard-medium",
+      "speaker": 1,
+      "accent": "España"
+    },
+    {
+      "id": "piper-sharvard-m",
+      "name": "Andrés",
+      "language": "es",
+      "gender": "male",
+      "engine": "piper",
+      "description": "Masculina, acento de España",
+      "model": "es/es_ES/sharvard/medium/es_ES-sharvard-medium",
+      "speaker": 0,
+      "accent": "España"
+    }
   ],
   "styles": [
-    { "id": "neutral", "label": "Natural", "description": "Lectura limpia, sin efectos", "speed": 1.0, "pauseSentence": 0.3, "pauseParagraph": 0.7, "pauseEllipsis": 0.6,
-      "filters": ["highpass=f=60"] },
-    { "id": "documental", "label": "Documental", "description": "Voz presente y comprimida, ritmo firme", "speed": 0.97, "pauseSentence": 0.4, "pauseParagraph": 0.9, "pauseEllipsis": 0.7,
-      "filters": ["highpass=f=70", "equalizer=f=180:t=q:w=1:g=2", "equalizer=f=3500:t=q:w=1.2:g=2", "acompressor=threshold=-20dB:ratio=3:attack=10:release=150:makeup=2"] },
-    { "id": "misterio", "label": "Misterio", "description": "Más lenta, pausas largas y algo de sala", "speed": 0.92, "pauseSentence": 0.55, "pauseParagraph": 1.2, "pauseEllipsis": 1.0,
-      "filters": ["highpass=f=60", "equalizer=f=150:t=q:w=1:g=2", "aecho=0.85:0.6:45|90:0.22|0.12"] },
-    { "id": "terror", "label": "Terror", "description": "Grave, lenta, eco oscuro y silencios", "speed": 0.88, "pauseSentence": 0.7, "pauseParagraph": 1.5, "pauseEllipsis": 1.3,
-      "filters": ["asetrate=22800", "aresample=24000", "atempo=1.0526", "highpass=f=50", "lowpass=f=7500", "equalizer=f=120:t=q:w=1:g=3", "aecho=0.8:0.55:70|140|260:0.28|0.18|0.1"] }
+    {
+      "id": "neutral",
+      "label": "Natural",
+      "description": "Lectura limpia, sin efectos",
+      "speed": 1.0,
+      "pauses": 1.0,
+      "pitch": 0,
+      "reverb": 0,
+      "compression": 0.2,
+      "eq": "flat"
+    },
+    {
+      "id": "documental",
+      "label": "Documental",
+      "description": "Voz presente y clara, ritmo firme",
+      "speed": 0.97,
+      "pauses": 1.15,
+      "pitch": 0,
+      "reverb": 0.04,
+      "compression": 0.5,
+      "eq": "presence"
+    },
+    {
+      "id": "misterio",
+      "label": "Misterio",
+      "description": "Más lenta, pausas largas, sala suave",
+      "speed": 0.93,
+      "pauses": 1.5,
+      "pitch": -0.5,
+      "reverb": 0.12,
+      "compression": 0.3,
+      "eq": "warm"
+    },
+    {
+      "id": "terror",
+      "label": "Terror",
+      "description": "Grave, lenta, silencios largos y sala oscura",
+      "speed": 0.9,
+      "pauses": 1.8,
+      "pitch": -1.5,
+      "reverb": 0.16,
+      "compression": 0.25,
+      "eq": "dark"
+    }
   ],
-  "limits": { "minSpeed": 0.6, "maxSpeed": 1.4, "maxChars": 25000, "charsPerSecond": 15, "maxSegmentChars": 220 },
-  "loudnorm": "loudnorm=I=-16:TP=-1.5:LRA=11"
+  "limits": {
+    "minSpeed": 0.6,
+    "maxSpeed": 1.4,
+    "maxChars": 25000,
+    "charsPerSecond": 15,
+    "maxSegmentChars": 220,
+    "maxCompareChars": 600
+  },
+  "loudnorm": "loudnorm=I=-16:TP=-1.5:LRA=11",
+  "engines": {
+    "kokoro": {
+      "label": "Kokoro-82M",
+      "license": "Apache 2.0",
+      "description": "Modelo neural multilingüe (StyleTTS2). Más expresivo, más lento en CPU."
+    },
+    "piper": {
+      "label": "Piper",
+      "license": "MIT (modelo) · GPL-3.0 (piper-tts)",
+      "description": "VITS entrenado por idioma y hablante. Muy rápido; acento nativo."
+    }
+  },
+  "pauses": {
+    "sentence": 0.35,
+    "paragraph": 0.8,
+    "ellipsis": 0.75,
+    "none": 0.12
+  },
+  "controls": {
+    "pauses": [
+      0.5,
+      2.5
+    ],
+    "pitch": [
+      -4,
+      2
+    ],
+    "reverb": [
+      0,
+      0.5
+    ],
+    "compression": [
+      0,
+      1
+    ],
+    "variation": [
+      0,
+      1
+    ]
+  },
+  "eq": {
+    "flat": [
+      "highpass=f=60"
+    ],
+    "presence": [
+      "highpass=f=70",
+      "equalizer=f=200:t=q:w=1:g=1.5",
+      "equalizer=f=3500:t=q:w=1.2:g=2"
+    ],
+    "warm": [
+      "highpass=f=60",
+      "equalizer=f=150:t=q:w=1:g=2",
+      "equalizer=f=6000:t=q:w=1:g=-1.5"
+    ],
+    "dark": [
+      "highpass=f=55",
+      "equalizer=f=120:t=q:w=1:g=2.5",
+      "equalizer=f=3000:t=q:w=1.5:g=-1",
+      "lowpass=f=9000"
+    ]
+  }
 }

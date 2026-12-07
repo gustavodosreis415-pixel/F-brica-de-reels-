@@ -3,6 +3,8 @@
 export interface Segment {
   text: string;
   pauseAfter: "sentence" | "paragraph" | "ellipsis" | "none";
+  index: number; // posición en el guion (0..n-1)
+  paragraph: number;
 }
 
 const MAX_SEGMENT_CHARS = 220; // Kokoro admite ~510 fonemas; frases más cortas suenan mejor.
@@ -73,7 +75,7 @@ export function segmentText(input: string): Segment[] {
   const text = normalizeText(input);
   const segments: Segment[] = [];
   const paragraphs = text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
-  for (const paragraph of paragraphs) {
+  for (const [pi, paragraph] of paragraphs.entries()) {
     const sentences = splitSentences(paragraph).flatMap(splitLong);
     sentences.forEach((s, i) => {
       if (!/[\p{L}\p{N}]/u.test(s)) return; // solo puntuación
@@ -85,7 +87,7 @@ export function segmentText(input: string): Segment[] {
           : /[.!?]["')\]]*$/.test(s)
             ? "sentence"
             : "none";
-      segments.push({ text: s, pauseAfter });
+      segments.push({ text: s, pauseAfter, index: segments.length, paragraph: pi });
     });
   }
   if (segments.length) segments[segments.length - 1].pauseAfter = "none";

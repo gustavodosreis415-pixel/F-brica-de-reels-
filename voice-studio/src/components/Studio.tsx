@@ -2,23 +2,27 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ENGINES,
   LANGUAGES,
   MAX_CHARS,
-  MAX_SPEED,
-  MIN_SPEED,
   STYLES,
   VOICES,
   estimateSeconds,
   getStyle,
   getVoice,
+  settingsFromStyle,
+  type EngineId,
   type Language,
   type StyleId,
+  type VoiceSettings,
 } from "@/lib/tts/catalog";
 import { api, fetchAudio, formatTime, getAccessKey, launchJob, setAccessKey, type JobView } from "@/lib/client/api";
 import { deleteHistory, listHistory, saveHistory, type HistoryItem } from "@/lib/client/history";
 import { AudioPlayer } from "./AudioPlayer";
+import { Compare } from "./Compare";
+import { Controls } from "./Controls";
 
-type Tab = "create" | "history";
+type Tab = "create" | "compare" | "history";
 const PENDING_KEY = "vas-pending-job";
 const PREFS_KEY = "vas-prefs";
 
@@ -28,6 +32,7 @@ interface Pending {
   voiceId: string;
   style: StyleId;
   speed: number;
+  settings?: VoiceSettings;
 }
 
 function filenameFor(item: { title: string; createdAt: number }) {
@@ -40,7 +45,7 @@ function titleFor(text: string) {
   return first.length > 60 ? first.slice(0, 57).trimEnd() + "…" : first;
 }
 
-function loadPrefs(): Partial<{ language: Language; voiceId: string; style: StyleId; speed: number; text: string }> {
+function loadPrefs(): Partial<{ language: Language; voiceId: string; style: StyleId; speed: number; settings: VoiceSettings; text: string }> {
   try {
     const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
     return {
@@ -48,11 +53,21 @@ function loadPrefs(): Partial<{ language: Language; voiceId: string; style: Styl
       voiceId: getVoice(p.voiceId) ? p.voiceId : undefined,
       style: getStyle(p.style) ? p.style : undefined,
       speed: typeof p.speed === "number" ? p.speed : undefined,
+      settings: p.settings && typeof p.settings === "object" && getStyle(p.style) ? settingsFromStyle(p.style, sanitize(p.settings)) : undefined,
       text: typeof p.text === "string" ? p.text : undefined,
     };
   } catch {
     return {};
   }
+}
+
+// Solo valores numéricos/EQ conocidos de unas preferencias guardadas (pueden ser de otra versión).
+function sanitize(o: Record<string, unknown>): Partial<VoiceSettings> {
+  const out: Record<string, unknown> = {};
+  for (const k of ["speed", "pauses", "pitch", "reverb", "compression", "variation"]) if (typeof o[k] === "number") out[k] = o[k];
+  if (typeof o.eq === "string" && ["flat", "presence", "warm", "dark"].includes(o.eq)) out.eq = o.eq;
+  if (o.ptPhonemes === "classic" || o.ptPhonemes === "brasil") out.ptPhonemes = o.ptPhonemes;
+  return out as Partial<VoiceSettings>;
 }
 
 function loadPending(): Pending | null {
@@ -68,9 +83,14 @@ export function Studio() {
   const [prefs] = useState(loadPrefs);
   const [tab, setTab] = useState<Tab>("create");
   const [language, setLanguage] = useState<Language>(prefs.language ?? "pt-br");
-  const [voiceId, setVoiceId] = useState(prefs.voiceId ?? "pm_alex");
+  const [chosenVoiceId, setVoiceId] = useState(prefs.voiceId ?? "pm_alex");
   const [style, setStyle] = useState<StyleId>(prefs.style ?? "neutral");
-  const [speed, setSpeed] = useState(prefs.speed ?? 1);
+  const [settings, setSettings] = useState<VoiceSettings>(
+    () => prefs.settings ?? settingsFromStyle(prefs.style ?? "neutral", prefs.speed ? { speed: prefs.speed } : {}),
+  );
+  const speed = settings.speed;
+  const [engines, setEngines] = useState<EngineId[]>(["kokoro"]);
+  const [brasilPhonemes, setBrasilPhonemes] = useState(false);
   const [text, setText] = useState(prefs.text ?? "");
   const [job, setJob] = useState<JobView | null>(null);
   const [eta, setEta] = useState<number | null>(null);
@@ -83,21 +103,29 @@ export function Studio() {
   const [previewing, setPreviewing] = useState<string | null>(null);
   const previewAudio = useRef<HTMLAudioElement | null>(null);
 
-  const voices = useMemo(() => VOICES.filter((v) => v.language === language), [language]);
+  const voices = useMemo(() => VOICES.filter((v) => v.language === language && engines.includes(v.engine)), [language, engines]);
+  // Si la voz guardada no existe en este servidor (p. ej. Piper sin el backend Python), usamos otra.
+  const voiceId = voices.some((v) => v.id === chosenVoiceId) ? chosenVoiceId : (voices[0]?.id ?? chosenVoiceId);
+  const voice = getVoice(voiceId);
   const busy = job?.status === "queued" || job?.status === "running";
 
   // --- Arranque: preferencias, historial, trabajo pendiente y clave ---
   useEffect(() => {
     listHistory().then(setHistory).catch(() => {});
-    api<{ needsKey: boolean; authorized: boolean }>("/api/health")
-      .then((h) => setNeedsKey(h.needsKey && !h.authorized))
+    api<{ needsKey: boolean; authorized: boolean; engines?: EngineId[]; backend?: string }>("/api/health")
+      .then((h) => {
+        setNeedsKey(h.needsKey && !h.authorized);
+        if (h.engines?.length) setEngines(h.engines.filter((e): e is EngineId => e in ENGINES));
+        // La transcripción brasileña (espeak de Piper) solo existe en el servidor Python.
+        setBrasilPhonemes(h.backend === "gradio" && Boolean(h.engines?.includes("piper")));
+      })
       .catch(() => {});
   }, []);
 
   useEffect(() => {
-    const t = setTimeout(() => localStorage.setItem(PREFS_KEY, JSON.stringify({ language, voiceId, style, speed, text })), 400);
+    const t = setTimeout(() => localStorage.setItem(PREFS_KEY, JSON.stringify({ language, voiceId, style, speed, settings, text })), 400);
     return () => clearTimeout(t);
-  }, [language, voiceId, style, speed, text]);
+  }, [language, voiceId, style, speed, settings, text]);
 
   // --- Seguimiento del trabajo en curso ---
   useEffect(() => {
@@ -128,6 +156,8 @@ export function Studio() {
             voiceId: pending.voiceId,
             style: pending.style,
             speed: pending.speed,
+            settings: pending.settings,
+            engine: getVoice(pending.voiceId)?.engine,
             durationSeconds: j.durationSeconds ?? 0,
             size: audio.size,
             audio,
@@ -169,9 +199,10 @@ export function Studio() {
   const generate = async () => {
     setError(null);
     try {
-      const j = await api<JobView>("/api/jobs", { method: "POST", body: JSON.stringify({ text, voiceId, style, speed }) });
+      const body = { text, voiceId, style, ...requestSettings(settings, voice) };
+      const j = await api<JobView>("/api/jobs", { method: "POST", body: JSON.stringify(body) });
       await launchJob(j.id);
-      const p: Pending = { jobId: j.id, text, voiceId, style, speed };
+      const p: Pending = { jobId: j.id, text, voiceId, style, speed, settings };
       localStorage.setItem(PENDING_KEY, JSON.stringify(p));
       setJob(j);
       setCurrent(null);
@@ -208,13 +239,25 @@ export function Studio() {
 
   const pickLanguage = (l: Language) => {
     setLanguage(l);
-    const sameGender = VOICES.find((v) => v.language === l && v.gender === getVoice(voiceId)?.gender);
-    setVoiceId((sameGender ?? VOICES.find((v) => v.language === l)!).id);
+    const available = VOICES.filter((v) => v.language === l && engines.includes(v.engine));
+    const same = available.find((v) => v.gender === voice?.gender && v.engine === voice?.engine) ?? available.find((v) => v.gender === voice?.gender);
+    setVoiceId((same ?? available[0]).id);
   };
 
+  // Un estilo solo carga valores iniciales en los controles; se mantienen las opciones del motor.
   const pickStyle = (s: StyleId) => {
     setStyle(s);
-    setSpeed(getStyle(s)!.speed);
+    setSettings((cur) => settingsFromStyle(s, { variation: cur.variation, ptPhonemes: cur.ptPhonemes }));
+  };
+
+  const chooseVoice = (id: string, ptPhonemes?: "classic" | "brasil") => {
+    const v = getVoice(id);
+    if (!v) return;
+    setLanguage(v.language);
+    setVoiceId(id);
+    if (ptPhonemes) setSettings((cur) => ({ ...cur, ptPhonemes }));
+    setTab("create");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const remove = async (item: HistoryItem) => {
@@ -229,8 +272,9 @@ export function Studio() {
       setLanguage(v.language);
       setVoiceId(v.id);
     }
-    setStyle(item.style as StyleId);
-    setSpeed(item.speed);
+    const st = (getStyle(item.style)?.id ?? "neutral") as StyleId;
+    setStyle(st);
+    setSettings(item.settings ? settingsFromStyle(st, sanitize(item.settings as unknown as Record<string, unknown>)) : settingsFromStyle(st, { speed: item.speed }));
     setText(item.text);
     setTab("create");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -282,7 +326,17 @@ export function Studio() {
         </div>
       )}
 
-      {tab === "create" ? (
+      {tab === "compare" ? (
+        <Compare
+          language={language}
+          onLanguage={pickLanguage}
+          engines={engines}
+          brasilPhonemes={brasilPhonemes}
+          style={style}
+          settings={settings}
+          onUse={chooseVoice}
+        />
+      ) : tab === "create" ? (
         <main className="space-y-6 px-5 pt-5">
           {/* Idioma */}
           <section>
@@ -322,8 +376,9 @@ export function Studio() {
                       <div className="flex items-center gap-2">
                         <span className="font-semibold">{v.name}</span>
                         <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-white/60">{v.gender === "female" ? "Femenina" : "Masculina"}</span>
+                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${v.engine === "kokoro" ? "bg-violet-500/20 text-violet-200" : "bg-emerald-500/20 text-emerald-200"}`}>{ENGINES[v.engine].label}</span>
                       </div>
-                      <p className="truncate text-xs text-white/50">{v.description}</p>
+                      <p className="truncate text-xs text-white/50">Acento {v.accent} · {v.description}</p>
                     </div>
                     <button
                       onClick={(e) => {
@@ -362,28 +417,10 @@ export function Studio() {
             </div>
           </section>
 
-          {/* Velocidad */}
+          {/* Controles: motor de voz y efectos de posproducción, por separado */}
           <section>
-            <div className="flex items-baseline justify-between">
-              <Label>Velocidad</Label>
-              <span className="text-sm font-semibold tabular-nums text-violet-300">{speed.toFixed(2)}×</span>
-            </div>
-            <input
-              type="range"
-              min={MIN_SPEED}
-              max={MAX_SPEED}
-              step={0.01}
-              value={speed}
-              onChange={(e) => setSpeed(Number(e.target.value))}
-              className="range w-full"
-              style={{ ["--p" as string]: `${((speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED)) * 100}%` }}
-              aria-label="Velocidad"
-            />
-            <div className="mt-1 flex justify-between text-[11px] text-white/40">
-              <span>Lenta</span>
-              <button onClick={() => setSpeed(1)} className="text-white/60">Normal</button>
-              <span>Rápida</span>
-            </div>
+            <Label>Ajustes</Label>
+            <Controls voice={voice} settings={settings} onChange={setSettings} brasilPhonemes={brasilPhonemes} />
           </section>
 
           {/* Guion */}
@@ -453,7 +490,7 @@ export function Studio() {
                 <button className="w-full text-left" onClick={() => setCurrent(open ? null : item)}>
                   <p className="line-clamp-2 font-semibold leading-snug">{item.title}</p>
                   <p className="mt-1 text-xs text-white/50">
-                    {v?.name ?? item.voiceId} · {getStyle(item.style)?.label} · {item.speed.toFixed(2)}× · {formatTime(item.durationSeconds)} · {(item.size / 1e6).toFixed(1)} MB
+                    {v?.name ?? item.voiceId}{v ? ` (${ENGINES[v.engine].label})` : ""} · {getStyle(item.style)?.label} · {item.speed.toFixed(2)}× · {formatTime(item.durationSeconds)} · {(item.size / 1e6).toFixed(1)} MB
                   </p>
                   <p className="text-xs text-white/30">{new Date(item.createdAt).toLocaleString("es")}</p>
                 </button>
@@ -484,9 +521,12 @@ export function Studio() {
               {busy ? "Generando…" : "Generar audio"}
             </button>
           )}
-          <nav className="grid grid-cols-2 text-xs">
+          <nav className="grid grid-cols-3 text-xs">
             <TabButton active={tab === "create"} onClick={() => setTab("create")} label="Crear">
               <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm7 9a7 7 0 0 1-14 0m7 7v3" />
+            </TabButton>
+            <TabButton active={tab === "compare"} onClick={() => setTab("compare")} label="Comparar">
+              <path d="M4 7h10M4 7l3-3M4 7l3 3M20 17H10m10 0-3-3m3 3-3 3" />
             </TabButton>
             <TabButton active={tab === "history"} onClick={() => setTab("history")} label={`Historial${history.length ? ` (${history.length})` : ""}`}>
               <path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4m5-1v5l3 2" />
@@ -496,6 +536,16 @@ export function Studio() {
       </div>
     </div>
   );
+}
+
+// Solo lo que aplica a la voz elegida (variación: Piper; pronuncia: Kokoro pt-BR).
+function requestSettings(s: VoiceSettings, v: ReturnType<typeof getVoice>) {
+  const { variation, ptPhonemes, ...rest } = s;
+  return {
+    ...rest,
+    ...(v?.engine === "piper" && variation !== undefined ? { variation } : {}),
+    ...(v?.engine === "kokoro" && v.language === "pt-br" && ptPhonemes ? { ptPhonemes } : {}),
+  };
 }
 
 const STYLE_ICONS: Record<StyleId, string> = { neutral: "🎙️", documental: "🌍", misterio: "🕯️", terror: "🩸" };

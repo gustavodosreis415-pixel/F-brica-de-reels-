@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import type { StyleId } from "./tts/catalog";
-import { narrate } from "./tts/narrate";
+import type { StyleId, VoiceSettings } from "./tts/catalog";
+import { narrate, type SynthFn } from "./tts/narrate";
 
 // Cola de trabajos en memoria: un solo proceso, una narración a la vez (la CPU es el límite).
 // El MP3 terminado se guarda en disco unas horas; el historial permanente vive en el iPhone.
@@ -15,6 +15,7 @@ export interface JobInput {
   voiceId: string;
   style: StyleId;
   speed: number;
+  settings: VoiceSettings;
 }
 
 export interface Job extends JobInput {
@@ -29,6 +30,7 @@ export interface Job extends JobInput {
   durationSeconds?: number;
   error?: string;
   file?: string;
+  engine?: string;
   abort: AbortController;
 }
 
@@ -44,6 +46,12 @@ interface Store {
 
 const g = globalThis as unknown as { __voiceStudioJobs?: Store };
 const store: Store = (g.__voiceStudioJobs ??= { jobs: new Map(), queue: [], running: false });
+
+// Pruebas: motor falso inyectable (no se usa en producción).
+let testSynth: SynthFn | undefined;
+export function setTestSynth(fn: SynthFn | undefined) {
+  testSynth = fn;
+}
 
 export function publicJob(job: Job) {
   return {
@@ -61,6 +69,9 @@ export function publicJob(job: Job) {
     voiceId: job.voiceId,
     style: job.style,
     speed: job.speed,
+    settings: job.settings,
+    engine: job.engine,
+    stale: false,
   };
 }
 
@@ -113,8 +124,8 @@ async function pump() {
     const result = await narrate({
       text: job.text,
       voiceId: job.voiceId,
-      style: job.style,
-      speed: job.speed,
+      settings: job.settings,
+      synth: testSynth,
       signal: job.abort.signal,
       onProgress: (done, total) => {
         job.segmentsDone = done;
@@ -126,6 +137,7 @@ async function pump() {
     job.file = path.join(JOBS_DIR, `${job.id}.mp3`);
     await fs.writeFile(job.file, result.mp3);
     job.durationSeconds = result.durationSeconds;
+    job.engine = result.engine;
     job.progress = 1;
     job.status = "done";
   } catch (e) {

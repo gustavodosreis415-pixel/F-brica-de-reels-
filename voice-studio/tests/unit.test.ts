@@ -4,11 +4,12 @@ import { segmentText, normalizeText } from "../src/lib/tts/text.ts";
 import { espeakToKokoro, phonemize } from "../src/lib/tts/phonemize.ts";
 import { parseGenerateRequest } from "../src/lib/validate.ts";
 import { VOICES, MAX_CHARS } from "../src/lib/tts/catalog.ts";
-import { filterChain } from "../src/lib/tts/narrate.ts";
+import { effects } from "../src/lib/tts/effects.ts";
+import { STYLES, settingsFromStyle } from "../src/lib/tts/catalog.ts";
 
-test("hay voz masculina y femenina en cada idioma", () => {
+test("hay voz masculina y femenina en cada idioma (Kokoro, disponible en todos los servidores)", () => {
   for (const lang of ["pt-br", "es"]) {
-    const genders = new Set(VOICES.filter((v) => v.language === lang).map((v) => v.gender));
+    const genders = new Set(VOICES.filter((v) => v.language === lang && v.engine === "kokoro").map((v) => v.gender));
     assert.deepEqual([...genders].sort(), ["female", "male"]);
   }
 });
@@ -21,6 +22,8 @@ test("divide en frases y marca pausas", () => {
   const segs = segmentText("Era de noche. Nadie respondió…\n\nEl Sr. Gómez abrió la puerta!");
   assert.deepEqual(segs.map((s) => s.text), ["Era de noche.", "Nadie respondió…", "El Sr. Gómez abrió la puerta!"]);
   assert.deepEqual(segs.map((s) => s.pauseAfter), ["sentence", "paragraph", "none"]);
+  assert.deepEqual(segs.map((s) => s.index), [0, 1, 2]);
+  assert.deepEqual(segs.map((s) => s.paragraph), [0, 0, 1]);
 });
 
 test("parte frases muy largas en trozos manejables", () => {
@@ -56,11 +59,25 @@ test("valida la petición", () => {
   assert.equal(typeof parseGenerateRequest({ text: "x".repeat(MAX_CHARS + 1), voiceId: "pf_dora" }), "string");
   assert.equal(typeof parseGenerateRequest({ text: "Oi", voiceId: "nope" }), "string");
   assert.equal(typeof parseGenerateRequest({ text: "Oi", voiceId: "pf_dora", speed: 3 }), "string");
-  assert.deepEqual(parseGenerateRequest({ text: " Oi ", voiceId: "pf_dora", style: "terror", speed: 0.884 }), {
-    text: "Oi", voiceId: "pf_dora", style: "terror", speed: 0.88,
-  });
+  const ok = parseGenerateRequest({ text: " Oi ", voiceId: "pf_dora", style: "terror", speed: 0.884, pitch: -2, reverb: 0.1 });
+  assert.ok(typeof ok !== "string");
+  assert.equal(ok.text, "Oi");
+  assert.equal(ok.speed, 0.88);
+  assert.equal(ok.settings.pitch, -2);
+  assert.equal(ok.settings.reverb, 0.1);
+  assert.equal(ok.settings.pauses, STYLES.find((s) => s.id === "terror")!.pauses);
+  assert.equal(typeof parseGenerateRequest({ text: "Oi", voiceId: "pf_dora", reverb: 2 }), "string");
+  assert.equal(typeof parseGenerateRequest({ text: "Oi", voiceId: "piper-faber" }), "string", "Node no tiene Piper");
+  assert.equal(typeof parseGenerateRequest({ text: "Oi", voiceId: "piper-faber" }, { engines: ["kokoro", "piper"] }), "object");
 });
 
-test("cada estilo termina normalizando volumen", () => {
-  for (const s of ["neutral", "documental", "misterio", "terror"] as const) assert.match(filterChain(s), /loudnorm/);
+test("cada estilo termina normalizando volumen y ninguno usa eco repetido", () => {
+  for (const s of STYLES) {
+    const { graph } = effects(24000, settingsFromStyle(s.id));
+    assert.match(graph, /loudnorm/);
+    assert.doesNotMatch(graph, /aecho/);
+  }
+  const { graph, needsIr } = effects(24000, settingsFromStyle("neutral", { pitch: -2, reverb: 0.2 }));
+  assert.ok(needsIr);
+  assert.match(graph, /asetrate=21382/);
 });

@@ -67,3 +67,18 @@ export function formatTime(s: number): string {
   const sec = Math.floor(s % 60);
   return `${m}:${sec.toString().padStart(2, "0")}`;
 }
+
+/** POST que devuelve un MP3 (comparación A/B) con sus cabeceras. */
+export async function postAudio(path: string, body: unknown): Promise<{ blob: Blob; headers: Headers }> {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-access-key": getAccessKey() },
+    body: JSON.stringify(body),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    const b = await res.json().catch(() => ({}));
+    throw Object.assign(new Error(b.error || `Error ${res.status}`), { status: res.status });
+  }
+  return { blob: new Blob([await res.arrayBuffer()], { type: "audio/mpeg" }), headers: res.headers };
+}

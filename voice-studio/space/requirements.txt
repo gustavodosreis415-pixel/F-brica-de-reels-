@@ -6,3 +6,4 @@ fastapi
 uvicorn
 huggingface_hub
 spaces
+piper-tts==1.9.0

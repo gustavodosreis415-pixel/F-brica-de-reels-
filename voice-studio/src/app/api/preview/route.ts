@@ -1,5 +1,5 @@
 import { checkAccess } from "@/lib/auth";
-import { getStyle, getVoice } from "@/lib/tts/catalog";
+import { getStyle, getVoice, settingsFromStyle } from "@/lib/tts/catalog";
 import { narrate } from "@/lib/tts/narrate";
 
 export const runtime = "nodejs";
@@ -17,11 +17,11 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const voice = getVoice(url.searchParams.get("voice") ?? "");
   const style = getStyle(url.searchParams.get("style") ?? "neutral");
-  if (!voice || !style) return Response.json({ error: "Voz o estilo inválido." }, { status: 400 });
+  if (!voice || !style || voice.engine !== "kokoro") return Response.json({ error: "Voz o estilo inválido." }, { status: 400 });
   const key = `${voice.id}:${style.id}`;
   let p = cache.get(key);
   if (!p) {
-    p = narrate({ text: SAMPLES[voice.language], voiceId: voice.id, style: style.id, speed: style.speed }).then((r) => r.mp3);
+    p = narrate({ text: SAMPLES[voice.language], voiceId: voice.id, settings: settingsFromStyle(style.id) }).then((r) => r.mp3);
     cache.set(key, p);
     p.catch(() => cache.delete(key));
   }
