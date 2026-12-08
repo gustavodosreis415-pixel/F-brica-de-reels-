@@ -9,3 +9,5 @@ reels/*/*.mp4
 reels/*/hoja.jpg
 .cloudflare_token
 reels/demo-tutorial/
+reels/*/img/
+reels/*/clips/
