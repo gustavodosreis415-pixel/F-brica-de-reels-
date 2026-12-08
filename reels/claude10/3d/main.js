@@ -1,0 +1,14 @@
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1080), H = +(q.get('h') || 1920);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+const mode = q.get('mode') || 'film';
+let draw;
+if (mode === 'lineup') draw = (await import('./lineup.js')).lineup(renderer, W, H);
+else draw = await (await import('./film.js')).film(renderer, W, H);
+window.frame = async (t, view) => { draw(t, view); return true; };
+window.ready = true;
