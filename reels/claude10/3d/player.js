@@ -32,14 +32,15 @@ function taperedLimb(r0, r1, len, mat, color, bulge = 0.12) {
   const N = 14;
   for (let i = 0; i <= N; i++) {
     const t = i / N;
-    let r = r0 + (r1 - r0) * t + Math.sin(t * Math.PI) * bulge * r0;
+    const pk = Math.sin(Math.pow(t, 0.75) * Math.PI);
+    let r = r0 + (r1 - r0) * t + pk * bulge * r0;
     if (i === 0) r *= 0.92; if (i === N) r *= 0.9;
     pts.push(new THREE.Vector2(r, -t * len));
   }
   pts.unshift(new THREE.Vector2(0.001, 0.02)); pts.push(new THREE.Vector2(0.001, -len - 0.02));
   const g = new THREE.LatheGeometry(pts, 36);
   const m = mesh(g, mat, color);
-  const j = mesh(new THREE.SphereGeometry(r0 * 0.98, 28, 18), mat, color); j.scale.y = 0.9; m.add(j);
+  const j = mesh(new THREE.SphereGeometry(r0 * 0.93, 28, 18), mat, color); j.scale.set(1, 0.8, 0.95); j.position.y = -0.008; m.add(j);
   return m;
 }
 
@@ -285,40 +286,42 @@ export function makePlayer(cfg) {
 
   const pelvis = new THREE.Group(); pelvis.position.y = 1.0; body.add(pelvis);
   {
-    const pts = [[0.001, -0.13], [0.17, -0.13], [0.19, -0.08], [0.195, 0.0], [0.185, 0.07], [0.001, 0.07]].map(([r, y]) => new THREE.Vector2(r, y));
+    const pts = [[0.001, -0.13], [0.185, -0.13], [0.205, -0.08], [0.21, 0.0], [0.198, 0.07], [0.001, 0.07]].map(([r, y]) => new THREE.Vector2(r, y));
     const sh = mesh(new THREE.LatheGeometry(pts, 32), shortsMat, cfg.shorts); sh.scale.z = 0.78; pelvis.add(sh);
   }
   const spine = new THREE.Group(); spine.position.y = 0.04; pelvis.add(spine);
   {
-    const prof = [[0.001, -0.02], [0.185, -0.02], [0.19, 0.08], [0.195, 0.2], [0.22, 0.32], [0.24, 0.42], [0.235, 0.48], [0.19, 0.535], [0.08, 0.565], [0.065, 0.57]];
+    const prof = [[0.001, -0.02], [0.192, -0.02], [0.19, 0.08], [0.2, 0.18], [0.235, 0.29], [0.268, 0.39], [0.272, 0.45], [0.24, 0.51], [0.15, 0.555], [0.085, 0.57], [0.07, 0.575]];
     const g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 64);
-    const t = mesh(g, jerseyMat, jerseyCol); t.scale.z = 0.7; spine.add(t);
+    const t = mesh(g, jerseyMat, jerseyCol); t.scale.z = 0.66; spine.add(t);
+    // trapecios bajo la tela
+    const trap = mesh(new THREE.SphereGeometry(0.14, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), jerseyMat, jerseyCol); trap.scale.set(1.5, 0.55, 0.8); trap.position.y = 0.5; spine.add(trap);
   }
   const neck = new THREE.Group(); neck.position.y = 0.55; spine.add(neck);
-  neck.add(capsuleY(0.072, 0.05, skinMat, cfg.skin).translateY(0.09));
+  neck.add(capsuleY(0.082, 0.05, skinMat, cfg.skin).translateY(0.09));
   const head = new THREE.Group(); head.position.y = 0.24; neck.add(head);
   const face = HEADS[cfg.head](head);
 
   const arm = (side) => {
-    const sh = new THREE.Group(); sh.position.set(side * 0.245, 0.465, -0.01); spine.add(sh);
-    const sl = mesh(new THREE.CylinderGeometry(0.092, 0.084, 0.17, 28, 1, true), sleeveMat, jerseyCol);
+    const sh = new THREE.Group(); sh.position.set(side * 0.275, 0.455, -0.01); spine.add(sh);
+    const sl = mesh(new THREE.CylinderGeometry(0.106, 0.096, 0.17, 30, 1, true), sleeveMat, jerseyCol);
     sl.position.y = -0.06; sh.add(sl);
-    const cap = mesh(new THREE.SphereGeometry(0.092, 24, 16), sleeveMat, jerseyCol); sh.add(cap);
-    if (cfg.kit === 'gk') { const ls = mesh(new THREE.CylinderGeometry(0.082, 0.07, 0.5, 24, 1, true), sleeveMat, jerseyCol); ls.position.y = -0.28; sh.add(ls); }
-    sh.add(taperedLimb(0.068, 0.054, 0.28, skinMat, cfg.skin, 0.22));
+    const cap = mesh(new THREE.SphereGeometry(0.108, 28, 18), sleeveMat, jerseyCol); cap.scale.set(1.08, 1, 1); sh.add(cap);
+    if (cfg.kit === 'gk') { const ls = mesh(new THREE.CylinderGeometry(0.094, 0.076, 0.5, 26, 1, true), sleeveMat, jerseyCol); ls.position.y = -0.28; sh.add(ls); }
+    sh.add(taperedLimb(0.078, 0.058, 0.28, skinMat, cfg.skin, 0.32));
     const el = new THREE.Group(); el.position.y = -0.285; sh.add(el);
-    el.add(taperedLimb(0.056, 0.04, 0.25, skinMat, cfg.skin, 0.18));
-    if (cfg.kit === 'gk') { const ls = mesh(new THREE.CylinderGeometry(0.064, 0.05, 0.24, 20, 1, true), sleeveMat, jerseyCol); ls.position.y = -0.12; el.add(ls); }
+    el.add(taperedLimb(0.064, 0.042, 0.25, skinMat, cfg.skin, 0.26));
+    if (cfg.kit === 'gk') { const ls = mesh(new THREE.CylinderGeometry(0.074, 0.054, 0.24, 22, 1, true), sleeveMat, jerseyCol); ls.position.y = -0.12; el.add(ls); }
     const hand = buildHand(side, skinMat, cfg.kit === 'gk'); hand.position.y = -0.255; el.add(hand);
     return { sh, el, hand };
   };
   const leg = (side) => {
     const hip = new THREE.Group(); hip.position.set(side * 0.1, -0.06, 0); pelvis.add(hip);
-    const tube = mesh(new THREE.CylinderGeometry(0.122, 0.13, 0.22, 28, 1, true), shortsMat, cfg.shorts); tube.position.y = -0.07; hip.add(tube);
-    hip.add(taperedLimb(0.105, 0.072, 0.44, skinMat, cfg.skin, 0.16));
+    const tube = mesh(new THREE.CylinderGeometry(0.136, 0.142, 0.22, 30, 1, true), shortsMat, cfg.shorts); tube.position.y = -0.07; hip.add(tube);
+    hip.add(taperedLimb(0.118, 0.078, 0.44, skinMat, cfg.skin, 0.2));
     const kn = new THREE.Group(); kn.position.y = -0.44; hip.add(kn);
-    kn.add(taperedLimb(0.074, 0.05, 0.41, skinMat, cfg.skin, 0.28));
-    const sock = mesh(new THREE.CylinderGeometry(0.079, 0.058, 0.32, 26, 1, true), sockMat, cfg.socks); sock.position.y = -0.24; kn.add(sock);
+    kn.add(taperedLimb(0.084, 0.052, 0.41, skinMat, cfg.skin, 0.38));
+    const sock = mesh(new THREE.CylinderGeometry(0.098, 0.062, 0.32, 28, 1, true), sockMat, cfg.socks); sock.position.y = -0.24; kn.add(sock);
     const an = new THREE.Group(); an.position.y = -0.41; kn.add(an);
     an.add(buildBoot(cfg.boot ?? 0x111111, cfg.bootAccent ?? 0x74b9e8));
     return { hip, kn, an };

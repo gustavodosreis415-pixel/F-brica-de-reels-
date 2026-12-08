@@ -457,7 +457,7 @@ export async function film(renderer, W, H) {
   const shards = {};
   const ringMat = new THREE.MeshBasicMaterial({ color: 0xcff3ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   for (const k of Object.keys(SHATTER)) {
-    const N = 460;
+    const N = 820;
     const im = new THREE.InstancedMesh(cubeGeo, cubeMat, N); im.castShadow = true; im.receiveShadow = true; im.visible = false; im.frustumCulled = false; scene.add(im);
     const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.0, 64), ringMat.clone()); ring.rotation.x = -Math.PI / 2; ring.visible = false; scene.add(ring);
     const burst = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloT, color: 0xe8fbff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); burst.visible = false; scene.add(burst);
@@ -475,25 +475,25 @@ export async function film(renderer, W, H) {
     const wOf = (m) => Math.pow(m.geometry.attributes.position.count, 0.8) * (m.userData.cubeColor.equals(new THREE.Color(CAST[k].skin)) ? 0.6 : 1.4);
     const totalW = meshes.reduce((s, m) => s + wOf(m), 0);
     for (const m of meshes) {
-      const cnt = Math.max(2, Math.round(460 * wOf(m) / totalW));
+      const cnt = Math.max(3, Math.round(820 * wOf(m) / totalW));
       const pa = m.geometry.attributes.position;
-      for (let i = 0; i < cnt && samples.length < 460; i++) {
+      for (let i = 0; i < cnt && samples.length < 820; i++) {
         v.fromBufferAttribute(pa, Math.floor(r() * pa.count)).applyMatrix4(m.matrixWorld);
         samples.push({ p: v.clone(), c: m.userData.cubeColor });
       }
     }
-    while (samples.length < 460) samples.push(samples[Math.floor(r() * samples.length)]);
+    while (samples.length < 820) samples.push(samples[Math.floor(r() * samples.length)]);
     const ctr = new THREE.Vector3(); samples.forEach(s => ctr.add(s.p)); ctr.multiplyScalar(1 / samples.length);
     const [cvx, cvz] = velocity(claudePath, t0); const cl = Math.hypot(cvx, cvz) || 1;
     // simulación determinista (paso fijo) guardada por fotograma
     const dt = 1 / 240, steps = Math.round(7 / dt);
     const state = samples.map((s, i) => {
-      const size = 0.055 + r() * 0.075;
+      const size = 0.045 + r() * 0.065;
       const out = new THREE.Vector3(s.p.x - ctr.x, 0, s.p.z - ctr.z); if (out.lengthSq() < 1e-4) out.set(r() - 0.5, 0, r() - 0.5); out.normalize();
-      const sp = 1.6 + r() * 3.2;
+      const sp = 1.3 + r() * 2.6;
       return {
         p: s.p.clone(), size, c: s.c,
-        v: new THREE.Vector3(out.x * sp + cvx / cl * (1 + r() * 2.2) + (r() - 0.5), 1.6 + r() * 4.2 + (s.p.y - ctr.y) * 1.5, out.z * sp + cvz / cl * (1 + r() * 2.2) + (r() - 0.5)),
+        v: new THREE.Vector3(out.x * sp + cvx / cl * (0.3 + r() * 1.0) + (r() - 0.5), 1.6 + r() * 4.2 + (s.p.y - ctr.y) * 1.5, out.z * sp + cvz / cl * (0.3 + r() * 1.0) + (r() - 0.5)),
         q: new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 0.3, r() * 6, r() * 0.3)),
         w: new THREE.Vector3((r() - 0.5) * 18, (r() - 0.5) * 18, (r() - 0.5) * 18),
         rest: false,
@@ -665,10 +665,10 @@ export async function film(renderer, W, H) {
   const SHOTS = [
     [0, 3, (u, t) => { const c = cl(t); return { pos: [lerp(0.6, 0.3, u), lerp(10.5, 4.2, sm(u)), lerp(17, 7.2, sm(u))], look: [c.x, lerp(0.8, 1.2, u), c.z - lerp(9, 4, u)], fov: 42 }; }],
     [3, 6, (u, t) => { const c = cl(t); return { pos: [c.x + lerp(-1.35, -0.95, u), 0.36, c.z + 2.3], look: [c.x + 0.25, 0.45, c.z - 3], fov: 50 }; }],
-    [6, 10, (u, t) => ({ pos: [lerp(7.4, 6.6, u), lerp(1.4, 1.3, u), lerp(-12.0, -14.8, u)], look: [lerp(-0.2, 0.7, u), 0.9, lerp(-14.0, -16.2, u)], fov: lerp(42, 38, u) })],
-    [10, 14, (u, t) => ({ pos: [lerp(-5.6, -4.9, u), 0.18, lerp(-21.6, -24.4, u)], look: [lerp(1.4, 0.9, u), lerp(1.0, 1.0, u), lerp(-23.2, -25.0, u)], fov: 50 })],
+    [6, 10, (u, t) => ({ pos: [lerp(7.4, 6.6, u), lerp(1.4, 1.3, u), lerp(-12.0, -14.8, u)], look: [lerp(-0.8, 0.6, u), 0.9, lerp(-14.0, -16.2, u)], fov: lerp(44, 39, u) })],
+    [10, 14, (u, t) => ({ pos: [lerp(-5.6, -4.9, u), 0.18, lerp(-21.6, -24.4, u)], look: [lerp(1.4, 0.9, u), 1.15, lerp(-23.2, -25.0, u)], fov: 54 })],
     [14, 18, (u, t) => ({ pos: [lerp(-5.2, -4.3, u), lerp(1.55, 1.4, u), lerp(-28.2, -31.4, u)], look: [lerp(0.6, 0.8, u), 0.85, lerp(-30.4, -32.6, u)], fov: 38 })],
-    [18, 22, (u, t) => ({ pos: [lerp(-4.6, -4.2, u), 1.3, lerp(-36.4, -38.8, u)], look: [lerp(0.2, 0.3, u), 0.9, lerp(-45.0, -46.6, u)], fov: 40 })],
+    [18, 22, (u, t) => ({ pos: [lerp(-1.6, -1.9, u), lerp(1.6, 1.45, u), lerp(-33.4, -36.6, u)], look: [lerp(0.4, 0.1, u), 0.95, lerp(-46.0, -47.0, u)], fov: lerp(37, 33, u) })],
     [22, 26, (u, t) => ({ pos: [lerp(-4.6, -3.6, u), lerp(0.85, 0.8, u), lerp(-47.6, -48.6, u)], look: [lerp(-0.9, -0.8, u), lerp(0.75, 0.6, u), -51.3], fov: lerp(40, 34, u) })],
     [26, 30.1, (u, t) => { const c = cl(t); return { pos: [c.x + lerp(2.6, 4.0, u), lerp(1.55, 1.75, u), c.z + lerp(0.9, 1.6, u)], look: [c.x, 1.55, c.z], fov: 42 }; }],
   ];
