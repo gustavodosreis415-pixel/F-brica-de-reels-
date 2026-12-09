@@ -3,12 +3,13 @@
 <style>
   html,body{margin:0;background:#000;overflow:hidden}
   canvas{position:absolute;left:0;top:0;width:3840px;height:2160px}
-  #gl{filter:contrast(1.06) saturate(1.1)}
+  #gl{visibility:hidden}
+  #vista{filter:contrast(1.06) saturate(1.08)}
 </style>
 <script type="importmap">
 {"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
 </script>
 </head><body>
-<canvas id="gl"></canvas><canvas id="post"></canvas>
+<canvas id="gl"></canvas><canvas id="vista"></canvas><canvas id="post"></canvas>
 <script type="module" src="./escena.mjs"></script>
 </body></html>

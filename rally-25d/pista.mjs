@@ -9,28 +9,40 @@ export const ANCHO = 3840;
 export const ALTO = 2160;
 export const MEDIO_ANCHO_PISTA = 3.6;
 
-// Terreno: sube con la distancia (el tramo "asciende" hacia el fondo) con ondulaciones suaves.
+// Terreno (calcado del video original): la S baja hacia la cámara desde el bosque; detrás de la
+// cámara la carretera pasa una loma y cae, así el auto se pierde al alejarse.
+function perfilZ(z) {
+  if (z < 0) return -0.075 * z;
+  if (z < 40) return -0.0012 * z * z;
+  return -1.92 - 0.14 * (z - 40);
+}
 export function alturaEn(x, z) {
-  const subida = 0.11 * Math.max(0, -z - 10);
-  return subida + 1.1 * Math.sin(x * 0.045 + 1.0) * Math.cos(z * 0.03) + 0.6 * Math.sin(x * 0.11 + z * 0.07);
+  let h = perfilZ(z);
+  h += 0.35 * Math.sin(x * 0.09 + 0.5) * Math.cos(z * 0.06);
+  // Talud verde por dentro de la S (derecha del encuadre inicial).
+  h += 2.4 * Math.exp(-(((x - 12) / 9) ** 2) - (((z + 52) / 16) ** 2));
+  // Loma donde está el espectador con la cámara.
+  h += 1.0 * Math.exp(-(((x + 2) / 5) ** 2) - (((z - 2) / 5) ** 2));
+  return h;
 }
 
-// Horquilla: entra desde arriba a la izquierda, vértice frente a la cámara (derecha) y vuelve a
-// subir hacia la izquierda entre los árboles.
+// Curva en S: entra arriba al centro, baja hacia la izquierda, barre hacia la derecha pasando
+// junto a la cámara y sigue por detrás de ella, cuesta abajo entre los pinos.
 const CONTROL = [
-  [-62, -175], [-48, -125], [-30, -78], [-12, -40], [4, -14], [14, 0],
-  [16, 9],
-  [10, 16], [0, 14], [-10, 4], [-20, -14], [-34, -45], [-55, -85], [-80, -125], [-110, -165],
+  [20, -104], [8, -95], [-3, -87], [-13, -76], [-19, -60], [-16, -43], [-6, -30], [3, -18],
+  [8.5, -7], [8, 3], [6, 12], [3, 22], [-1, 36], [-5, 55], [-8, 78], [-10, 102], [-12, 128],
 ];
-// Segundo en que el auto pasa por cada punto de control (llega al vértice ≈ 6,2 s).
-const TIEMPOS = [1.55, 2.55, 3.45, 4.2, 4.95, 5.6, 6.25, 6.85, 7.45, 8.05, 8.75, 9.55, 10.4, 11.25, 12.1];
+// Segundo en que el auto pasa por cada punto (aparece ≈2,5 s, pasa junto a la cámara ≈6,7 s,
+// se pierde tras la loma ≈11 s).
+const TIEMPOS = [1.7, 2.3, 2.8, 3.3, 3.85, 4.35, 4.9, 5.45, 6.0, 6.65, 7.3, 7.95, 8.75, 9.6, 10.45, 11.3, 12.1];
+export const U_PASO = 9 / 16;
 
 export const curva = new THREE.CatmullRomCurve3(
   CONTROL.map(([x, z]) => new THREE.Vector3(x, alturaEn(x, z), z)),
   false, 'centripetal',
 );
 export const N_CONTROL = CONTROL.length;
-export const U_VERTICE = 6 / (N_CONTROL - 1);
+export const U_VERTICE = 5 / (N_CONTROL - 1); // centro del barrido con pianos
 
 // Interpolación cúbica monótona (Fritsch–Carlson): sin rebotes en posición ni en velocidad.
 export function monotona(xs, ys) {
@@ -86,7 +98,7 @@ function puntoU(u) {
 
 export function estadoAuto(t) {
   const u = uDeT(t);
-  const visible = t >= TIEMPOS[0] - 0.01 && u <= 1.0;
+  const visible = t >= TIEMPOS[0] - 0.01 && u <= 1.0 && t < CORTE;
   const dt = 1 / 240;
   const p = puntoU(u), pA = puntoU(uDeT(t - dt)), pD = puntoU(uDeT(t + dt));
   const vel = new THREE.Vector3().subVectors(pD, pA).divideScalar(2 * dt);
@@ -107,17 +119,19 @@ export function estadoAuto(t) {
   return { u, visible, pos: p, dir, lat, yaw, pitch, roll, derrape, rapidez, aLat, aLong, metros: metrosEn(u) };
 }
 
-// Fotogramas clave de la especificación (cámara virtual).
+// Fotogramas clave de la especificación (cámara virtual). "seguir" = cuánto mira al auto.
 export const KEYFRAMES = [
   { t: 0.0, zoom: 1.0, shake: 0.02, mira: [-0.05, 0.05], seguir: 0.0 },
-  { t: 2.2, zoom: 1.05, shake: 0.08, mira: [-0.08, 0.08], seguir: 0.35 },
-  { t: 4.5, zoom: 1.18, shake: 0.22, mira: [0.02, 0.02], seguir: 0.8 },
+  { t: 2.2, zoom: 1.05, shake: 0.08, mira: [-0.08, 0.08], seguir: 0.0 },
+  { t: 4.5, zoom: 1.18, shake: 0.22, mira: [0.02, 0.02], seguir: 0.75 },
   { t: 6.2, zoom: 1.35, shake: 0.45, mira: [0.18, -0.04], seguir: 1.0 },
   { t: 7.5, zoom: 1.42, shake: 0.5, mira: [0.08, -0.08], seguir: 1.0 },
-  { t: 9.2, zoom: 1.15, shake: 0.2, mira: [-0.06, 0.05], seguir: 0.9 },
-  { t: 11.0, zoom: 1.02, shake: 0.05, mira: [-0.04, 0.04], seguir: 0.4 },
-  { t: 12.56, zoom: 1.0, shake: 0.0, mira: [0.0, 0.0], seguir: 0.0 },
+  { t: 9.2, zoom: 1.15, shake: 0.2, mira: [-0.06, 0.05], seguir: 1.0 },
+  { t: 11.0, zoom: 1.02, shake: 0.05, mira: [-0.04, 0.04], seguir: 1.0 },
+  { t: 12.56, zoom: 1.0, shake: 0.0, mira: [0.0, 0.0], seguir: 1.0 },
 ];
+// Igual que el original: al final corta de vuelta al plano general de la curva vacía (bucle).
+export const CORTE = 12.15;
 const kt = KEYFRAMES.map((k) => k.t);
 const fZoom = monotona(kt, KEYFRAMES.map((k) => k.zoom));
 const fShake = monotona(kt, KEYFRAMES.map((k) => k.shake));
@@ -125,40 +139,55 @@ const fMiraX = monotona(kt, KEYFRAMES.map((k) => k.mira[0]));
 const fMiraY = monotona(kt, KEYFRAMES.map((k) => k.mira[1]));
 const fSeguir = monotona(kt, KEYFRAMES.map((k) => k.seguir));
 
-export const FOV_BASE = 38;
-// Cámara en un talud por fuera del vértice, como un espectador con trípode.
-const CAM_BASE = new THREE.Vector3(30, 0, 33);
-const CENTRO_ESCENA = new THREE.Vector3(-8, 0, -45);
+export const FOV_BASE = 34;
+export const CAM_BASE = new THREE.Vector3(-1, 0, 3);
+const CENTRO_ESCENA = new THREE.Vector3(-3, 0, -55);
 
-// Ruido suave determinista para el temblor de cámara.
 function ruido(t, semilla) {
   return Math.sin(t * 13.1 + semilla) * 0.5 + Math.sin(t * 23.7 + semilla * 1.7) * 0.3 + Math.sin(t * 41.3 + semilla * 2.3) * 0.2;
 }
 
-// Mirada suavizada: media del objetivo en una ventana corta (paneo como operador humano).
 function objetivoCrudo(t) {
-  const c = CENTRO_ESCENA.clone(); c.y = alturaEn(c.x, c.z) + 1;
-  const a = estadoAuto(Math.min(Math.max(t, 1.6), 12.1));
-  const pa = a.pos.clone(); pa.y += 0.8;
-  return c.lerp(pa, THREE.MathUtils.clamp(fSeguir(t), 0, 1));
+  const c = CENTRO_ESCENA.clone(); c.y = alturaEn(c.x, c.z) + 1.5;
+  const a = estadoAuto(Math.min(Math.max(t, 1.7), 11.9));
+  const pa = a.pos.clone(); pa.y += 0.9;
+  // Paneo en ángulo (no en línea recta) para que el giro de 180° sea un barrido limpio.
+  const cam = CAM_BASE.clone(); cam.y = alturaEn(cam.x, cam.z) + 1.7;
+  const dc = c.sub(cam), da = pa.sub(cam);
+  const w = THREE.MathUtils.clamp(fSeguir(t), 0, 1);
+  const angC = Math.atan2(dc.x, -dc.z), angA = Math.atan2(da.x, -da.z);
+  let dAng = angA - angC; while (dAng > Math.PI) dAng -= 2 * Math.PI; while (dAng < -Math.PI) dAng += 2 * Math.PI;
+  const ang = angC + dAng * w;
+  const incC = Math.atan2(dc.y, Math.hypot(dc.x, dc.z)), incA = Math.atan2(da.y, Math.hypot(da.x, da.z));
+  const inc = incC + (incA - incC) * w;
+  return [ang, inc];
 }
 
 export function estadoCamara(t) {
   const pos = CAM_BASE.clone();
-  pos.x -= 1.6 * (t / DURACION); // grúa lenta: refuerza el paralaje
-  pos.y = alturaEn(pos.x, pos.z) + 5.2;
-  const mira = new THREE.Vector3();
+  pos.y = alturaEn(pos.x, pos.z) + 1.7; // a la altura de los ojos, sobre la loma
+  const final = t >= CORTE;
+  const tt = final ? 0 : t;
+  let ang = 0, inc = 0;
   const N = 5;
-  for (let i = 0; i < N; i++) mira.add(objetivoCrudo(t + (i - (N - 1) / 2) * 0.05));
-  mira.divideScalar(N);
-  mira.y += 2.2; // sujeto en el tercio inferior: más bosque, menos pasto vacío
-  const zoom = fZoom(t);
+  const ref = objetivoCrudo(tt)[0];
+  for (let i = 0; i < N; i++) {
+    const [a, b] = objetivoCrudo(tt + (i - (N - 1) / 2) * 0.04);
+    let d = a - ref; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    ang += ref + d; inc += b;
+  }
+  ang /= N; inc /= N;
+  inc += 0.025; // aire arriba: sujeto un poco por debajo del centro
+  const mira = new THREE.Vector3(pos.x + Math.sin(ang) * Math.cos(inc) * 50, pos.y + Math.sin(inc) * 50, pos.z - Math.cos(ang) * Math.cos(inc) * 50);
+  const zoom = final ? 1.0 : fZoom(t);
   const fov = (2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(FOV_BASE / 2)) / zoom) * 180) / Math.PI;
-  const shake = Math.max(0, fShake(t));
+  const shake = final ? 0.01 : Math.max(0, fShake(t));
+  // Cámara en mano: deriva lenta siempre + temblor según la especificación.
+  const deriva = 0.15;
   return {
-    pos, mira, fov, zoom, shake,
-    desvio: [fMiraX(t), fMiraY(t)],
-    temblor: [ruido(t, 1.3) * shake, ruido(t, 7.9) * shake, ruido(t, 4.1) * shake],
+    pos, mira, fov, zoom, shake, final,
+    desvio: final ? [0, 0] : [fMiraX(t), fMiraY(t)],
+    temblor: [ruido(t, 1.3) * shake + Math.sin(t * 0.9) * deriva * 0.3, ruido(t, 7.9) * shake + Math.sin(t * 0.6 + 2) * deriva * 0.3, ruido(t, 4.1) * shake],
   };
 }
 

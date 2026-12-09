@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   ANCHO, ALTO, DURACION, MEDIO_ANCHO_PISTA, alturaEn, curva, lateral, estadoAuto, estadoCamara,
-  metrosEn, rng, U_VERTICE, N_CONTROL,
+  metrosEn, rng, U_VERTICE, N_CONTROL, CAM_BASE,
 } from './pista.mjs';
 
 const azar = rng(20261209);
@@ -29,21 +29,20 @@ function desenfocar(c, px) {
 
 function pino(sem) {
   const r = rng(sem);
-  const [c, x] = lienzo(256, 640);
-  x.fillStyle = '#4a3322'; x.fillRect(120, 380, 16, 260);
-  x.fillStyle = '#2e1f15'; x.fillRect(130, 380, 6, 260);
-  const capas = 15 + Math.floor(r() * 5);
-  for (let i = 0; i < capas; i++) {
-    const f = i / capas;
-    const y = 580 - f * 560, w = 118 * (1 - f * 0.86) + 10, h = 62 - f * 22;
-    for (let k = 0; k < 26; k++) {
-      const s = (k / 25) * 2 - 1;
-      const px = 128 + s * w * (0.85 + r() * 0.2), py = y + Math.abs(s) * 10 + r() * 8;
-      const luz = s < 0 ? 18 : 0;
-      x.fillStyle = `hsl(${118 + r() * 22}, ${30 + r() * 15}%, ${11 + r() * 9 + luz * (1 - f) * 0.5}%)`;
-      x.beginPath(); x.moveTo(128 + s * w * 0.25, y - h); x.lineTo(px - 9, py); x.lineTo(px + 9, py + 3); x.closePath(); x.fill();
-    }
-    x.fillStyle = `rgba(0,0,0,0.18)`; x.fillRect(128 - w * 0.6, y - 4, w * 1.2, 5);
+  const [c, x] = lienzo(256, 1024);
+  // Tronco recto de pino silvestre: marrón anaranjado arriba, gris abajo.
+  const g = x.createLinearGradient(0, 300, 0, 1024);
+  g.addColorStop(0, '#9a5a32'); g.addColorStop(0.5, '#7a4a2c'); g.addColorStop(1, '#4b3a2e');
+  x.fillStyle = g; x.beginPath(); x.moveTo(121, 200); x.lineTo(135, 200); x.lineTo(141, 1024); x.lineTo(115, 1024); x.fill();
+  x.fillStyle = 'rgba(0,0,0,0.3)'; x.fillRect(131, 200, 10, 824);
+  for (let i = 0; i < 6; i++) { const y = 380 + r() * 400; x.strokeStyle = '#3e2a1c'; x.lineWidth = 3; x.beginPath(); x.moveTo(128, y); x.lineTo(128 + (r() - 0.5) * 70, y - 30); x.stroke(); }
+  // Copa irregular en el tercio superior.
+  for (let k = 0; k < 420; k++) {
+    const y = 20 + Math.pow(r(), 0.8) * 360, ancho = 30 + (y / 380) * 85;
+    const px = 128 + (r() - 0.5) * 2 * ancho, py = y;
+    const luz = px < 128 ? 6 : 0;
+    x.fillStyle = `hsl(${105 + r() * 30}, ${22 + r() * 15}%, ${10 + r() * 10 + luz}%)`;
+    x.beginPath(); x.ellipse(px, py, 10 + r() * 16, 6 + r() * 9, (r() - 0.5), 0, Math.PI * 2); x.fill();
   }
   return c;
 }
@@ -52,10 +51,10 @@ function otonal(sem) {
   const r = rng(sem);
   const [c, x] = lienzo(512, 560);
   x.strokeStyle = '#3d2a1c'; x.lineCap = 'round';
-  x.lineWidth = 18; x.beginPath(); x.moveTo(256, 560); x.lineTo(256, 300); x.stroke();
+  x.strokeStyle = '#d8d4c8'; x.lineWidth = 14; x.beginPath(); x.moveTo(256, 560); x.lineTo(256, 260); x.stroke(); x.strokeStyle = '#3d2a1c';
   x.lineWidth = 7;
   for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(256, 380 - i * 22); x.lineTo(256 + (r() - 0.5) * 300, 200 - r() * 120); x.stroke(); }
-  const paleta = [[36, 75, 38], [30, 70, 33], [44, 80, 45], [18, 65, 30], [52, 55, 30], [95, 30, 26], [25, 55, 22]];
+  const paleta = [[46, 85, 50], [42, 80, 45], [50, 75, 55], [36, 75, 40], [30, 65, 35], [80, 30, 30], [52, 60, 42]];
   for (let k = 0; k < 900; k++) {
     const a = r() * Math.PI * 2, d = Math.sqrt(r());
     const px = 256 + Math.cos(a) * d * 215, py = 215 + Math.sin(a) * d * 175;
@@ -226,25 +225,41 @@ const camara = new THREE.PerspectiveCamera(38, ANCHO / ALTO, 0.5, 900);
 
 // Luz natural filtrada por la copa: sol cálido bajo desde la izquierda, cielo frío de relleno.
 const sol = new THREE.DirectionalLight(0xfff0d6, 2.6);
-sol.position.set(-70, 85, 30);
-sol.target.position.set(5, 0, -20);
+sol.position.set(-90, 110, 10);
+sol.target.position.set(0, 0, 10);
 sol.castShadow = true;
 sol.shadow.mapSize.set(4096, 4096);
-Object.assign(sol.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 10, far: 300 });
+Object.assign(sol.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 400 });
 sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.04;
 scene.add(sol, sol.target);
 scene.add(new THREE.HemisphereLight(0xbcd2e6, 0x4b5a2c, 1.0));
 
-// ---------- Terreno (talud y laderas) ----------
+// ---------- Terreno: pasto junto a la pista, suelo de agujas de pino en el bosque ----------
+const muestrasPista = [];
+for (let i = 0; i <= 700; i++) muestrasPista.push(curva.getPoint(i / 700));
+const distPista = (x, z) => { let m = 1e9; for (const p of muestrasPista) m = Math.min(m, (p.x - x) ** 2 + (p.z - z) ** 2); return Math.sqrt(m); };
+const CAM_REF = CAM_BASE.clone();
 {
-  const g = new THREE.PlaneGeometry(520, 520, 260, 260);
+  const g = new THREE.PlaneGeometry(560, 560, 240, 240);
   g.rotateX(-Math.PI / 2);
-  g.translate(-20, 0, -150);
+  g.translate(-10, 0, 0);
   const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setY(i, alturaEn(p.getX(i), p.getZ(i)) - 0.02);
+  const col = new Float32Array(p.count * 3);
+  const verde = new THREE.Color(1, 1, 1), agujas = new THREE.Color(1.15, 0.72, 0.42), tmp = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i);
+    p.setY(i, alturaEn(x, z) - 0.02);
+    const d = Math.abs(x) < 160 && Math.abs(z) < 200 ? distPista(x, z) : 99;
+    // El talud de dentro de la S es pasto verde; el resto se vuelve bosque.
+    const talud = Math.exp(-(((x - 10) / 14) ** 2) - (((z + 50) / 26) ** 2));
+    const f = THREE.MathUtils.smoothstep(d, 9, 20) * (1 - talud);
+    tmp.copy(verde).lerp(agujas, f);
+    col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.computeVertexNormals();
-  const t = cespedTex(); t.repeat.set(70, 70);
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }));
+  const t = cespedTex(); t.repeat.set(80, 80);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, vertexColors: true }));
   m.receiveShadow = true;
   scene.add(m);
 }
@@ -274,30 +289,32 @@ const W = MEDIO_ANCHO_PISTA;
 cinta(0, 1, -W - 2.4, W + 2.4, 0.03, new THREE.MeshStandardMaterial({ map: tierraTex(), roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 }), 20);
 cinta(0, 1, -W, W, 0.06, new THREE.MeshStandardMaterial({ map: asfaltoTex(), roughness: 0.82, polygonOffset: true, polygonOffsetFactor: -2 }), 26);
 
-// Lado interior del vértice (hacia el centro de la horquilla).
-const centroHorquilla = new THREE.Vector3(5, 0, 7);
-const pv = curva.getPoint(U_VERTICE), lv = lateral(U_VERTICE);
-const signoInterior = Math.sign(lv.x * (centroHorquilla.x - pv.x) + lv.z * (centroHorquilla.z - pv.z)) || 1;
+// Lado exterior del barrido inferior (izquierda del encuadre): pianos y pila de neumáticos.
 const du = 1 / (N_CONTROL - 1);
+function ladoExterior(u) {
+  const t1 = curva.getTangent(u - 0.01), t2 = curva.getTangent(u + 0.01), l = lateral(u);
+  const giro = new THREE.Vector3().subVectors(t2, t1); // apunta hacia el interior de la curva
+  return -Math.sign(giro.dot(l)) || 1;
+}
+const signoExt = ladoExterior(U_VERTICE);
 {
   const pm = new THREE.MeshStandardMaterial({ map: pianoTex(), roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -3 });
-  const a = signoInterior * W, b = signoInterior * (W + 1.0);
-  cinta(U_VERTICE - 1.3 * du, U_VERTICE + 2.2 * du, Math.min(a, b), Math.max(a, b), 0.1, pm, 4, 400);
-  const c = -signoInterior * W, d = -signoInterior * (W + 0.9);
-  cinta(U_VERTICE - 0.6 * du, U_VERTICE + 0.9 * du, Math.min(c, d), Math.max(c, d), 0.1, pm, 4, 200);
+  const a = signoExt * W, b = signoExt * (W + 1.1);
+  cinta(U_VERTICE - 0.7 * du, U_VERTICE + 3.4 * du, Math.min(a, b), Math.max(a, b), 0.1, pm, 4, 500);
+  // Grava clara por dentro, junto a la cámara.
+  const gm = new THREE.MeshStandardMaterial({ color: 0xcfc6b4, map: tierraTex(), roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 });
+  const c = -signoExt * W, d = -signoExt * (W + 5);
+  cinta(U_VERTICE + 2.2 * du, U_VERTICE + 4.2 * du, Math.min(c, d), Math.max(c, d), 0.04, gm, 20, 200);
 }
-
-// ---------- Pila de neumáticos en el interior del vértice ----------
 {
   const gNeum = new THREE.TorusGeometry(0.42, 0.17, 12, 28); gNeum.rotateX(Math.PI / 2);
   const mNeum = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.9 });
   for (let k = -3; k <= 3; k++) {
-    const u = U_VERTICE + k * 0.22 * du;
+    const u = U_VERTICE - 0.35 * du + k * 0.07 * du;
     const c = curva.getPoint(u), l = lateral(u);
-    const off = signoInterior * (W + 2.1);
+    const off = signoExt * (W + 3.2);
     const x = c.x + l.x * off, z = c.z + l.z * off, y0 = alturaEn(x, z);
-    const alto = 3 + (Math.abs(k) % 2);
-    for (let h = 0; h < alto; h++) {
+    for (let h = 0; h < 4; h++) {
       const m = new THREE.Mesh(gNeum, mNeum);
       m.position.set(x + (azar() - 0.5) * 0.06, y0 + 0.17 + h * 0.33, z + (azar() - 0.5) * 0.06);
       m.castShadow = m.receiveShadow = true; scene.add(m);
@@ -306,14 +323,11 @@ const du = 1 / (N_CONTROL - 1);
 }
 
 // ---------- Árboles (billboards orientados a la cámara, con sombra) ----------
-const muestrasPista = [];
-for (let i = 0; i <= 600; i++) muestrasPista.push(curva.getPoint(i / 600));
-const distPista = (x, z) => { let m = 1e9; for (const p of muestrasPista) m = Math.min(m, (p.x - x) ** 2 + (p.z - z) ** 2); return Math.sqrt(m); };
-const CAM_REF = new THREE.Vector3(29, 0, 33);
 
 const variantes = [];
-for (let i = 0; i < 5; i++) variantes.push({ tipo: 'pino', c: pino(100 + i) });
-for (let i = 0; i < 5; i++) variantes.push({ tipo: 'otono', c: otonal(200 + i) });
+for (let i = 0; i < 6; i++) variantes.push({ tipo: 'pino', c: pino(100 + i) });
+for (let i = 0; i < 4; i++) variantes.push({ tipo: 'pino', c: pino(110 + i) });
+for (let i = 0; i < 4; i++) variantes.push({ tipo: 'otono', c: otonal(200 + i) });
 const mats = variantes.map((v) => [0, 2, 5].map((b) => new THREE.MeshStandardMaterial({
   map: tex(desenfocar(v.c, b)), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9,
 })));
@@ -322,8 +336,8 @@ function arbol(x, z, escala = 1) {
   const vi = Math.floor(azar() * variantes.length), v = variantes[vi];
   const d = Math.hypot(x - CAM_REF.x, z - CAM_REF.z);
   const nivel = d < 45 ? 0 : d < 120 ? 1 : 2; // desenfoque por distancia (profundidad de campo)
-  const alto = (v.tipo === 'pino' ? entre(15, 27) : entre(10, 17)) * escala;
-  const ancho = alto * (v.tipo === 'pino' ? 0.4 : 0.92);
+  const alto = (v.tipo === 'pino' ? entre(22, 32) : entre(7, 13)) * escala;
+  const ancho = alto * (v.tipo === 'pino' ? 0.25 : 0.85);
   const g = new THREE.PlaneGeometry(ancho, alto); g.translate(0, alto / 2 - 0.4, 0);
   const m = new THREE.Mesh(g, mats[vi][nivel]);
   m.position.set(x, alturaEn(x, z), z);
@@ -333,32 +347,33 @@ function arbol(x, z, escala = 1) {
 }
 
 let colocados = 0;
-for (let intento = 0; intento < 9000 && colocados < 950; intento++) {
-  const x = entre(-190, 110), z = entre(-290, 22);
-  // Despejar la vista de la cámara hacia la horquilla y el tramo de entrada.
-  const enVista = x > -18 && x < 60 && z > -60;
+for (let intento = 0; intento < 20000 && colocados < 1500; intento++) {
+  const x = entre(-170, 150), z = entre(-230, 220);
+  const dCam = Math.hypot(x - CAM_REF.x, z - CAM_REF.z);
+  if (dCam < 9 || dCam > 240) continue;
+  // Despejar el interior de la S (talud verde) y la vista de la cámara a la curva.
+  if (x > -15 && x < 24 && z > -92 && z < 2) continue;
   const dp = distPista(x, z);
-  if (enVista && (azar() > 0.4 || dp < W + 9 || (x > 8 && z > -25))) continue;
-  if (dp < W + 4.5) continue;
-  if (Math.hypot(x - CAM_REF.x, z - CAM_REF.z) < 22) continue;
+  if (dp < W + 5) continue;
+  if (z > -95 && z < -20 && x < -15 && dp < W + 9) continue; // aire detrás de los neumáticos
   arbol(x, z); colocados++;
 }
-// Grupos densos que tapan los extremos del tramo (el auto entra y sale entre los árboles).
-for (const [cx, cz, n] of [[-70, -168, 26], [-38, -150, 12], [-112, -150, 26], [-95, -128, 12]]) {
+// Árboles que tapan la entrada (arriba) y la salida (tras la loma).
+for (const [cx, cz, n] of [[30, -112, 18], [14, -116, 10]]) {
   for (let i = 0; i < n; i++) {
-    const x = cx + entre(-14, 14), z = cz + entre(-10, 14);
-    if (distPista(x, z) > W + 1.5) arbol(x, z, 1.15);
+    const x = cx + entre(-12, 12), z = cz + entre(-10, 10);
+    if (distPista(x, z) > W + 2) arbol(x, z, 1.0);
   }
 }
 
 // Capa de fondo: muro de bosque lejano en arco (máxima profundidad, mínimo paralaje).
-for (let i = 0; i < 9; i++) {
-  const ang = THREE.MathUtils.degToRad(-75 + i * 19);
-  const R = 330;
-  const x = CAM_REF.x - 20 + Math.sin(ang) * -R * 0.2 + Math.sin(ang) * R, z = CAM_REF.z - Math.cos(ang) * R;
-  const g = new THREE.PlaneGeometry(150, 70); g.translate(0, 28, 0);
+for (let i = 0; i < 16; i++) {
+  const ang = (i / 16) * Math.PI * 2;
+  const R = 270;
+  const x = CAM_REF.x + Math.sin(ang) * R, z = CAM_REF.z - Math.cos(ang) * R;
+  const g = new THREE.PlaneGeometry(112, 80); g.translate(0, 30, 0);
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex(bosqueFondo(300 + i)), transparent: true, fog: true, depthWrite: false }));
-  m.position.set(x, alturaEn(x, Math.max(z, -280)) , z);
+  m.position.set(x, alturaEn(x, THREE.MathUtils.clamp(z, -230, 220)) - 4, z);
   m.lookAt(CAM_REF.x, m.position.y, CAM_REF.z);
   m.renderOrder = -1;
   scene.add(m);
@@ -373,9 +388,9 @@ for (let i = 0; i < 9; i++) {
   const gEsp = new THREE.PlaneGeometry(0.75, 1.85); gEsp.translate(0, 0.92, 0);
   // Por fuera del tramo de entrada, a la derecha del auto (u de 0.12 a 0.33).
   let prev = null;
-  for (let u = 0.1; u < 0.34; u += 0.0045) {
+  for (let u = 0.0; u < 0.2; u += 0.004) {
     const c = curva.getPoint(u), l = lateral(u);
-    const x = c.x + l.x * (W + 8), z = c.z + l.z * (W + 8), y = alturaEn(x, z);
+    const x = c.x + l.x * (W + 5), z = c.z + l.z * (W + 5), y = alturaEn(x, z);
     const poste = new THREE.Mesh(gPoste, mPoste); poste.position.set(x, y, z); poste.castShadow = true; scene.add(poste);
     const p = new THREE.Vector3(x, y + 1.05, z);
     if (prev) {
@@ -389,7 +404,7 @@ for (let i = 0; i < 9; i++) {
     prev = p;
     if (azar() < 0.55) {
       const e = new THREE.Mesh(gEsp, elegir(espTex));
-      const off = W + 10 + azar() * 6;
+      const off = W + 6.5 + azar() * 4;
       const ex = c.x + l.x * off + (azar() - 0.5) * 1.5, ez = c.z + l.z * off + (azar() - 0.5) * 1.5;
       e.position.set(ex, alturaEn(ex, ez), ez);
       e.rotation.y = Math.atan2(CAM_REF.x - ex, CAM_REF.z - ez);
@@ -547,10 +562,10 @@ function actualizarPolvo(t) {
 // ---------- Maleza en primer plano (capa más cercana, máximo paralaje) ----------
 {
   const mats = [0, 1, 2].map((k) => new THREE.MeshBasicMaterial({ map: tex(maleza(500 + k)), transparent: true, depthWrite: false, color: 0x8a9a7a }));
-  for (const [x, z, w, h, k] of [[24.0, 27.5, 5.5, 2.0, 0], [34.0, 27.0, 6.0, 2.3, 1], [37.0, 29.0, 4.0, 1.6, 2]]) {
+  for (const [x, z, w, h, k] of [[-4.5, -1.5, 3.0, 1.5, 0], [-6.0, 1.0, 2.5, 1.2, 1], [3.0, 7.5, 2.5, 1.3, 2], [-3.5, 8.0, 3.0, 1.4, 0]]) {
     const g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2 - 0.25, 0);
     const m = new THREE.Mesh(g, mats[k]);
-    m.position.set(x, alturaEn(x, z), z);
+    m.position.set(x, alturaEn(x, z) - 0.1, z);
     m.rotation.y = Math.atan2(CAM_REF.x - x, CAM_REF.z - z);
     m.renderOrder = 10;
     scene.add(m);
@@ -582,9 +597,11 @@ function posproceso(t) {
 const FPS_GRANO = 60;
 
 // ---------- Fotograma ----------
+const vista = document.getElementById('vista');
+vista.width = ANCHO; vista.height = ALTO;
+const vx = vista.getContext('2d');
 const eje = new THREE.Vector3();
-function fotograma(t) {
-  // Auto
+function colocar(t) {
   const a = estadoAuto(t);
   auto.visible = sombraContacto.visible = a.visible;
   if (a.visible) {
@@ -601,21 +618,38 @@ function fotograma(t) {
   }
   actualizarPolvo(t);
 
-  // Cámara
   const c = estadoCamara(t);
   camara.position.copy(c.pos);
   camara.fov = c.fov; camara.updateProjectionMatrix();
   camara.lookAt(c.mira);
-  // Desvío de encuadre de la especificación (cameraTarget x/y) y temblor.
-  camara.rotateY(-c.desvio[0] * 0.12);
-  camara.rotateX(c.desvio[1] * 0.08);
+  camara.rotateY(-c.desvio[0] * 0.08);
+  camara.rotateX(c.desvio[1] * 0.06);
   camara.rotateX(c.temblor[0] * 0.006);
   camara.rotateY(c.temblor[1] * 0.006);
   camara.rotateZ(c.temblor[2] * 0.004);
   eje.set(c.temblor[1], c.temblor[0], 0).multiplyScalar(0.03);
   camara.position.add(eje);
+}
 
-  renderer.render(scene, camara);
+// Subfotogramas: más donde la cámara barre rápido o el auto pasa cerca (obturador 180°).
+function subfotogramas(t) {
+  if (t >= 12.15) return 1;
+  if (t > 6.0 && t < 8.9) return 6;
+  if (t > 5.0 && t < 9.8) return 3;
+  return 1;
+}
+function fotograma(t) {
+  const k = subfotogramas(t);
+  const obturador = 1 / 120;
+  vx.globalAlpha = 1;
+  for (let i = 0; i < k; i++) {
+    const ti = k === 1 ? t : t - obturador / 2 + (obturador * i) / (k - 1);
+    colocar(ti);
+    renderer.render(scene, camara);
+    vx.globalAlpha = 1 / (i + 1);
+    vx.drawImage(lienzoGL, 0, 0);
+  }
+  vx.globalAlpha = 1;
   posproceso(t);
 }
 
