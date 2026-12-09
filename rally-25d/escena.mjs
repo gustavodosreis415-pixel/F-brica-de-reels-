@@ -649,7 +649,7 @@ function colocar(t) {
 // Subfotogramas: más donde la cámara barre rápido o el auto pasa cerca (obturador 180°).
 function subfotogramas(t) {
   if (t >= 12.15) return 1;
-  if (t > 6.0 && t < 8.9) return 6;
+  if (t > 6.0 && t < 8.9) return 4;
   if (t > 5.0 && t < 9.8) return 3;
   return 1;
 }

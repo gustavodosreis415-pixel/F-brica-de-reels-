@@ -6,7 +6,7 @@
     "audio": "node audio.mjs",
     "render": "node render.mjs",
     "fotos": "node render.mjs --fotos 0,2.2,4.5,6.2,7.5,9.2,11 --escala 0.25",
-    "todo": "node audio.mjs && node render.mjs && ./mezclar.sh"
+    "todo": "node audio.mjs && ./render_paralelo.sh && ./mezclar.sh"
   },
   "author": "",
   "license": "ISC",
