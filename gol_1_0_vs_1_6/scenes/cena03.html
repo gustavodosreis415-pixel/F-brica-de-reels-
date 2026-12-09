@@ -3,75 +3,64 @@
 <style>
 @font-face{font-family:Oswald;src:url(http://local/assets/oswald700.woff2) format("woff2");font-weight:700}
 html,body{margin:0;background:#fff}
-#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Inter,sans-serif;color:#101a3a}
-.title{position:absolute;left:0;right:0;top:150px;text-align:center;font:700 150px/1 Oswald;letter-spacing:2px}
-.sub{position:absolute;left:0;right:0;top:330px;text-align:center;font:500 34px Inter;color:#3a4260}
-canvas{position:absolute;left:0}
-.tag{position:absolute;left:70px;font:700 46px/1 Oswald;color:#fff;padding:14px 26px 16px;border-radius:12px;letter-spacing:1px}
-.cv{position:absolute;right:120px;font:700 92px/1 Oswald}
-.cv small{font-size:46px;margin-left:6px}
-.vs{position:absolute;left:50%;top:1095px;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:#101a3a;color:#fff;font:700 62px/120px Oswald;text-align:center;box-shadow:0 8px 0 rgba(16,26,58,.12)}
-.lbl{position:absolute;font:700 30px/1 Oswald;letter-spacing:1px;background:#fff;padding:4px 10px;border:3px solid #101a3a}
-svg{position:absolute;left:0;top:0;pointer-events:none}
-.note{position:absolute;left:0;right:0;top:1740px;text-align:center;font:500 26px Inter;color:#6a7190}
-</style>
-<script type="importmap">{"imports":{"three":"http://local/scenes/node_modules/three/build/three.module.js","three/addons/":"http://local/scenes/node_modules/three/examples/jsm/"}}</script>
-</head><body>
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff;color:#101a3a;font-family:Inter,sans-serif}
+.title{position:absolute;left:0;right:0;top:118px;text-align:center;font:700 150px/1 Oswald;letter-spacing:2px}
+.sub{position:absolute;left:0;right:0;top:292px;text-align:center;font:500 33px Inter;color:#3a4260}
+.sub b{font-weight:800;color:#101a3a}
+.eng{position:absolute;width:560px;mix-blend-mode:multiply}
+.tag{position:absolute;font:700 44px/1 Oswald;color:#fff;padding:12px 22px 14px;border-radius:10px;letter-spacing:1px}
+.cv{position:absolute;font:700 104px/1 Oswald}
+.cv small{font-size:50px;margin-left:6px}
+.vs{position:absolute;left:540px;top:1010px;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;background:#101a3a;color:#fff;font:700 60px/118px Oswald;text-align:center;border:6px solid #fff;box-shadow:0 0 0 3px #101a3a}
+.lbl{position:absolute;font:700 29px/1 Oswald;letter-spacing:1px;background:#fff;padding:6px 11px 7px;border:3px solid #101a3a;white-space:nowrap}
+svg{position:absolute;left:0;top:0}
+.note{position:absolute;left:0;right:0;top:1772px;text-align:center;font:500 25px Inter;color:#6a7190}
+</style></head><body>
 <div id="c">
-  <div class="title">65 CV VS 88 CV</div>
-  <div class="sub">Gol G3 a gasolina: potência aproximada de cada motor</div>
+  <div class="title">GOL 1.0 VS 1.6</div>
+  <div class="sub">Por dentro: <b>EA111 8V</b> contra <b>AP 8V</b> (gasolina)</div>
 
-  <div class="tag" style="top:420px;background:#2a5ad8">GOL 1.0 · EA111 8V</div>
-  <div class="cv" style="top:404px;color:#2a5ad8">65<small>CV</small></div>
+  <img class="eng" id="e1" src="http://local/images/motor_azul.png" style="left:250px;top:365px">
+  <img class="eng" id="e2" src="http://local/images/motor_vermelho.png" style="left:250px;top:1060px">
+
+  <div class="tag" style="left:842px;top:392px;background:#2a5ad8">GOL 1.0</div>
+  <div class="cv" style="left:836px;top:462px;color:#2a5ad8">65<small>CV</small></div>
   <div class="vs">VS</div>
-  <div class="tag" style="top:1120px;background:#e2372c">GOL 1.6 · AP 8V</div>
-  <div class="cv" style="top:1104px;color:#e2372c">88<small>CV</small></div>
+  <div class="tag" style="left:842px;top:1090px;background:#e2372c">GOL 1.6</div>
+  <div class="cv" style="left:836px;top:1160px;color:#e2372c">88<small>CV</small></div>
+
   <svg id="ov" width="1080" height="1920"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101a3a"/></marker></defs></svg>
-  <div class="note">Valores das versões a gasolina citadas. Outras versões podem variar.</div>
+  <div class="note">Ilustração esquemática. Potência aproximada das versões citadas.</div>
 </div>
-<script type="module">
-import * as THREE from 'three';
-import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
-import { PAL, lineMat, buildEngine, makeCamera, addLights, project } from './lib/engine.js';
-
-const W = 1080, H = 600;
-const t = +(new URLSearchParams(location.search).get('t') || 0);
-const slots = [{ top: 485, color: PAL.blue, scale: 1.0 }, { top: 1165, color: PAL.red, scale: 1.06 }];
-const ov = document.getElementById('ov');
-const svgEl = (tag, a) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in a) e.setAttribute(k, a[k]); ov.appendChild(e); return e; };
-const label = (txt, x, y) => { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = txt; d.style.left = x + 'px'; d.style.top = y + 'px'; document.getElementById('c').appendChild(d); return d; };
-
-for (const [i, s] of slots.entries()) {
-  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H; canvas.style.top = s.top + 'px';
-  document.getElementById('c').insertBefore(canvas, document.querySelector('.vs'));
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
-  renderer.setSize(W, H, false); renderer.setClearColor(0xffffff, 0);
-  lineMat.resolution.set(W, H);
-  const effect = new OutlineEffect(renderer, { defaultThickness: 0.007, defaultColor: [0.063, 0.1, 0.227], defaultAlpha: 1 });
-  const scene = new THREE.Scene(); addLights(scene);
-  const eng = await buildEngine(s.color); eng.root.scale.setScalar(s.scale); scene.add(eng.root);
-  // sombra de contato suave
-  const sh = new THREE.Mesh(new THREE.CircleGeometry(0.42, 48), new THREE.MeshBasicMaterial({ color: 0x0b1640, transparent: true, opacity: 0.08 }));
-  sh.rotation.x = -Math.PI / 2; sh.scale.set(1, 0.45, 1); sh.position.set(0.02, -0.175 * s.scale, 0.02); scene.add(sh);
-  const cam = makeCamera(W / H, 0.405);
-  cam.position.x += 0.0; scene.add(cam);
-  eng.setAngle(t * Math.PI * 2 * 1.2 + 0.6);
-  scene.updateMatrixWorld(true);
-  effect.render(scene, cam);
-  if (i === 0) {
-    const b = new THREE.Box3().setFromObject(eng.root); console.log('bbox', JSON.stringify(b.min), JSON.stringify(b.max));
-    // legendas com setas (posições projetadas do 3D)
-    const pp = project(eng.pistons[0], cam, W, H, new THREE.Vector3(0, -0.045, 0.04));
-    const cp = project(eng.crank, cam, W, H, new THREE.Vector3(0.12, -0.02, -0.05));
-    const P = (q) => ({ x: q.x, y: q.y + s.top });
-    const a = P(pp), c = P(cp);
-    label('PISTÕES', 60, a.y - 150);
-    svgEl('path', { d: `M175,${a.y - 106} C185,${a.y - 50} ${a.x - 60},${a.y - 30} ${a.x - 8},${a.y - 6}`, fill: 'none', stroke: '#101a3a', 'stroke-width': 4, 'stroke-linecap': 'round', 'marker-end': 'url(#ah)' });
-    label('VIRABREQUIM', 790, c.y + 70);
-    svgEl('path', { d: `M860,${c.y + 66} C850,${c.y + 20} ${c.x + 60},${c.y + 30} ${c.x + 10},${c.y + 6}`, fill: 'none', stroke: '#101a3a', 'stroke-width': 4, 'stroke-linecap': 'round', 'marker-end': 'url(#ah)' });
-  }
+<script>
+const S = 560 / 791; // escala da imagem recortada (791 px de largura)
+const eng = { e1: [250, 365], e2: [250, 1060] };
+const P = (e, x, y) => [eng[e][0] + x * S, eng[e][1] + y * S];
+const ov = document.getElementById('ov'), c = document.getElementById('c');
+function label(txt, lx, ly, e, px, py) {
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = txt;
+  d.style.left = lx + 'px'; d.style.top = ly + 'px'; c.appendChild(d);
+  const r = d.getBoundingClientRect();
+  const [tx, ty] = P(e, px, py);
+  const below = ty > ly + r.height;
+  const sx = lx + r.width / 2, sy = below ? ly + r.height + 2 : ly - 2;
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', `M${sx},${sy} C${sx},${(sy + ty) / 2} ${(sx + tx) / 2},${ty} ${tx},${ty}`);
+  Object.entries({ fill: 'none', stroke: '#101a3a', 'stroke-width': 4, 'stroke-linecap': 'round', 'marker-end': 'url(#ah)' }).forEach(([k, v]) => p.setAttribute(k, v));
+  ov.appendChild(p);
 }
-await document.fonts.ready;
-window.__ready = true;
+Promise.all([...document.images].map(i => i.decode())).then(async () => {
+  await document.fonts.ready;
+  // motor azul
+  label('PISTÕES', 40, 600, 'e1', 262, 335);
+  label('CORREIA DENTADA', 30, 880, 'e1', 40, 470);
+  label('VÁLVULAS', 60, 395, 'e1', 243, 262);
+  // motor vermelho
+  label('BIELAS', 885, 1460, 'e2', 568, 400);
+  label('POLIAS', 40, 1640, 'e2', 110, 590);
+  label('VOLANTE', 862, 1330, 'e2', 760, 380);
+  label('VIRABREQUIM', 470, 1690, 'e2', 395, 560);
+  window.__ready = true;
+});
 </script>
 </body></html>
