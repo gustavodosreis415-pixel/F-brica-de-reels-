@@ -12,12 +12,13 @@ Implementa `rally_25d_youtube_spec.ts`: 12,56 s, 3840x2160, 60 fps, Rec.709, −
   niebla, desenfoque por distancia, viñeta 0,18 y grano 0,04.
 - `audio.mjs`: sintetiza las capas de `audioConfig.events` (ambiente, motor con las curvas de
   tono, paso con Doppler, cambios y petardeos, neumáticos), paneadas según dónde está el auto.
-- `render.mjs`: Chromium headless fotograma a fotograma → ffmpeg (x264 CRF 14).
+- `render.mjs` / `render_paralelo.sh`: Chromium headless fotograma a fotograma → ffmpeg, en 4 tramos
+  paralelos (≈55 min en 4 núcleos). Subfotogramas para el desenfoque de movimiento en el paso.
 
 ```bash
 npm install
 npm run fotos     # capturas de control en salida/
-npm run todo      # audio + render 4K60 + mezcla → salida/rally_25d_4k60.mp4
+npm run todo      # audio + render 4K60 en 4 tramos paralelos + mezcla → salida/rally_25d_4k60.mp4
 ```
 
 Si tienes el `video_1.mp4` original, para usar su sonido en vez del sintetizado:
