@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/base.css">
+<style>
+.lupa{position:absolute;border-radius:50%;overflow:hidden;border:7px solid #101a3a;background:#fff;box-shadow:0 14px 0 rgba(16,26,58,.08)}
+.lupa img{position:absolute}
+.n{position:absolute;width:54px;height:54px;border-radius:50%;color:#fff;font:700 34px/54px Oswald;text-align:center;border:4px solid #fff;transform:translate(-50%,-50%)}
+.li{display:flex;align-items:center;gap:16px;font:600 33px/1.25 Inter;margin-top:14px}
+.li span{flex:0 0 46px;height:46px;border-radius:50%;color:#fff;font:700 28px/46px Oswald;text-align:center}
+</style></head><body>
+<div id="c">
+  <div class="title">E O TORQUE?</div>
+  <div class="sub">Torque é <b>força de giro</b>, não velocidade do pistão.</div>
+  <img class="art" id="eng" src="http://local/images/motor_azul.png" style="left:40px;top:360px;width:500px">
+  <svg class="ov" width="1080" height="1920"></svg>
+  <div class="lupa" id="lupa" style="left:400px;top:690px;width:580px;height:580px"><img id="zimg" src="http://local/images/motor_azul.png"></div>
+  <div class="box" style="left:60px;top:1310px;width:960px;height:330px">
+    <div class="big">TORQUE = FORÇA DE GIRO</div>
+    <div class="li"><span class="red">1</span>A combustão empurra o pistão</div>
+    <div class="li"><span class="ink">2</span>A biela leva essa força ao virabrequim</div>
+    <div class="li"><span class="blue">3</span>O virabrequim gira e move o carro</div>
+  </div>
+</div>
+<script type="module">
+import { defs, arrow, svg, ready, NS } from './lib/base.js';
+await ready(); defs();
+// motor inteiro: escala e origem
+const ES = 500 / 791, EX = 40, EY = 360;
+const E = (x, y) => [EX + x * ES, EY + y * ES];
+// lupa: centro no conjunto pistão 3 / biela / virabrequim
+const L = { x: 400 + 7, y: 690 + 7, d: 580 }, Z = 1.55, C = [452, 395];
+const zimg = document.getElementById('zimg');
+zimg.style.width = 791 * Z + 'px';
+zimg.style.left = (L.d / 2 - C[0] * Z) + 'px'; zimg.style.top = (L.d / 2 - C[1] * Z) + 'px';
+const Lp = (x, y) => [L.x + L.d / 2 + (x - C[0]) * Z, L.y + L.d / 2 + (y - C[1]) * Z];
+// área ampliada marcada no motor + linhas de ligação
+const r0 = (L.d / 2) / Z * ES, [ex, ey] = E(...C);
+svg('circle', { cx: ex, cy: ey, r: r0, fill: 'none', stroke: '#101a3a', 'stroke-width': 4, 'stroke-dasharray': '10 8' });
+const lc = [L.x + L.d / 2, L.y + L.d / 2], R = L.d / 2 + 4;
+for (const s of [-1, 1]) {
+  const ang = Math.atan2(lc[1] - ey, lc[0] - ex) + s * Math.PI / 2;
+  svg('line', { x1: ex + r0 * Math.cos(ang), y1: ey + r0 * Math.sin(ang), x2: lc[0] + R * Math.cos(ang), y2: lc[1] + R * Math.sin(ang), stroke: '#101a3a', 'stroke-width': 3, 'stroke-dasharray': '10 8' });
+}
+// sobreposições dentro da lupa (svg por cima)
+const top = document.createElementNS(NS, 'svg'); top.setAttribute('class', 'ov'); top.setAttribute('width', 1080); top.setAttribute('height', 1920);
+document.getElementById('c').insertBefore(top, document.querySelector('.box'));
+const S = (tag, a) => svg(tag, a, top);
+const mk = document.querySelector('svg.ov defs').cloneNode(true); top.appendChild(mk);
+// 1 força no pistão 3
+const [px, py] = Lp(468, 262);
+S('path', { d: `M${px},${py - 120} L${px},${py - 18}`, stroke: '#fff', 'stroke-width': 26, 'stroke-linecap': 'round', fill: 'none' });
+S('path', { d: `M${px},${py - 120} L${px},${py - 18}`, stroke: '#e2372c', 'stroke-width': 14, 'stroke-linecap': 'round', fill: 'none', 'marker-end': 'url(#ahr2)' });
+// 3 giro do virabrequim (elipse em perspectiva)
+const [cx, cy] = Lp(462, 492);
+let d = ''; const rx = 62, ry = 100, a0 = -0.6, a1 = 4.3;
+for (let i = 0; i <= 40; i++) { const a = a0 + (a1 - a0) * i / 40; const x = rx * Math.cos(a), y = ry * Math.sin(a), t = -0.42; d += (i ? 'L' : 'M') + (cx + x * Math.cos(t) - y * Math.sin(t)) + ',' + (cy + x * Math.sin(t) + y * Math.cos(t)); }
+S('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 24, 'stroke-linecap': 'round' });
+S('path', { d, fill: 'none', stroke: '#2a5ad8', 'stroke-width': 12, 'stroke-linecap': 'round', 'marker-end': 'url(#ahb2)' });
+// números
+const badge = (n, cls, x, y) => { const b = document.createElement('div'); b.className = 'n ' + cls; b.textContent = n; b.style.left = x + 'px'; b.style.top = y + 'px'; document.getElementById('c').insertBefore(b, document.querySelector('.box')); };
+badge(1, 'red', px - 50, py - 100);
+const [bx, by] = Lp(452, 390); badge(2, 'ink', bx - 46, by);
+badge(3, 'blue', cx + 92, cy - 60);
+window.__ready = true;
+</script>
+</body></html>

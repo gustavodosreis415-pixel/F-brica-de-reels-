@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/base.css">
+<style>
+.gl{position:absolute;font:700 30px/1 Oswald;letter-spacing:1px;text-align:center;width:330px}
+.gv{position:absolute;font:700 54px/1 Oswald;text-align:center;width:330px}
+.div{position:absolute;left:60px;right:60px;top:952px;border-top:4px dashed #c9cfdb}
+</style></head><body>
+<div id="c">
+  <div class="title">RETOMADAS</div>
+  <div class="sub">Quem responde melhor quando você <b>pisa fundo</b>?</div>
+  <img class="art" src="http://local/images/motor_azul.png" style="left:40px;top:395px;width:480px">
+  <img class="art" src="http://local/images/motor_vermelho.png" style="left:40px;top:1000px;width:480px">
+  <div class="div"></div>
+  <div class="tag blue" style="left:600px;top:400px">GOL 1.0 · 65 CV</div>
+  <div class="tag red" style="left:600px;top:1005px">GOL 1.6 · 88 CV</div>
+  <svg class="ov" width="1080" height="1920"></svg>
+  <div class="gl" style="left:590px;top:800px">RESPOSTA</div>
+  <div class="gv tb" style="left:590px;top:842px">CUMPRE</div>
+  <div class="gl" style="left:590px;top:1405px">RESPOSTA</div>
+  <div class="gv tr" style="left:590px;top:1447px">MAIS FÔLEGO</div>
+  <div class="note" style="top:1560px">Comparação ilustrativa, sem medição de tempo.</div>
+</div>
+<script type="module">
+import { svg, defs, ready } from './lib/base.js';
+await ready(); defs();
+function gauge(cx, cy, r, frac, col) {
+  const A = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const arc = (a0, a1, rr) => { const p0 = [cx + rr * Math.cos(a0), cy + rr * Math.sin(a0)], p1 = [cx + rr * Math.cos(a1), cy + rr * Math.sin(a1)]; return `M${p0} A${rr},${rr} 0 0 1 ${p1}`; };
+  // fundo cinza, faixa colorida até o valor
+  svg('path', { d: arc(Math.PI, 2 * Math.PI, r), fill: 'none', stroke: '#e3e7ee', 'stroke-width': 46 });
+  svg('path', { d: arc(Math.PI, Math.PI + Math.PI * frac, r), fill: 'none', stroke: col, 'stroke-width': 46 });
+  svg('path', { d: arc(Math.PI, 2 * Math.PI, r + 23), fill: 'none', stroke: '#101a3a', 'stroke-width': 4 });
+  svg('path', { d: arc(Math.PI, 2 * Math.PI, r - 23), fill: 'none', stroke: '#101a3a', 'stroke-width': 4 });
+  for (let i = 0; i <= 10; i++) { const a = Math.PI + Math.PI * i / 10, p0 = [cx + (r + 23) * Math.cos(a), cy + (r + 23) * Math.sin(a)], p1 = [cx + (r - 23) * Math.cos(a), cy + (r - 23) * Math.sin(a)]; svg('line', { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: '#101a3a', 'stroke-width': i % 5 ? 2 : 4 }); }
+  svg('line', { x1: cx - r - 23, y1: cy, x2: cx + r + 23, y2: cy, stroke: '#101a3a', 'stroke-width': 4 });
+  const a = Math.PI + Math.PI * frac, tip = [cx + (r - 6) * Math.cos(a), cy + (r - 6) * Math.sin(a)];
+  svg('line', { x1: cx, y1: cy, x2: tip[0], y2: tip[1], stroke: '#101a3a', 'stroke-width': 10, 'stroke-linecap': 'round' });
+  svg('circle', { cx, cy, r: 16, fill: '#101a3a' }); svg('circle', { cx, cy, r: 6, fill: '#fff' });
+  svg('text', { x: cx - r - 2, y: cy + 40, 'font-family': 'Oswald', 'font-weight': 700, 'font-size': 28, 'text-anchor': 'middle', fill: '#6a7190' }).textContent = '−';
+  svg('text', { x: cx + r + 2, y: cy + 40, 'font-family': 'Oswald', 'font-weight': 700, 'font-size': 28, 'text-anchor': 'middle', fill: '#6a7190' }).textContent = '+';
+}
+gauge(755, 760, 125, 0.55, '#2a5ad8');
+gauge(755, 1365, 125, 0.86, '#e2372c');
+window.__ready = true;
+</script>
+</body></html>
