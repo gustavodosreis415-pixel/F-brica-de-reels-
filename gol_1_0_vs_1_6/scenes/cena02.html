@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/base.css">
+</head><body>
+<div id="c">
+  <div class="title" style="font-size:128px;top:130px">PARECIDOS POR FORA</div>
+  <div class="sub">Mesma geração G3, mesma carroceria. A diferença está <b>sob o capô</b>.</div>
+  <img class="art" id="a" src="http://local/images/carro34_azul.png" style="left:150px;top:430px;width:780px">
+  <img class="art" id="b" src="http://local/images/carro34_vermelho.png" style="left:150px;top:1010px;width:780px">
+  <svg class="ov" width="1080" height="1920"></svg>
+</div>
+<script type="module">
+import { ready, defs, label } from './lib/base.js';
+await ready(); defs();
+const hood = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left + r.width * HX, r.top + r.height * HY]; };
+const HX = +(new URLSearchParams(location.search).get('hx') || 0.62), HY = +(new URLSearchParams(location.search).get('hy') || 0.36);
+const [ax, ay] = hood('a'), [bx, by] = hood('b');
+label('MOTOR 1.0 · 65 CV', 60, ay - 150, ax, ay, 'tag blue');
+label('MOTOR 1.6 · 88 CV', 60, by - 150, bx, by, 'tag red');
+window.__ready = true;
+</script>
+</body></html>
