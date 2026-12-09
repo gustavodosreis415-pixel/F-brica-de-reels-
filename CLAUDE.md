@@ -111,3 +111,11 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
   `imagenes/`, `video/` y el MP4 no (son pesados y se regeneran).
 - La documentación de HyperFrames está en `node_modules/hyperframes/dist/skills/` (sobre todo
   `hyperframes/references/format.md`) y en `npx hyperframes docs <tema>`.
+
+## Sculta (modelado 3D)
+
+- Servidor MCP `sculta` registrado en `.mcp.json` (vía `npx -y -p sculta-3d sculta-mcp`, sin
+  instalación) y habilitado en `.claude/settings.json`. Herramientas: `eval`, `inspect`, `tx`, `export`.
+- CLI: `npx -y sculta-3d eval --strict ...` (ejecutar desde fuera del repo o con rutas absolutas).
+- Skill en `.claude/skills/sculta/SKILL.md`. Unidad por defecto: metros.
+- Archivos de prueba en `/tmp/sculta-setup-check`, nunca en el repo.
