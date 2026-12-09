@@ -12,7 +12,7 @@ export const MEDIO_ANCHO_PISTA = 3.6;
 // Terreno (calcado del video original): la S baja hacia la cámara desde el bosque; detrás de la
 // cámara la carretera pasa una loma y cae, así el auto se pierde al alejarse.
 function perfilZ(z) {
-  if (z < 0) return -0.075 * z;
+  if (z < 0) return -0.17 * z + 0.0006 * z * z; // sube fuerte hacia el bosque
   if (z < 40) return -0.0012 * z * z;
   return -1.92 - 0.14 * (z - 40);
 }
@@ -141,18 +141,18 @@ const fSeguir = monotona(kt, KEYFRAMES.map((k) => k.seguir));
 
 export const FOV_BASE = 34;
 export const CAM_BASE = new THREE.Vector3(-1, 0, 3);
-const CENTRO_ESCENA = new THREE.Vector3(-3, 0, -55);
+const CENTRO_ESCENA = new THREE.Vector3(-1, 0, -48);
 
 function ruido(t, semilla) {
   return Math.sin(t * 13.1 + semilla) * 0.5 + Math.sin(t * 23.7 + semilla * 1.7) * 0.3 + Math.sin(t * 41.3 + semilla * 2.3) * 0.2;
 }
 
 function objetivoCrudo(t) {
-  const c = CENTRO_ESCENA.clone(); c.y = alturaEn(c.x, c.z) + 1.5;
+  const c = CENTRO_ESCENA.clone(); c.y = alturaEn(c.x, c.z) + 1.0;
   const a = estadoAuto(Math.min(Math.max(t, 1.7), 11.9));
   const pa = a.pos.clone(); pa.y += 0.9;
   // Paneo en ángulo (no en línea recta) para que el giro de 180° sea un barrido limpio.
-  const cam = CAM_BASE.clone(); cam.y = alturaEn(cam.x, cam.z) + 1.7;
+  const cam = CAM_BASE.clone(); cam.y = alturaEn(cam.x, cam.z) + 2.6;
   const dc = c.sub(cam), da = pa.sub(cam);
   const w = THREE.MathUtils.clamp(fSeguir(t), 0, 1);
   const angC = Math.atan2(dc.x, -dc.z), angA = Math.atan2(da.x, -da.z);
@@ -165,7 +165,7 @@ function objetivoCrudo(t) {
 
 export function estadoCamara(t) {
   const pos = CAM_BASE.clone();
-  pos.y = alturaEn(pos.x, pos.z) + 1.7; // a la altura de los ojos, sobre la loma
+  pos.y = alturaEn(pos.x, pos.z) + 2.6; // espectador de pie en lo alto del talud
   const final = t >= CORTE;
   const tt = final ? 0 : t;
   let ang = 0, inc = 0;

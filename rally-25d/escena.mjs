@@ -237,7 +237,13 @@ scene.add(new THREE.HemisphereLight(0xbcd2e6, 0x4b5a2c, 1.0));
 // ---------- Terreno: pasto junto a la pista, suelo de agujas de pino en el bosque ----------
 const muestrasPista = [];
 for (let i = 0; i <= 700; i++) muestrasPista.push(curva.getPoint(i / 700));
-const distPista = (x, z) => { let m = 1e9; for (const p of muestrasPista) m = Math.min(m, (p.x - x) ** 2 + (p.z - z) ** 2); return Math.sqrt(m); };
+const alturasPista = muestrasPista.map((p) => alturaEn(p.x, p.z));
+function cercaPista(x, z) {
+  let m = 1e9, k = 0;
+  for (let i = 0; i < muestrasPista.length; i++) { const p = muestrasPista[i], d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < m) { m = d; k = i; } }
+  return [Math.sqrt(m), alturasPista[k]];
+}
+const distPista = (x, z) => cercaPista(x, z)[0];
 const CAM_REF = CAM_BASE.clone();
 {
   const g = new THREE.PlaneGeometry(560, 560, 240, 240);
@@ -248,8 +254,10 @@ const CAM_REF = CAM_BASE.clone();
   const verde = new THREE.Color(1, 1, 1), agujas = new THREE.Color(1.15, 0.72, 0.42), tmp = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i);
-    p.setY(i, alturaEn(x, z) - 0.02);
-    const d = Math.abs(x) < 160 && Math.abs(z) < 200 ? distPista(x, z) : 99;
+    const [d, hp] = Math.abs(x) < 160 && Math.abs(z) < 200 ? cercaPista(x, z) : [99, 0];
+    // Plataforma de la pista: plana de lado a lado, se funde con el relieve en el arcén.
+    const k = THREE.MathUtils.smoothstep(d, MEDIO_ANCHO_PISTA + 2.6, MEDIO_ANCHO_PISTA + 7);
+    p.setY(i, THREE.MathUtils.lerp(hp - 0.05, alturaEn(x, z) - 0.02, k));
     // El talud de dentro de la S es pasto verde; el resto se vuelve bosque.
     const talud = Math.exp(-(((x - 10) / 14) ** 2) - (((z + 50) / 26) ** 2));
     const f = THREE.MathUtils.smoothstep(d, 9, 20) * (1 - talud);
@@ -269,10 +277,10 @@ function cinta(u0, u1, desde, hasta, alzado, material, repetirMetros, n = 1400) 
   const pos = [], uv = [], idx = [];
   for (let i = 0; i <= n; i++) {
     const u = u0 + (u1 - u0) * (i / n);
-    const c = curva.getPoint(u), l = lateral(u), v = metrosEn(u) / repetirMetros;
+    const c = curva.getPoint(u), l = lateral(u), v = metrosEn(u) / repetirMetros, hc = alturaEn(c.x, c.z);
     for (const [k, off] of [[0, desde], [1, hasta]]) {
       const x = c.x + l.x * off, z = c.z + l.z * off;
-      pos.push(x, alturaEn(x, z) + alzado, z); uv.push(k, v);
+      pos.push(x, hc + alzado, z); uv.push(k, v);
     }
     if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   }
@@ -304,7 +312,7 @@ const signoExt = ladoExterior(U_VERTICE);
   // Grava clara por dentro, junto a la cámara.
   const gm = new THREE.MeshStandardMaterial({ color: 0xcfc6b4, map: tierraTex(), roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 });
   const c = -signoExt * W, d = -signoExt * (W + 5);
-  cinta(U_VERTICE + 2.2 * du, U_VERTICE + 4.2 * du, Math.min(c, d), Math.max(c, d), 0.04, gm, 20, 200);
+  void gm; void c; void d;
 }
 {
   const gNeum = new THREE.TorusGeometry(0.42, 0.17, 12, 28); gNeum.rotateX(Math.PI / 2);
@@ -313,7 +321,7 @@ const signoExt = ladoExterior(U_VERTICE);
     const u = U_VERTICE - 0.35 * du + k * 0.07 * du;
     const c = curva.getPoint(u), l = lateral(u);
     const off = signoExt * (W + 3.2);
-    const x = c.x + l.x * off, z = c.z + l.z * off, y0 = alturaEn(x, z);
+    const x = c.x + l.x * off, z = c.z + l.z * off, y0 = alturaEn(c.x, c.z) - 0.05;
     for (let h = 0; h < 4; h++) {
       const m = new THREE.Mesh(gNeum, mNeum);
       m.position.set(x + (azar() - 0.5) * 0.06, y0 + 0.17 + h * 0.33, z + (azar() - 0.5) * 0.06);
@@ -415,23 +423,25 @@ for (let i = 0; i < 16; i++) {
 
 // ---------- Auto de rally rojo #2 "Classic" (genérico, sin marcas reales) ----------
 function decalLateral(espejo) {
+  // Lienzo = costado de 4,3 m x 0,6 m (de y=0,3 a y=0,9). Delantera a la derecha (o a la izquierda si espejo).
   const [c, x] = lienzo(1024, 256);
-  x.clearRect(0, 0, 1024, 256);
-  if (espejo) { x.translate(1024, 0); x.scale(-1, 1); }
-  // Franjas blancas y negras a lo largo del costado.
-  x.fillStyle = '#f4f4f0'; x.beginPath(); x.moveTo(0, 150); x.lineTo(1024, 110); x.lineTo(1024, 150); x.lineTo(0, 190); x.fill();
-  x.fillStyle = '#111'; x.beginPath(); x.moveTo(0, 196); x.lineTo(1024, 156); x.lineTo(1024, 170); x.lineTo(0, 210); x.fill();
-  // Número 2 en círculo blanco sobre la puerta.
-  const cx = espejo ? 560 : 464;
-  x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, 92, 62, 0, Math.PI * 2); x.fill();
-  x.lineWidth = 8; x.strokeStyle = '#111'; x.stroke();
-  x.save(); x.translate(cx, 92); if (espejo) x.scale(-1, 1);
-  x.fillStyle = '#111'; x.font = 'bold 104px Arial Black, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillText('2', 0, 6); x.restore();
-  // Rotulación "Classic".
-  x.save(); x.translate(espejo ? 830 : 194, 230); if (espejo) x.scale(-1, 1);
-  x.fillStyle = '#fff'; x.font = 'italic bold 60px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillText('Classic', 0, 0); x.restore();
+  const X = (m) => { const px = ((m + 2.15) / 4.3) * 1024; return espejo ? 1024 - px : px; };
+  const Y = (m) => ((0.9 - m) / 0.6) * 256;
+  // Franjas blanca y negra que suben hacia la trompa.
+  x.fillStyle = '#f4f4f0'; x.beginPath(); x.moveTo(X(-2.15), Y(0.5)); x.lineTo(X(2.15), Y(0.58)); x.lineTo(X(2.15), Y(0.51)); x.lineTo(X(-2.15), Y(0.43)); x.fill();
+  x.fillStyle = '#111'; x.beginPath(); x.moveTo(X(-2.15), Y(0.415)); x.lineTo(X(2.15), Y(0.495)); x.lineTo(X(2.15), Y(0.47)); x.lineTo(X(-2.15), Y(0.39)); x.fill();
+  // Número 2 en la puerta trasera.
+  const nx = X(-0.45), ny = Y(0.69);
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(nx, ny, 50, 0, Math.PI * 2); x.fill();
+  x.lineWidth = 7; x.strokeStyle = '#111'; x.stroke();
+  x.fillStyle = '#111'; x.font = 'bold 82px Arial Black, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText('2', nx, ny + 5);
+  // Rotulación "Classic" en la puerta delantera.
+  x.fillStyle = '#fff'; x.font = 'italic bold 52px Georgia, serif';
+  x.fillText('Classic', X(0.42), Y(0.36));
+  // Recortar los pasos de rueda.
+  x.globalCompositeOperation = 'destination-out';
+  for (const wx of [-1.32, 1.35]) { x.beginPath(); x.ellipse(X(wx), Y(0.36), (0.47 / 4.3) * 1024, (0.47 / 0.6) * 256, 0, 0, Math.PI * 2); x.fill(); }
   return tex(c);
 }
 function decalTrasero() {
@@ -470,7 +480,12 @@ const ruedas = [];
   const negro = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6 });
   // Perfil lateral (x a lo largo: delantera en +x).
   const perfil = new THREE.Shape();
-  perfil.moveTo(-2.22, 0.3); perfil.lineTo(2.2, 0.3); perfil.lineTo(2.25, 0.55); perfil.lineTo(2.1, 0.78);
+  // Bajos con pasos de rueda recortados (las ruedas quedan a la vista).
+  perfil.moveTo(-2.22, 0.3); perfil.lineTo(-1.76, 0.3);
+  perfil.absarc(-1.32, 0.36, 0.44, Math.PI, 0, true);
+  perfil.lineTo(0.91, 0.3);
+  perfil.absarc(1.35, 0.36, 0.44, Math.PI, 0, true);
+  perfil.lineTo(2.2, 0.3); perfil.lineTo(2.25, 0.55); perfil.lineTo(2.1, 0.78);
   perfil.lineTo(0.8, 0.92); perfil.lineTo(-1.6, 0.94); perfil.lineTo(-2.2, 0.9); perfil.lineTo(-2.25, 0.55); perfil.closePath();
   const gBase = new THREE.ExtrudeGeometry(perfil, { depth: A - 0.12, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 });
   gBase.translate(0, 0, -(A - 0.12) / 2);
@@ -493,8 +508,8 @@ const ruedas = [];
   // Calcas.
   const izq = decalLateral(false), der = decalLateral(true);
   for (const [s, t] of [[1, izq], [-1, der]]) {
-    const d = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 1.07), new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: 0.3, clearcoat: 1, polygonOffset: true, polygonOffsetFactor: -4 }));
-    d.position.set(0, 0.62, s * (A / 2 + 0.002)); d.rotation.y = s > 0 ? 0 : Math.PI; carroceria.add(d);
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 0.6), new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: 0.3, clearcoat: 1, polygonOffset: true, polygonOffsetFactor: -4 }));
+    d.position.set(0.02, 0.6, s * (A / 2 + 0.002)); d.rotation.y = s > 0 ? 0 : Math.PI; carroceria.add(d);
   }
   const tr = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.34), new THREE.MeshBasicMaterial({ map: decalTrasero(), transparent: true, polygonOffset: true, polygonOffsetFactor: -4 }));
   tr.position.set(-2.257, 0.72, 0); tr.rotation.y = -Math.PI / 2; carroceria.add(tr);
@@ -524,7 +539,7 @@ const ruedas = [];
     auto.add(r); ruedas.push(r);
   }
   // Pasos de rueda oscuros (sugeridos con cajas negras bajo la carrocería).
-  const bajo = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, A - 0.2), negro); bajo.position.y = 0.3; carroceria.add(bajo);
+  const bajo = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, A - 0.2), negro); bajo.position.set(-0.2, 0.33, 0); carroceria.add(bajo);
 }
 // Sombra de contacto suave bajo el auto (asienta la carrocería en el asfalto).
 const sombraContacto = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.9), new THREE.MeshBasicMaterial({ map: sombraTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 }));
@@ -610,7 +625,7 @@ function colocar(t) {
     auto.rotation.order = 'YXZ';
     auto.rotation.y = a.yaw - Math.PI / 2 + a.derrape; // el modelo mira a +x
     carroceria.rotation.set(a.roll, 0, a.pitch * 0.6);
-    carroceria.position.y = 0.02 + Math.sin(t * 31) * 0.008 * Math.min(1, a.rapidez / 30);
+    carroceria.position.y = 0.07 + Math.sin(t * 31) * 0.008 * Math.min(1, a.rapidez / 30);
     auto.rotation.z = a.pitch * 0.4;
     for (const r of ruedas) r.children[0].rotation.z = r.children[1].rotation.z = -a.metros / 0.34;
     sombraContacto.position.set(a.pos.x, a.pos.y + 0.08, a.pos.z);
