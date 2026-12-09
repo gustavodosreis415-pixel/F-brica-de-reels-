@@ -9,7 +9,7 @@ const MIME = { '.html': 'text/html', '.css': 'text/css', '.jpg': 'image/jpeg', '
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   p.on('console', m => console.log('console:', m.text()));
-  p.on('pageerror', e => console.log('pageerror:', e.message));
+  p.on('pageerror', e => console.log('pageerror:', e.message, (e.stack||'').split('\n').slice(0,4).join(' | ')));
   await p.route('http://local/**', r => {
     const f = path.join(ROOT, decodeURIComponent(new URL(r.request().url()).pathname));
     if (!f.startsWith(ROOT) || !fs.existsSync(f)) return r.fulfill({ status: 404, body: 'nf' });

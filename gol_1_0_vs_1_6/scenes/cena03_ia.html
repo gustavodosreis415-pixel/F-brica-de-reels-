@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Oswald;src:url(http://local/assets/oswald700.woff2) format("woff2");font-weight:700}
+html,body{margin:0;background:#fff}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff;color:#101a3a;font-family:Inter,sans-serif}
+.title{position:absolute;left:0;right:0;top:118px;text-align:center;font:700 150px/1 Oswald;letter-spacing:2px}
+.sub{position:absolute;left:0;right:0;top:292px;text-align:center;font:500 33px Inter;color:#3a4260}
+.sub b{font-weight:800;color:#101a3a}
+.eng{position:absolute;width:560px;mix-blend-mode:multiply}
+.tag{position:absolute;font:700 44px/1 Oswald;color:#fff;padding:12px 22px 14px;border-radius:10px;letter-spacing:1px}
+.cv{position:absolute;font:700 104px/1 Oswald}
+.cv small{font-size:50px;margin-left:6px}
+.vs{position:absolute;left:540px;top:1010px;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;background:#101a3a;color:#fff;font:700 60px/118px Oswald;text-align:center;border:6px solid #fff;box-shadow:0 0 0 3px #101a3a}
+.lbl{position:absolute;font:700 29px/1 Oswald;letter-spacing:1px;background:#fff;padding:6px 11px 7px;border:3px solid #101a3a;white-space:nowrap}
+svg{position:absolute;left:0;top:0}
+.note{position:absolute;left:0;right:0;top:1772px;text-align:center;font:500 25px Inter;color:#6a7190}
+</style></head><body>
+<div id="c">
+  <div class="title">GOL 1.0 VS 1.6</div>
+  <div class="sub">Por dentro: <b>EA111 8V</b> contra <b>AP 8V</b> (gasolina)</div>
+
+  <img class="eng" id="e1" src="http://local/images/motor_azul.png" style="left:250px;top:365px">
+  <img class="eng" id="e2" src="http://local/images/motor_vermelho.png" style="left:250px;top:1060px">
+
+  <div class="tag" style="left:842px;top:392px;background:#2a5ad8">GOL 1.0</div>
+  <div class="cv" style="left:836px;top:462px;color:#2a5ad8">65<small>CV</small></div>
+  <div class="vs">VS</div>
+  <div class="tag" style="left:842px;top:1090px;background:#e2372c">GOL 1.6</div>
+  <div class="cv" style="left:836px;top:1160px;color:#e2372c">88<small>CV</small></div>
+
+  <svg id="ov" width="1080" height="1920"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101a3a"/></marker></defs></svg>
+  <div class="note">Ilustração esquemática. Potência aproximada das versões citadas.</div>
+</div>
+<script>
+const S = 560 / 791; // escala da imagem recortada (791 px de largura)
+const eng = { e1: [250, 365], e2: [250, 1060] };
+const P = (e, x, y) => [eng[e][0] + x * S, eng[e][1] + y * S];
+const ov = document.getElementById('ov'), c = document.getElementById('c');
+function label(txt, lx, ly, e, px, py) {
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = txt;
+  d.style.left = lx + 'px'; d.style.top = ly + 'px'; c.appendChild(d);
+  const r = d.getBoundingClientRect();
+  const [tx, ty] = P(e, px, py);
+  const below = ty > ly + r.height;
+  const sx = lx + r.width / 2, sy = below ? ly + r.height + 2 : ly - 2;
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', `M${sx},${sy} C${sx},${(sy + ty) / 2} ${(sx + tx) / 2},${ty} ${tx},${ty}`);
+  Object.entries({ fill: 'none', stroke: '#101a3a', 'stroke-width': 4, 'stroke-linecap': 'round', 'marker-end': 'url(#ah)' }).forEach(([k, v]) => p.setAttribute(k, v));
+  ov.appendChild(p);
+}
+Promise.all([...document.images].map(i => i.decode())).then(async () => {
+  await document.fonts.ready;
+  // motor azul
+  label('PISTÕES', 40, 600, 'e1', 262, 335);
+  label('CORREIA DENTADA', 30, 880, 'e1', 40, 470);
+  label('VÁLVULAS', 60, 395, 'e1', 243, 262);
+  // motor vermelho
+  label('BIELAS', 885, 1460, 'e2', 568, 400);
+  label('POLIAS', 40, 1640, 'e2', 110, 590);
+  label('VOLANTE', 862, 1330, 'e2', 760, 380);
+  label('VIRABREQUIM', 470, 1690, 'e2', 395, 560);
+  window.__ready = true;
+});
+</script>
+</body></html>
