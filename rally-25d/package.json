@@ -1,0 +1,17 @@
+{
+  "name": "rally-25d",
+  "version": "1.0.0",
+  "description": "Rally 2.5D para YouTube (4K60) a partir de rally_25d_youtube_spec",
+  "scripts": {
+    "audio": "node audio.mjs",
+    "render": "node render.mjs",
+    "fotos": "node render.mjs --fotos 0,2.2,4.5,6.2,7.5,9.2,11 --escala 0.25",
+    "todo": "node audio.mjs && node render.mjs && ./mezclar.sh"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "type": "module"
+}
