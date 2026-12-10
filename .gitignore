@@ -12,3 +12,6 @@ reels/demo-tutorial/
 gol_1_0_vs_1_6/output/partes/
 gol_1_0_vs_1_6/output/fotos/
 gol_1_0_vs_1_6/audio/**/*.wav
+rally_curva/output/*.png
+rally_curva/output/parte_*.mp4
+rally_curva/cena/node_modules
