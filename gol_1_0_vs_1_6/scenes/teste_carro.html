@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/base.css">
+<script type="importmap">{"imports":{"three":"http://local/scenes/node_modules/three/build/three.module.js","three/addons/":"http://local/scenes/node_modules/three/examples/jsm/"}}</script>
+<style>canvas{position:absolute;left:0}</style></head><body><div id="c"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { lights, lineMat } from './lib/motor.js';
+import { buildCar, carCamera, carShadow } from './lib/carro.js';
+const W = 1080, H = 640;
+for (const [i, v] of [['azul', '34'], ['vermelho', '34'], ['azul', 'lado']].entries()) {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.top = (i * 640) + 'px'; document.getElementById('c').appendChild(cv);
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setClearColor(0xffffff, 0);
+  lineMat.resolution.set(W, H);
+  const fx = new OutlineEffect(r, { defaultThickness: 0.006, defaultColor: [0.063, 0.1, 0.227] });
+  const s = new THREE.Scene(); lights(s);
+  const car = await buildCar(v[0]); s.add(car.root); carShadow(s);
+  const cam = carCamera(W / H, v[1], 1.5); s.add(cam);
+  s.updateMatrixWorld(true); fx.render(s, cam);
+}
+window.__ready = true;
+</script></body></html>
