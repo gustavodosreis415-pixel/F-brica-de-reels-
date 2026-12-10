@@ -88,20 +88,64 @@ def lados(pts, ya, yb):  # as duas laterais, |y| entre ya e yb
     return f"{lado(pts, ya, yb)} | add({lado(pts, -yb, -ya)})"
 
 
+# ---------- carroceria por loft de seções arredondadas (ao longo de X) ----------
+def interp(tab, x):
+    for (x0, y0), (x1, y1) in zip(tab, tab[1:]):
+        if x0 <= x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / ((x1 - x0) or 1)
+    return tab[0][1] if x < tab[0][0] else tab[-1][1]
+
+TOPO = chain(spline([(-1.965, 0.78), (-1.945, 0.90), (-1.90, 1.01), (-1.80, 1.15), (-1.66, 1.275), (-1.50, 1.36),
+                     (-1.30, 1.405), (-1.0, 1.432), (-0.40, 1.445), (0.05, 1.43), (0.22, 1.395)], 10),
+             [(0.22, 1.395), (0.98, 0.97)],
+             spline([(0.98, 0.97), (1.15, 0.932), (1.50, 0.877), (1.80, 0.815), (1.95, 0.75), (2.02, 0.67), (2.065, 0.58)], 10))
+BASE = spline([(-1.965, 0.50), (-1.945, 0.38), (-1.90, 0.31), (-1.80, 0.27), (-1.60, 0.25), (1.75, 0.25),
+               (1.95, 0.27), (2.03, 0.32), (2.065, 0.42)], 10)
+LARG = spline([(-1.965, 0.42), (-1.945, 0.56), (-1.90, 0.66), (-1.80, 0.745), (-1.65, 0.795), (-1.40, 0.82),
+               (0.0, 0.828), (1.40, 0.82), (1.70, 0.79), (1.88, 0.72), (1.98, 0.62), (2.04, 0.52), (2.065, 0.42)], 10)
+belt = lambda x: 0.975 + 0.06 * min(1, max(0, (0.86 - x) / 2.44))
+
+def bez(p0, p1, p2, p3, n):
+    return [tuple((1 - t) ** 3 * p0[j] + 3 * (1 - t) ** 2 * t * p1[j] + 3 * (1 - t) * t * t * p2[j] + t ** 3 * p3[j] for j in range(2))
+            for t in [k / n for k in range(n + 1)]]
+
+def secao(x, d=0.0):
+    zt, zb, wd = interp(TOPO, x) + d, interp(BASE, x) - d, interp(LARG, x) + d
+    h = zt - zb
+    zs = min(belt(x), zt - max(0.08, 0.35 * h))            # topo da lateral
+    g = min(1, max(0, (zt - belt(x)) / 0.40))               # quanto de "estufa" (vidros) tem a seção
+    rb = min(0.08, 0.3 * h)                                 # raio do canto de baixo
+    wr = 0.42 + d                                           # meia largura do teto
+    half = [(0, zb)] + [(wd * 0.92 * k / 9, zb) for k in range(1, 10)]               # fundo
+    half += bez((wd * 0.92, zb), (wd, zb), (wd, zb), (wd, zb + rb), 5)[1:]            # canto inferior
+    zm = zb + rb
+    for k in range(1, 17):                                                            # lateral (leve barriga)
+        z = zm + (zs - zm) * k / 16; u = max(0, (z - 0.55) / max(0.01, zs - 0.55))
+        half.append((wd - 0.03 * u * u, z))
+    ws = half[-1][0]
+    c1 = (ws - 0.13 * g, zs + 0.55 * (zt - zs)); c2 = (wr + 0.10 + (1 - g) * (ws * 0.85 - wr - 0.10), zt)
+    half += bez((ws, zs), c1, c2, (0, zt), 34)[1:]                                    # ombro + teto
+    assert len(half) == 65, len(half)
+    full = half + [(-y, z) for y, z in reversed(half[1:-1])]
+    return [(-z, y) for y, z in full]          # coords da seção para rot(0, 90, 0): u = -altura, v = y
+
+def corpo(nome, d):
+    xs = [-1.965 + (2.065 + 1.965) * (0.5 - 0.5 * math.cos(math.pi * k / 70)) for k in range(71)]
+    secs = ", ".join("(%s, %s)" % (f(x), L(secao(x, d))) for x in xs)
+    return f"{nome} = loft([{secs}], segs=128) | rot(0, 90, 0)"
+
 out = []
 w = out.append
-w(shell("_b", side, top, front))
-w(shell("_g", grow(side, 0.012), grow(top, 0.012), grow(front, 0.012)))
-w("_g = _g_s | intersect(_g_t) | intersect(_g_f)")
+w(corpo("_b", 0.0))
+w(corpo("_g", 0.012))
 arches = L3([(AX, 0, WR), (-AX, 0, WR)])
 # vincos das portas (dianteira e traseira)
-grooves = ("box(0.008, 1.8, 0.62, at=(0.93, 0, 0.66))"
-           " | add(box(0.008, 1.8, 0.66, at=(-0.31, 0, 0.66)))"
-           " | add(box(0.008, 1.8, 0.34, at=(-1.30, 0, 0.86)))"
-           " | add(box(0.86, 1.8, 0.008, at=(-0.56, 0, 0.33)))"
-           " | add(box(0.62, 1.8, 0.008, at=(0.62, 0, 0.33)))")
-w(f"""body = _b_s | intersect(_b_t) | intersect(_b_f)
-  | cut(cyl(0.37, 2.0, axis=y, segs=48, at={arches}))
+def sulco(sx, sz, x, z):   # vinco fino só nas laterais
+    return f"box({f(sx)}, 0.30, {f(sz)}, at=[({f(x)}, -0.84, {f(z)}), ({f(x)}, 0.84, {f(z)})])"
+grooves = " | add(".join([sulco(0.008, 0.62, 0.93, 0.66), sulco(0.008, 0.66, -0.31, 0.66), sulco(0.008, 0.28, -1.317, 0.89),
+                          sulco(0.86, 0.008, -0.56, 0.33), sulco(0.62, 0.008, 0.62, 0.33)]) + ")" * 4
+w(f"""body = _b
+  | cut(cyl(0.3713, 2.1, axis=y, segs=47, at={arches}))
   | cut({grooves})
   | mat("lataria", color=(0.16, 0.35, 0.85))""")
 
@@ -123,19 +167,20 @@ w(f"""glass = _g
   | mat("vidro", color=(0.24, 0.30, 0.40))""")
 
 # --- faróis (seguem o bico arredondado) e luzes de neblina ---
-w(f"""lights = _g | intersect(box(0.40, 0.42, 0.13, at=[(2.0, -0.52, 0.705), (2.0, 0.52, 0.705)]))
+w(f"""lights = _g | intersect(box(0.413, 0.42, 0.13, at=[(2.0, -0.52, 0.705), (2.0, 0.52, 0.705)]))
   | add(cyl(0.045, 0.06, axis=x, segs=20, at=[(2.03, -0.60, 0.42), (2.03, 0.60, 0.42)]))
   | mat("farol", color=(0.93, 0.95, 0.98))""")
-w(f"""taillights = _g | intersect(box(0.40, 0.36, 0.30, at=[(-1.92, -0.62, 0.84), (-1.92, 0.62, 0.84)]))
+w(f"""taillights = _g | intersect(box(0.437, 0.55, 0.30, at=[(-1.981, -0.685, 0.84), (-1.981, 0.685, 0.84)]))
   | mat("lanterna", color=(0.85, 0.12, 0.10))""")
 
 # --- frisos e pretos: grade, entrada de ar, faixa do para-choque, soleira, retrovisores, maçanetas ---
-w(f"""trim = _g | intersect(box(0.40, 0.58, 0.12, at=(2.0, 0, 0.705)))
-  | add(_g | intersect(box(0.40, 0.96, 0.11, at=(2.0, 0, 0.42))))
-  | add(_g | intersect(box(0.40, 2.0, 0.07, at=(-1.95, 0, 0.42))))
-  | add(_g | intersect(box(1.70, 2.0, 0.07, at=(0.0, 0, 0.285))))
-  | add(_g | intersect(box(1.70, 2.0, 0.035, at=(0.0, 0, 0.56))))
-  | add(box(0.12, 0.09, 0.08, at=[(0.82, -0.86, 1.03), (0.82, 0.86, 1.03)]) | bevel(vertical, 0.03))
+pretos = ["box(0.4137, 0.5813, 0.1213, at=(2.0071, 0, 0.7057))",              # grade
+          "box(0.5037, 0.9613, 0.1093, at=(2.1171, 0, 0.4313))",              # entrada de ar
+          "box(0.4137, 2.0, 0.0713, at=(-1.9571, 0, 0.4213))",                ]  # faixa do para-choque traseiro
+for i, bx in enumerate(pretos):
+    w(f'trim_{i} = _g | intersect({bx}) | mat("preto", color=(0.14, 0.15, 0.18))')
+w("""trim = box(1.70, 1.676, 0.035, at=(0.0, 0, 0.5613))
+  | add(box(0.13, 0.22, 0.085, at=[(0.80, -0.80, 1.00), (0.80, 0.80, 1.00)]) | bevel(vertical, 0.03))
   | add(box(0.11, 0.03, 0.025, at=[(0.48, -0.835, 0.88), (0.48, 0.835, 0.88), (-0.72, -0.835, 0.90), (-0.72, 0.835, 0.90)]))
   | mat("preto", color=(0.14, 0.15, 0.18))""")
 

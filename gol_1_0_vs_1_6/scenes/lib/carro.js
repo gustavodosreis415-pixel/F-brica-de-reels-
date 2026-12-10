@@ -43,6 +43,7 @@ export async function buildCar(cor = 'azul') {
   mk('body', PINTURA[cor], 25);
   mk('glass', 0x3d4a63, 25);
   mk('trim', 0x262a33, 30);
+  for (const k of Object.keys(P)) if (k.startsWith('trim_')) mk(k, 0x262a33, 30);
   mk('lights', 0xf1f3f7, 30);
   mk('taillights', 0xd9261c, 30);
   const wheels = [];
