@@ -20,6 +20,7 @@ import * as THREE from 'three';
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { buildEngine, camera, lights, shadow, lineMat, projectLocal } from './lib/motor.js';
 import { defs, label, ready } from './lib/base.js';
+import * as An from './lib/anim.js';
 const t = +(new URLSearchParams(location.search).get('t') || 0);
 const W = 1080, H = 720;
 await ready(); defs();
@@ -34,21 +35,38 @@ for (const s of slots) {
   const scene = new THREE.Scene(); lights(scene);
   const e = await buildEngine(s.v); scene.add(e.root); shadow(scene);
   const cam = camera(W / H, 0.45, [0.0, 0.14, 0]); scene.add(cam);
-  e.setAngle(0.35 + t * Math.PI * 2 * 1.5);
-  scene.updateMatrixWorld(true); fx.render(scene, cam);
+  const draw = ang => { e.setAngle(ang); scene.updateMatrixWorld(true); lineMat.resolution.set(W, H); fx.render(scene, cam); };
+  draw(0.35 + t * Math.PI * 2 * 1.5);
   const P = (o, l) => { const [x, y] = projectLocal(o, l, cam, W, H); return [x, y + s.top]; };
-  pts.push({ e, P });
+  pts.push({ e, P, draw });
 }
 const [A, B] = pts;
-// motor azul
-let p = A.P(A.e.root, [-0.202, -0.012, 0.395]); label('VÁLVULAS', 60, 395, ...p);
-p = A.P(A.e.pistons[0], [0, -0.047, 0.03]); label('PISTÕES', 40, 600, ...p);
-p = A.P(A.e.root, [-0.335, -0.075, 0.12]); label('CORREIA DENTADA', 30, 880, ...p);
-// motor vermelho
-p = B.P(B.e.rods[3], [0, -0.012, -0.07]); label('BIELAS', 885, 1460, ...p);
-p = B.P(B.e.root, [-0.37, -0.03, -0.03]); label('POLIAS', 40, 1640, ...p);
-p = B.P(B.e.root, [0.315, -0.06, 0.08]); label('VOLANTE', 862, 1330, ...p);
-p = B.P(B.e.crank, [-0.06, -0.035, 0.0]); label('VIRABREQUIM', 470, 1690, ...p);
+// [motor, peça, ponto local, texto, x, y]  (no vídeo POLIAS e VIRABREQUIM sobem: faixa da legenda)
+const V = An.VIDEO;
+const LB = [
+  [A, () => A.e.root, [-0.202, -0.012, 0.395], 'VÁLVULAS', 60, 395],
+  [A, () => A.e.pistons[0], [0, -0.047, 0.03], 'PISTÕES', 40, 600],
+  [A, () => A.e.root, [-0.335, -0.075, 0.12], 'CORREIA DENTADA', 30, 880],
+  [B, () => B.e.rods[3], [0, -0.012, -0.07], 'BIELAS', 885, 1460],
+  [B, () => B.e.root, [-0.37, -0.03, -0.03], 'POLIAS', 40, V ? 1560 : 1640],
+  [B, () => B.e.root, [0.315, -0.06, 0.08], 'VOLANTE', 862, 1330],
+  [B, () => B.e.crank, [-0.06, -0.035, 0.0], 'VIRABREQUIM', V ? 330 : 470, V ? 1600 : 1690],
+].map(([M, o, l, txt, x, y]) => { const el = label(txt, x, y, ...M.P(o(), l)); return { M, o, l, el }; });
+if (V) {
+  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+  $('.note').style.display = 'none';
+  const tg = $$('.tag'), cv = $$('.cv');
+  An.pop(tg[0], 0.85); An.pop(cv[0], 2.4, 0.4, 0.5); An.count(cv[0], 2.4, 65, 0.45);
+  An.pop($('.vs'), 3.6, 0.35); An.pop(tg[1], 4.6); An.pop(cv[1], 5.8, 0.4, 0.5); An.count(cv[1], 5.8, 88, 0.45);
+  An.punch(2.45, 0.03); An.punch(5.85, 0.04);
+  [0.3, 0.75, 1.2, 4.0, 4.45, 4.9, 5.35].forEach((t0, k) => An.label(LB[k].el, t0));
+  An.onFrame(async t => {
+    pts[0].draw(0.35 + t * Math.PI * 2 * 0.55);
+    pts[1].draw(1.1 + t * Math.PI * 2 * 0.7);
+    for (const b of LB) b.el.aim(...b.M.P(b.o(), b.l));
+  });
+  await An.init();
+}
 window.__ready = true;
 </script>
 </body></html>

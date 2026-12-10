@@ -14,9 +14,23 @@
   <img class="art" src="http://local/images/carro34_azul.png" style="left:10px;top:880px;width:520px">
   <img class="art flip" src="http://local/images/carro34_vermelho.png" style="left:550px;top:880px;width:520px">
   <div class="cta">
-    <div class="a"><span class="tb">ECONOMIA</span> OU <span class="tr">DESEMPENHO</span>?</div>
+    <div class="a"><span class="tb" style="display:inline-block">ECONOMIA</span> <span style="display:inline-block">OU</span> <span class="tr" style="display:inline-block">DESEMPENHO?</span></div>
     <div class="b"><svg width="54" height="50" viewBox="0 0 54 50"><path d="M6,4 H48 a4,4 0 0 1 4,4 V32 a4,4 0 0 1 -4,4 H22 L10,46 V36 H6 a4,4 0 0 1 -4,-4 V8 a4,4 0 0 1 4,-4 Z" fill="#fff"/></svg>COMENTA AQUI!</div>
   </div>
 </div>
-<script type="module">import { ready } from './lib/base.js'; await ready(); window.__ready = true;</script>
+<script type="module">
+import { ready } from './lib/base.js';
+import * as A from './lib/anim.js';
+await ready();
+if (A.VIDEO) {
+  const $ = s => document.querySelector(s), im = document.querySelectorAll('img.art'), sp = document.querySelectorAll('.cta .a span'), qm = $('.qm'), b = $('.cta .b');
+  A.pop($('.title'), -0.05, 0.35, 0.7);
+  A.slide(im[0], 0.05, -650, 0, 0.45); A.slide(im[1], 0.15, 650, 0, 0.45);
+  A.on(t => { const p = A.prog(t, 0.25, 0.5); qm.style.opacity = A.clamp(p * 4); qm.style.translate = `0px ${-120 * Math.abs(Math.sin(t * 2.2)) * Math.exp(-(t - 0.25) * 0.6) * (t > 0.25)}px`; });
+  A.pop(sp[0], 1.55); A.pop(sp[1], 2.2, 0.3); A.pop(sp[2], 2.45); A.punch(2.45, 0.03);
+  A.pop(b, 3.6, 0.4); A.on(t => { if (t > 4.0) b.style.scale = String(1 + 0.04 * Math.sin((t - 4.0) * 6)); });
+  await A.init();
+}
+window.__ready = true;
+</script>
 </body></html>

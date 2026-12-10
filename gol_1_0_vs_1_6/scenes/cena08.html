@@ -14,5 +14,16 @@
   <div class="row" style="top:740px"><img src="http://local/images/vin_estrada.png"><div class="t">ESTRADA</div><div class="d">Ultrapassagens e retomadas: o <b class="tr">1.6</b> responde melhor.</div></div>
   <div class="row" style="top:1140px"><img src="http://local/images/vin_subida.png"><div class="t">SUBIDA COM PASSAGEIROS</div><div class="d">Peso + ladeira: mais <b>torque</b> faz diferença. Vantagem do <b class="tr">1.6</b>.</div></div>
 </div>
-<script type="module">import { ready } from './lib/base.js'; await ready(); window.__ready = true;</script>
+<script type="module">
+import { ready } from './lib/base.js';
+import * as A from './lib/anim.js';
+await ready();
+if (A.VIDEO) {
+  const rows = document.querySelectorAll('.row');
+  A.slide(document.querySelector('.title'), -0.1, 0, -60, 0.35);
+  rows.forEach((r, k) => { A.slide(r, 0.15 + 0.85 * k, 1000, 0, 0.45); const im = r.querySelector('img'); A.on(t => { im.style.scale = String(1 + 0.05 * A.clamp((t - 0.15 - 0.85 * k) / 3)); }); });
+  await A.init();
+}
+window.__ready = true;
+</script>
 </body></html>

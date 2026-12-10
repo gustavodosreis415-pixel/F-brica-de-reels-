@@ -14,10 +14,11 @@
   <img class="car" id="cb" src="http://local/images/carrolado_vermelho.png">
   <div class="badge" style="left:60px;top:430px"><svg width="70" height="70" id="g1"></svg><div><span class="tb">GOL 1.0</span><small>Precisa reduzir: <b>4ª → 3ª</b></small></div></div>
   <div class="badge" style="left:60px;top:1040px"><svg width="70" height="70" id="g2"></svg><div><span class="tr">GOL 1.6</span><small>Mais <b>reserva de força</b>: segue na 4ª</small></div></div>
-  <div class="note" style="top:1640px">Ilustração conceitual, não é uma corrida nem uma medição.</div>
+  <div class="note" style="top:1622px">Ilustração conceitual, não é uma corrida nem uma medição.</div>
 </div>
 <script type="module">
 import { svg, ready, NS } from './lib/base.js';
+import * as A from './lib/anim.js';
 await ready();
 const ANG = -13 * Math.PI / 180;
 // ladeira: faixa de asfalto com linha tracejada, base de terra/grama em cinza claro
@@ -44,6 +45,19 @@ function shifter(el, hl) {
   for (const [x, y, n] of [[12, 14, 1], [12, 56, 2], [35, 14, 3], [35, 56, 4], [58, 14, 5]]) s('circle', { cx: x, cy: y, r: 9, fill: n === hl ? '#e2372c' : '#fff', stroke: '#101a3a', 'stroke-width': 3 });
 }
 shifter(document.getElementById('g1'), 3); shifter(document.getElementById('g2'), 4);
+if (A.VIDEO) {
+  const g1 = document.getElementById('g1'), bd = document.querySelectorAll('.badge'), sm = bd[0].querySelector('small');
+  const c4 = g1.querySelectorAll('circle')[3], c3 = g1.querySelectorAll('circle')[2];
+  A.slide(bd[0], 0.1, -500, 0, 0.4); A.slide(bd[1], 0.5, -500, 0, 0.4);
+  // carros sobem a ladeira: o 1.0 perde ritmo na hora da redução, o 1.6 segue constante
+  const cars = [[document.getElementById('ca'), t => -330 + 95 * Math.min(t, 4.0) + 35 * Math.max(0, t - 4.0)],
+                [document.getElementById('cb'), t => -330 + 95 * t]];
+  A.on(t => { for (const [el, x] of cars) { const dx = x(t), bob = Math.sin(t * 19) * 1.4; el.style.translate = `${dx}px ${dx * Math.tan(ANG) + bob}px`; } });
+  A.on(t => { const on3 = t >= 4.04; c3.setAttribute('fill', on3 ? '#e2372c' : '#fff'); c4.setAttribute('fill', on3 ? '#fff' : '#e2372c'); });
+  A.pop(g1, 4.04, 0.35, 0.6); A.punch(4.04, 0.04);
+  A.on(t => { sm.style.color = t >= 4.04 && t < 5.2 ? '#e2372c' : ''; });
+  await A.init();
+}
 window.__ready = true;
 </script>
 </body></html>

@@ -24,7 +24,8 @@ export function label(txt, lx, ly, tx, ty, cls = 'lbl') {
   const r = d.getBoundingClientRect();
   const below = ty > ly + r.height;
   const sx = lx + r.width / 2, sy = below ? ly + r.height + 2 : ly - 2;
-  arrow(`M${sx},${sy} C${sx},${(sy + ty) / 2} ${(sx + tx) / 2},${ty} ${tx},${ty}`);
+  d.arrow = arrow(`M${sx},${sy} C${sx},${(sy + ty) / 2} ${(sx + tx) / 2},${ty} ${tx},${ty}`);
+  d.aim = (tx, ty) => d.arrow.setAttribute('d', `M${sx},${sy} C${sx},${(sy + ty) / 2} ${(sx + tx) / 2},${ty} ${tx},${ty}`);
   return d;
 }
 export async function ready() {

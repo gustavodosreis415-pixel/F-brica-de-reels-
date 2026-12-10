@@ -11,12 +11,22 @@
 </div>
 <script type="module">
 import { ready, defs, label } from './lib/base.js';
+import * as A from './lib/anim.js';
 await ready(); defs();
 const hood = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left + r.width * HX, r.top + r.height * HY]; };
 const HX = +(new URLSearchParams(location.search).get('hx') || 0.80), HY = +(new URLSearchParams(location.search).get('hy') || 0.47);
 const [ax, ay] = hood('a'), [bx, by] = hood('b');
-label('MOTOR 1.0 · 65 CV', Math.min(ax - 260, 640), ay - 330, ax, ay, 'tag blue');
-label('MOTOR 1.6 · 88 CV', Math.min(bx - 260, 640), by - 330, bx, by, 'tag red');
+const la = label('MOTOR 1.0 · 65 CV', Math.min(ax - 260, 640), ay - 330, ax, ay, 'tag blue');
+const lb = label('MOTOR 1.6 · 88 CV', Math.min(bx - 260, 640), by - 330, bx, by, 'tag red');
+if (A.VIDEO) {
+  const a = document.getElementById('a'), b = document.getElementById('b');
+  A.slide(document.querySelector('.title'), -0.1, 0, -60, 0.35); A.fade(document.querySelector('.sub'), 0.3);
+  A.slide(a, 0.0, -800, 0, 0.5); A.slide(b, 0.15, 800, 0, 0.5);
+  A.label(la, 2.35); A.label(lb, 2.7);
+  A.on(t => { for (const [el, t0] of [[a, 0], [b, 0.15]]) if (t > 4.4 && t < 5.4) { const k = 4 * Math.min(1, (t - 4.4) / 0.1, (5.4 - t) / 0.2); el.style.translate = `${Math.sin(t * 90 + t0) * k}px ${Math.cos(t * 77) * k * 0.5}px`; } });
+  A.punch(5.62, 0.045);
+  await A.init();
+}
 window.__ready = true;
 </script>
 </body></html>

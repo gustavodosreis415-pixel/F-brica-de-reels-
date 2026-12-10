@@ -12,8 +12,20 @@
   <img class="art" src="http://local/images/carro34_azul.png" style="left:10px;top:420px;width:820px">
   <img class="art flip" src="http://local/images/carro34_vermelho.png" style="left:250px;top:1130px;width:820px">
   <div class="tag blue" style="left:80px;top:880px">GOL 1.0</div>
-  <div class="tag red" style="left:790px;top:1600px">GOL 1.6</div>
+  <div class="tag red" style="left:790px;top:1560px">GOL 1.6</div>
   <div class="vsbig">VS</div>
 </div>
-<script type="module">import { ready } from './lib/base.js'; await ready(); window.__ready = true;</script>
+<script type="module">
+import { ready } from './lib/base.js';
+import * as A from './lib/anim.js';
+await ready();
+if (A.VIDEO) {
+  const $ = s => document.querySelector(s), im = document.querySelectorAll('img.art'), tg = document.querySelectorAll('.tag');
+  A.slide(im[0], -0.12, -760, 0, 0.42); A.slide(im[1], 0.0, 760, 0, 0.42);
+  A.pop($('.vsbig'), 0.32, 0.4); A.pop(tg[0], 0.55); A.pop(tg[1], 1.75); A.punch(1.75, 0.03);
+  A.fade($('.q'), 0.85, 0.3);
+  await A.init();
+}
+window.__ready = true;
+</script>
 </body></html>

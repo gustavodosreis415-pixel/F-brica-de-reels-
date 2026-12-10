@@ -27,6 +27,7 @@ import * as THREE from 'three';
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { buildEngine, camera, lights, shadow, lineMat, projectLocal } from './lib/motor.js';
 import { defs, svg, ready, NS } from './lib/base.js';
+import * as An from './lib/anim.js';
 const t = +(new URLSearchParams(location.search).get('t') || 0);
 await ready(); defs();
 const PHI = Math.PI + 0.55 + t * Math.PI * 2;      // pistão 3 logo depois do PMS: tempo de combustão
@@ -37,8 +38,10 @@ async function view(cv, W, H, halfH, target, thick) {
   const scene = new THREE.Scene(); lights(scene);
   const e = await buildEngine('azul'); scene.add(e.root); shadow(scene); e.setAngle(PHI);
   const cam = camera(W / H, halfH, target); scene.add(cam);
-  scene.updateMatrixWorld(true); fx.render(scene, cam);
-  return { e, P: (o, l) => projectLocal(o, l, cam, W, H) };
+  const lw = lineMat.linewidth;
+  const draw = phi => { e.setAngle(phi); scene.updateMatrixWorld(true); lineMat.resolution.set(W, H); lineMat.linewidth = lw; fx.render(scene, cam); };
+  draw(PHI);
+  return { e, draw, P: (o, l) => projectLocal(o, l, cam, W, H) };
 }
 // motor inteiro
 const EX = 20, EY = 380, ES = 560, EH = 0.5;
@@ -71,18 +74,41 @@ top.appendChild(document.querySelector('svg.ov defs').cloneNode(true));
 // 1 força da combustão sobre o pistão 3
 const [px, py] = Lp(B.e.pistons[2], [0, 0, 0.035]);
 const fd = `M${px},${py - 150} L${px},${py - 14}`;
-S('path', { d: fd, stroke: '#fff', 'stroke-width': 28, 'stroke-linecap': 'round', fill: 'none' });
-S('path', { d: fd, stroke: '#e2372c', 'stroke-width': 15, 'stroke-linecap': 'round', fill: 'none', 'marker-end': 'url(#ahr2)' });
+const f1 = S('path', { d: fd, stroke: '#fff', 'stroke-width': 28, 'stroke-linecap': 'round', fill: 'none' });
+const f2 = S('path', { d: fd, stroke: '#e2372c', 'stroke-width': 15, 'stroke-linecap': 'round', fill: 'none', 'marker-end': 'url(#ahr2)' });
 // 3 giro do virabrequim (eixo X do motor visto em perspectiva)
 const [cx, cy] = Lp(B.e.root, [0.06, 0, 0]);
 let d = ''; const rx = 48, ry = 82, a0 = -0.6, a1 = 4.3;
 for (let i = 0; i <= 40; i++) { const a = a0 + (a1 - a0) * i / 40; const x = rx * Math.cos(a), y = ry * Math.sin(a), tt = -0.42; d += (i ? 'L' : 'M') + (cx + x * Math.cos(tt) - y * Math.sin(tt)) + ',' + (cy + x * Math.sin(tt) + y * Math.cos(tt)); }
-S('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 26, 'stroke-linecap': 'round' });
-S('path', { d, fill: 'none', stroke: '#2a5ad8', 'stroke-width': 13, 'stroke-linecap': 'round', 'marker-end': 'url(#ahb2)' });
-const badge = (n, cls, x, y) => { const b = document.createElement('div'); b.className = 'n ' + cls; b.textContent = n; b.style.left = x + 'px'; b.style.top = y + 'px'; document.getElementById('c').insertBefore(b, document.querySelector('.box')); };
-badge(1, 'red', px - 56, py - 110);
-const [bx, by] = Lp(B.e.rods[2], [0, 0, -0.07]); badge(2, 'ink', bx - 60, by);
-badge(3, "blue", cx + 80, cy - 60);
+const r1 = S('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 26, 'stroke-linecap': 'round' });
+const r2 = S('path', { d, fill: 'none', stroke: '#2a5ad8', 'stroke-width': 13, 'stroke-linecap': 'round', 'marker-end': 'url(#ahb2)' });
+const badge = (n, cls, x, y) => { const b = document.createElement('div'); b.className = 'n ' + cls; b.textContent = n; b.style.left = x + 'px'; b.style.top = y + 'px'; document.getElementById('c').insertBefore(b, document.querySelector('.box')); return b; };
+const b1 = badge(1, 'red', px - 56, py - 110);
+const [bx, by] = Lp(B.e.rods[2], [0, 0, -0.07]); const b2 = badge(2, 'ink', bx - 60, by);
+const b3 = badge(3, "blue", cx + 80, cy - 60);
+if (An.VIDEO) {
+  const $ = s => document.querySelector(s), li = document.querySelectorAll('.li'), box = $('.box');
+  // tempos locais: "O torque!" 2.18 · "força" 3.54 · "sair" 4.94 · "subidas" 6.08
+  An.pop($('.title'), 0, 0.35, 0.7); An.on(t => { if (t >= 2.18) $('.title').style.scale = String(1 + 0.12 * Math.exp(-(t - 2.18) * 6) * Math.cos((t - 2.18) * 12)); }); An.punch(2.18, 0.05); An.fade($('.sub'), 2.6);
+  An.slide(box, 3.2, 0, 380, 0.45);
+  const T1 = 4.0, T2 = 4.9, T3 = 5.9;
+  li.forEach((e, k) => An.slide(e, [T1, T2, T3][k], -80, 0, 0.3));
+  for (const e of document.querySelector('svg.ov').querySelectorAll(':scope > circle, :scope > line')) An.drawPath(e, 0.5, 0.6);
+  An.pop(b2, T2 + 0.1); An.pop(b3, T3 + 0.1); An.drawPath(r2, T3, 0.5); An.drawPath(r1, T3, 0.5);
+  const phi = t => Math.PI + 0.3 + (t - T1) * Math.PI * 2 * 0.35;
+  An.onFrame(async t => {
+    const p = phi(t); A.draw(p); B.draw(p);
+    // seta da combustão: só no tempo de expansão do pistão 3 (desce depois do PMS)
+    const w = ((p - Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    const vis = (t >= T1 ? 1 : 0) * An.clamp(Math.min((w - 0.02) / 0.25, (2.4 - w) / 0.3));
+    const [qx, qy] = Lp(B.e.pistons[2], [0, 0, 0.035]), dd = `M${qx},${qy - 150} L${qx},${qy - 14}`;
+    f1.setAttribute('d', dd); f2.setAttribute('d', dd); f1.style.opacity = f2.style.opacity = vis;
+    b1.style.left = (qx - 56) + 'px'; b1.style.top = (qy - 110) + 'px'; b1.style.opacity = t >= T1 ? 1 : 0;
+    b1.style.scale = String(t >= T1 ? 0.3 + 0.7 * An.ease.back(An.prog(t, T1, 0.4)) : 0.3);
+    const [ux, uy] = Lp(B.e.rods[2], [0, 0, -0.07]); b2.style.left = (ux - 60) + 'px'; b2.style.top = uy + 'px';
+  });
+  await An.init();
+}
 window.__ready = true;
 </script>
 </body></html>

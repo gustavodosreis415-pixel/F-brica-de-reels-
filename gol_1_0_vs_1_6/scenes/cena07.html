@@ -15,5 +15,22 @@
     <div style="margin-top:22px"><span class="chip">PERCURSO</span><span class="chip">MANUTENÇÃO</span><span class="chip">JEITO DE DIRIGIR</span></div>
   </div>
 </div>
-<script type="module">import { ready } from './lib/base.js'; await ready(); window.__ready = true;</script>
+<script type="module">
+import { ready } from './lib/base.js';
+import * as A from './lib/anim.js';
+await ready();
+if (A.VIDEO) {
+  const $ = s => document.querySelector(s), bal = $('img.art'), qm = $('.qm'), box = $('.box'), ch = document.querySelectorAll('.chip');
+  bal.style.transformOrigin = '50% 30%';
+  A.slide($('.title'), -0.1, 0, -60, 0.35); A.fade($('.sub'), 0.6);
+  // balança balança e vai parando: "não significa automaticamente gastar mais"
+  A.on(t => { bal.style.rotate = (5 * Math.exp(-t * 0.5) * Math.sin(t * 3.4)) + 'deg'; });
+  A.on(t => { const b = Math.max(A.ease.out(A.prog(t, 0.0, 0.4)) * 0 , 0); const j = [0.3, 1.42].reduce((s, t0) => s + (t >= t0 ? Math.exp(-(t - t0) * 7) * Math.sin((t - t0) * 22) : 0), 0);
+    qm.style.translate = `0px ${-30 * j}px`; qm.style.opacity = A.clamp((t - 0.3) * 4); });
+  A.slide(box, 4.9, 0, 300, 0.45);
+  ch.forEach((c, k) => A.pop(c, 5.4 + 0.45 * k, 0.35, 0.4));
+  await A.init();
+}
+window.__ready = true;
+</script>
 </body></html>

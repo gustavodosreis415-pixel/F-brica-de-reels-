@@ -36,7 +36,23 @@
 </div>
 <script type="module">
 import { ready } from './lib/base.js';
+import * as A from './lib/anim.js';
 document.querySelectorAll('.dots').forEach(d => { for (let i = 0; i < 5; i++) { const e = document.createElement('i'); if (i < +d.dataset.n) e.style.background = d.dataset.c; d.appendChild(e); } });
-await ready(); window.__ready = true;
+await ready();
+if (A.VIDEO) {
+  const $$ = s => document.querySelectorAll(s), cols = $$('.col');
+  A.pop(document.querySelector('.title'), -0.05, 0.35, 0.7);
+  A.slide(cols[0], 0.3, 0, 900, 0.5); A.slide(cols[1], 0.5, 0, 900, 0.5);
+  const reveal = (col, ts) => col.querySelectorAll('.ind').forEach((ind, k) => {
+    A.slide(ind, ts[k], -60, 0, 0.3);
+    ind.querySelectorAll('.dots i').forEach((d, j) => { const bg = d.style.background; if (bg) A.on(t => { d.style.background = t >= ts[k] + 0.15 + 0.12 * j ? bg : '#e3e7ee'; }); });
+  });
+  reveal(cols[0], [2.2, 2.9, 3.6, 4.3]); reveal(cols[1], [7.0, 7.9, 9.4, 10.2]);
+  const pulse = (el, t0) => A.on(t => { if (t >= t0) el.style.scale = String(1 + 0.05 * Math.exp(-(t - t0) * 5) * Math.sin((t - t0) * 14)); });
+  pulse(cols[0].querySelector('.h'), 5.06); pulse(cols[1], 11.12); A.punch(11.12, 0.03);
+  A.fade(document.querySelector('.note'), 11.4);
+  await A.init();
+}
+window.__ready = true;
 </script>
 </body></html>
