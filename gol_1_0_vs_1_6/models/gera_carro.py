@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera models/carro.sculta: hatch compacto com proporções de Gol (geração G3/G4), 4 portas.
+"""Gera models/carro.sculta: hatch compacto com proporções de Gol G3 4 portas (medidas do desenho de referência).
 
 Unidades em metros, Z para cima, frente do carro em +X, chão em z=0.
 Carroceria = interseção de três extrusões (perfil lateral, vista de cima e corte frontal),
@@ -14,7 +14,7 @@ L = lambda pts: "[" + ", ".join("(%s, %s)" % (f(a), f(b)) for a, b in pts) + "]"
 L3 = lambda pts: "[" + ", ".join("(%s, %s, %s)" % tuple(f(c) for c in p) for p in pts) + "]"
 
 AX = 1.235          # meio entre-eixos (2,47 m)
-WR = 0.305          # raio do pneu
+WR = 0.29           # raio do pneu
 
 
 def spline(pts, n=8):
@@ -95,15 +95,16 @@ def interp(tab, x):
             return y0 + (y1 - y0) * (x - x0) / ((x1 - x0) or 1)
     return tab[0][1] if x < tab[0][0] else tab[-1][1]
 
-TOPO = chain(spline([(-1.965, 0.78), (-1.945, 0.90), (-1.90, 1.01), (-1.80, 1.15), (-1.66, 1.275), (-1.50, 1.36),
-                     (-1.30, 1.405), (-1.0, 1.432), (-0.40, 1.445), (0.05, 1.43), (0.22, 1.395)], 10),
-             [(0.22, 1.395), (0.98, 0.97)],
-             spline([(0.98, 0.97), (1.15, 0.932), (1.50, 0.877), (1.80, 0.815), (1.95, 0.75), (2.02, 0.67), (2.065, 0.58)], 10))
-BASE = spline([(-1.965, 0.50), (-1.945, 0.38), (-1.90, 0.31), (-1.80, 0.27), (-1.60, 0.25), (1.75, 0.25),
-               (1.95, 0.27), (2.03, 0.32), (2.065, 0.42)], 10)
-LARG = spline([(-1.965, 0.42), (-1.945, 0.56), (-1.90, 0.66), (-1.80, 0.745), (-1.65, 0.795), (-1.40, 0.82),
-               (0.0, 0.828), (1.40, 0.82), (1.70, 0.79), (1.88, 0.72), (1.98, 0.62), (2.04, 0.52), (2.065, 0.42)], 10)
-belt = lambda x: 0.975 + 0.06 * min(1, max(0, (0.86 - x) / 2.44))
+# medidas tiradas do desenho de referência (perfil): balanço traseiro curto (0,60 m), teto 1,46 m
+TOPO = chain(spline([(-1.835, 0.62), (-1.825, 0.75), (-1.80, 0.88), (-1.755, 0.98), (-1.70, 1.045), (-1.60, 1.15),
+                     (-1.48, 1.28), (-1.39, 1.365), (-1.25, 1.42), (-1.0, 1.447), (-0.5, 1.46), (0.10, 1.45), (0.32, 1.41)], 10),
+             [(0.32, 1.41), (0.93, 0.98)],
+             spline([(0.93, 0.98), (1.10, 0.95), (1.50, 0.89), (1.80, 0.83), (1.92, 0.77), (1.99, 0.68), (2.02, 0.58)], 10))
+BASE = spline([(-1.835, 0.42), (-1.815, 0.33), (-1.75, 0.275), (-1.60, 0.245), (1.80, 0.245), (1.96, 0.275),
+               (2.01, 0.33), (2.02, 0.40)], 10)
+LARG = spline([(-1.835, 0.50), (-1.825, 0.62), (-1.79, 0.72), (-1.70, 0.785), (-1.50, 0.815), (0.0, 0.828),
+               (1.40, 0.82), (1.70, 0.79), (1.86, 0.73), (1.95, 0.64), (2.00, 0.55), (2.02, 0.45)], 10)
+belt = lambda x: 0.98 + 0.025 * min(1, max(0, (0.86 - x) / 2.3))
 
 def bez(p0, p1, p2, p3, n):
     return [tuple((1 - t) ** 3 * p0[j] + 3 * (1 - t) ** 2 * t * p1[j] + 3 * (1 - t) * t * t * p2[j] + t ** 3 * p3[j] for j in range(2))
@@ -115,7 +116,7 @@ def secao(x, d=0.0):
     zs = min(belt(x), zt - max(0.08, 0.35 * h))            # topo da lateral
     g = min(1, max(0, (zt - belt(x)) / 0.40))               # quanto de "estufa" (vidros) tem a seção
     rb = min(0.08, 0.3 * h)                                 # raio do canto de baixo
-    wr = 0.42 + d                                           # meia largura do teto
+    wr = 0.50 + d                                           # meia largura do teto
     half = [(0, zb)] + [(wd * 0.92 * k / 9, zb) for k in range(1, 10)]               # fundo
     half += bez((wd * 0.92, zb), (wd, zb), (wd, zb), (wd, zb + rb), 5)[1:]            # canto inferior
     zm = zb + rb
@@ -123,14 +124,16 @@ def secao(x, d=0.0):
         z = zm + (zs - zm) * k / 16; u = max(0, (z - 0.55) / max(0.01, zs - 0.55))
         half.append((wd - 0.03 * u * u, z))
     ws = half[-1][0]
-    c1 = (ws - 0.13 * g, zs + 0.55 * (zt - zs)); c2 = (wr + 0.10 + (1 - g) * (ws * 0.85 - wr - 0.10), zt)
-    half += bez((ws, zs), c1, c2, (0, zt), 34)[1:]                                    # ombro + teto
+    we = wr + (1 - g) * (ws * 0.70 - wr)                    # onde começa o trecho plano do teto
+    c1 = (ws - 0.05 * g, zs + 0.72 * (zt - zs)); c2 = (we + 0.12 * (0.4 + 0.6 * g), zt)
+    half += bez((ws, zs), c1, c2, (we, zt), 24)[1:]                                   # ombro (canto do teto)
+    half += [(we * (1 - k / 10), zt) for k in range(1, 11)]                           # teto plano
     assert len(half) == 65, len(half)
     full = half + [(-y, z) for y, z in reversed(half[1:-1])]
     return [(-z, y) for y, z in full]          # coords da seção para rot(0, 90, 0): u = -altura, v = y
 
 def corpo(nome, d):
-    xs = [-1.965 + (2.065 + 1.965) * (0.5 - 0.5 * math.cos(math.pi * k / 70)) for k in range(71)]
+    xs = [-1.835 + (2.02 + 1.835) * (0.5 - 0.5 * math.cos(math.pi * k / 70)) for k in range(71)]
     secs = ", ".join("(%s, %s)" % (f(x), L(secao(x, d))) for x in xs)
     return f"{nome} = loft([{secs}], segs=128) | rot(0, 90, 0)"
 
@@ -142,55 +145,82 @@ arches = L3([(AX, 0, WR), (-AX, 0, WR)])
 # vincos das portas (dianteira e traseira)
 def sulco(sx, sz, x, z):   # vinco fino só nas laterais
     return f"box({f(sx)}, 0.30, {f(sz)}, at=[({f(x)}, -0.84, {f(z)}), ({f(x)}, 0.84, {f(z)})])"
-grooves = " | add(".join([sulco(0.008, 0.62, 0.93, 0.66), sulco(0.008, 0.66, -0.31, 0.66), sulco(0.008, 0.28, -1.317, 0.89),
-                          sulco(0.86, 0.008, -0.56, 0.33), sulco(0.62, 0.008, 0.62, 0.33)]) + ")" * 4
+grooves = " | add(".join([sulco(0.008, 0.62, 0.857, 0.66), sulco(0.008, 0.66, -0.247, 0.66), sulco(0.008, 0.28, -1.127, 0.85)]) + ")" * 2
 w(f"""body = _b
-  | cut(cyl(0.3713, 2.1, axis=y, segs=47, at={arches}))
+  | cut(cyl(0.3613, 2.1, axis=y, segs=47, at={arches}))
   | cut({grooves})
   | mat("lataria", color=(0.16, 0.35, 0.85))""")
 
 # --- vidros ---
-win = [(0.86, 0.985), (-0.60, 1.010), (-1.58, 1.045), (-1.50, 1.17), (-1.40, 1.28), (-1.25, 1.355),
-       (-0.90, 1.385), (-0.30, 1.395), (0.06, 1.385), (0.16, 1.355)]
-para_brisa = [(0.16, 1.50), (1.25, 1.50), (1.25, 0.955), (0.97, 0.955), (0.16, 1.40)]
-vigia = [(-2.2, 1.04), (-1.86, 1.04), (-1.70, 1.21), (-1.55, 1.32), (-1.40, 1.40), (-1.40, 1.55), (-2.2, 1.55)]
-colB = [(-0.36, 0.80), (-0.26, 0.80), (-0.30, 1.50), (-0.40, 1.50)]
-divisor = [(-1.17, 0.80), (-1.13, 0.80), (-1.13, 1.50), (-1.17, 1.50)]
-colC = [(-1.52, 0.80), (-2.30, 0.80), (-2.30, 1.60), (-1.30, 1.60), (-1.36, 1.36)]
-w(f"""glass = _g
-  | intersect({lados(win, 0.45, 1.3)})
-  | cut({lados(colB, 0.45, 1.3)})
-  | cut({lados(divisor, 0.45, 1.3)})
-  | cut({lados(colC, 0.45, 1.3)})
-  | add(_g | intersect({lado(para_brisa, -0.66, 0.66)}))
-  | add(_g | intersect({lado(vigia, -0.58, 0.58)}))
-  | mat("vidro", color=(0.24, 0.30, 0.40))""")
+# janelas laterais: a borda de cima sai do plano |y| = 0,66 cortando o ombro do teto
+win = [(0.84, 0.9889), (-0.60, 1.0169), (-1.40, 1.0325), (-1.28, 1.18), (-1.12, 1.40), (-1.0, 1.62), (0.40, 1.62), (0.30, 1.40)]
+para_brisa = [(0.30, 1.52), (1.25, 1.52), (1.25, 0.965), (0.92, 0.965), (0.27, 1.415)]
+vigia = [(-2.2, 1.06), (-1.70, 1.06), (-1.55, 1.20), (-1.42, 1.33), (-1.30, 1.42), (-1.30, 1.55), (-2.2, 1.55)]
+colB = [(-0.29, 0.80), (-0.19, 0.80), (-0.21, 1.50), (-0.31, 1.50)]
+divisor = [(-0.8113, 0.80), (-0.7687, 0.80), (-0.7687, 1.50), (-0.8113, 1.50)]
+colC = [(-1.535, 0.80), (-2.30, 0.80), (-2.30, 1.60), (-0.994, 1.60)]
+# vidros laterais: painéis finos em loft que seguem a curva da carroceria (sem booleana com a lataria)
+YG = 0.6313                                   # a borda de cima do vidro fica onde a lateral passa de |y| = YG
+def z_lim(x):
+    za = 0.99 + (0.84 - x) / (0.84 - 0.25) * (1.40 - 0.99)          # coluna A
+    zc = 1.02 + (x + 1.40) / (1.40 - 1.12) * (1.40 - 1.02)          # coluna C (inclinada)
+    return min(za, zc)
+
+def faixa(x, lado_y):
+    meia = [(y, z) for u, y in secao(x, 0.014) for z in [-u] if y >= 0][:65]
+    zlo = belt(x) + 0.012
+    ztop = max(z for y, z in meia if y >= YG)
+    zhi = max(zlo + 0.004, min(ztop, z_lim(x)))
+    def y_em(z):  # largura da carroceria (+folga) na altura z, na parte lateral/ombro (monótona)
+        pts = [p for p in meia if p[1] >= zlo - 0.2]
+        for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+            if z0 <= z <= z1 and z1 > z0:
+                return y0 + (y1 - y0) * (z - z0) / (z1 - z0)
+        return pts[-1][0]
+    zs = [zlo + (zhi - zlo) * k / 11 for k in range(12)]
+    fora = [(y_em(z), z) for z in zs]
+    dentro = [(y - 0.025, z) for y, z in reversed(fora)]
+    poly = [(-z, lado_y * y) for y, z in fora + dentro]
+    return poly if lado_y > 0 else list(reversed(poly))
+
+def painel(x0, x1, n=18):
+    xs = [x0 + (x1 - x0) * k / (n - 1) for k in range(n)]
+    partes = []
+    for ly in (1, -1):
+        secs = ", ".join("(%s, %s)" % (f(x), L(faixa(x, ly))) for x in xs)
+        partes.append(f"(loft([{secs}], segs=24) | rot(0, 90, 0))")
+    return partes[0] + " | add(" + partes[1] + ")"
+
+vidros = [painel(-0.19, 0.83), painel(-0.77, -0.29), painel(-1.39, -0.81)]
+for i, p in enumerate(vidros):
+    w(f'glass_l{i} = {p} | mat("vidro", color=(0.24, 0.30, 0.40))')
+w(f'glass_pb = _g | intersect({lado(para_brisa, -0.6113, 0.6113)}) | mat("vidro", color=(0.24, 0.30, 0.40))')
+w(f'glass_tr = _g | intersect({lado(vigia, -0.58, 0.58)}) | mat("vidro", color=(0.24, 0.30, 0.40))')
 
 # --- faróis (seguem o bico arredondado) e luzes de neblina ---
-w(f"""lights = _g | intersect(box(0.413, 0.42, 0.13, at=[(2.0, -0.52, 0.705), (2.0, 0.52, 0.705)]))
-  | add(cyl(0.045, 0.06, axis=x, segs=20, at=[(2.03, -0.60, 0.42), (2.03, 0.60, 0.42)]))
-  | mat("farol", color=(0.93, 0.95, 0.98))""")
-w(f"""taillights = _g | intersect(box(0.437, 0.55, 0.30, at=[(-1.981, -0.685, 0.84), (-1.981, 0.685, 0.84)]))
+w('lights_0 = _g | intersect(box(0.6013, 0.4170, 0.1201, at=[(2.1071, -0.5217, 0.6882), (2.1071, 0.5217, 0.6882)])) | mat("farol", color=(0.93, 0.95, 0.98))')
+w('lights = cyl(0.045, 0.06, axis=x, segs=20, at=[(2.0, -0.60, 0.42), (2.0, 0.60, 0.42)]) | mat("farol", color=(0.93, 0.95, 0.98))')
+w(f"""taillights = _g | intersect(box(0.6150, 0.5523, 0.3035, at=[(-1.9085, -0.6850, 0.8443), (-1.9176, 0.6874, 0.8407)]))
   | mat("lanterna", color=(0.85, 0.12, 0.10))""")
 
 # --- frisos e pretos: grade, entrada de ar, faixa do para-choque, soleira, retrovisores, maçanetas ---
-pretos = ["box(0.4137, 0.5813, 0.1213, at=(2.0071, 0, 0.7057))",              # grade
+pretos = ["box(0.4137, 0.5813, 0.1113, at=(2.0071, 0, 0.6857))",              # grade
           "box(0.5037, 0.9613, 0.1093, at=(2.1171, 0, 0.4313))",              # entrada de ar
-          "box(0.4137, 2.0, 0.0713, at=(-1.9571, 0, 0.4213))",                ]  # faixa do para-choque traseiro
+          "box(0.4137, 2.0, 0.0413, at=(-1.9071, 0, 0.5613))", "box(0.3137, 2.0, 0.0379, at=(2.0506, 0, 0.5526))",                ]  # faixa do para-choque traseiro
 for i, bx in enumerate(pretos):
     w(f'trim_{i} = _g | intersect({bx}) | mat("preto", color=(0.14, 0.15, 0.18))')
-w("""trim = box(1.70, 1.676, 0.035, at=(0.0, 0, 0.5613))
-  | add(box(0.13, 0.22, 0.085, at=[(0.80, -0.80, 1.00), (0.80, 0.80, 1.00)]) | bevel(vertical, 0.03))
-  | add(box(0.11, 0.03, 0.025, at=[(0.48, -0.835, 0.88), (0.48, 0.835, 0.88), (-0.72, -0.835, 0.90), (-0.72, 0.835, 0.90)]))
+w("""trim = box(1.70, 1.676, 0.04, at=(0.0, 0, 0.60))
+  | add(box(0.13, 0.22, 0.085, at=[(0.64, -0.80, 1.02), (0.64, 0.80, 1.02)]) | bevel(vertical, 0.03))
+  | add(box(0.11, 0.03, 0.025, at=[(-0.06, -0.835, 0.82), (-0.06, 0.835, 0.82), (-0.99, -0.835, 0.82), (-0.99, 0.835, 0.82)]))
   | mat("preto", color=(0.14, 0.15, 0.18))""")
 
 # roda (na origem, eixo Y): pneu + aro de liga com 5 furos
-w(f"""tire = pipe({WR}, 0.215, 0.19, segs=48, axis=y)
+w(f"""tire = pipe({WR}, 0.205, 0.19, segs=48, axis=y)
   | mat("pneu", color=(0.17, 0.18, 0.22))""")
 holes = L3([(0.12 * math.cos(a), 0, 0.12 * math.sin(a)) for a in [k * 6.2832 / 5 + 0.3 for k in range(5)]])
-w(f"""rim = cyl(0.215, 0.17, axis=y, segs=48)
+w(f"""rim = cyl(0.205, 0.17, axis=y, segs=48)
   | cut(cyl(0.05, 0.4, axis=y, segs=20, at={holes}))
-  | cut(cyl(0.17, 0.05, axis=y, segs=48, at=(0, -0.09, 0)))
+  | cut(cyl(0.16, 0.05, axis=y, segs=48, at=(0, -0.09, 0)))
   | add(cyl(0.045, 0.16, axis=y, segs=6))
   | mat("aro", color=(0.80, 0.82, 0.86), metallic=0.8)""")
 

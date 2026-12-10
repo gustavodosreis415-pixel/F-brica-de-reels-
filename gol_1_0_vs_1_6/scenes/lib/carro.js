@@ -7,7 +7,7 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { lineMat } from './motor.js';
 
 const PINTURA = { azul: 0x2456d6, vermelho: 0xe2372c };
-const AX = 1.235, TY = 0.72, WR = 0.305;
+const AX = 1.235, TY = 0.72, WR = 0.29;
 
 let grad;
 function toon(color) {
@@ -39,12 +39,13 @@ const edges = (k, geo, a = 30) => new LineSegments2(ec[k] ??= new LineSegmentsGe
 export async function buildCar(cor = 'azul') {
   const P = await load();
   const root = new THREE.Group(); root.rotation.x = -Math.PI / 2;
-  const mk = (n, c, a, parent = root) => { const m = new THREE.Mesh(P[n], toon(c)); m.add(edges(n, P[n], a)); parent.add(m); return m; };
+  const mk = (n, c, a, parent = root) => { const mt = toon(c); if (/_\d|_l|_pb|_tr|light/.test(n)) Object.assign(mt, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }); const m = new THREE.Mesh(P[n], mt); m.add(edges(n, P[n], a)); parent.add(m); return m; };
   mk('body', PINTURA[cor], 25);
-  mk('glass', 0x3d4a63, 25);
+  for (const k of Object.keys(P)) if (k.startsWith('glass_')) mk(k, 0x3d4a63, 25);
   mk('trim', 0x262a33, 30);
   for (const k of Object.keys(P)) if (k.startsWith('trim_')) mk(k, 0x262a33, 30);
   mk('lights', 0xf1f3f7, 30);
+  for (const k of Object.keys(P)) if (k.startsWith('lights_')) mk(k, 0xf1f3f7, 30);
   mk('taillights', 0xd9261c, 30);
   const wheels = [];
   for (const [x, y] of [[AX, -TY], [AX, TY], [-AX, -TY], [-AX, TY]]) {
