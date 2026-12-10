@@ -11,12 +11,21 @@ import sys
 import bpy
 
 
+def _args():
+    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+
+
 def leer_salida(por_defecto="/content/resultados"):
-    """Carpeta de salida: lo que venga después de `--` en la línea de comandos."""
-    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    """Carpeta de salida: el primer argumento después de `--`."""
+    args = _args()
     salida = args[0] if args else por_defecto
     os.makedirs(salida, exist_ok=True)
     return salida
+
+
+def es_borrador():
+    """True si después de la carpeta viene la palabra `borrador` (render rápido de prueba)."""
+    return "borrador" in _args()[1:]
 
 
 def configurar_gpu(scene):

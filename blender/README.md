@@ -13,3 +13,10 @@ El Blender de apt en Colab (4.0.2) no trae OpenImageDenoise: usar `scene.cycles.
 En Colab, la última celda de `Untitled1.ipynb` ("Trabajador") baja la carpeta `blender/` del repo
 público (sin token), renderiza el trabajo elegido y lo muestra. Por ahora es manual: sin
 vigilancia continua ni subida de resultados.
+
+## Trabajos
+
+- `prueba-escena` — la mona y la esfera (prueba de GPU).
+- `faroleiro-faro-noche` — O faroleiro: el faro de noche con el haz girando, 4 s en bucle,
+  1080x1920 a 24 fps. Deja `cuadros/`, `portada.png` y `faro-noche.mp4`.
+  Con `borrador` (casilla BORRADOR en Colab): mitad de resolución, 24 muestras, 12 fps.
