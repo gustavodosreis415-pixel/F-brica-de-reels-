@@ -30,4 +30,10 @@ export function label(txt, lx, ly, tx, ty, cls = 'lbl') {
 export async function ready() {
   await Promise.all([...document.images].map(i => i.decode()));
   await document.fonts.ready;
+  // títulos numa linha só: reduz a fonte até caber
+  for (const t of document.querySelectorAll('.title')) {
+    t.style.whiteSpace = 'nowrap'; let fs = parseFloat(getComputedStyle(t).fontSize);
+    const r = document.createRange(); r.selectNodeContents(t);
+    while (r.getBoundingClientRect().width > 1000 && fs > 60) { fs -= 2; t.style.fontSize = fs + 'px'; }
+  }
 }

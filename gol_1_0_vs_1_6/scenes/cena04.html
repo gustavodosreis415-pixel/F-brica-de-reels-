@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <link rel="stylesheet" href="lib/base.css">
+<script type="importmap">{"imports":{"three":"http://local/scenes/node_modules/three/build/three.module.js","three/addons/":"http://local/scenes/node_modules/three/examples/jsm/"}}</script>
 <style>
 .lupa{position:absolute;border-radius:50%;overflow:hidden;border:7px solid #101a3a;background:#fff;box-shadow:0 14px 0 rgba(16,26,58,.08)}
-.lupa img{position:absolute}
+.lupa canvas{position:absolute;left:0;top:0}
+#eng{position:absolute}
 .n{position:absolute;width:54px;height:54px;border-radius:50%;color:#fff;font:700 34px/54px Oswald;text-align:center;border:4px solid #fff;transform:translate(-50%,-50%)}
 .li{display:flex;align-items:center;gap:16px;font:600 33px/1.25 Inter;margin-top:14px}
 .li span{flex:0 0 46px;height:46px;border-radius:50%;color:#fff;font:700 28px/46px Oswald;text-align:center}
@@ -11,9 +13,8 @@
 <div id="c">
   <div class="title">E O TORQUE?</div>
   <div class="sub">Torque é <b>força de giro</b>, não velocidade do pistão.</div>
-  <img class="art" id="eng" src="http://local/images/motor_azul.png" style="left:40px;top:360px;width:500px">
   <svg class="ov" width="1080" height="1920"></svg>
-  <div class="lupa" id="lupa" style="left:400px;top:690px;width:580px;height:580px"><img id="zimg" src="http://local/images/motor_azul.png"></div>
+  <div class="lupa" id="lupa" style="left:400px;top:690px;width:580px;height:580px"></div>
   <div class="box" style="left:60px;top:1310px;width:960px;height:330px">
     <div class="big">TORQUE = FORÇA DE GIRO</div>
     <div class="li"><span class="red">1</span>A combustão empurra o pistão</div>
@@ -22,45 +23,66 @@
   </div>
 </div>
 <script type="module">
-import { defs, arrow, svg, ready, NS } from './lib/base.js';
+import * as THREE from 'three';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { buildEngine, camera, lights, shadow, lineMat, projectLocal } from './lib/motor.js';
+import { defs, svg, ready, NS } from './lib/base.js';
+const t = +(new URLSearchParams(location.search).get('t') || 0);
 await ready(); defs();
-// motor inteiro: escala e origem
-const ES = 500 / 791, EX = 40, EY = 360;
-const E = (x, y) => [EX + x * ES, EY + y * ES];
-// lupa: centro no conjunto pistão 3 / biela / virabrequim
-const L = { x: 400 + 7, y: 690 + 7, d: 580 }, Z = 1.55, C = [452, 395];
-const zimg = document.getElementById('zimg');
-zimg.style.width = 791 * Z + 'px';
-zimg.style.left = (L.d / 2 - C[0] * Z) + 'px'; zimg.style.top = (L.d / 2 - C[1] * Z) + 'px';
-const Lp = (x, y) => [L.x + L.d / 2 + (x - C[0]) * Z, L.y + L.d / 2 + (y - C[1]) * Z];
+const PHI = Math.PI + 0.55 + t * Math.PI * 2;      // pistão 3 logo depois do PMS: tempo de combustão
+async function view(cv, W, H, halfH, target, thick) {
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setClearColor(0xffffff, 0); lineMat.resolution.set(W, H);
+  const fx = new OutlineEffect(r, { defaultThickness: thick, defaultColor: [0.063, 0.1, 0.227] });
+  const scene = new THREE.Scene(); lights(scene);
+  const e = await buildEngine('azul'); scene.add(e.root); shadow(scene); e.setAngle(PHI);
+  const cam = camera(W / H, halfH, target); scene.add(cam);
+  scene.updateMatrixWorld(true); fx.render(scene, cam);
+  return { e, P: (o, l) => projectLocal(o, l, cam, W, H) };
+}
+// motor inteiro
+const EX = 20, EY = 380, ES = 560, EH = 0.5;
+const ecv = document.createElement('canvas'); ecv.id = 'eng'; ecv.width = ecv.height = ES; ecv.style.left = EX + 'px'; ecv.style.top = EY + 'px';
+document.getElementById('c').insertBefore(ecv, document.querySelector('svg.ov'));
+const A = await view(ecv, ES, ES, EH, [0, 0.14, 0], 0.0075);
+// lupa: pistão 3 + biela + virabrequim (cilindro x = 0.06)
+const L = { x: 400 + 7, y: 690 + 7, d: 580 }, LH = 0.175, TG = [0.06, 0.075, 0.0];
+const lcv = document.createElement('canvas'); lcv.width = lcv.height = L.d; document.getElementById('lupa').appendChild(lcv);
+lineMat.linewidth = 3.2;
+const B = await view(lcv, L.d, L.d, LH, TG, 0.004);
+lineMat.linewidth = 2.2;
+const Lp = (o, l) => { const [x, y] = B.P(o, l); return [L.x + x, L.y + y]; };
 // área ampliada marcada no motor + linhas de ligação
-const r0 = (L.d / 2) / Z * ES, [ex, ey] = E(...C);
+const Z = (L.d / (2 * LH)) / (ES / (2 * EH)), r0 = (L.d / 2) / Z;
+const tw = new THREE.Vector3(...TG); // alvo em coords do mundo -> local do root
+A.e.root.updateMatrixWorld(true); const tl = A.e.root.worldToLocal(tw.clone());
+let [ex, ey] = A.P(A.e.root, [tl.x, tl.y, tl.z]); ex += EX; ey += EY;
 svg('circle', { cx: ex, cy: ey, r: r0, fill: 'none', stroke: '#101a3a', 'stroke-width': 4, 'stroke-dasharray': '10 8' });
 const lc = [L.x + L.d / 2, L.y + L.d / 2], R = L.d / 2 + 4;
 for (const s of [-1, 1]) {
   const ang = Math.atan2(lc[1] - ey, lc[0] - ex) + s * Math.PI / 2;
   svg('line', { x1: ex + r0 * Math.cos(ang), y1: ey + r0 * Math.sin(ang), x2: lc[0] + R * Math.cos(ang), y2: lc[1] + R * Math.sin(ang), stroke: '#101a3a', 'stroke-width': 3, 'stroke-dasharray': '10 8' });
 }
-// sobreposições dentro da lupa (svg por cima)
+// sobreposições por cima da lupa
 const top = document.createElementNS(NS, 'svg'); top.setAttribute('class', 'ov'); top.setAttribute('width', 1080); top.setAttribute('height', 1920);
 document.getElementById('c').insertBefore(top, document.querySelector('.box'));
 const S = (tag, a) => svg(tag, a, top);
-const mk = document.querySelector('svg.ov defs').cloneNode(true); top.appendChild(mk);
-// 1 força no pistão 3
-const [px, py] = Lp(468, 262);
-S('path', { d: `M${px},${py - 120} L${px},${py - 18}`, stroke: '#fff', 'stroke-width': 26, 'stroke-linecap': 'round', fill: 'none' });
-S('path', { d: `M${px},${py - 120} L${px},${py - 18}`, stroke: '#e2372c', 'stroke-width': 14, 'stroke-linecap': 'round', fill: 'none', 'marker-end': 'url(#ahr2)' });
-// 3 giro do virabrequim (elipse em perspectiva)
-const [cx, cy] = Lp(462, 492);
-let d = ''; const rx = 62, ry = 100, a0 = -0.6, a1 = 4.3;
-for (let i = 0; i <= 40; i++) { const a = a0 + (a1 - a0) * i / 40; const x = rx * Math.cos(a), y = ry * Math.sin(a), t = -0.42; d += (i ? 'L' : 'M') + (cx + x * Math.cos(t) - y * Math.sin(t)) + ',' + (cy + x * Math.sin(t) + y * Math.cos(t)); }
-S('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 24, 'stroke-linecap': 'round' });
-S('path', { d, fill: 'none', stroke: '#2a5ad8', 'stroke-width': 12, 'stroke-linecap': 'round', 'marker-end': 'url(#ahb2)' });
-// números
+top.appendChild(document.querySelector('svg.ov defs').cloneNode(true));
+// 1 força da combustão sobre o pistão 3
+const [px, py] = Lp(B.e.pistons[2], [0, 0, 0.035]);
+const fd = `M${px},${py - 150} L${px},${py - 14}`;
+S('path', { d: fd, stroke: '#fff', 'stroke-width': 28, 'stroke-linecap': 'round', fill: 'none' });
+S('path', { d: fd, stroke: '#e2372c', 'stroke-width': 15, 'stroke-linecap': 'round', fill: 'none', 'marker-end': 'url(#ahr2)' });
+// 3 giro do virabrequim (eixo X do motor visto em perspectiva)
+const [cx, cy] = Lp(B.e.root, [0.06, 0, 0]);
+let d = ''; const rx = 48, ry = 82, a0 = -0.6, a1 = 4.3;
+for (let i = 0; i <= 40; i++) { const a = a0 + (a1 - a0) * i / 40; const x = rx * Math.cos(a), y = ry * Math.sin(a), tt = -0.42; d += (i ? 'L' : 'M') + (cx + x * Math.cos(tt) - y * Math.sin(tt)) + ',' + (cy + x * Math.sin(tt) + y * Math.cos(tt)); }
+S('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 26, 'stroke-linecap': 'round' });
+S('path', { d, fill: 'none', stroke: '#2a5ad8', 'stroke-width': 13, 'stroke-linecap': 'round', 'marker-end': 'url(#ahb2)' });
 const badge = (n, cls, x, y) => { const b = document.createElement('div'); b.className = 'n ' + cls; b.textContent = n; b.style.left = x + 'px'; b.style.top = y + 'px'; document.getElementById('c').insertBefore(b, document.querySelector('.box')); };
-badge(1, 'red', px - 50, py - 100);
-const [bx, by] = Lp(452, 390); badge(2, 'ink', bx - 46, by);
-badge(3, 'blue', cx + 92, cy - 60);
+badge(1, 'red', px - 56, py - 110);
+const [bx, by] = Lp(B.e.rods[2], [0, 0, -0.07]); badge(2, 'ink', bx - 60, by);
+badge(3, "blue", cx + 80, cy - 60);
 window.__ready = true;
 </script>
 </body></html>
