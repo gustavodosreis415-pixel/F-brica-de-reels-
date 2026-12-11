@@ -73,6 +73,17 @@ function sidePane(parent, pts, z, mat) {
   const m = new THREE.Mesh(new THREE.ShapeGeometry(s), mat); grp.add(m); return grp;
 }
 
+// caja con bordes redondeados (w: x, h: y, d: z)
+export function rbox(w, h, d, r = 0.03) {
+  r = Math.min(r, w / 2 - 0.002, h / 2 - 0.002, d / 2 - 0.002);
+  const s = new THREE.Shape(), x = w / 2 - r, y = h / 2 - r, c = Math.min(r, x, y) * 0.9;
+  s.moveTo(-x + c, -y); s.lineTo(x - c, -y); s.quadraticCurveTo(x, -y, x, -y + c); s.lineTo(x, y - c); s.quadraticCurveTo(x, y, x - c, y);
+  s.lineTo(-x + c, y); s.quadraticCurveTo(-x, y, -x, y - c); s.lineTo(-x, -y + c); s.quadraticCurveTo(-x, -y, -x + c, -y);
+  const dd = Math.max(0.001, d - 2 * r);
+  const g = new THREE.ExtrudeGeometry(s, { depth: dd, bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 3, curveSegments: 4 });
+  g.translate(0, 0, -dd / 2); return g;
+}
+
 // ---------- Rueda ----------
 function wheel(parent, x, y, z, r, w, outward) {
   const pivot = new THREE.Group(); pivot.position.set(x, y, z); parent.add(pivot);
@@ -170,36 +181,37 @@ export function pickup(color) {
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const Wd = 1.86, paint = toon(color), dark = toon(0x2b2c30), black = toon(0x111114);
   const s = new THREE.Shape();
-  s.moveTo(-2.65, 0.42); s.lineTo(-1.93, 0.42); s.absarc(-1.45, 0.42, 0.48, Math.PI, 0, true);
-  s.lineTo(1.12, 0.42); s.absarc(1.6, 0.42, 0.48, Math.PI, 0, true); s.lineTo(2.62, 0.42);
-  s.lineTo(2.70, 0.72); s.lineTo(2.66, 1.02); s.quadraticCurveTo(2.6, 1.08, 2.45, 1.09);
-  s.lineTo(1.25, 1.17); s.lineTo(-2.66, 1.17); s.lineTo(-2.68, 0.42);
-  const depth = Wd - 0.1;
-  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 3, curveSegments: 18 });
+  s.moveTo(-2.55, 0.45); s.lineTo(-1.98, 0.45); s.absarc(-1.45, 0.42, 0.53, Math.PI, 0, true);
+  s.lineTo(1.07, 0.42); s.absarc(1.6, 0.42, 0.53, Math.PI, 0, true); s.lineTo(2.5, 0.42);
+  s.quadraticCurveTo(2.68, 0.44, 2.68, 0.62); s.lineTo(2.66, 0.9); s.quadraticCurveTo(2.64, 1.05, 2.45, 1.09);
+  s.quadraticCurveTo(1.85, 1.17, 1.25, 1.19); s.lineTo(-2.5, 1.19); s.quadraticCurveTo(-2.64, 1.18, -2.64, 1.05);
+  s.lineTo(-2.64, 0.62); s.quadraticCurveTo(-2.64, 0.45, -2.55, 0.45);
+  const depth = Wd - 0.18;
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.09, bevelSize: 0.06, bevelSegments: 4, curveSegments: 20 });
   g.translate(0, 0, -depth / 2);
   add(body, g, paint);
   // caja (hueca de mentira)
-  add(body, new THREE.BoxGeometry(1.55, 0.02, Wd - 0.22), toon(0x2e2f33, { noLine: true }), [-1.83, 1.185, 0]);
-  add(body, new THREE.BoxGeometry(0.06, 0.06, Wd - 0.1), paint, [-1.02, 1.2, 0]);
-  add(body, new THREE.BoxGeometry(0.08, 0.05, Wd), toon(0x888c92), [-2.66, 1.18, 0]);
+  add(body, new THREE.BoxGeometry(1.55, 0.02, Wd - 0.22), toon(0x2e2f33, { noLine: true }), [-1.8, 1.255, 0]);
+  add(body, rbox(0.08, 0.08, Wd - 0.1, 0.03), paint, [-1.02, 1.27, 0]);
+  for (const sg of [-1, 1]) add(body, rbox(1.62, 0.05, 0.07, 0.022), toon(0x888c92), [-1.82, 1.29, sg * (Wd / 2 - 0.05)]);
   // interior
-  add(body, new THREE.BoxGeometry(2.2, 0.02, Wd - 0.12), toon(0x34353a, { noLine: true }), [0.15, 1.22, 0]);
-  add(body, new THREE.BoxGeometry(0.4, 0.08, Wd - 0.22), dark, [1.0, 1.26, 0]);
+  add(body, new THREE.BoxGeometry(2.2, 0.02, Wd - 0.12), toon(0x34353a, { noLine: true }), [0.15, 1.265, 0]);
+  add(body, rbox(0.4, 0.08, Wd - 0.22, 0.03), dark, [1.0, 1.3, 0]);
   for (const z of [-0.4, 0.4]) add(body, new THREE.BoxGeometry(0.14, 0.62, 0.48), toon(0x5a5048), [0.05, 1.2, z], [0, 0, 0.12]);
   add(body, new THREE.BoxGeometry(0.14, 0.55, 1.4), toon(0x5a5048), [-0.82, 1.18, 0], [0, 0, 0.1]);
-  const wheelG = new THREE.Group(); wheelG.position.set(0.74, 1.25, -0.4); body.add(wheelG);
+  const wheelG = new THREE.Group(); wheelG.position.set(0.74, 1.3, -0.4); body.add(wheelG);
   add(wheelG, new THREE.TorusGeometry(0.18, 0.024, 8, 28), black, [0, 0, 0], [0, Math.PI / 2, 0]);
   wheelG.rotation.z = 0.5;
   // cabina
   const zb = Wd / 2 - 0.09, zr = Wd / 2 - 0.15;
-  const A = [1.25, 1.17], B = [0.45, 1.78], C = [-0.86, 1.80], D = [-0.96, 1.17];
+  const A = [1.3, 1.22], B = [0.42, 1.78], C = [-0.84, 1.80], D = [-0.96, 1.22];
   const RY = 1.82;
   // techo con hueco para el techo solar: x [-0.55,0.15], z [-0.45,0.45]
   const rw = 2 * zr + 0.1;
-  add(body, new THREE.BoxGeometry(0.33, 0.07, rw), paint, [0.32, RY, 0]);
-  add(body, new THREE.BoxGeometry(0.36, 0.07, rw), paint, [-0.73, RY, 0]);
-  for (const sg of [-1, 1]) add(body, new THREE.BoxGeometry(0.7, 0.07, (rw / 2 - 0.45)), paint, [-0.2, RY, sg * (0.45 + (rw / 2 - 0.45) / 2)]);
-  const sun = add(body, new THREE.BoxGeometry(0.72, 0.03, 0.92), toon(0x1f2a35), [-0.2, RY + 0.04, 0]);
+  add(body, rbox(0.38, 0.08, rw, 0.035), paint, [0.32, RY, 0]);
+  add(body, rbox(0.4, 0.08, rw, 0.035), paint, [-0.74, RY, 0]);
+  for (const sg of [-1, 1]) add(body, rbox(0.76, 0.08, (rw / 2 - 0.45), 0.035), paint, [-0.2, RY, sg * (0.45 + (rw / 2 - 0.45) / 2)]);
+  const sun = add(body, rbox(0.72, 0.03, 0.92, 0.012), toon(0x1f2a35), [-0.2, RY + 0.045, 0]);
   for (const sg of [-1, 1]) {
     bar(body, V(A[0], A[1], sg * zb), V(B[0], B[1] + 0.03, sg * zr), 0.08, paint);
     bar(body, V(-0.19, 1.17, sg * zb), V(-0.2, RY, sg * zr), 0.1, paint);
@@ -216,23 +228,25 @@ export function pickup(color) {
   };
   const headM = toon(0xf4f1df, { emissive: 0 }), tailM = toon(0xb3121b, { emissive: 0 });
   const blinkM = [toon(0xff9d1a, { emissive: 0 }), toon(0xff9d1a, { emissive: 0 })];
-  add(body, new THREE.BoxGeometry(0.22, 0.3, Wd + 0.06), toon(0x9aa0a6), [2.66, 0.5, 0]);
-  add(body, new THREE.BoxGeometry(0.2, 0.22, Wd + 0.04), dark, [-2.66, 0.5, 0]);
-  add(body, new THREE.BoxGeometry(0.05, 0.26, 0.78), black, [2.69, 0.86, 0]);
-  for (let i = 0; i < 4; i++) add(body, new THREE.BoxGeometry(0.02, 0.018, 0.74), toon(0xb8bec4), [2.72, 0.77 + i * 0.06, 0]);
+  add(body, rbox(0.26, 0.3, Wd + 0.06, 0.09), toon(0x9aa0a6), [2.66, 0.52, 0]);
+  add(body, rbox(0.22, 0.22, Wd + 0.04, 0.07), dark, [-2.66, 0.52, 0]);
+  add(body, rbox(0.08, 0.28, 0.82, 0.04), black, [2.7, 0.84, 0]);
+  for (let i = 0; i < 3; i++) add(body, rbox(0.03, 0.03, 0.76, 0.012), toon(0xb8bec4), [2.74, 0.76 + i * 0.08, 0]);
+  // guardabarros redondeados
+  for (const x of [1.6, -1.45]) for (const sg of [-1, 1]) add(body, new THREE.TorusGeometry(0.535, 0.055, 8, 28, Math.PI), toon(0x3a3c40), [x, 0.42, sg * (Wd / 2 + 0.005)], [0, 0, 0], [1, 1, 0.7]);
   const tails = [];
   for (const sg of [-1, 1]) {
-    add(body, new THREE.BoxGeometry(0.06, 0.17, 0.42), headM, [2.66, 0.9, sg * 0.66]);
-    tails.push(add(body, new THREE.BoxGeometry(0.06, 0.4, 0.16), tailM, [-2.70, 0.88, sg * 0.82]));
-    add(body, new THREE.BoxGeometry(0.06, 0.07, 0.16), blinkM[sg < 0 ? 0 : 1], [2.71, 0.6, sg * 0.76]);
-    add(body, new THREE.BoxGeometry(0.1, 0.12, 0.2), paint, [1.15, 1.28, sg * (Wd / 2 + 0.1)]);
-    for (const x of [1.24, -0.2, -0.96]) add(body, new THREE.BoxGeometry(0.012, 0.66, 0.01), black, [x, 0.84, sg * (Wd / 2 + 0.003)]);
-    add(body, new THREE.BoxGeometry(0.13, 0.035, 0.02), black, [0.7, 1.06, sg * (Wd / 2 + 0.01)]);
-    add(body, new THREE.BoxGeometry(0.13, 0.035, 0.02), black, [-0.5, 1.06, sg * (Wd / 2 + 0.01)]);
-    add(body, new THREE.BoxGeometry(2.2, 0.06, 0.06), toon(0x9aa0a6), [0.08, 0.38, sg * (Wd / 2 - 0.05)]); // estribo
+    add(body, rbox(0.1, 0.17, 0.44, 0.05), headM, [2.63, 0.9, sg * 0.64], [0, sg * 0.28, 0]);
+    tails.push(add(body, rbox(0.08, 0.42, 0.16, 0.04), tailM, [-2.68, 0.86, sg * 0.8]));
+    add(body, rbox(0.07, 0.07, 0.16, 0.03), blinkM[sg < 0 ? 0 : 1], [2.74, 0.62, sg * 0.74]);
+    add(body, rbox(0.12, 0.14, 0.2, 0.05), paint, [1.18, 1.34, sg * (Wd / 2 + 0.1)]);
+    for (const x of [1.24, -0.2, -0.96]) add(body, new THREE.BoxGeometry(0.012, 0.5, 0.01), black, [x, 0.92, sg * (Wd / 2 + 0.003)]);
+    add(body, new THREE.BoxGeometry(0.13, 0.035, 0.02), black, [0.7, 1.08, sg * (Wd / 2 + 0.01)]);
+    add(body, new THREE.BoxGeometry(0.13, 0.035, 0.02), black, [-0.5, 1.08, sg * (Wd / 2 + 0.01)]);
+    add(body, rbox(2.1, 0.06, 0.16, 0.025), toon(0x9aa0a6), [0.08, 0.36, sg * (Wd / 2 + 0.02)]); // estribo
   }
-  add(body, new THREE.BoxGeometry(0.02, 0.12, 0.44), toon(0xf2f2f2), [2.79, 0.5, 0]);
-  add(body, new THREE.BoxGeometry(0.02, 0.12, 0.44), toon(0xf2f2f2), [-2.78, 0.62, 0]);
+  add(body, new THREE.BoxGeometry(0.02, 0.12, 0.44), toon(0xf2f2f2), [2.8, 0.5, 0]);
+  add(body, new THREE.BoxGeometry(0.02, 0.12, 0.44), toon(0xf2f2f2), [-2.78, 0.66, 0]);
   const wheels = [];
   for (const [x, f] of [[1.6, true], [-1.45, false]]) for (const sg of [-1, 1])
     wheels.push({ ...wheel(root, x, 0.38, sg * (Wd / 2 - 0.17), 0.38, 0.26, sg), front: f });
@@ -302,12 +316,23 @@ export function person(o) {
     add(sh, new THREE.CapsuleGeometry(0.048, 0.18, 4, 10), o.sleeve === 'short' ? shirt : shirt, [0, -0.13, 0]);
     const el = new THREE.Group(); el.position.y = -0.27; sh.add(el);
     add(el, new THREE.CapsuleGeometry(0.04, 0.18, 4, 10), o.sleeve === 'short' ? skin : shirt, [0, -0.12, 0]);
-    const hand = new THREE.Group(); hand.position.y = -0.25; el.add(hand);
-    add(hand, new THREE.SphereGeometry(0.042, 12, 10), skin, [0, -0.02, 0], [0, 0, 0], [0.8, 1.1, 0.95]);
-    add(hand, new THREE.CapsuleGeometry(0.012, 0.03, 3, 6), skin, [0.03, -0.01, -sg * 0.02], [0.6 * sg, 0, 0.5]);
-    const finger = add(hand, new THREE.CapsuleGeometry(0.011, 0.05, 3, 6), skin, [0.0, -0.08, 0]);
-    finger.visible = false;
-    arms.push({ sh, el, hand, finger });
+    const hand = new THREE.Group(); hand.position.y = -0.24; el.add(hand);
+    add(hand, new THREE.CapsuleGeometry(0.028, 0.012, 4, 12), skin, [0, -0.012, 0], [0, 0, 0], [0.75, 1, 0.5]); // muñeca
+    add(hand, new THREE.SphereGeometry(0.04, 16, 12), skin, [0, -0.045, 0], [0, 0, 0], [1.05, 1.1, 0.55]);  // palma
+    // dedos: índice (adelante), mayor, anular, meñique; cada uno con 2 falanges
+    const fingers = [];
+    [[0.027, 0.034, 0.0095], [0.009, 0.038, 0.0098], [-0.009, 0.035, 0.0093], [-0.026, 0.028, 0.0085]].forEach(([x, len, r]) => {
+      const k = new THREE.Group(); k.position.set(x, -0.083, 0); hand.add(k);
+      add(k, new THREE.CapsuleGeometry(r, len * 0.55, 3, 8), skin, [0, -len * 0.4, 0]);
+      const j = new THREE.Group(); j.position.y = -len * 0.82; k.add(j);
+      add(j, new THREE.CapsuleGeometry(r * 0.92, len * 0.45, 3, 8), skin, [0, -len * 0.36, 0]);
+      fingers.push({ k, j });
+    });
+    // pulgar
+    const th = new THREE.Group(); th.position.set(0.034, -0.03, -sg * 0.012); hand.add(th);
+    add(th, new THREE.CapsuleGeometry(0.0105, 0.03, 3, 8), skin, [0, -0.022, 0]);
+    th.rotation.set(-sg * 0.5, 0, 0.75);
+    arms.push({ sh, el, hand, fingers, thumb: th, sg });
   }
   root.traverse(m => { if (m.isMesh) m.receiveShadow = false; });
   return { root, torso, head, hd, eyes, brows, mouth, hair, armL: arms[0], armR: arms[1] };
@@ -334,7 +359,14 @@ export function applyPose(p, q) {
   p.mouth.scale.set(1 + q.mouth * 5, q.mouthW, 1 + q.mouth * 0.6);
   p.eyes[0].scale.y = Math.max(0.08, q.eyeL); p.eyes[1].scale.y = Math.max(0.08, q.eyeR);
   for (const e of p.eyes) e.userData.pupil.position.z = q.look * 0.008;
-  p.armL.finger.visible = q.fingL > 0.5; p.armR.finger.visible = q.fingR > 0.5;
+  for (const [a, fing] of [[p.armL, q.fingL], [p.armR, q.fingR]]) {
+    // mano cerrada (agarre) con el dedo del medio arriba cuando fing = 1
+    a.fingers.forEach((f, i) => {
+      const curl = (i === 1 ? 1 - fing : 1) * 1.45;
+      f.k.rotation.set(a.sg * curl, 0, 0); f.j.rotation.set(a.sg * curl * 1.1, 0, 0);
+    });
+    a.thumb.rotation.set(a.sg * 0.9, 0, 0.45);
+  }
 }
 
 // ---------- Armas ----------
