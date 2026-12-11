@@ -1,0 +1,656 @@
+[
+ {
+  "id": "w0",
+  "text": "¿Alaska",
+  "start": 0,
+  "end": 0.56
+ },
+ {
+  "id": "w1",
+  "text": "es",
+  "start": 0.56,
+  "end": 0.72
+ },
+ {
+  "id": "w2",
+  "text": "el",
+  "start": 0.72,
+  "end": 0.88
+ },
+ {
+  "id": "w3",
+  "text": "estado",
+  "start": 0.88,
+  "end": 1.28
+ },
+ {
+  "id": "w4",
+  "text": "más",
+  "start": 1.28,
+  "end": 1.52
+ },
+ {
+  "id": "w5",
+  "text": "grande",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "id": "w6",
+  "text": "del",
+  "start": 1.84,
+  "end": 2.08
+ },
+ {
+  "id": "w7",
+  "text": "mundo?",
+  "start": 2.08,
+  "end": 2.72
+ },
+ {
+  "id": "w8",
+  "text": "No,",
+  "start": 2.72,
+  "end": 3.28
+ },
+ {
+  "id": "w9",
+  "text": "es",
+  "start": 3.28,
+  "end": 3.52
+ },
+ {
+  "id": "w10",
+  "text": "apenas",
+  "start": 3.52,
+  "end": 3.84
+ },
+ {
+  "id": "w11",
+  "text": "el",
+  "start": 3.92,
+  "end": 4.08
+ },
+ {
+  "id": "w12",
+  "text": "séptimo.",
+  "start": 4.08,
+  "end": 4.88
+ },
+ {
+  "id": "w13",
+  "text": "Mira",
+  "start": 4.88,
+  "end": 5.12
+ },
+ {
+  "id": "w14",
+  "text": "a",
+  "start": 5.2,
+  "end": 5.28
+ },
+ {
+  "id": "w15",
+  "text": "Amazonas,",
+  "start": 5.28,
+  "end": 6
+ },
+ {
+  "id": "w16",
+  "text": "en",
+  "start": 6,
+  "end": 6.16
+ },
+ {
+  "id": "w17",
+  "text": "Brasil,",
+  "start": 6.16,
+  "end": 6.8
+ },
+ {
+  "id": "w18",
+  "text": "1.559.000",
+  "start": 6.8,
+  "end": 8.8
+ },
+ {
+  "id": "w19",
+  "text": "kilómetros",
+  "start": 8.96,
+  "end": 9.52
+ },
+ {
+  "id": "w20",
+  "text": "cuadrados,",
+  "start": 9.52,
+  "end": 10.24
+ },
+ {
+  "id": "w21",
+  "text": "más",
+  "start": 10.24,
+  "end": 10.48
+ },
+ {
+  "id": "w22",
+  "text": "grande",
+  "start": 10.48,
+  "end": 10.72
+ },
+ {
+  "id": "w23",
+  "text": "que",
+  "start": 10.72,
+  "end": 10.88
+ },
+ {
+  "id": "w24",
+  "text": "Colombia",
+  "start": 10.88,
+  "end": 11.44
+ },
+ {
+  "id": "w25",
+  "text": "y",
+  "start": 11.44,
+  "end": 11.6
+ },
+ {
+  "id": "w26",
+  "text": "Venezuela,",
+  "start": 11.6,
+  "end": 12.32
+ },
+ {
+  "id": "w27",
+  "text": "y",
+  "start": 12.32,
+  "end": 12.48
+ },
+ {
+  "id": "w28",
+  "text": "ni",
+  "start": 12.48,
+  "end": 12.72
+ },
+ {
+  "id": "w29",
+  "text": "así",
+  "start": 12.72,
+  "end": 13.04
+ },
+ {
+  "id": "w30",
+  "text": "entra",
+  "start": 13.04,
+  "end": 13.28
+ },
+ {
+  "id": "w31",
+  "text": "en",
+  "start": 13.28,
+  "end": 13.44
+ },
+ {
+  "id": "w32",
+  "text": "el",
+  "start": 13.44,
+  "end": 13.52
+ },
+ {
+  "id": "w33",
+  "text": "top",
+  "start": 13.52,
+  "end": 13.76
+ },
+ {
+  "id": "w34",
+  "text": "7.",
+  "start": 13.76,
+  "end": 14.48
+ },
+ {
+  "id": "w35",
+  "text": "Número",
+  "start": 14.48,
+  "end": 14.8
+ },
+ {
+  "id": "w36",
+  "text": "7,",
+  "start": 14.88,
+  "end": 15.44
+ },
+ {
+  "id": "w37",
+  "text": "Alaska,",
+  "start": 15.44,
+  "end": 16.08
+ },
+ {
+  "id": "w38",
+  "text": "1.718.000.",
+  "start": 16.24,
+  "end": 18.4
+ },
+ {
+  "id": "w39",
+  "text": "Número",
+  "start": 18.64,
+  "end": 18.96
+ },
+ {
+  "id": "w40",
+  "text": "6,",
+  "start": 19.04,
+  "end": 19.52
+ },
+ {
+  "id": "w41",
+  "text": "Queensland,",
+  "start": 19.52,
+  "end": 20
+ },
+ {
+  "id": "w42",
+  "text": "Australia,",
+  "start": 20.48,
+  "end": 21.04
+ },
+ {
+  "id": "w43",
+  "text": "1.852.000.",
+  "start": 21.28,
+  "end": 23.6
+ },
+ {
+  "id": "w44",
+  "text": "Número",
+  "start": 23.84,
+  "end": 24.16
+ },
+ {
+  "id": "w45",
+  "text": "5,",
+  "start": 24.24,
+  "end": 24.56
+ },
+ {
+  "id": "w46",
+  "text": "Nunavut,",
+  "start": 24.8,
+  "end": 25.68
+ },
+ {
+  "id": "w47",
+  "text": "en",
+  "start": 25.68,
+  "end": 25.76
+ },
+ {
+  "id": "w48",
+  "text": "Canadá,",
+  "start": 25.76,
+  "end": 26.4
+ },
+ {
+  "id": "w49",
+  "text": "más",
+  "start": 26.4,
+  "end": 26.64
+ },
+ {
+  "id": "w50",
+  "text": "de",
+  "start": 26.64,
+  "end": 26.8
+ },
+ {
+  "id": "w51",
+  "text": "2 millones,",
+  "start": 26.8,
+  "end": 27.68
+ },
+ {
+  "id": "w52",
+  "text": "más",
+  "start": 27.68,
+  "end": 27.92
+ },
+ {
+  "id": "w53",
+  "text": "grande",
+  "start": 27.92,
+  "end": 28.16
+ },
+ {
+  "id": "w54",
+  "text": "que",
+  "start": 28.16,
+  "end": 28.4
+ },
+ {
+  "id": "w55",
+  "text": "México",
+  "start": 28.4,
+  "end": 28.8
+ },
+ {
+  "id": "w56",
+  "text": "entero.",
+  "start": 28.8,
+  "end": 29.6
+ },
+ {
+  "id": "w57",
+  "text": "Número",
+  "start": 29.6,
+  "end": 29.92
+ },
+ {
+  "id": "w58",
+  "text": "4,",
+  "start": 29.92,
+  "end": 30.24
+ },
+ {
+  "id": "w59",
+  "text": "Groenlandia,",
+  "start": 30.48,
+  "end": 31.44
+ },
+ {
+  "id": "w60",
+  "text": "2.166.000,",
+  "start": 31.44,
+  "end": 33.76
+ },
+ {
+  "id": "w61",
+  "text": "y",
+  "start": 33.76,
+  "end": 33.92
+ },
+ {
+  "id": "w62",
+  "text": "pertenece",
+  "start": 33.92,
+  "end": 34.48
+ },
+ {
+  "id": "w63",
+  "text": "a",
+  "start": 34.48,
+  "end": 34.56
+ },
+ {
+  "id": "w64",
+  "text": "Dinamarca.",
+  "start": 34.56,
+  "end": 35.52
+ },
+ {
+  "id": "w65",
+  "text": "Número",
+  "start": 35.52,
+  "end": 35.84
+ },
+ {
+  "id": "w66",
+  "text": "3,",
+  "start": 35.92,
+  "end": 36.32
+ },
+ {
+  "id": "w67",
+  "text": "Krasnoyarsk,",
+  "start": 36.32,
+  "end": 37.52
+ },
+ {
+  "id": "w68",
+  "text": "en",
+  "start": 37.52,
+  "end": 37.6
+ },
+ {
+  "id": "w69",
+  "text": "Rusia,",
+  "start": 37.6,
+  "end": 38.08
+ },
+ {
+  "id": "w70",
+  "text": "2.367.000.",
+  "start": 38.32,
+  "end": 41.12
+ },
+ {
+  "id": "w71",
+  "text": "Número",
+  "start": 41.12,
+  "end": 41.44
+ },
+ {
+  "id": "w72",
+  "text": "2,",
+  "start": 41.52,
+  "end": 41.76
+ },
+ {
+  "id": "w73",
+  "text": "Australia",
+  "start": 41.92,
+  "end": 42.48
+ },
+ {
+  "id": "w74",
+  "text": "Occidental,",
+  "start": 42.48,
+  "end": 43.36
+ },
+ {
+  "id": "w75",
+  "text": "2.643.000,",
+  "start": 43.36,
+  "end": 45.84
+ },
+ {
+  "id": "w76",
+  "text": "un",
+  "start": 45.84,
+  "end": 46
+ },
+ {
+  "id": "w77",
+  "text": "tercio",
+  "start": 46.08,
+  "end": 46.56
+ },
+ {
+  "id": "w78",
+  "text": "de",
+  "start": 46.56,
+  "end": 46.72
+ },
+ {
+  "id": "w79",
+  "text": "Australia.",
+  "start": 46.72,
+  "end": 47.52
+ },
+ {
+  "id": "w80",
+  "text": "Y",
+  "start": 47.52,
+  "end": 47.68
+ },
+ {
+  "id": "w81",
+  "text": "el",
+  "start": 47.68,
+  "end": 47.84
+ },
+ {
+  "id": "w82",
+  "text": "número",
+  "start": 47.84,
+  "end": 48.16
+ },
+ {
+  "id": "w83",
+  "text": "1,",
+  "start": 48.16,
+  "end": 48.64
+ },
+ {
+  "id": "w84",
+  "text": "la",
+  "start": 48.64,
+  "end": 48.8
+ },
+ {
+  "id": "w85",
+  "text": "República",
+  "start": 48.8,
+  "end": 49.28
+ },
+ {
+  "id": "w86",
+  "text": "de",
+  "start": 49.28,
+  "end": 49.44
+ },
+ {
+  "id": "w87",
+  "text": "Sajá,",
+  "start": 49.44,
+  "end": 50.16
+ },
+ {
+  "id": "w88",
+  "text": "en",
+  "start": 50.16,
+  "end": 50.24
+ },
+ {
+  "id": "w89",
+  "text": "Rusia,",
+  "start": 50.24,
+  "end": 50.96
+ },
+ {
+  "id": "w90",
+  "text": "3.084.000",
+  "start": 50.96,
+  "end": 52.8
+ },
+ {
+  "id": "w91",
+  "text": "kilómetros",
+  "start": 52.96,
+  "end": 53.52
+ },
+ {
+  "id": "w92",
+  "text": "cuadrados.",
+  "start": 53.52,
+  "end": 54.32
+ },
+ {
+  "id": "w93",
+  "text": "Si",
+  "start": 54.32,
+  "end": 54.48
+ },
+ {
+  "id": "w94",
+  "text": "fuera",
+  "start": 54.48,
+  "end": 54.8
+ },
+ {
+  "id": "w95",
+  "text": "un",
+  "start": 54.8,
+  "end": 54.96
+ },
+ {
+  "id": "w96",
+  "text": "país,",
+  "start": 54.96,
+  "end": 55.36
+ },
+ {
+  "id": "w97",
+  "text": "sería",
+  "start": 55.36,
+  "end": 55.68
+ },
+ {
+  "id": "w98",
+  "text": "el",
+  "start": 55.68,
+  "end": 55.84
+ },
+ {
+  "id": "w99",
+  "text": "octavo",
+  "start": 55.84,
+  "end": 56.48
+ },
+ {
+  "id": "w100",
+  "text": "más",
+  "start": 56.48,
+  "end": 56.72
+ },
+ {
+  "id": "w101",
+  "text": "grande",
+  "start": 56.72,
+  "end": 57.04
+ },
+ {
+  "id": "w102",
+  "text": "del",
+  "start": 57.04,
+  "end": 57.2
+ },
+ {
+  "id": "w103",
+  "text": "planeta.",
+  "start": 57.2,
+  "end": 57.92
+ },
+ {
+  "id": "w104",
+  "text": "¿Cuál",
+  "start": 57.92,
+  "end": 58.24
+ },
+ {
+  "id": "w105",
+  "text": "te",
+  "start": 58.24,
+  "end": 58.4
+ },
+ {
+  "id": "w106",
+  "text": "sorprendió",
+  "start": 58.4,
+  "end": 58.96
+ },
+ {
+  "id": "w107",
+  "text": "más?",
+  "start": 58.96,
+  "end": 59.36
+ },
+ {
+  "id": "w108",
+  "text": "Comenta.",
+  "start": 59.36,
+  "end": 60
+ }
+]
