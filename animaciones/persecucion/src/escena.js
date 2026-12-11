@@ -465,8 +465,8 @@ const rimSparks = Array.from({ length: 6 }, () => { const m = add(scene, new THR
 const ladyS = person({ skin: 0xf0c6a8, hair: 0xd6d6d6, brow: 0xb5b5b5, shirt: 0x7b4a9e, hairStyle: 'bun', glasses: true, collar: 0xf4f0e6, legs: 0x4a4560 });
 const husbS = person({ skin: 0xe9b896, hair: 0xf0f0f0, brow: 0xe0e0e0, shirt: 0x4f7a4a, hairStyle: 'cap', cap: 0x6b6f75, mustache: true, legs: 0x5a5048 });
 scene.add(ladyS.root, husbS.root);
-ladyS.root.position.set(440.6, 1.07, 3.9); husbS.root.position.set(441.6, 1.07, 4.5);
-ladyS.root.rotation.y = 0.5; husbS.root.rotation.y = 0.4;
+ladyS.root.position.set(440.9, 0.91, 2.5); husbS.root.position.set(441.3, 0.91, 1.55);
+ladyS.root.rotation.y = 0.35; husbS.root.rotation.y = 0.25;
 function matsOf(objs, hex) { const out = new Set(); for (const o of objs) o.traverse(m => { if (m.isMesh) for (const mm of [].concat(m.material)) if (mm.color && mm.color.getHex() === hex) out.add(mm); }); return [...out]; }
 const sootSkin = [...matsOf([ladyS.root], 0xf0c6a8), ...matsOf([husbS.root], 0xe9b896)].map(m => [m, m.color.clone()]);
 const pPaint = matsOf([P.body], 0xf3f3ef).map(m => [m, m.color.clone()]);
@@ -542,10 +542,10 @@ SH(61.4, 63.0, (t, u) => { const c = carC(G, 0).add(carC(P, 0)).multiplyScalar(0
 SH(63.0, 65.0, (t, u) => ({ pos: bodyPt(G, -1.6, 1.95, 1.75), look: bodyPt(P, 1.9, 1.1, 0), fov: 48, shake: 0.01 }));
 SH(65.0, 66.6, (t, u) => ({ pos: bodyPt(G, 4.6 + u * 0.4, 1.85, 0.5), look: bodyPt(G, -0.5, 1.3, 0), fov: 50 }));
 SH(66.6, 69.0, (t, u) => ({ pos: bodyPt(P, 3.5 - u * 0.4, 1.9, 0.1), look: bodyPt(P, 0.2, 1.75, 0), fov: 44 }));
-SH(69.0, 71.6, (t, u) => ({ pos: V(423, 1.5, -0.8), look: V(448, 1.4, 2.8), fov: 48 }));
-SH(71.6, 72.6, (t, u) => ({ pos: bodyPt(G, 1.3, 1.25, 0.3), look: bodyPt(G, -0.32, 1.3, 0.37), fov: 42 }));
+SH(69.0, 70.8, (t, u) => ({ pos: V(423, 1.5, -0.8), look: V(448, 1.4, 2.8), fov: 48 }));
+SH(70.8, 72.6, (t, u) => ({ pos: V(446.5 - u * 0.6, 1.6, 0.4), look: V(439.8, 1.45, 2.0), fov: 44 }));
 SH(72.6, 75.2, (t, u) => { mirrorOn = true; return { pos: bodyPt(G, -0.85, 1.3, -0.05), look: bodyPt(G, 0.02, 1.29, 0), fov: 27, shake: 0.002 }; });
-SH(75.2, 80.2, (t, u) => ({ pos: V(450 - u * 1.5, 2.0, -4.8), look: V(439.0, 1.5, 2.8), fov: 56 }));
+SH(75.2, 80.2, (t, u) => ({ pos: V(447.5 - u * 1.0, 1.8, -0.6), look: V(439.6, 1.7, 2.0), fov: 52 }));
 
 // ================= Actualizar todo para el tiempo t =================
 const smoothNoise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 27.3 + s * 2) * 0.3 + Math.sin(t * 51.7 + s * 3) * 0.2;
@@ -593,7 +593,7 @@ function setTime(t) {
     const shock = { ...qs, brow: lerp(qs.brow, 0.0, boom), mouth: lerp(qs.mouth ?? 0, 0.9, boom), eyeL: 1 + 0.4 * boom, eyeR: 1 + 0.4 * boom, lean: -0.15 * boom };
     applyPose(ladyS, shock); applyPose(husbS, { ...shock, hy: -0.15 });
     for (const [m, c0] of sootSkin) m.color.copy(c0).lerp(new THREE.Color(0x4a3a32), 0.65 * boom);
-    for (const pp of [ladyS, husbS]) { pp.root.position.y = 1.07; pp.root.rotation.z = 0; pp.hair && (pp.hair.scale.y = 1 + 0.5 * boom); }
+    for (const pp of [ladyS, husbS]) { pp.root.position.y = 0.91; pp.root.rotation.z = 0; pp.hair && (pp.hair.scale.y = 1 + 0.5 * boom); }
   }
   for (const [m, c0] of pPaint) m.color.copy(c0).lerp(new THREE.Color(0x4a4440), 0.85 * sstep(EXP, EXP + 0.3, t));
   scene.updateMatrixWorld();
