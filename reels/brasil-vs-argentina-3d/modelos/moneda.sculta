@@ -1,0 +1,1 @@
+moneda = cyl(1, 0.2, segs=12) | inset(top, 0.16, depth=-0.04) | inset(bottom, 0.16, depth=-0.04) | mat("oro", color=(1.0, 0.76, 0.18), metallic=0.75, roughness=0.3)
