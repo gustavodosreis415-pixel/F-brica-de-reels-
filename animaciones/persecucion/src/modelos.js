@@ -48,9 +48,10 @@ export function add(parent, geo, mat, p = [0, 0, 0], r = [0, 0, 0], s = null) {
   parent.add(m); return m;
 }
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-export function bar(parent, a, b, th, mat, depth = null) {
+export function bar(parent, a, b, th, mat, depth = null, round = false) {
   const d = b.clone().sub(a); const len = d.length();
-  const m = new THREE.Mesh(...prep(new THREE.BoxGeometry(th, len, depth ?? th), mat));
+  const m = round ? new THREE.Mesh(new THREE.CapsuleGeometry(th / 2, Math.max(0.01, len - th * 0.6), 4, 10), mat)
+    : new THREE.Mesh(...prep(new THREE.BoxGeometry(th, len, depth ?? th), mat));
   m.position.copy(a).add(b).multiplyScalar(0.5);
   m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
   m.castShadow = true; parent.add(m); return m;
@@ -106,18 +107,18 @@ export function hatch(color) {
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const Wd = 1.70, paint = toon(color), dark = toon(0x2b2c30), black = toon(0x111114);
   const s = new THREE.Shape();
-  s.moveTo(-2.0, 0.32); s.lineTo(-1.68, 0.32); s.absarc(-1.27, 0.32, 0.41, Math.PI, 0, true);
-  s.lineTo(0.86, 0.32); s.absarc(1.27, 0.32, 0.41, Math.PI, 0, true); s.lineTo(2.0, 0.32);
-  s.lineTo(2.04, 0.5); s.lineTo(2.03, 0.74); s.quadraticCurveTo(2.0, 0.84, 1.86, 0.86);
-  s.lineTo(0.85, 0.98); s.lineTo(-1.84, 0.99); s.quadraticCurveTo(-1.97, 0.97, -2.0, 0.84);
-  s.lineTo(-2.03, 0.5); s.lineTo(-2.0, 0.32);
-  const depth = Wd - 0.1;
-  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 3, curveSegments: 18 });
+  s.moveTo(-1.92, 0.34); s.lineTo(-1.72, 0.32); s.absarc(-1.27, 0.32, 0.45, Math.PI, 0, true);
+  s.lineTo(0.82, 0.32); s.absarc(1.27, 0.32, 0.45, Math.PI, 0, true); s.lineTo(1.9, 0.34);
+  s.quadraticCurveTo(2.03, 0.36, 2.03, 0.52); s.lineTo(2.01, 0.7); s.quadraticCurveTo(1.99, 0.86, 1.78, 0.88);
+  s.quadraticCurveTo(1.3, 0.93, 0.85, 0.99); s.lineTo(-1.78, 0.99); s.quadraticCurveTo(-1.97, 0.98, -1.99, 0.82);
+  s.lineTo(-2.0, 0.52); s.quadraticCurveTo(-1.99, 0.34, -1.92, 0.34);
+  const depth = Wd - 0.16;
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.055, bevelSegments: 5, curveSegments: 20 });
   g.translate(0, 0, -depth / 2);
   add(body, g, paint);
   // interior oscuro, tablero, asientos, volante
-  add(body, new THREE.BoxGeometry(2.6, 0.02, Wd - 0.12), toon(0x34353a, { noLine: true }), [-0.5, 1.04, 0]);
-  add(body, new THREE.BoxGeometry(0.4, 0.08, Wd - 0.22), dark, [0.62, 1.08, 0]);
+  add(body, new THREE.BoxGeometry(2.6, 0.02, Wd - 0.12), toon(0x34353a, { noLine: true }), [-0.5, 1.065, 0]);
+  add(body, rbox(0.4, 0.08, Wd - 0.22, 0.03), dark, [0.62, 1.1, 0]);
   for (const z of [-0.37, 0.37]) add(body, new THREE.BoxGeometry(0.14, 0.5, 0.44), toon(0x3b2f2a), [-0.7, 1.1, z], [0, 0, 0.12]);
   add(body, new THREE.BoxGeometry(0.14, 0.5, 1.3), toon(0x4a4038), [-1.45, 0.98, 0], [0, 0, 0.12]);
   const wheelG = new THREE.Group(); wheelG.position.set(0.32, 1.05, -0.37); body.add(wheelG);
@@ -127,10 +128,11 @@ export function hatch(color) {
   // greenhouse
   const zb = Wd / 2 - 0.09, zr = Wd / 2 - 0.16;
   const A = [0.86, 0.98], B = [-0.02, 1.40], C = [-1.42, 1.42], D = [-1.86, 1.0];
-  add(body, new THREE.BoxGeometry(1.5, 0.07, 2 * zr + 0.1), paint, [-0.72, 1.435, 0]);
+  add(body, rbox(1.52, 0.08, 2 * zr + 0.14, 0.04), paint, [-0.72, 1.43, 0]);
+  add(body, new THREE.CylinderGeometry(0.042, 0.042, 2 * zr + 0.08, 16), paint, [B[0] + 0.02, B[1] + 0.01, 0], [Math.PI / 2, 0, 0]);
   for (const sg of [-1, 1]) {
-    bar(body, V(A[0], A[1], sg * zb), V(B[0], B[1] + 0.02, sg * zr), 0.075, paint);
-    bar(body, V(-0.47, 0.98, sg * zb), V(-0.5, 1.42, sg * zr), 0.09, paint);
+    bar(body, V(A[0], A[1], sg * zb), V(B[0], B[1] + 0.02, sg * zr), 0.08, paint, null, true);
+    bar(body, V(-0.47, 0.98, sg * zb), V(-0.5, 1.42, sg * zr), 0.09, paint, null, true);
     extrudeSide([[-1.28, 0.99], [-1.88, 1.0], [-1.45, 1.43], [-1.16, 1.43]], 0.06, paint, body, sg * (zb - 0.01));
   }
   const gl = glassMat();
@@ -145,33 +147,33 @@ export function hatch(color) {
   // frente / cola
   const headM = toon(0xf4f1df, { emissive: 0x000000 }), tailM = toon(0xb3121b, { emissive: 0x000000 });
   const blinkM = [toon(0xff9d1a, { emissive: 0 }), toon(0xff9d1a, { emissive: 0 })];
-  add(body, new THREE.BoxGeometry(0.2, 0.24, Wd + 0.04), dark, [2.0, 0.44, 0]);
-  add(body, new THREE.BoxGeometry(0.2, 0.26, Wd + 0.04), dark, [-1.99, 0.46, 0]);
-  add(body, new THREE.BoxGeometry(0.05, 0.13, 0.5), black, [2.03, 0.70, 0]);
-  for (let i = 0; i < 3; i++) add(body, new THREE.BoxGeometry(0.02, 0.012, 0.46), toon(0x6b6f75), [2.06, 0.66 + i * 0.035, 0]);
+  add(body, rbox(0.24, 0.25, Wd + 0.06, 0.09), dark, [2.03, 0.45, 0]);
+  add(body, rbox(0.24, 0.27, Wd + 0.06, 0.09), dark, [-2.02, 0.47, 0]);
+  add(body, rbox(0.05, 0.13, 0.5, 0.02), black, [2.07, 0.70, 0]);
+  for (let i = 0; i < 3; i++) add(body, new THREE.BoxGeometry(0.02, 0.012, 0.46), toon(0x6b6f75), [2.1, 0.66 + i * 0.035, 0]);
   const heads = [], tails = [];
   for (const sg of [-1, 1]) {
-    heads.push(add(body, new THREE.BoxGeometry(0.07, 0.2, 0.40), headM, [2.04, 0.71, sg * 0.5]));
-    tails.push(add(body, new THREE.BoxGeometry(0.06, 0.23, 0.40), tailM, [-2.04, 0.76, sg * 0.56]));
-    add(body, new THREE.BoxGeometry(0.06, 0.07, 0.14), blinkM[sg < 0 ? 0 : 1], [2.09, 0.46, sg * 0.66]);
-    add(body, new THREE.BoxGeometry(0.06, 0.07, 0.1), blinkM[sg < 0 ? 0 : 1], [-2.09, 0.62, sg * 0.70]);
+    heads.push(add(body, rbox(0.08, 0.2, 0.40, 0.04), headM, [2.07, 0.71, sg * 0.5], [0, sg * 0.12, 0]));
+    tails.push(add(body, rbox(0.07, 0.23, 0.40, 0.035), tailM, [-2.07, 0.76, sg * 0.56]));
+    add(body, rbox(0.06, 0.07, 0.14, 0.025), blinkM[sg < 0 ? 0 : 1], [2.15, 0.46, sg * 0.66]);
+    add(body, rbox(0.06, 0.07, 0.1, 0.025), blinkM[sg < 0 ? 0 : 1], [-2.13, 0.62, sg * 0.70]);
     // espejos
-    add(body, new THREE.BoxGeometry(0.1, 0.1, 0.16), paint, [0.72, 1.08, sg * (Wd / 2 + 0.1)]);
-    add(body, new THREE.BoxGeometry(0.05, 0.04, 0.1), paint, [0.74, 1.02, sg * (Wd / 2 + 0.02)]);
+    add(body, rbox(0.12, 0.11, 0.17, 0.045), paint, [0.72, 1.12, sg * (Wd / 2 + 0.1)]);
+    add(body, new THREE.BoxGeometry(0.05, 0.04, 0.1), paint, [0.74, 1.06, sg * (Wd / 2 + 0.02)]);
     // costuras de puertas, manijas, moldura
     for (const x of [0.86, -0.48, -1.31]) add(body, new THREE.BoxGeometry(0.012, x === 0.86 ? 0.5 : 0.6, 0.01), black, [x, x === 0.86 ? 0.72 : 0.66, sg * (Wd / 2 + 0.003)]);
     add(body, new THREE.BoxGeometry(0.13, 0.03, 0.02), black, [0.33, 0.9, sg * (Wd / 2 + 0.01)]);
     add(body, new THREE.BoxGeometry(0.13, 0.03, 0.02), black, [-0.86, 0.9, sg * (Wd / 2 + 0.01)]);
     add(body, new THREE.BoxGeometry(1.7, 0.06, 0.025), black, [0, 0.56, sg * (Wd / 2 + 0.01)]);
   }
-  add(body, new THREE.BoxGeometry(0.02, 0.11, 0.42), toon(0xf2f2f2), [2.11, 0.44, 0]);
-  add(body, new THREE.BoxGeometry(0.02, 0.11, 0.42), toon(0xf2f2f2), [-2.1, 0.6, 0]);
+  add(body, new THREE.BoxGeometry(0.02, 0.11, 0.42), toon(0xf2f2f2), [2.16, 0.44, 0]);
+  add(body, new THREE.BoxGeometry(0.02, 0.11, 0.42), toon(0xf2f2f2), [-2.15, 0.6, 0]);
   const wheels = [];
   for (const [x, f] of [[1.27, true], [-1.27, false]]) for (const sg of [-1, 1])
     wheels.push({ ...wheel(root, x, 0.31, sg * (Wd / 2 - 0.15), 0.31, 0.21, sg), front: f });
   return {
     root, body, wheels, windows, windshield: ws, Wd, L: 4.05,
-    mats: { headM, tailM, blinkM }, heads,
+    mats: { headM, tailM, blinkM, paint }, heads,
     seat: { driver: V(-0.32, 0.6, -0.37), pass: V(-0.32, 0.6, 0.37), rear: V(-1.2, 0.6, 0) },
   };
 }
@@ -183,7 +185,7 @@ export function pickup(color) {
   const s = new THREE.Shape();
   s.moveTo(-2.55, 0.45); s.lineTo(-1.98, 0.45); s.absarc(-1.45, 0.42, 0.53, Math.PI, 0, true);
   s.lineTo(1.07, 0.42); s.absarc(1.6, 0.42, 0.53, Math.PI, 0, true); s.lineTo(2.5, 0.42);
-  s.quadraticCurveTo(2.68, 0.44, 2.68, 0.62); s.lineTo(2.66, 0.9); s.quadraticCurveTo(2.64, 1.05, 2.45, 1.09);
+  s.quadraticCurveTo(2.68, 0.44, 2.68, 0.62); s.lineTo(2.66, 0.84); s.quadraticCurveTo(2.64, 1.08, 2.32, 1.12);
   s.quadraticCurveTo(1.85, 1.17, 1.25, 1.19); s.lineTo(-2.5, 1.19); s.quadraticCurveTo(-2.64, 1.18, -2.64, 1.05);
   s.lineTo(-2.64, 0.62); s.quadraticCurveTo(-2.64, 0.45, -2.55, 0.45);
   const depth = Wd - 0.18;
@@ -212,10 +214,13 @@ export function pickup(color) {
   add(body, rbox(0.4, 0.08, rw, 0.035), paint, [-0.74, RY, 0]);
   for (const sg of [-1, 1]) add(body, rbox(0.76, 0.08, (rw / 2 - 0.45), 0.035), paint, [-0.2, RY, sg * (0.45 + (rw / 2 - 0.45) / 2)]);
   const sun = add(body, rbox(0.72, 0.03, 0.92, 0.012), toon(0x1f2a35), [-0.2, RY + 0.045, 0]);
+  add(body, new THREE.CylinderGeometry(0.06, 0.06, rw, 18), paint, [B[0] + 0.03, RY - 0.01, 0], [Math.PI / 2, 0, 0]);
+  add(body, new THREE.CylinderGeometry(0.05, 0.05, rw, 18), paint, [C[0] - 0.05, RY - 0.01, 0], [Math.PI / 2, 0, 0]);
   for (const sg of [-1, 1]) {
-    bar(body, V(A[0], A[1], sg * zb), V(B[0], B[1] + 0.03, sg * zr), 0.08, paint);
-    bar(body, V(-0.19, 1.17, sg * zb), V(-0.2, RY, sg * zr), 0.1, paint);
-    bar(body, V(D[0], D[1], sg * zb), V(C[0], RY, sg * zr), 0.12, paint);
+    bar(body, V(A[0], A[1], sg * zb), V(B[0], B[1] + 0.03, sg * zr), 0.09, paint, null, true);
+    bar(body, V(-0.19, 1.17, sg * zb), V(-0.2, RY, sg * zr), 0.1, paint, null, true);
+    bar(body, V(D[0], D[1], sg * zb), V(C[0], RY, sg * zr), 0.12, paint, null, true);
+    add(body, new THREE.CylinderGeometry(0.04, 0.04, 1.32, 12), paint, [-0.2, RY - 0.01, sg * (rw / 2 - 0.02)], [0, 0, Math.PI / 2]);
   }
   const gl = glassMat();
   const ws = quad(body, [A[0], A[1], -zb], [A[0], A[1], zb], [B[0], B[1], zr], [B[0], B[1], -zr], gl);
@@ -234,9 +239,9 @@ export function pickup(color) {
   for (let i = 0; i < 3; i++) add(body, rbox(0.03, 0.03, 0.76, 0.012), toon(0xb8bec4), [2.74, 0.76 + i * 0.08, 0]);
   // guardabarros redondeados
   for (const x of [1.6, -1.45]) for (const sg of [-1, 1]) add(body, new THREE.TorusGeometry(0.535, 0.055, 8, 28, Math.PI), toon(0x3a3c40), [x, 0.42, sg * (Wd / 2 + 0.005)], [0, 0, 0], [1, 1, 0.7]);
-  const tails = [];
+  const tails = [], pheads = [];
   for (const sg of [-1, 1]) {
-    add(body, rbox(0.1, 0.17, 0.44, 0.05), headM, [2.63, 0.9, sg * 0.64], [0, sg * 0.28, 0]);
+    pheads.push(add(body, rbox(0.1, 0.17, 0.44, 0.05), headM, [2.6, 0.9, sg * 0.64], [0, sg * 0.28, 0]));
     tails.push(add(body, rbox(0.08, 0.42, 0.16, 0.04), tailM, [-2.68, 0.86, sg * 0.8]));
     add(body, rbox(0.07, 0.07, 0.16, 0.03), blinkM[sg < 0 ? 0 : 1], [2.74, 0.62, sg * 0.74]);
     add(body, rbox(0.12, 0.14, 0.2, 0.05), paint, [1.18, 1.34, sg * (Wd / 2 + 0.1)]);
@@ -251,8 +256,8 @@ export function pickup(color) {
   for (const [x, f] of [[1.6, true], [-1.45, false]]) for (const sg of [-1, 1])
     wheels.push({ ...wheel(root, x, 0.38, sg * (Wd / 2 - 0.17), 0.38, 0.26, sg), front: f });
   return {
-    root, body, wheels, windows, windshield: ws, Wd, L: 5.3, sun, tails,
-    mats: { headM, tailM, blinkM },
+    root, body, wheels, windows, windshield: ws, Wd, L: 5.3, sun, tails, heads: pheads,
+    mats: { headM, tailM, blinkM, paint },
     seat: { driver: V(0.30, 0.86, -0.40), pass: V(0.30, 0.86, 0.40), rear: V(-0.5, 0.86, 0) },
   };
 }
@@ -335,7 +340,17 @@ export function person(o) {
     arms.push({ sh, el, hand, fingers, thumb: th, sg });
   }
   root.traverse(m => { if (m.isMesh) m.receiveShadow = false; });
-  return { root, torso, head, hd, eyes, brows, mouth, hair, armL: arms[0], armR: arms[1] };
+  if (o.legs) {
+    const pants = toon(o.legs), shoe = toon(0x2a2420);
+    for (const sg of [-1, 1]) {
+      const hip = new THREE.Group(); hip.position.set(0, 0.04, sg * 0.09); root.add(hip);
+      add(hip, new THREE.CapsuleGeometry(0.07, 0.3, 4, 12), pants, [0, -0.2, 0]);
+      add(hip, new THREE.CapsuleGeometry(0.056, 0.34, 4, 12), pants, [0, -0.6, 0]);
+      add(hip, new THREE.SphereGeometry(0.06, 12, 8), shoe, [0.05, -0.83, 0], [0, 0, 0], [1.7, 0.7, 1]);
+    }
+    add(root, new THREE.CapsuleGeometry(0.15, 0.06, 4, 12), pants, [0, 0.05, 0], [Math.PI / 2, 0, 0], [0.75, 1.15, 1]);
+  }
+  return { root, torso, head, hd, eyes, brows, mouth, hair, skin, hairM, armL: arms[0], armR: arms[1] };
 }
 
 // Pose: valores numéricos (todo se mezcla con lerp)

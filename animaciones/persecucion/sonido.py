@@ -63,7 +63,9 @@ def engine(key, base, per_v, gear_w, harm, rough, vol, diesel=False):
 
 eg, vG, dG = engine('G', 32, 55, 8.0, [1, .55, .35, .25, .12, .08], 0.25, 0.22)
 ep, vP, dP = engine('P', 22, 38, 8.5, [1, .7, .5, .3, .2], 0.45, 0.24, diesel=True)
-put(eg, 0, 1, -0.1); put(ep, 0, 1, 0.1)
+# la camioneta queda muerta: motor que tose y se apaga
+dead = np.clip(1 - (t - 64.4) / 1.1, 0, 1); dead = dead * (1 - 0.6 * (np.sin(2 * np.pi * 7 * t) > 0.6) * (t > 64.4))
+put(eg, 0, 1, -0.1); put(ep * dead, 0, 1, 0.1)
 for k in ['T0', 'T1', 'T2']:
     e, _, _ = engine(k, 30, 45, 8, [1, .5, .3, .2], 0.3, 0.09); put(e, 0)
 # viento al pasar cerca
@@ -94,7 +96,7 @@ def screech(dur, f=1900, vol=1.0):
 put(screech(0.6, 2100), 10.55, 0.22)
 put(screech(0.5, 1500), 21.0, 0.07); put(screech(0.4, 1700), 21.3, 0.06)
 put(screech(1.0, 1300), 37.8, 0.2)   # arrancada
-for a, b, g in [(45.9, 46.9, 0.14), (51.2, 52.3, 0.14), (51.6, 52.6, 0.12), (56.2, 57.0, 0.12), (59.2, 60.2, 0.2), (59.4, 60.3, 0.18)]:
+for a, b, g in [(45.9, 46.9, 0.14), (51.2, 52.3, 0.14), (51.6, 52.6, 0.12), (56.2, 57.0, 0.12)]:
     put(screech(b - a, rng.uniform(1500, 2200)), a, g)
 # acelerón en verde
 n = int(1.2 * SR); tt = np.arange(n) / SR
@@ -150,9 +152,46 @@ for s in plan['shots']:
     put(GS[s['who']] * rng.uniform(0.85, 1.1), ti, g, pan)
     tx, tz = s['tpos']; d2 = np.hypot(tx - c[0], tz - c[2])
     put(ping(s['kind']), s['hitT'], (0.28 if s['kind'] != 'ground' else 0.2) / (1 + d2 / 6), -pan)
-# cartuchos vacíos al final
-for t0 in [58.05, 58.35]: put(click(1500, 0.003), t0, 0.35)
-for t0 in [58.25, 58.5, 58.7]: put(click(1300, 0.003), t0, 0.3)
+# ---------------- Final: goma, coleo, capó, explosión ----------------
+# reventón de la goma
+n = int(0.5 * SR); tt = np.arange(n) / SR
+pop = lp(noise(n), 2500) * env_exp(n, 0.03) * 1.4 + np.sin(2 * np.pi * np.cumsum(90 * np.exp(-tt * 6) + 40) / SR) * env_exp(n, 0.09)
+put(np.tanh(pop * 1.5), 57.99, 0.55)
+# goma suelta golpeando: flap-flap que se frena con la camioneta
+for k in range(40):
+    t0 = 58.1 + k * (0.09 + k * 0.004)
+    if t0 > 64.4: break
+    m = int(0.05 * SR); put(lp(noise(m), 700) * env_exp(m, 0.012), t0, 0.12 * (1 - k / 45))
+# chirrido largo del coleo (sube y baja con cada coletazo) + llanta raspando el asfalto
+n = int(6.5 * SR); tt = np.arange(n) / SR
+sw = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * tt / 1.25))
+sq = screech(6.5, 1700) * sw * np.minimum(1, (6.5 - tt) / 1.5)
+put(sq, 58.0, 0.22, 0.2)
+put(screech(2.2, 2100), 62.3, 0.12)
+scr = bp(noise(n), 1800, 6500) * (0.6 + 0.4 * lp(noise(n), 30)) * np.minimum(1, (6.4 - tt).clip(0) / 1.2)
+put(scr, 58.1, 0.08, 0.2)
+# vapor/humo del capó
+n = int(9 * SR); tt = np.arange(n) / SR
+hiss = bp(noise(n), 2500, 7000) * np.minimum(1, tt / 0.6) * (0.7 + 0.3 * lp(noise(n), 4))
+for a, b, g in [(64.3, 69.0, 0.07), (66.6, 69.0, 0.08)]:
+    put(hiss[:int((b - a) * SR)] * np.minimum(1, (b - a - np.arange(int((b - a) * SR)) / SR) / 0.1), a, g)
+put(hiss[:int(4.4 * SR)] * np.minimum(1, (4.4 - np.arange(int(4.4 * SR)) / SR) / 0.3), 69.2, 0.03)
+# explosión: en el retrovisor se escucha lejos y ahogada; después, fuego que crepita
+EXP = 73.6
+n = int(3.5 * SR); tt = np.arange(n) / SR
+boom = lp(noise(n), 160) * env_exp(n, 0.5) * 3 + np.sin(2 * np.pi * np.cumsum(55 * np.exp(-tt * 2) + 28) / SR) * env_exp(n, 0.7) * 1.5
+boom += lp(noise(n), 1200) * env_exp(n, 0.12) * 0.8
+boom = np.tanh(boom)
+put(lp(boom, 900), EXP + 0.25, 0.9)          # llega con retraso (está lejos)
+n2 = int(6 * SR); tt2 = np.arange(n2) / SR
+crack = np.zeros(n2)
+for k in range(140):
+    i0 = rng.integers(0, n2 - 800); m = int(rng.uniform(0.003, 0.012) * SR)
+    crack[i0:i0 + m] += hp(noise(m), 1500) * env_exp(m, 0.003) * rng.uniform(0.3, 1)
+roar = lp(noise(n2), 400) * (0.7 + 0.3 * lp(noise(n2), 3))
+put(crack * 0.35 + roar * 0.25, 75.2, 0.55)   # plano final, cerca del fuego
+# pedazos que caen
+for t0 in [74.6, 74.9, 75.3]: put(ping('metal') * 0.5, t0, 0.06)
 put(ping('glass') * 0.6, 42.25, 0.25)  # faro trasero roto
 put(ping('glass') * 0.8, 52.05, 0.3)   # parabrisas
 

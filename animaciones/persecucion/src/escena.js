@@ -2,11 +2,11 @@
 import * as THREE from 'three';
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import {
-  toon, basic, add, hatch, pickup, person, mkPose, lerpPose, applyPose, POSES,
+  rbox, toon, basic, add, hatch, pickup, person, mkPose, lerpPose, applyPose, POSES,
   rifle, smg, flash, banana,
 } from './modelos.js';
 
-export const W = 1080, H = 1920, FPS = 30, DUR = 62.5;
+export const W = 1080, H = 1920, FPS = 30, DUR = 80;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sstep = (a, b, t) => { const x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -137,18 +137,18 @@ function lamp(x, z, sg) {
 // filas de edificios sobre la avenida
 for (const sg of [-1, 1]) {
   let x = -220;
-  while (x < 480) {
+  while (x < 720) {
     const wx = 7 + R() * 5, wz = 8 + R() * 5, fl = 1 + Math.floor(R() * 3);
     const cx = x + wx / 2;
     const gap = sg < 0 ? (cx > -9 && cx < 9) : (cx > 81 && cx < 99);
     if (!gap) building(cx, sg * (7.2 + wz / 2), wx - 0.3, wz, fl, 'z', -sg);
     x += wx;
   }
-  for (let tx = -200; tx < 480; tx += 13 + R() * 6) {
+  for (let tx = -200; tx < 700; tx += 13 + R() * 6) {
     const gap = sg < 0 ? Math.abs(tx) < 9 : Math.abs(tx - 90) < 9;
     if (!gap && Math.abs(tx - 60) > 6 && Math.abs(tx - 404) > 6) tree(tx, sg * 5.6, 0.9 + R() * 0.25);
   }
-  for (let lx = -190; lx < 480; lx += 32) {
+  for (let lx = -190; lx < 700; lx += 32) {
     const gap = sg < 0 ? Math.abs(lx) < 8 : Math.abs(lx - 90) < 8;
     if (!gap && Math.abs(lx - 60) > 5 && Math.abs(lx - 404) > 5) lamp(lx + 7, sg * 4.1, sg);
   }
@@ -255,10 +255,13 @@ G.path = new Path([[0, 0, -62], [3.5, 0, -30], [6.5, 0, -12], [8.6, 0, -7.2], [9
   [15.0, 1.2, -2.9], [16.0, 5.5, -1.9], [17, 12, LL], [19, 27, LL], [20.8, 46, LL], [21.8, 50.5, LL], [37.8, 50.5, LL],
   [38.8, 53, LL], [40, 58.5, LL], [42, 78, LL], [44, 111, LL], [45, 129, LL], [46, 147, -1.0], [46.8, 162, 1.0], [47.5, 175, RL],
   [48.5, 194, RL], [49.5, 213, RL], [50.5, 232, RL], [51.2, 246, 1.6], [52.2, 265, -1.2], [52.8, 276, LL], [54, 298, LL], [55.2, 321, LL],
-  [56.2, 340, LL], [57.2, 359, LL], [58, 373, LL], [59, 388, LL], [60.2, 399.6, LL], [63, 399.6, LL]]);
+  [56.2, 340, LL], [57.2, 358, LL], [58, 371, LL], [59, 385, LL], [60, 398, LL], [61, 411, LL], [62, 424, LL], [63, 435.5, LL], [64, 446, LL],
+  [65, 457, LL], [66, 466, LL], [68, 483, LL], [70, 499, LL], [72, 513, LL], [74, 526, LL], [76, 538, LL], [80, 560, LL]]);
 P.path = new Path([[0, -150, LL], [9, -32, LL], [10.4, -14, LL], [12, -2, LL], [13.5, 9, -1.6], [15, 20, 1.4], [16, 27, RL], [18.5, 44, RL], [20.6, 55.5, RL], [21.4, 57, RL], [37.6, 57, RL],
   [38.6, 59.5, RL], [40, 67, RL], [42, 90, RL], [44, 125, RL], [46, 163, RL], [48, 201, RL], [50, 239, RL], [51.5, 267.5, 1.6], [52.5, 286.5, -1.2], [53.3, 301.7, LL],
-  [54.2, 318.8, LL], [55.2, 337.8, LL], [56.2, 355, -1.6], [57.2, 372, 1.5], [57.8, 382, RL], [59, 395, RL], [60.2, 400, RL], [63, 400, RL]]);
+  [54.2, 318.8, LL], [55.2, 337.8, LL], [56.2, 355, -1.6], [57.2, 372, 1.5], [57.9, 384, RL], [59, 400, 1.2], [60, 413, 2.0], [61, 423, 1.1], [62, 430.5, 1.9],
+  [63, 434.6, 1.5], [64, 436.6, 1.65], [64.6, 437, 1.6], [80, 437, 1.6]]);
+P.yawFn = (t) => { if (t < 57.98) return 0; const A = 0.42 * sstep(57.98, 58.5, t) * (1 - sstep(62.3, 64.6, t)); return A * Math.sin((t - 57.98) * 2 * Math.PI / 1.25) + 0.22 * sstep(61.5, 64.6, t); };
 T0.path = new Path([[0, -110, LL], [8, -6, LL], [12, 38, LL], [17, 100, LL], [25, 220, LL], [63, 800, LL]]);
 T1.path = new Path([[30, 42.4, LL], [63, 339.4, LL]]);
 T2.path = new Path([[30, 111.6, RL], [58, 363.6, RL], [62, 388, RL], [63, 390, RL]]);
@@ -271,7 +274,7 @@ for (const T of [T1, T2]) { T.path.cum = []; let d = 0, prev = T.path.pos(0); fo
 const CARS = { G, P, T0, T1, T2 };
 function updateCar(c, t) {
   const p = c.path.pos(t), h = c.path.heading(t);
-  c.root.position.set(p.x, 0, p.z); c.root.rotation.y = -h;
+  c.root.position.set(p.x, 0, p.z); c.root.rotation.y = -h + (c.yawFn ? c.yawFn(t) : 0);
   const acc = (c.path.speed(t + 0.08) - c.path.speed(t - 0.08)) / 0.16;
   let dh = c.path.heading(t + 0.1) - c.path.heading(t - 0.1); dh = Math.atan2(Math.sin(dh), Math.cos(dh));
   const sp = c.path.speed(t);
@@ -287,7 +290,7 @@ function updateCar(c, t) {
   c.speedNow = sp;
 }
 function carPointAt(c, local, t) { // punto local del auto en el tiempo t (sin cabeceo)
-  const p = c.path.pos(t), h = c.path.heading(t);
+  const p = c.path.pos(t), h = c.path.heading(t) - (c.yawFn ? c.yawFn(t) : 0);
   const ca = Math.cos(-h), sa = Math.sin(-h);
   return V(p.x + local.x * ca + local.z * sa, local.y, p.z - local.x * sa + local.z * ca);
 }
@@ -318,8 +321,13 @@ const manTrack = track([
   [27.0, P_(D, { hy: -0.2, brow: 1.0 })], [32.6, P_(D, { hy: -0.2, brow: 0.6 })],
   [34.0, P_(D, { hy: -0.35, brow: -0.4, mouthW: 1.5 })], [34.25, P_(D, { hy: -0.35, brow: -0.4, mouthW: 1.6, eyeL: 0.05 })], [34.65, P_(D, { hy: -0.35, brow: -0.4, mouthW: 1.6, eyeL: 0.05 })], [34.85, P_(D, { hy: -0.35, brow: -0.3, mouthW: 1.4 })],
   [35.8, P_(D, { hy: -0.1, mouthW: 1.2 })], [36.0, P_(D, { browUp: 1, mouth: 0.7, tx: -0.05, eyeL: 1.3, eyeR: 1.3 })], [36.8, P_(D, { brow: 1.2, mouth: 0.2 })],
-  [38, P_(D, { brow: 1.2, mouthW: 1.4 })], [58.5, P_(D, { brow: 1.1, mouthW: 1.4 })], [60.6, P_(D, { hy: -0.55, brow: 0.9, hr: 0.05 })], [62.5, P_(D, { hy: -0.55, brow: 1.0 })],
+  [38, P_(D, { brow: 1.2, mouthW: 1.4 })], [57.9, P_(D, { brow: 1.2, mouthW: 1.4 })], [58.3, P_(D, { brow: -0.2, mouth: 0.5, mouthW: 1.3 })], [60.5, P_(D, { brow: 0.8, mouthW: 1.3 })],
+  [64.6, P_(D, { brow: 0.5, mouthW: 1.5 })], [65.0, P_(D, outL, { brow: 0.6, mouth: 0.4, hy: -0.3 })], [66.4, P_(D, outL, { brow: 0.6, mouth: 0.3, hy: -0.3 })], [66.8, P_(D, { brow: -0.3, mouthW: 1.6 })],
+  [72.4, P_(D, { brow: -0.3, mouthW: 1.6 })], [72.9, P_(D, { hy: -0.5, hp: 0.15, brow: -0.3, mouthW: 1.5 })], [73.6, P_(D, { hy: -0.5, hp: 0.15, brow: -0.3, mouthW: 1.5 })],
+  [74.0, P_(D, { hy: -0.5, hp: 0.15, browUp: 1, mouth: 0.6 })], [75.2, P_(D, { hy: -0.3, hp: 0.05, brow: -0.4, mouthW: 1.7 })], [80, P_(D, { hy: -0.2, brow: -0.4, mouthW: 1.7 })],
 ]);
+const AIMF = P_(aim, { lean: 0.55, tz: 0.22, ty: 0.14, hr: -0.45, brow: 1.4, mouth: 0.5 });
+const AIMB = P_(aim, { lean: 0.55, tz: 0.22, ty: 0.14, twist: 2.5, hr: -0.3, brow: 1.4, mouth: 0.5 });
 const wifeTrack = track([
   [0, P_(S, { hy: 0.3 })], [3.5, P_(S, { hy: 0.45, lsz: 1.3, lez: 1.4, lsx: 0.1, brow: 0.5, mouth: 0.3 })], [4.4, P_(S, { hy: 0.45, lsz: 1.5, lez: 1.1, brow: 0.6, mouth: 0.1 })],
   [5.2, P_(S, { hy: 0.4, lsz: 1.3, lez: 1.4, brow: 0.6, mouth: 0.35 })], [6.0, P_(S, { hy: 0.1 })],
@@ -328,9 +336,11 @@ const wifeTrack = track([
   [28.8, P_(S, { brow: 1.3, mouth: 0.6, rsz: 2.35, rez: 0.5, rsx: 0.1, fingR: 1 })], [30.6, P_(S, { brow: 1.3, mouth: 0.4, rsz: 2.35, rez: 0.5, rsx: 0.1, fingR: 1 })],
   [31.0, P_(S, { brow: 1.0, hy: -0.1 })], [35.8, P_(S, { brow: 1.0 })], [36.0, P_(S, { browUp: 1, mouth: 0.8 })], [36.8, P_(S, { brow: 1.4, mouth: 0.3 })],
   [38.5, P_(S, { brow: 1.4, hy: -0.4, rsz: 0.8 })], [39.4, P_(S, aim, { brow: 1.4, mouth: 0.5 })],
-  [40.2, P_(aim, { lean: 0.55, tz: 0.22, ty: 0.14, hr: -0.45, brow: 1.4, mouth: 0.6 })], [58.6, P_(aim, { lean: 0.55, tz: 0.22, ty: 0.14, hr: -0.45, brow: 1.4, mouth: 0.4 })],
-  [59.4, P_(S, { brow: 1.1, hy: -0.2 })], [61.0, P_(S, { brow: 1.2, hy: 0.1 })], [61.5, P_(S, outR, { brow: 1.3, mouth: 0.5, hy: 0.2 })], [62.5, P_(S, outR, { brow: 1.3, mouth: 0.3, hy: 0.2 })],
+  [40.2, AIMF], [62.7, AIMF], [63.3, AIMB], [64.4, AIMB], [64.9, P_(S, outR, { brow: 1.0, mouth: 0.5, hy: -0.6, lean: 0.2, tz: 0.08 })], [66.4, P_(S, outR, { brow: 1.0, mouth: 0.4, hy: -0.6, lean: 0.2, tz: 0.08 })],
+  [66.8, P_(S, { brow: -0.3, mouthW: 1.5 })], [71.7, P_(S, { brow: -0.3, mouthW: 1.5 })], [72.2, P_(S, { hy: -1.6, twist: -0.35, brow: -0.2, mouthW: 1.4 })], [73.65, P_(S, { hy: -1.6, twist: -0.35, brow: -0.2, mouthW: 1.4 })],
+  [73.9, P_(S, { hy: -1.6, twist: -0.35, browUp: 1, mouth: 0.8, eyeL: 1.3, eyeR: 1.3 })], [74.8, P_(S, { hy: -1.2, mouth: 0.5, brow: -0.4 })], [80, P_(S, { hy: -0.4, mouthW: 1.5, brow: -0.4 })],
 ]);
+const SAD = P_(D, { brow: -0.9, browUp: 0.6, mouth: 0.12, mouthW: 0.7, hp: -0.25 });
 const ladyTrack = track([
   [0, P_(D, { brow: 0.5 })], [9.9, P_(D, { brow: 0.6 })], [10.15, P_(D, { rsz: 1.2, rez: 0.2, rsx: 0.35, brow: 1.2, mouth: 0.7 })], [11.0, P_(D, { rsz: 1.2, rez: 0.2, rsx: 0.35, brow: 1.2, mouth: 0.7 })],
   [11.6, P_(D, { hy: 1.0, brow: 1.3, mouth: 0.3, mouthW: 0.6 })], [14.6, P_(D, { hy: 0.9, brow: 1.3, mouth: 0.3, mouthW: 0.6 })], [15.6, P_(D, { brow: 1.0 })],
@@ -340,20 +350,22 @@ const ladyTrack = track([
   [33.2, P_(D, { hy: 0.4, brow: 1.4, mouthW: 0.5 })], [34.9, P_(D, { hy: 0.5, brow: 1.5, mouth: 0.5, lsx: 1.0, lsz: 0.6, lez: 1.4 })],
   [35.25, P_(D, { hy: 0.6, brow: 1.5, mouth: 0.6, lsx: 1.3, lsz: -0.9, lez: 0.2 })], [35.8, P_(D, { hy: 0.6, brow: 1.4, mouth: 0.3 })],
   [37.5, P_(D, { brow: 1.4 })], [46.6, P_(D, { brow: 1.4, mouth: 0.4 })], [47.0, P_(D, { hy: 1.2, brow: 1.5, mouth: 0.6 })], [47.7, P_(D, { brow: 1.5 })],
-  [53.6, P_(D, { brow: 1.5 })], [54.0, P_(D, { hy: 1.3, brow: 1.5, mouth: 0.7 })], [54.7, P_(D, { brow: 1.5 })],
-  [60.4, P_(D, { brow: 1.4 })], [60.9, P_(D, outL, { hy: 1.1, brow: 1.5, mouth: 0.6 })], [62.5, P_(D, outL, { hy: 1.1, brow: 1.5, mouth: 0.5 })],
+  [53.6, P_(D, { brow: 1.5 })], [54.0, P_(D, { hy: 1.3, brow: 1.5, mouth: 0.7 })], [54.7, P_(D, { brow: 1.5 })], [57.95, P_(D, { brow: 1.5 })],
+  [58.2, P_(D, { browUp: 1, mouth: 0.9, eyeL: 1.35, eyeR: 1.35 })], [62.5, P_(D, { browUp: 1, mouth: 0.8, eyeL: 1.35, eyeR: 1.35 })],
+  [64.8, SAD], [80, SAD],
 ]);
 const hAim = { rsz: 1.45, rsx: -0.1, rez: 0.3, lsz: 1.3, lsx: 0.45, lez: 0.75, lex: -0.3 };
 const husbTrack = track([
   [0, P_(S, { eyeL: 0.08, eyeR: 0.08, hr: 0.3, hp: -0.25, mouth: 0.2 })], [40.9, P_(S, { eyeL: 0.08, eyeR: 0.08, hr: 0.3, hp: -0.25, mouth: 0.2 })],
   [41.3, P_(S, { browUp: 1, eyeL: 1.35, eyeR: 1.35, mouth: 0.6 })], [42.5, P_(S, { brow: 1.0, hy: 0.6 })], [43.4, P_(hAim, { brow: 1.4, mouth: 0.6 })],
-  [57.9, P_(hAim, { brow: 1.4, mouth: 0.5 })], [58.3, P_(hAim, { browUp: 1, brow: 0, mouth: 0.1, hp: -0.3, eyeL: 1.3, eyeR: 1.3 })], [59.5, P_(S, hAim, { brow: 1.2, mouth: 0.2, rsz: 2.4, rez: 0.2 })], [62.5, P_(hAim, { brow: 1.3, rsz: 2.4, rez: 0.2, mouth: 0.4 })],
+  [57.9, P_(hAim, { brow: 1.4, mouth: 0.5 })], [58.2, P_(hAim, { browUp: 1, mouth: 0.8, eyeL: 1.3, eyeR: 1.3 })], [59.2, P_(hAim, { brow: 1.4, mouth: 0.6 })],
+  [61.6, P_(hAim, { brow: 1.4, mouth: 0.6 })], [62.2, P_(hAim, { brow: 1.2 })], [64.8, P_(S, { brow: -0.9, browUp: 0.6, mouth: 0.1, mouthW: 0.7, hp: -0.3 })], [80, P_(S, { brow: -0.9, browUp: 0.6, mouth: 0.1, mouthW: 0.7, hp: -0.3 })],
 ]);
 
 // ================= Tiros =================
 const FIRE = [
   ['W', 40.9, 42.0], ['W', 42.4, 42.9], ['H', 44.2, 45.3], ['W', 46.0, 47.0], ['H', 45.9, 46.6], ['H', 47.2, 47.8], ['W', 47.6, 48.0],
-  ['H', 49.0, 49.6], ['W', 51.0, 52.2], ['H', 53.4, 54.6], ['W', 54.8, 55.6], ['H', 55.8, 56.6], ['W', 56.4, 57.6], ['H', 57.0, 57.7],
+  ['H', 49.0, 49.6], ['W', 51.0, 52.2], ['H', 53.4, 54.6], ['W', 54.8, 55.4], ['H', 59.4, 60.3], ['H', 60.8, 61.4], ['W', 63.5, 64.4],
 ];
 const SHOTS = [];
 {
@@ -363,11 +375,13 @@ const SHOTS = [];
     for (let t = a; t < b; t += 1 / rate) {
       const hit = r() < 0.62, k = r() < 0.15 ? 'glass' : 'metal';
       let local;
-      if (who === 'W') local = hit ? V(-2.6 + r() * 1.2, 0.5 + r() * 0.75, -0.8 + r() * 1.6) : V(-3 - r() * 4, 0, -2 + r() * 4);
+      if (who === 'W' && a > 63) local = hit ? V(1.7 + r() * 0.8, 1.15, -0.65 + r() * 1.3) : V(3 + r() * 3, 0, -2 + r() * 4);
+      else if (who === 'W') local = hit ? V(-2.6 + r() * 1.2, 0.5 + r() * 0.75, -0.8 + r() * 1.6) : V(-3 - r() * 4, 0, -2 + r() * 4);
       else local = hit ? V(1.4 + r() * 0.7, 0.45 + r() * 0.6, -0.75 + r() * 1.5) : V(3 + r() * 5, 0, -2 + r() * 4);
       SHOTS.push({ who, t, hit, kind: hit ? k : 'ground', local, jit: r() });
     }
   }
+  SHOTS.push({ who: 'W', t: 57.95, hit: true, kind: 'tire', local: V(-1.45, 0.38, -0.95), jit: 0.5 });
   SHOTS.sort((a, b) => a.t - b.t);
 }
 const BSPEED = 120;
@@ -384,16 +398,18 @@ function mkHole(parent, pos, normal) {
 }
 const HOLES = [];
 {
-  const r = rng(5); let nW = 0, nH = 0;
+  const r = rng(5); let nW = 0, nH = 0, nHood = 0;
   for (const s of SHOTS) {
     if (!s.hit) continue;
+    if (s.kind === 'tire') continue;
+    if (s.who === 'W' && s.t > 63) { HOLES.push({ t: s.t + 0.05, car: P, pos: V(s.local.x, 1.15, s.local.z), n: V(0.12, 1, 0) }); continue; }
     if (s.who === 'W' && (nW++ % 2 === 0)) {
       const z = -0.75 + r() * 1.5, y = 0.6 + r() * 0.5;
       HOLES.push({ t: s.t + 0.05, car: P, pos: V(-2.72, y, z), n: V(-1, 0, 0) });
     }
     if (s.who === 'H' && (nH++ % 2 === 0)) {
-      const onHood = r() < 0.6;
-      HOLES.push({ t: s.t + 0.05, car: G, pos: onHood ? V(1.2 + r() * 0.6, 0.92, -0.6 + r() * 1.2) : V(2.09, 0.42 + r() * 0.08, -0.7 + r() * 1.4), n: onHood ? V(0.12, 1, 0) : V(1, 0, 0) });
+      const onHood = r() < 0.25 && nHood++ < 4;
+      HOLES.push({ t: s.t + 0.05, car: G, pos: onHood ? V(1.2 + r() * 0.6, 0.97, -0.6 + r() * 1.2) : V(2.155, 0.42 + r() * 0.08, -0.7 + r() * 1.4), n: onHood ? V(0.12, 1, 0) : V(1, 0, 0) });
     }
   }
   for (const h of HOLES) {
@@ -412,11 +428,75 @@ const crackTex = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#222'; g.beginPath(); g.arc(128, 128, 7, 0, Math.PI * 2); g.fill();
 });
 const crack = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), (() => { const m = new THREE.MeshBasicMaterial({ map: crackTex, transparent: true, depthWrite: false }); m.userData.outlineParameters = { visible: false }; return m; })());
-G.body.add(crack); crack.position.set(0.5, 1.19, -0.25);
+G.body.add(crack); crack.position.set(0.5, 1.205, -0.25);
 crack.quaternion.setFromUnitVectors(V(0, 0, 1), V(0.43, 0.9, 0).normalize()); crack.visible = false;
 // humo
-const smokeM = toon(0x8d8d8d, { transparent: true, opacity: 0.55, depthWrite: false });
+const smokeM = toon(0xa3a3a3, { emissive: 0x4a4a4a, transparent: true, opacity: 0.55, depthWrite: false });
 const puffs = Array.from({ length: 10 }, (_, i) => { const m = add(scene, new THREE.SphereGeometry(0.2, 10, 8), smokeM); m.castShadow = false; m.visible = false; return m; });
+
+// ================= Final: mira, goma, explosión, retrovisor =================
+scene.add(camera);
+const sights = new THREE.Group(); camera.add(sights); sights.visible = false;
+// diseñado en unidades de pantalla (x/d, y/d; media altura = 1, media anchura = 0.5625); se escala con el fov
+{
+  const m = toon(0x1c1d20), wood = toon(0x8a4f26);
+  const blk = (x0, x1, y0, y1, d, mat = m) => add(sights, new THREE.BoxGeometry((x1 - x0) * d, (y1 - y0) * d, 0.01 * d), mat, [(x0 + x1) / 2 * d, (y0 + y1) / 2 * d, -d]);
+  // alza trasera con muesca (la muesca enmarca el blanco en el centro)
+  blk(-0.26, -0.045, -0.5, -0.06, 0.3); blk(0.045, 0.26, -0.5, -0.06, 0.3);
+  blk(-0.3, 0.3, -1.2, -0.48, 0.3);
+  // guardamanos de madera y caño
+  blk(-0.12, 0.12, -1.3, -1.0, 0.42, wood);
+  blk(-0.035, 0.035, -1.0, -0.2, 0.55);
+  // poste delantero con orejas laterales
+  blk(-0.012, 0.012, -0.22, 0.0, 0.6);
+  blk(-0.09, -0.065, -0.24, -0.06, 0.6); blk(0.065, 0.09, -0.24, -0.06, 0.6);
+  blk(-0.09, 0.09, -0.3, -0.22, 0.6);
+  // viñeta circular
+  const vig = new THREE.Mesh(new THREE.RingGeometry(0.62 * 0.4, 4 * 0.4, 64), basic(0x000000, { transparent: true, opacity: 0.85 }));
+  vig.position.z = -0.4; sights.add(vig);
+  sights.traverse(o => { o.castShadow = false; o.receiveShadow = false; });
+}
+const sightFlash = flash(); sights.add(sightFlash); sightFlash.position.set(0, 0.04 * 0.7, -0.7); sightFlash.rotation.y = Math.PI / 2; sightFlash.scale.setScalar(0.12);
+// pedazos de goma y chispas de la llanta
+const rubberM = toon(0x1d1d1f);
+const chunks = Array.from({ length: 7 }, (_, i) => ({ m: add(scene, rbox(0.12 + (i % 3) * 0.04, 0.05, 0.09, 0.02), rubberM), v: V(-2 + Math.cos(i * 1.7) * 2.5, 2.5 + (i % 4), -2.5 - Math.sin(i) * 2) }));
+const rimSparks = Array.from({ length: 6 }, () => { const m = add(scene, new THREE.OctahedronGeometry(0.07, 0), sparkM); m.castShadow = false; return m; });
+// pareja de la camioneta, de pie en la vereda (después de bajarse)
+const ladyS = person({ skin: 0xf0c6a8, hair: 0xd6d6d6, brow: 0xb5b5b5, shirt: 0x7b4a9e, hairStyle: 'bun', glasses: true, collar: 0xf4f0e6, legs: 0x4a4560 });
+const husbS = person({ skin: 0xe9b896, hair: 0xf0f0f0, brow: 0xe0e0e0, shirt: 0x4f7a4a, hairStyle: 'cap', cap: 0x6b6f75, mustache: true, legs: 0x5a5048 });
+scene.add(ladyS.root, husbS.root);
+ladyS.root.position.set(440.6, 1.07, 3.9); husbS.root.position.set(441.6, 1.07, 4.5);
+ladyS.root.rotation.y = 0.5; husbS.root.rotation.y = 0.4;
+function matsOf(objs, hex) { const out = new Set(); for (const o of objs) o.traverse(m => { if (m.isMesh) for (const mm of [].concat(m.material)) if (mm.color && mm.color.getHex() === hex) out.add(mm); }); return [...out]; }
+const sootSkin = [...matsOf([ladyS.root], 0xf0c6a8), ...matsOf([husbS.root], 0xe9b896)].map(m => [m, m.color.clone()]);
+const pPaint = matsOf([P.body], 0xf3f3ef).map(m => [m, m.color.clone()]);
+// explosión
+const EXP = 73.6, expC = V(437, 1.2, 1.6);
+const fireCols = [0xfff07a, 0xffc21a, 0xff8a1a, 0xff5a1a, 0xe0361a];
+const fireballs = Array.from({ length: 9 }, (_, i) => {
+  const r = rng(30 + i);
+  const m = add(scene, new THREE.IcosahedronGeometry(1, 2), basic(fireCols[i % 5], { line: 0.003 }));
+  m.castShadow = false;
+  return { m, off: V((r() - 0.5) * 3.2, r() * 1.6, (r() - 0.5) * 2.2), R: 1.4 + r() * 1.8, d: r() * 0.25 };
+});
+const smokeDark = toon(0x7c7774, { noLine: true, emissive: 0x3a3634, transparent: true, opacity: 0.88, depthWrite: false });
+const column = Array.from({ length: 9 }, () => { const m = add(scene, new THREE.IcosahedronGeometry(1, 1), smokeDark); m.castShadow = false; return m; });
+const debris = Array.from({ length: 12 }, (_, i) => {
+  const r = rng(60 + i);
+  const m = add(scene, rbox(0.25 + r() * 0.5, 0.06 + r() * 0.1, 0.2 + r() * 0.4, 0.03), i % 3 ? toon(0xd8d8d2) : toon(0x26282b));
+  return { m, v: V((r() - 0.5) * 16, 7 + r() * 10, (r() - 0.5) * 16), w: V(r() * 9, r() * 9, r() * 9) };
+});
+const flames = Array.from({ length: 7 }, (_, i) => { const m = add(P.body, new THREE.ConeGeometry(0.28, 1.1, 7), basic(i % 2 ? 0xff9a1a : 0xffd23a, { line: 0.003 })); m.castShadow = false; m.position.set(-2.2 + i * 0.75, 1.5, (i % 3 - 1) * 0.5); return m; });
+const hemi = scene.children.find(o => o.isHemisphereLight);
+// retrovisor interior con imagen real (cámara hacia atrás)
+const mirrorRT = new THREE.WebGLRenderTarget(620, 160); mirrorRT.texture.wrapS = THREE.RepeatWrapping; mirrorRT.texture.repeat.x = -1;
+const mirrorCam = new THREE.PerspectiveCamera(6, 0.27 / 0.07, 0.5, 1500);
+add(G.body, new THREE.BoxGeometry(1.5, 0.01, 1.45), toon(0x8d877d, { noLine: true }), [-0.72, 1.385, 0]);
+add(G.body, rbox(0.03, 0.085, 0.29, 0.03), toon(0x1d1e22), [0.03, 1.31, 0]);
+add(G.body, new THREE.CylinderGeometry(0.01, 0.01, 0.08, 6), toon(0x1d1e22), [0.04, 1.37, 0]);
+const mirrorGlass = new THREE.Mesh(new THREE.PlaneGeometry(0.27, 0.068), (() => { const m = new THREE.MeshBasicMaterial({ map: mirrorRT.texture }); m.userData.outlineParameters = { visible: false }; return m; })());
+mirrorGlass.position.set(0.012, 1.31, 0); mirrorGlass.rotation.y = -Math.PI / 2; G.body.add(mirrorGlass);
+let mirrorOn = false;
 
 // ================= Cámaras =================
 const shots = [];
@@ -448,18 +528,41 @@ SH(45.4, 48.4, (t, u) => { const c = carC(G, 0).add(carC(P, 0)).multiplyScalar(0
 SH(48.4, 50.8, (t, u) => { const w = sstep(49.7, 50.4, t); const lk = carC(P, 0.9).lerp(carC(G, 0.9), w); return { pos: V(232, 0.55, 5.6), look: lk, fov: 54 }; });
 SH(50.8, 53.2, (t, u) => ({ pos: bodyPt(G, 1.55, 1.36, 0.1), look: bodyPt(G, -0.3, 1.25, 0.1), fov: 55, shake: 0.008 }));
 SH(53.2, 55.8, (t, u) => ({ pos: bodyPt(P, 0.35, 2.4, 0.22), look: carC(G, 1.0), fov: 56, shake: 0.01 }));
-SH(55.8, 58.6, (t, u) => { const c = carC(G, 1.0); const a = -2.2 + u * 2.6; return { pos: c.clone().add(V(Math.cos(a) * 6.5, 1.8, Math.sin(a) * 6.5 * 0.6)), look: c, fov: 52 }; });
-SH(58.6, 60.4, (t, u) => ({ pos: V(415, 1.3, 0.2), look: V(398, 1.1, 0), fov: 40 }));
-SH(60.4, 62.6, (t, u) => ({ pos: V(407.2 - u * 1.2, 1.6, -0.15), look: V(400.3, 1.4, -0.15), fov: 56 }));
+let sightOn = false;
+SH(55.8, 58.4, (t, u) => {
+  sightOn = true;
+  const eye = gunW.localToWorld(V(-0.2, 0.1, 0));
+  const tire = P.wheels[2].pivot.getWorldPosition(V()); tire.y -= 0.05;
+  const sway = (1 - sstep(55.8, 57.6, t)) * 0.6 + 0.08;
+  tire.z += smoothNoise(t * 0.5, 1) * sway; tire.y += smoothNoise(t * 0.5, 2) * sway * 0.5 + (t > 57.95 ? 0.35 * Math.exp(-(t - 57.95) * 7) : 0);
+  return { pos: eye, look: tire, fov: lerp(26, 12, sstep(56.0, 57.6, t)) };
+});
+SH(58.4, 61.4, (t, u) => { const c = carC(P, 0); return { pos: V(c.x + 9 - u * 2.5, 1.1, 4.7), look: carC(P, 0.8).lerp(carC(G, 0.8), 0.2), fov: 50 }; });
+SH(61.4, 63.0, (t, u) => { const c = carC(G, 0).add(carC(P, 0)).multiplyScalar(0.5); return { pos: c.clone().add(V(-4, 17 - u * 2, 0)), look: c, fov: 50, up: V(1, 0, 0) }; });
+SH(63.0, 65.0, (t, u) => ({ pos: bodyPt(G, -1.6, 1.95, 1.75), look: bodyPt(P, 1.9, 1.1, 0), fov: 48, shake: 0.01 }));
+SH(65.0, 66.6, (t, u) => ({ pos: bodyPt(G, 4.6 + u * 0.4, 1.85, 0.5), look: bodyPt(G, -0.5, 1.3, 0), fov: 50 }));
+SH(66.6, 69.0, (t, u) => ({ pos: bodyPt(P, 3.5 - u * 0.4, 1.9, 0.1), look: bodyPt(P, 0.2, 1.75, 0), fov: 44 }));
+SH(69.0, 71.6, (t, u) => ({ pos: V(423, 1.5, -0.8), look: V(448, 1.4, 2.8), fov: 48 }));
+SH(71.6, 72.6, (t, u) => ({ pos: bodyPt(G, 1.3, 1.25, 0.3), look: bodyPt(G, -0.32, 1.3, 0.37), fov: 42 }));
+SH(72.6, 75.2, (t, u) => { mirrorOn = true; return { pos: bodyPt(G, -0.85, 1.3, -0.05), look: bodyPt(G, 0.02, 1.29, 0), fov: 27, shake: 0.002 }; });
+SH(75.2, 80.2, (t, u) => ({ pos: V(450 - u * 1.5, 2.0, -4.8), look: V(439.0, 1.5, 2.8), fov: 56 }));
 
 // ================= Actualizar todo para el tiempo t =================
 const smoothNoise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 27.3 + s * 2) * 0.3 + Math.sin(t * 51.7 + s * 3) * 0.2;
 function setTime(t) {
   for (const c of Object.values(CARS)) updateCar(c, t);
-  T0.root.visible = t < 46; T1.root.visible = t > 36.5; T2.root.visible = t > 36.5;
+  T0.root.visible = t < 46; T1.root.visible = t > 36.5 && t < 65; T2.root.visible = t > 36.5 && t < 65;
+  // goma pinchada: la camioneta se hunde atrás a la izquierda
+  const flat = sstep(57.98, 58.25, t), w2 = P.wheels[2];
+  if (w2.y0 === undefined) w2.y0 = w2.pivot.position.y;
+  w2.pivot.position.y = w2.y0 - 0.08 * flat;
+  P.body.rotation.x -= 0.035 * flat; P.body.rotation.z += 0.02 * flat;
+  // explosión: salto de la carrocería
+  const ex = t - EXP;
+  if (ex > 0) { const hop = ex < 0.9 ? Math.sin(Math.min(1, ex / 0.9) * Math.PI) * 0.9 : 0; P.body.position.y += hop; P.body.rotation.z += hop * 0.12; P.body.rotation.x += hop * 0.08; }
   // semáforos
   light1(t < 17.5 ? 'g' : t < 19 ? 'y' : t < 37.6 ? 'r' : 'g');
-  light2(t < 55.5 ? 'g' : t < 57 ? 'y' : 'r');
+  light2('g');
   // poses
   const talk = (q, k) => { if (q.mouth > 0.25) q.mouth *= 0.6 + 0.4 * Math.abs(Math.sin(t * k)); return q; };
   const qm = talk({ ...manTrack(t) }, 11); const qw = talk({ ...wifeTrack(t) }, 13); const ql = talk({ ...ladyTrack(t) }, 12); const qh = talk({ ...husbTrack(t) }, 14);
@@ -477,11 +580,22 @@ function setTime(t) {
   P.sun.position.x = lerp(-0.2, -0.82, sstep(42.5, 43.2, t)); P.sun.position.y = 1.86 + 0.03 * sstep(42.5, 42.7, t);
   const up = sstep(43.0, 43.6, t);
   husb.root.position.set(lerp(-0.5, -0.2, up), lerp(0.86, 1.5, up), 0);
-  husb.root.rotation.y = lerp(0, Math.PI, sstep(43.1, 43.7, t));
-  gunH.visible = t > 43.0; gunW.visible = t > 38.7 && t < 59.3;
+  husb.root.rotation.y = Math.PI * (sstep(43.1, 43.7, t) - sstep(65.2, 66.0, t));
+  gunH.visible = t > 43.0 && t < 65.2; gunW.visible = t > 38.7 && t < 64.75;
   // armas: compensar inclinación y apuntar
-  gunW.rotation.set(-qw.lean, -0.12 + Math.sin(t * 2) * 0.05, 0.02);
-  gunH.rotation.set(0, -0.05, -0.05 + (t > 58.2 ? 0.9 * sstep(58.2, 58.8, t) : 0));
+  gunW.rotation.set(-qw.lean * Math.cos(qw.twist || 0), -0.12 + Math.sin(t * 2) * 0.05 * (t < 55.8 ? 1 : 0.3), 0.02);
+  gunH.rotation.set(0, -0.05, -0.05);
+  // la pareja de la camioneta se baja y queda en la vereda
+  const out = t > 69.0; lady.root.visible = husb.root.visible = !out; ladyS.root.visible = husbS.root.visible = out;
+  if (out) {
+    const qs = mkPose({ brow: -0.9, browUp: 0.6, mouth: 0.12, mouthW: 0.7, hp: -0.25, hy: 0.2 + 0.1 * Math.sin(t * 0.7), lsz: 0.1, rsz: 0.1, lez: 0.15, rez: 0.15, lsx: 0.1, rsx: -0.1 });
+    const boom = sstep(EXP, EXP + 0.15, t);
+    const shock = { ...qs, brow: lerp(qs.brow, 0.0, boom), mouth: lerp(qs.mouth ?? 0, 0.9, boom), eyeL: 1 + 0.4 * boom, eyeR: 1 + 0.4 * boom, lean: -0.15 * boom };
+    applyPose(ladyS, shock); applyPose(husbS, { ...shock, hy: -0.15 });
+    for (const [m, c0] of sootSkin) m.color.copy(c0).lerp(new THREE.Color(0x4a3a32), 0.65 * boom);
+    for (const pp of [ladyS, husbS]) { pp.root.position.y = 1.07; pp.root.rotation.z = 0; pp.hair && (pp.hair.scale.y = 1 + 0.5 * boom); }
+  }
+  for (const [m, c0] of pPaint) m.color.copy(c0).lerp(new THREE.Color(0x4a4440), 0.85 * sstep(EXP, EXP + 0.3, t));
   scene.updateMatrixWorld();
   // tiros activos
   let lastW = -9, lastH = -9; let ti = 0, si = 0;
@@ -511,12 +625,13 @@ function setTime(t) {
   }
   for (let i = ti; i < tracers.length; i++) tracers[i].visible = false;
   for (let i = si; i < sparks.length; i++) sparks[i].visible = false;
-  const fw = t - lastW < 0.045 && t < 58, fh = t - lastH < 0.04 && t < 58;
+  const fw = t - lastW < 0.045, fh = t - lastH < 0.04;
   flW.visible = fw; flH.visible = fh;
   if (fw) { flW.scale.setScalar(0.8 + Math.random() * 0.6); flW.rotation.x = Math.random() * 3; gunW.position.x = 0.28; } else gunW.position.x = 0.32;
   if (fh) { flH.scale.setScalar(0.7 + Math.random() * 0.5); flH.rotation.x = Math.random() * 3; gunH.position.x = 0.32; } else gunH.position.x = 0.36;
   for (const h of HOLES) h.g.visible = t >= h.t + 0.15;
   crack.visible = t > 52.05;
+  G.heads[0].visible = t < 60.7; P.heads[0].visible = t < 64.0;
   P.tails[0].visible = t < 42.25;
   // luces del auto
   const fl = (t > 32.9 && t < 33.12) || (t > 33.3 && t < 33.52);
@@ -544,12 +659,40 @@ function setTime(t) {
   const puff = (pos, age, life, sz) => { if (pi >= puffs.length || age < 0 || age > life) return; const m = puffs[pi++]; m.visible = true; m.position.copy(pos); m.position.y += age * 0.8; m.scale.setScalar(sz * (0.5 + age / life * 1.6)); };
   if (t > 37.8 && t < 39.6) for (let k = 0; k < 5; k++) { const te = 37.85 + k * 0.22; puff(carPointAt(G, V(-1.4, 0.25, k % 2 ? 0.7 : -0.7), te), t - te, 0.9, 1.3); }
   if (t > 10.7 && t < 12.0) for (let k = 0; k < 3; k++) { const te = 10.75 + k * 0.15; puff(carPointAt(G, V(1.3, 0.25, k % 2 ? 0.7 : -0.7), te), t - te, 0.8, 1.0); }
-  if (t > 58.5) for (let k = 0; k < 5; k++) { const ph = ((t - 58.5) * 0.5 + k / 5) % 1; puff(bodyPt(G, 1.5, 1.0 + ph * 0.6, -0.2 + k * 0.1), ph * 1.2, 1.3, 0.9); }
+  if (t > 57.98 && t < 59.2) for (let k = 0; k < 2; k++) { const te = 58.0 + k * 0.3; puff(carPointAt(P, V(-1.45, 0.3, -1.0), te), t - te, 0.8, 1.1); }
+  if (t > 64.3 && t < EXP) for (let k = 0; k < 6; k++) { const ph = ((t - 64.3) * 0.45 + k / 6) % 1; const sm = sstep(64.3, 65.3, t); puff(bodyPt(P, 1.9 - ph * 0.6, 1.25 + ph * 0.3, -0.3 + k * 0.12), ph * 2.2, 2.3, 0.42 * sm + 0.01); }
+  // humo negro del incendio (sobre las llamas) después de la explosión
+  if (t > EXP + 0.8) for (let k = 0; k < 4; k++) { const ph = ((t - EXP) * 0.4 + k / 4) % 1; puff(V(437 - 1 + k * 0.7, 2.4 + ph * 1.5, 1.6), ph * 2.5, 2.6, 0.8); }
   for (let i = pi; i < puffs.length; i++) puffs[i].visible = false;
 
   scene.updateMatrixWorld();
+  // pedazos de goma y chispas de la llanta
+  for (const [i, c] of chunks.entries()) {
+    const a = t - 57.98; c.m.visible = a > 0 && a < 1.3;
+    if (c.m.visible) { const o = carPointAt(P, V(-1.45, 0.4, -1.0), 57.98); c.m.position.set(o.x + c.v.x * a, Math.max(-0.05, o.y + c.v.y * a - 4.9 * a * a), o.z + c.v.z * a); c.m.rotation.set(a * 9 + i, a * 7, a * 5); }
+  }
+  for (const [i, m] of rimSparks.entries()) {
+    m.visible = t > 58.1 && t < 64.4 && P.path.speed(t) > 2;
+    if (m.visible) { const ph = (t * 6 + i / 6) % 1; m.position.copy(bodyPt(P, -1.45 - ph * 0.9, 0.06 + ph * 0.25 - ph * ph * 0.3, -1.0 - ph * 0.2)); m.scale.setScalar(0.5 * (1 - ph) + 0.1); }
+  }
+  // explosión
+  for (const fb of fireballs) {
+    const a = ex - fb.d; fb.m.visible = a > 0 && a < 1.6;
+    if (fb.m.visible) { const g = 1 - Math.exp(-a * 5); fb.m.position.copy(expC).add(fb.off.clone().multiplyScalar(g)); fb.m.position.y += a * 1.6; fb.m.scale.setScalar(fb.R * (0.2 + g) * (a > 0.9 ? Math.max(0.02, 1 - (a - 0.9) / 0.7) : 1)); }
+  }
+  for (const [i, m] of column.entries()) {
+    const a = ex - 0.25 - i * 0.06; m.visible = a > 0;
+    if (m.visible) { const g = 1 - Math.exp(-a * 1.2); m.position.set(437 + Math.sin(i * 2.3) * 1.2 * g + a * 0.4, 2 + g * (3 + i * 0.7) + a * 0.5, 1.6 + Math.cos(i * 1.7) * 1.2 * g); m.scale.setScalar(0.5 + g * (1.1 + (i % 3) * 0.35)); }
+  }
+  for (const d of debris) {
+    d.m.visible = ex > 0;
+    if (ex > 0) { const a = Math.min(ex, 3); const y = expC.y + d.v.y * a - 9.8 * a * a / 2; const land = y < 0; const ta = land ? (d.v.y + Math.sqrt(d.v.y * d.v.y + 2 * 9.8 * expC.y)) / 9.8 : a;
+      d.m.position.set(expC.x + d.v.x * ta, land ? 0.02 : y, expC.z + d.v.z * ta); d.m.rotation.set(d.w.x * ta, d.w.y * ta, d.w.z * ta); }
+  }
+  for (const [i, f] of flames.entries()) { f.visible = ex > 0.5; if (f.visible) { const k = 0.8 + 0.35 * Math.sin(t * 17 + i * 2.1); f.scale.set(1, k * (1.2 + (i % 3) * 0.4), 1); f.position.y = 1.5 + k * 0.4; } }
+  hemi.intensity = 1.25 + (ex > 0 ? 2.2 * Math.exp(-ex * 2.5) : 0);
   // cámara
-  hideManHead = false;
+  hideManHead = false; sightOn = false; mirrorOn = false;
   const sh = shots.find(s => t >= s.a && t < s.b) || shots[shots.length - 1];
   const c = sh.f(t, (t - sh.a) / (sh.b - sh.a));
   camera.position.copy(c.pos); camera.up.copy(c.up || V(0, 1, 0));
@@ -557,6 +700,10 @@ function setTime(t) {
   if (c.shake) { camera.position.x += smoothNoise(t, 1) * c.shake * 4; camera.position.y += smoothNoise(t, 2) * c.shake * 4; lk.y += smoothNoise(t, 3) * c.shake * 3; }
   const fireShake = (fw || fh) ? 0.012 : 0; lk.x += (Math.random() - 0.5) * fireShake * 2; lk.y += (Math.random() - 0.5) * fireShake * 2;
   camera.lookAt(lk); camera.fov = c.fov; camera.updateProjectionMatrix();
+  sights.visible = sightOn; wife.hd.visible = !sightOn; if (sightOn) gunW.visible = false;
+  sightFlash.visible = sightOn && t - lastW < 0.05;
+  if (sightOn) { const k = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); sights.scale.set(k, k, 1); sights.position.y = (t > 57.95 ? -0.004 * Math.exp(-(t - 57.95) * 8) : 0); sights.rotation.x = (t > 57.95 ? 0.03 * Math.exp(-(t - 57.95) * 8) : 0); }
+  mirrorGlass.visible = t > 69;
   // sol siguiendo la acción
   sun.target.position.copy(lk); sun.position.copy(lk).add(V(18, 34, 14));
   sun.target.updateMatrixWorld();
@@ -565,7 +712,15 @@ function setTime(t) {
 
 // ================= API para el render y el audio =================
 window.renderFrame = (f) => {
-  const t = f / FPS; setTime(t); effect.render(scene, camera);
+  const t = f / FPS; setTime(t);
+  if (mirrorOn) {
+    G.body.updateMatrixWorld();
+    mirrorCam.position.copy(bodyPt(G, 0.0, 1.31, 0)); mirrorCam.position.x -= 0; mirrorCam.lookAt(V(437, 1.6, 1.6));
+    mirrorGlass.visible = false; sights.visible = false;
+    renderer.setRenderTarget(mirrorRT); effect.render(scene, mirrorCam); renderer.setRenderTarget(null);
+    mirrorGlass.visible = true;
+  }
+  effect.render(scene, camera);
   return renderer.domElement.toDataURL('image/jpeg', 0.93);
 };
 window.audioPlan = () => {
