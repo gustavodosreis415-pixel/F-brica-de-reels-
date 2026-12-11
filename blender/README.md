@@ -19,4 +19,6 @@ vigilancia continua ni subida de resultados.
 - `prueba-escena` — la mona y la esfera (prueba de GPU).
 - `faroleiro-faro-noche` — O faroleiro: el faro de noche con el haz girando, 4 s en bucle,
   1080x1920 a 24 fps. Deja `cuadros/`, `portada.png` y `faro-noche.mp4`.
-  Con `borrador` (casilla BORRADOR en Colab): mitad de resolución, 24 muestras, 12 fps.
+  Final: 64 muestras + filtro antigrano de ffmpeg (~25 min en una T4; el primer cuadro de cada
+  sesión tarda ~6 min más porque compila el kernel de CUDA).
+  Con `borrador` (casilla BORRADOR en Colab): mitad de resolución, 24 muestras, 12 fps (~2 s por cuadro).

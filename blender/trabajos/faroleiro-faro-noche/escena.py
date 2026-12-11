@@ -9,6 +9,7 @@ Salida en <carpeta>:
   cuadros/c_0001.png ...   cada cuadro
   faro-noche.mp4           el video (si hay ffmpeg)
   portada.png              un cuadro de muestra
+Final: 64 muestras + filtro antigrano de ffmpeg (~25 min en una T4).
 Modo `borrador`: mitad de resolución, pocas muestras y un cuadro de cada dos.
 """
 import math
@@ -367,7 +368,7 @@ scene.frame_step = 2 if borrador else 1
 scene.render.resolution_x = 1080
 scene.render.resolution_y = 1920
 scene.render.resolution_percentage = 50 if borrador else 100
-scene.cycles.samples = 24 if borrador else 128
+scene.cycles.samples = 24 if borrador else 64
 scene.cycles.use_denoising = False  # el Blender de apt no trae OpenImageDenoise
 scene.cycles.max_bounces = 4
 scene.cycles.sample_clamp_indirect = 3.0
@@ -398,6 +399,7 @@ if hechos and shutil.which("ffmpeg"):
     fps = FPS // scene.frame_step
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps),
                     "-pattern_type", "glob", "-i", os.path.join(cuadros, "c_*.png"),
+                    "-vf", "hqdn3d=4:3:6:4.5",  # quita el grano (el Blender de apt no trae denoiser)
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-r", str(fps), video],
                    check=True)
     print("VIDEO:", video)
