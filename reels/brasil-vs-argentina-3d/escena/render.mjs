@@ -1,4 +1,5 @@
-// Uso: node render.mjs <dir_trabajo> [--fotos 1,5,9] [--desde N --hasta M] [--fps 30]
+// Uso: node render.mjs <dir_trabajo> [--fotos 1,5,9] [--desde N --hasta M] [--fps 30] [--sin-build]
+// Para renderizar en paralelo: un primer proceso arma www/, los demás con --sin-build.
 // <dir_trabajo> tiene node_modules (three, esbuild...) y glb/ con los modelos exportados de Sculta.
 import fs from 'fs'; import path from 'path'; import http from 'http'; import { spawn } from 'child_process';
 import { createRequire } from 'module';
@@ -8,6 +9,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const req = createRequire(path.join(WORK, 'package.json'));
 const esbuild = req('esbuild');
 const WWW = path.join(WORK, 'www');
+const BUILD = !process.argv.includes('--sin-build');
+if (BUILD) {
 fs.mkdirSync(path.join(WWW, 'fonts'), { recursive: true });
 await esbuild.build({ entryPoints: [path.join(AQUI, 'escena.js')], bundle: true, outfile: path.join(WWW, 'bundle.js'),
   nodePaths: [path.join(WORK, 'node_modules')], format: 'iife', logLevel: 'error' });
@@ -15,6 +18,7 @@ fs.copyFileSync(path.join(AQUI, 'index.html'), path.join(WWW, 'index.html'));
 for (const w of [800, 900]) fs.copyFileSync(path.join(WORK, `node_modules/@fontsource/montserrat/files/montserrat-latin-${w}-normal.woff2`), path.join(WWW, `fonts/montserrat-latin-${w}-normal.woff2`));
 fs.rmSync(path.join(WWW, 'glb'), { recursive: true, force: true });
 fs.cpSync(path.join(WORK, 'glb'), path.join(WWW, 'glb'), { recursive: true, filter: f => !/\.(png|sculta|jpg)$/.test(f) });
+}
 const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(WWW, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': tipos[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
 const port = srv.address().port;

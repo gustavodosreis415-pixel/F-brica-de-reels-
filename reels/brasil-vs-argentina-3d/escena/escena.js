@@ -4,6 +4,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import palabras from '../palabras.json';
 
 const W = 1080, H = 1920, DUR = 61.776;
@@ -13,14 +17,22 @@ renderer.setSize(W, H, false);
 renderer.setPixelRatio(1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = .92;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
-scene.environmentIntensity = .45;
+scene.environmentIntensity = .3;
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.5, 600);
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, W, H);
+gtao.updateGtaoMaterial({ radius: 1.2, distanceExponent: 1.5, thickness: 2, scale: 1.2, samples: 12 });
+gtao.blendIntensity = .9;
+composer.addPass(gtao);
+composer.addPass(new OutputPass());
 
 // ---------- utilidades ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -44,23 +56,25 @@ const cieloMapa = gradiente('#0b1a44', '#1d4f9a');
 const cieloDia = gradiente('#5fa8e8', '#cfe6f7');
 const cieloTarde = gradiente('#1b2a5e', '#f0a25a');
 
-const hemi = new THREE.HemisphereLight(0xdfeeff, 0x3b4a3a, 1.3);
+const hemi = new THREE.HemisphereLight(0xdfeeff, 0x3b4a3a, 1.0);
 scene.add(hemi);
 const sol = new THREE.DirectionalLight(0xfff2dd, 2.6);
 sol.castShadow = true;
-sol.shadow.mapSize.set(2048, 2048);
+sol.shadow.mapSize.set(4096, 4096);
+sol.shadow.radius = 3;
 Object.assign(sol.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 250 });
-sol.shadow.bias = -0.0008;
+sol.shadow.bias = -0.0004;
+sol.shadow.normalBias = 0.03;
 scene.add(sol, sol.target);
 function luz(x, y, z, tx = 0, ty = 0, tz = 0, half = 60) {
   sol.position.set(x, y, z); sol.target.position.set(tx, ty, tz);
   const c = sol.shadow.camera; c.left = c.bottom = -half; c.right = c.top = half; c.updateProjectionMatrix();
 }
 
-const marGeo = new THREE.PlaneGeometry(260, 260, 64, 64).toNonIndexed();
+const marGeo = new THREE.PlaneGeometry(260, 260, 160, 160);
 marGeo.rotateX(-Math.PI / 2);
 const marBase = marGeo.attributes.position.array.slice();
-const mar = new THREE.Mesh(marGeo, new THREE.MeshStandardMaterial({ color: 0x1f62b5, roughness: .55, flatShading: true }));
+const mar = new THREE.Mesh(marGeo, new THREE.MeshPhysicalMaterial({ color: 0x1d5fb0, roughness: .28, metalness: 0, clearcoat: .6, clearcoatRoughness: .25 }));
 mar.position.set(0, -0.35, 4);
 mar.receiveShadow = true;
 scene.add(mar);
@@ -68,7 +82,7 @@ function olas(t) {
   const p = marGeo.attributes.position.array;
   for (let i = 0; i < p.length; i += 3) {
     const x = marBase[i], z = marBase[i + 2];
-    p[i + 1] = Math.sin(x * .35 + t * 1.3) * .22 + Math.cos(z * .3 - t * 1.1) * .22;
+    p[i + 1] = Math.sin(x * .35 + t * 1.3) * .16 + Math.cos(z * .3 - t * 1.1) * .16 + Math.sin((x + z) * .9 + t * 2.1) * .05;
   }
   marGeo.attributes.position.needsUpdate = true;
   marGeo.computeVertexNormals();
@@ -82,7 +96,7 @@ function preparar(root) {
     if (o.isMesh) {
       o.castShadow = o.receiveShadow = true;
       const ms = Array.isArray(o.material) ? o.material : [o.material];
-      ms.forEach(m => { m.flatShading = true; m.needsUpdate = true; });
+      ms.forEach(m => { m.needsUpdate = true; });
     }
   });
   return root;
@@ -130,7 +144,8 @@ function pilaMonedas(n, r = 1, th = 1) {
   const g = new THREE.Group();
   for (let i = 0; i < n; i++) {
     const m = M.moneda.clone(true); m.scale.set(r, th, r);
-    m.position.y = (0.1 + i * 0.2) * th; m.rotation.y = i * 0.7; g.add(m);
+    m.position.y = (0.1 + i * 0.2) * th; m.rotation.y = i * 0.7;
+    m.position.x = Math.sin(i * 12.9898) * .05 * r; m.position.z = Math.cos(i * 78.233) * .05 * r; g.add(m);
   }
   g.userData.n = n; g.userData.th = th;
   return g;
@@ -227,10 +242,10 @@ async function init() {
   ba.pilaB = pilaMonedas(11, .7, 1.2); ba.pilaB.position.set(2.6, 0, 5.2);
   gba.add(ba.arg, ba.bra, ba.pilaA, ba.pilaB);
   ba.autos = M.buenosaires.getObjectByName('autos');
-  const ciudadSP = M.saopaulo.getObjectByName('ciudad'); if (ciudadSP) ciudadSP.position.z = -12;
+  const ciudadSP = M.saopaulo.getObjectByName('ciudad'); if (ciudadSP) ciudadSP.position.z = -22;
   M.buenosaires.updateMatrixWorld(true);
   const wp = new THREE.Vector3();
-  if (ba.autos) ba.autos.traverse(o => { if (o.isMesh) { o.getWorldPosition(wp); if (wp.z > 0) o.visible = false; } });
+  if (ba.autos) ba.autos.traverse(o => { if (o.isMesh) { o.getWorldPosition(wp); if (wp.z > 2) o.visible = false; } });
 
   // ESTADIO + copas
   const ge = grupo('estadio'); ge.add(M.estadio);
@@ -497,7 +512,7 @@ window.renderAt = function (t) {
       { n: 'ARGENTINA', v: 'US$ 14.900', f: 1, c: '#5fb8ff', t: 41.84 },
       { n: 'BRASIL', v: 'US$ 10.700', f: 10.7 / 14.9, c: '#2fd162', t: 44.98 },
     ];
-    chip = 'A ARGENTINA GANHA!'; ck = pop(t, 42.6); chipTop = 560; chipCls = 'blue';
+    chip = 'A ARGENTINA GANHA!'; ck = pop(t, 42.6); chipTop = 610; chipCls = 'blue';
     labels = [
       { txt: 'ARGENTINO', c: 'a', p: v3(-1.25, 2.9, 9), k: pop(t, 40.3) },
       { txt: 'BRASILEIRO', c: 'g', p: v3(1.25, 2.9, 9), k: pop(t, 46.6) },
@@ -544,14 +559,14 @@ window.renderAt = function (t) {
   }
 
   if (nom !== 'numero') hud.titulo.className = 'pill' + (nom === 'dinero' ? ' gold' : '');
-  renderer.render(scene, camera);
+  composer.render();
 
   // HUD
   const m = MARCADOR.filter(x => t >= x[0]).pop();
   const sc = `${m[1]} — ${m[2]}`;
   if (hud.score.textContent !== sc) hud.score.textContent = sc;
   const golpe = MARCADOR.find(x => x[0] > 0 && t >= x[0] && t < x[0] + .4);
-  hud.score.style.transform = golpe ? `scale(${1 + .35 * Math.sin(seg(t, golpe[0], golpe[0] + .4) * Math.PI)})` : '';
+  hud.score.style.transform = golpe ? `scale(${1 + .15 * Math.sin(seg(t, golpe[0], golpe[0] + .4) * Math.PI)})` : '';
   setPop(hud.titulo, titulo, tk);
   setPop(hud.big, big, bk);
   setPop(hud.chip, chip, ck);
