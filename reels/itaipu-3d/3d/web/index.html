@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2)}
+@font-face{font-family:ArchivoBlack;src:url(archivo-black-latin-400-normal.woff2)}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;font-family:Anton,sans-serif;color:#fff}
+.stroke{paint-order:stroke fill;-webkit-text-stroke:14px #000;text-shadow:0 8px 14px rgba(0,0,0,.55)}
+#cap{position:absolute;left:60px;right:140px;top:1150px;text-align:center;font-size:96px;line-height:1.08;text-transform:uppercase;letter-spacing:1px}
+#cap .w{display:inline-block;margin:0 10px;position:relative}
+#cap .hl{background:#D7262E;padding:0 18px 4px;border-radius:10px;-webkit-text-stroke:0;text-shadow:none;color:#fff;transform:rotate(-2deg);box-shadow:0 8px 0 rgba(0,0,0,.6);outline:6px solid #000}
+#cap .hl span{-webkit-text-stroke:0}
+#hook{position:absolute;left:0;right:0;top:170px;text-align:center}
+#hook .l1{display:inline-block;background:#D7262E;color:#fff;font-size:74px;padding:6px 28px 10px;border:7px solid #000;border-radius:12px;transform:rotate(-2deg);box-shadow:0 10px 0 rgba(0,0,0,.6)}
+#hook .l2{font-size:150px;color:#FFD23F;line-height:1.0;margin-top:18px}
+#hook .l3{font-family:ArchivoBlack;font-size:40px;margin-top:14px}
+#impact{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:190px;color:#FFD23F;line-height:1}
+#impact.red span{background:#D7262E;color:#fff;border:9px solid #000;border-radius:16px;padding:0 30px 10px;-webkit-text-stroke:0;display:inline-block;box-shadow:0 12px 0 rgba(0,0,0,.6)}
+#impact.white{color:#fff}
+#impact small{display:block;font-family:ArchivoBlack;font-size:46px;color:#fff;margin-top:10px}
+.lab{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:ArchivoBlack;font-size:46px;color:#fff;background:#111;border:5px solid #fff;border-radius:14px;padding:6px 20px 10px;box-shadow:0 8px 0 rgba(0,0,0,.45)}
+.lab.red{background:#D7262E;border-color:#000}
+.lab.blue{background:#1f6fd1;border-color:#000}
+.lab.green{background:#2b9a3e;border-color:#000}
+.lab.yellow{background:#FFD23F;color:#111;border-color:#000}
+.lab.big{font-family:Anton;font-size:110px;padding:0 30px 10px;border-width:8px}
+.lab::after{content:"";position:absolute;left:50%;bottom:-22px;margin-left:-14px;border:14px solid transparent;border-top-color:inherit;border-bottom:0}
+.lab.noarrow::after{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script src="data.js"></script>
+</head><body>
+<canvas id="c" width="1080" height="1920" style="visibility:hidden"></canvas>
+<img id="shot" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
+<div id="ov">
+  <div id="labs"></div>
+  <div id="impact" class="stroke"></div>
+  <div id="hook"></div>
+  <div id="cap" class="stroke"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body></html>
