@@ -1,36 +1,189 @@
-{"bpm": 100, "key": "A", "music_db": -15, "sfx_db": -4,
- "sections": [{"t": 0, "mode": "groove"}, {"t": 15.76, "mode": "tense"}, {"t": 18.32, "mode": "drop"}, {"t": 20.72, "mode": "groove"},
-              {"t": 23.84, "mode": "tense"}, {"t": 27.12, "mode": "groove"}, {"t": 34.96, "mode": "drop"}, {"t": 36.8, "mode": "tense"},
-              {"t": 44.48, "mode": "groove"}, {"t": 50.88, "mode": "drop"}, {"t": 51.84, "mode": "groove"}, {"t": 57.92, "mode": "outro"}],
+{
+ "bpm": 100,
+ "key": "A",
+ "music_db": -15,
+ "sfx_db": -4,
+ "sections": [
+  {
+   "t": 0,
+   "mode": "groove"
+  },
+  {
+   "t": 15.76,
+   "mode": "tense"
+  },
+  {
+   "t": 18.32,
+   "mode": "drop"
+  },
+  {
+   "t": 20.72,
+   "mode": "groove"
+  },
+  {
+   "t": 23.84,
+   "mode": "tense"
+  },
+  {
+   "t": 27.12,
+   "mode": "groove"
+  },
+  {
+   "t": 34.96,
+   "mode": "drop"
+  },
+  {
+   "t": 36.8,
+   "mode": "tense"
+  },
+  {
+   "t": 44.48,
+   "mode": "groove"
+  },
+  {
+   "t": 50.88,
+   "mode": "drop"
+  },
+  {
+   "t": 51.84,
+   "mode": "groove"
+  },
+  {
+   "t": 57.92,
+   "mode": "outro"
+  }
+ ],
  "sfx": [
-  {"t": 0.0, "type": "impact"}, {"t": 0.02, "type": "boom", "db": -4},
-  {"t": 2.40, "type": "whoosh", "db": -8}, {"t": 4.08, "type": "swipe", "db": -8}, {"t": 4.75, "type": "pop", "db": -4},
-  {"t": 5.92, "type": "whoosh", "db": -9},
-  {"t": 7.84, "type": "riser", "dur": 1.4, "db": -9}, {"t": 9.3, "type": "thud", "db": -2}, {"t": 9.6, "type": "bigpop", "db": -5},
-  {"t": 11.68, "type": "swipe", "db": -8}, {"t": 11.72, "type": "pop", "db": -6}, {"t": 11.95, "type": "pop", "db": -6, "pan": -0.4}, {"t": 12.3, "type": "pop", "db": -6, "pan": 0.4},
-  {"t": 13.04, "type": "whoosh", "db": -9}, {"t": 13.3, "type": "pop", "db": -10}, {"t": 13.7, "type": "pop", "db": -10}, {"t": 14.2, "type": "pop", "db": -10}, {"t": 14.7, "type": "pop", "db": -10}, {"t": 15.1, "type": "pop", "db": -10},
-  {"t": 13.92, "type": "bigpop", "db": -4},
-  {"t": 15.76, "type": "whoosh", "db": -8}, {"t": 16.3, "type": "riser", "dur": 2.0, "db": -9},
-  {"t": 18.35, "type": "crack", "db": -2}, {"t": 18.7, "type": "crack", "db": -4},
-  {"t": 19.4, "type": "glass", "db": -3}, {"t": 19.42, "type": "boom", "db": -2}, {"t": 19.6, "type": "thud", "db": -3},
-  {"t": 20.72, "type": "whoosh", "db": -8}, {"t": 21.1, "type": "swipe", "db": -6}, {"t": 21.5, "type": "pop", "db": -4},
-  {"t": 22.32, "type": "whoosh", "db": -9},
-  {"t": 23.84, "type": "boom", "db": -5}, {"t": 24.8, "type": "riser", "dur": 1.5, "db": -9}, {"t": 26.2, "type": "pop", "db": -4}, {"t": 26.35, "type": "impact", "db": -6},
-  {"t": 27.12, "type": "whoosh", "db": -8}, {"t": 27.6, "type": "bigpop", "db": -4},
-  {"t": 28.56, "type": "whoosh", "db": -9}, {"t": 28.6, "type": "pop", "db": -5}, {"t": 28.8, "type": "tap", "db": -6}, {"t": 29.1, "type": "tap", "db": -6}, {"t": 29.4, "type": "tap", "db": -6}, {"t": 29.7, "type": "tap", "db": -6},
-  {"t": 30.4, "type": "boom", "db": -3}, {"t": 30.5, "type": "bigpop", "db": -5},
-  {"t": 32.56, "type": "whoosh", "db": -8}, {"t": 32.65, "type": "bigpop", "db": -4}, {"t": 33.3, "type": "sparkle", "db": -6},
-  {"t": 34.96, "type": "scratch", "db": -2},
-  {"t": 36.8, "type": "whoosh", "db": -9}, {"t": 37.6, "type": "sparkle", "db": -4}, {"t": 37.65, "type": "ding", "db": -6},
-  {"t": 38.0, "type": "swipe", "db": -8}, {"t": 38.4, "type": "pop", "db": -5}, {"t": 39.1, "type": "error", "db": -7},
-  {"t": 39.6, "type": "whoosh", "db": -7}, {"t": 40.4, "type": "bigpop", "db": -5},
-  {"t": 42.08, "type": "swipe", "db": -8}, {"t": 42.9, "type": "bigpop", "db": -4},
-  {"t": 44.48, "type": "whoosh", "db": -8}, {"t": 45.45, "type": "impact", "db": -3}, {"t": 45.5, "type": "sparkle", "db": -5},
-  {"t": 46.96, "type": "swipe", "db": -8}, {"t": 47.2, "type": "riser", "dur": 0.8, "db": -10}, {"t": 48.0, "type": "pop", "db": -4}, {"t": 49.4, "type": "pop", "db": -4},
-  {"t": 50.88, "type": "scratch", "db": -4},
-  {"t": 51.84, "type": "whoosh", "db": -8}, {"t": 51.9, "type": "pop", "db": -6, "pan": -0.4}, {"t": 52.9, "type": "pop", "db": -6, "pan": 0.4},
-  {"t": 53.84, "type": "whoosh", "db": -8}, {"t": 54.6, "type": "pop", "db": -5, "pan": -0.4}, {"t": 55.0, "type": "pop", "db": -5, "pan": 0.4},
-  {"t": 56.24, "type": "swipe", "db": -8}, {"t": 56.4, "type": "pop", "db": -6}, {"t": 56.9, "type": "pop", "db": -6},
-  {"t": 57.92, "type": "boom", "db": -3}, {"t": 58.6, "type": "stamp", "db": -3},
-  {"t": 59.28, "type": "whoosh", "db": -8}, {"t": 61.52, "type": "sparkle", "db": -6}
- ]}
+  {
+   "t": 0.0,
+   "type": "impact"
+  },
+  {
+   "t": 0.02,
+   "type": "boom",
+   "db": -4
+  },
+  {
+   "t": 2.4,
+   "type": "whoosh",
+   "db": -10
+  },
+  {
+   "t": 4.75,
+   "type": "pop",
+   "db": -4
+  },
+  {
+   "t": 7.84,
+   "type": "riser",
+   "dur": 1.4,
+   "db": -9
+  },
+  {
+   "t": 9.3,
+   "type": "thud",
+   "db": -2
+  },
+  {
+   "t": 9.6,
+   "type": "bigpop",
+   "db": -5
+  },
+  {
+   "t": 18.35,
+   "type": "crack",
+   "db": -2
+  },
+  {
+   "t": 18.7,
+   "type": "crack",
+   "db": -4
+  },
+  {
+   "t": 19.4,
+   "type": "glass",
+   "db": -3
+  },
+  {
+   "t": 19.6,
+   "type": "thud",
+   "db": -3
+  },
+  {
+   "t": 28.8,
+   "type": "tap",
+   "db": -6
+  },
+  {
+   "t": 29.7,
+   "type": "tap",
+   "db": -6
+  },
+  {
+   "t": 33.3,
+   "type": "sparkle",
+   "db": -6
+  },
+  {
+   "t": 34.96,
+   "type": "scratch",
+   "db": -2
+  },
+  {
+   "t": 37.65,
+   "type": "ding",
+   "db": -6
+  },
+  {
+   "t": 39.1,
+   "type": "error",
+   "db": -7
+  },
+  {
+   "t": 42.9,
+   "type": "bigpop",
+   "db": -4
+  },
+  {
+   "t": 45.45,
+   "type": "impact",
+   "db": -3
+  },
+  {
+   "t": 47.2,
+   "type": "riser",
+   "dur": 0.8,
+   "db": -10
+  },
+  {
+   "t": 50.88,
+   "type": "scratch",
+   "db": -4
+  },
+  {
+   "t": 56.9,
+   "type": "pop",
+   "db": -6
+  },
+  {
+   "t": 57.92,
+   "type": "boom",
+   "db": -3
+  },
+  {
+   "t": 58.6,
+   "type": "stamp",
+   "db": -3
+  },
+  {
+   "t": 59.28,
+   "type": "whoosh",
+   "db": -10
+  },
+  {
+   "t": 61.52,
+   "type": "sparkle",
+   "db": -6
+  }
+ ]
+}
