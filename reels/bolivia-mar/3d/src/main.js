@@ -84,9 +84,9 @@ function drawSubs(t) {
   if (i < 0) return;
   const words = CHUNKS[i].filter(w => t >= w.s - 0.05).map(w => w.t.replace(/[,.:]$/, '').toUpperCase());
   if (!words.length) return;
-  const txt = words.join(' '); const size = fitSize(txt, 76, 940, 'Archivo Black');
+  const txt = words.join(' '); const size = fitSize(txt, 60, 900, 'Archivo Black');
   g.save(); g.font = `${size}px "Archivo Black"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.strokeStyle = '#000'; g.lineWidth = 14; g.strokeText(txt, W / 2, 1530); g.fillStyle = '#fff'; g.fillText(txt, W / 2, 1530); g.restore();
+  g.strokeStyle = '#000'; g.lineWidth = 11; g.strokeText(txt, W / 2, 1530); g.fillStyle = '#fff'; g.fillText(txt, W / 2, 1530); g.restore();
 }
 
 // ---------- tomas ----------
