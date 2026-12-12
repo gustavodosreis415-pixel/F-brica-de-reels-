@@ -5,19 +5,24 @@ import { clamp, lerp } from './base.js';
 export const LON0 = -84, LON1 = -32, LAT0 = 14, LAT1 = -58;
 const LONC = (LON0 + LON1) / 2, LATC = (LAT0 + LAT1) / 2;
 const MW = LON1 - LON0, MH = LAT0 - LAT1;
-export const EXAG = 0.5; // altura máxima (6500 m) en unidades de mapa (1 unidad = 1 grado)
+export const EXAG = 0.5;
+export const LAND = 0.3; // toda la tierra levantada como bloque (estilo globo de Alaska) // altura máxima (6500 m) en unidades de mapa (1 unidad = 1 grado)
 
 async function loadImg(src) { const i = new Image(); i.src = src; await i.decode(); return i; }
 
 export async function createMap() {
-  const [colImg, hImg, geo] = await Promise.all([
-    loadImg('/datos/sa_color.jpg'), loadImg('/datos/sa_h8.png'), fetch('/datos/geo.json').then(r => r.json())]);
+  const [colImg, hImg, geo, styImg, landImg] = await Promise.all([
+    loadImg('/datos/sa_color.jpg'), loadImg('/datos/sa_h8.png'), fetch('/datos/geo.json').then(r => r.json()),
+    loadImg('/datos/estilo_sa.png'), loadImg('/datos/tierra_sa.png')]);
+  const lc = document.createElement('canvas'); lc.width = landImg.width; lc.height = landImg.height;
+  const lg2 = lc.getContext('2d'); lg2.drawImage(landImg, 0, 0); const ld = lg2.getImageData(0, 0, lc.width, lc.height).data;
+  const landAt = (lon, lat) => { const x = clamp(Math.floor((lon - LON0) / MW * lc.width), 0, lc.width - 1), y = clamp(Math.floor((LAT0 - lat) / MH * lc.height), 0, lc.height - 1); return ld[(y * lc.width + x) * 4] / 255; };
   // alturas legibles desde JS (para ubicar etiquetas)
   const hc = document.createElement('canvas'); hc.width = hImg.width; hc.height = hImg.height;
   const hg = hc.getContext('2d'); hg.drawImage(hImg, 0, 0); const hd = hg.getImageData(0, 0, hc.width, hc.height).data;
   const heightAt = (lon, lat) => {
     const x = clamp(Math.floor((lon - LON0) / MW * hc.width), 0, hc.width - 1), y = clamp(Math.floor((LAT0 - lat) / MH * hc.height), 0, hc.height - 1);
-    return hd[(y * hc.width + x) * 4] / 255 * EXAG;
+    return hd[(y * hc.width + x) * 4] / 255 * EXAG * 0.6 + landAt(lon, lat) * LAND;
   };
   // máscaras de regiones
   const R = 60, cw = MW * R, ch = MH * R;
@@ -44,9 +49,11 @@ export async function createMap() {
   const colTex = new THREE.Texture(colImg); colTex.needsUpdate = true; colTex.colorSpace = THREE.NoColorSpace; colTex.anisotropy = 8;
   colTex.generateMipmaps = true; colTex.minFilter = THREE.LinearMipmapLinearFilter;
   const hTex = new THREE.Texture(hImg); hTex.needsUpdate = true; hTex.colorSpace = THREE.NoColorSpace;
+  const styTex = new THREE.Texture(styImg); styTex.needsUpdate = true; styTex.colorSpace = THREE.NoColorSpace; styTex.anisotropy = 8;
+  const landTex = new THREE.Texture(landImg); landTex.needsUpdate = true; landTex.colorSpace = THREE.NoColorSpace;
 
   const U = {
-    uCol: { value: colTex }, uH: { value: hTex }, uM1: { value: mask1 }, uM1v: { value: mask1v }, uM2: { value: mask2 },
+    uCol: { value: colTex }, uSty: { value: styTex }, uLand: { value: landTex }, uLandLift: { value: LAND }, uH: { value: hTex }, uM1: { value: mask1 }, uM1v: { value: mask1v }, uM2: { value: mask2 },
     uExag: { value: EXAG }, uTime: { value: 0 }, uLB: { value: 0 }, uBraFlag: { value: 0 }, uLG: { value: 0 }, uLD: { value: 0 },
     uBol: { value: 0 }, uBolC: { value: new THREE.Color(0x1fb24a) }, uFlag: { value: 0 }, uFlagX: { value: new THREE.Vector2((-54.62 + 84) / 52, (-51.6 + 84) / 52) },
     uLit: { value: 0 }, uLitMix: { value: 0 }, uWipe: { value: -1 }, uChiC: { value: new THREE.Color(0xff8a1a) },
@@ -60,15 +67,16 @@ export async function createMap() {
   const mat = new THREE.ShaderMaterial({
     uniforms: U,
     vertexShader: /* glsl */`
-      uniform sampler2D uH, uM1v; uniform float uExag, uLB, uLG, uLD; varying vec2 vUv; varying float vH; varying float vDist;
-      varying vec3 vM; varying vec3 vPos;
+      uniform sampler2D uH, uM1v, uLand; uniform float uExag, uLB, uLG, uLD, uLandLift; varying vec2 vUv; varying float vH; varying float vDist;
+      varying vec3 vM; varying vec3 vPos; varying float vL;
       void main(){ vUv = uv; float h = texture2D(uH, uv).r; vH = h;
         vec3 m = texture2D(uM1v, uv).rgb; vM = m;
-        vec3 p = position; p.z += h * uExag + m.r * uLB + m.g * uLG + m.b * uLD; vPos = p;
+        float la = texture2D(uLand, uv).r; vL = la;
+        vec3 p = position; p.z += h * uExag * 0.6 + la * uLandLift + m.r * uLB + m.g * uLG + m.b * uLD; vPos = p;
         vec4 mv = modelViewMatrix * vec4(p,1.0); vDist = -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D uCol, uH, uM1, uM2; uniform float uTime, uBol, uLit, uLitMix, uWipe, uChi, uPer, uPar, uBorder, uParch, uDim, uSnow, uRev, uSat, uFogN, uFogF;
-      uniform vec3 uBolC, uChiC, uPerC, uParC, uFogC; uniform vec2 uRevC, uTexel, uFlagX; uniform float uBraFlag; uniform float uFlag, uLB, uLG, uLD; varying vec2 vUv; varying float vH; varying float vDist; varying vec3 vM; varying vec3 vPos;
+      uniform sampler2D uCol, uH, uM1, uM2, uSty, uLand; uniform float uLandLift; uniform float uTime, uBol, uLit, uLitMix, uWipe, uChi, uPer, uPar, uBorder, uParch, uDim, uSnow, uRev, uSat, uFogN, uFogF;
+      uniform vec3 uBolC, uChiC, uPerC, uParC, uFogC; uniform vec2 uRevC, uTexel, uFlagX; uniform float uBraFlag; uniform float uFlag, uLB, uLG, uLD; varying vec2 vUv; varying float vH; varying float vDist; varying vec3 vM; varying vec3 vPos; varying float vL;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
       float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
         return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
@@ -87,6 +95,11 @@ export async function createMap() {
         vec3 n = normalize(vec3(-hx*9.0, -hy*9.0, 0.05));
         float sh = dot(n, normalize(vec3(-0.6, 0.5, 0.65)));
         c *= 0.82 + 0.3 * sh / 0.65 * 0.6 + 0.12;
+        // estilo "globo de Alaska": colores planos por país, mar azul
+        { vec3 st = texture2D(uSty, vUv).rgb; float lnd = texture2D(uLand, vUv).r;
+          if (lnd > 0.5) st *= 0.84 + 0.24 * clamp(sh / 0.65, 0.0, 1.0);
+          else st += 0.05 * pow(noise(vUv*900.0 + vec2(uTime*0.6, uTime*0.3)), 6.0);
+          c = st; }
         // nieve en las cumbres
         c = mix(c, vec3(0.96,0.98,1.0), uSnow * smoothstep(0.74, 0.9, vH) * (0.6 + 0.4*sh));
         // mapa antiguo
@@ -104,9 +117,9 @@ export async function createMap() {
         vec3 m1 = texture2D(uM1, vUv).rgb; vec3 m2 = texture2D(uM2, vUv).rgb;
         float rev = smoothstep(uRev, uRev - 0.03, distance(vUv, uRevC));
         float any = max(max(m1.r*uBol, m1.g*uLit), max(max(max(m1.b,0.)*uChi, m2.g*uPer), m2.r*uPar));
-        c *= 1.0 - uDim * 0.55 * (1.0 - any);
+        c *= 1.0 - uDim * 0.55 * (1.0 - any) * step(0.5, texture2D(uLand, vUv).r);
         // bordes de países
-        vec3 bcol = mix(vec3(1.0), vec3(0.35,0.2,0.08), uParch);
+        vec3 bcol = mix(vec3(0.1,0.12,0.18), vec3(0.35,0.2,0.08), uParch);
         c = mix(c, bcol, m2.b * uBorder * 0.8);
         // rellenos
         float bol = m1.r * uBol * rev;
@@ -136,6 +149,15 @@ export async function createMap() {
         c = mix(c, uParC, m2.r * uPar * 0.5); c = mix(c, vec3(0.8,0.95,1.0), edge(m2.r) * uPar);
         // brillo pulsante en Bolivia
         c += uBolC * bol * 0.12 * (0.5 + 0.5*sin(uTime*4.0));
+        // paredes de toda la tierra levantada
+        { float other = max(max(vM.r * step(0.002, uLB), vM.g * step(0.002, uLG)), vM.b * step(0.002, uLD));
+          if (uLandLift > 0.0 && vL > 0.015 && vL < 0.985 && other < 0.015) {
+            vec3 nn = normalize(cross(dFdx(vPos), dFdy(vPos)));
+            float lam = 0.55 + 0.45 * abs(dot(nn, normalize(vec3(-0.5, 0.4, 0.75))));
+            float lam2 = lam > 0.8 ? 1.0 : (lam > 0.62 ? 0.82 : 0.66);
+            vec3 cw = mix(vec3(0.78,0.68,0.50), vec3(0.55,0.40,0.22), uParch) * lam2;
+            c = mix(cw, vec3(0.02), step(0.88, vL) + step(vL, 0.1));
+          } }
         // paredes de las regiones levantadas (estilo bloque 3D)
         vec3 wm = vec3(uLB > 0.002 ? 1.0 : 0.0, uLG > 0.002 ? 1.0 : 0.0, uLD > 0.002 ? 1.0 : 0.0);
         vec3 inW = step(vec3(0.015), vM) * step(vM, vec3(0.985)) * wm;
@@ -161,7 +183,7 @@ export async function createMap() {
   const mesh = new THREE.Mesh(geoP, mat); mesh.rotation.x = -Math.PI / 2; mesh.frustumCulled = false;
   const scene = new THREE.Scene(); scene.add(mesh);
   // mar alrededor y fondo
-  const om = new THREE.MeshBasicMaterial({ color: 0x1d4f80, fog: true }); om.userData.outlineParameters = { visible: false };
+  const om = new THREE.MeshBasicMaterial({ color: 0x2f6fb8, fog: true }); om.userData.outlineParameters = { visible: false };
   const ocean = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), om); ocean.rotation.x = -Math.PI / 2; ocean.position.y = -0.02; scene.add(ocean);
   scene.background = new THREE.Color(0x0b1d33);
   scene.fog = new THREE.Fog(0x0b1d33, 40, 140);

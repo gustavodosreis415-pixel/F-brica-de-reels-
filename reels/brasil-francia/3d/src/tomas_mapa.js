@@ -168,7 +168,7 @@ export function mapShots(ctx, map) {
     render(t, lt) {
       base(t);
       camAt({ lon: -53.0, lat: 3.4, dist: 9, pitch: 1.1, yaw: 0.3 }, { lon: -58.5, lat: -4.5, dist: 48, pitch: 1.3, yaw: 0.0 }, ease(lt / 4.1));
-      U.uLit.value = 1; U.uFlag.value = 1; U.uBol.value = 0.25; U.uDim.value = 0.25;
+      U.uLit.value = 1; U.uFlag.value = 1; U.uBol.value = 0.7; U.uDim.value = 0.15;
       U.uLG.value = lerp(0.35, 1.2, eback(lt / 1.4)) + 0.04 * Math.sin(t * 4);
       return M.scene;
     },

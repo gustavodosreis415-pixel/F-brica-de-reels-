@@ -45,6 +45,16 @@ const flagUE = (w, h) => flag(['#003399'], w, h, { draw(g, W, H) { g.fillStyle =
 const flagBrasil = (w, h) => flag(['#009C3B'], w, h, { draw(g, W, H) { g.fillStyle = '#FFDF00'; g.beginPath(); g.moveTo(W * 0.08, H / 2); g.lineTo(W / 2, H * 0.1); g.lineTo(W * 0.92, H / 2); g.lineTo(W / 2, H * 0.9); g.fill(); g.fillStyle = '#002776'; g.beginPath(); g.arc(W / 2, H / 2, H * 0.23, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.arc(W / 2 + 30, H / 2 + 60, H * 0.38, 3.5, 4.6); g.stroke(); } });
 
 
+// ---------- globo estilo "Alaska": países en colores con bordes y la tierra levantada ----------
+let GLOBE_MAT = null;
+function globeMat() {
+  if (GLOBE_MAT) return GLOBE_MAT;
+  const L = new THREE.TextureLoader(); const map = L.load('/datos/estilo_mundo.png'); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const disp = L.load('/datos/tierra_mundo.png');
+  GLOBE_MAT = new THREE.MeshToonMaterial({ map, displacementMap: disp, displacementScale: 0.16, gradientMap: toon(0xffffff).gradientMap });
+  GLOBE_MAT.userData.outlineParameters = { thickness: 0.004, color: [0, 0, 0], alpha: 1 };
+  return GLOBE_MAT;
+}
 // ---------- globo con regiones que se levantan (estilo bloque) ----------
 const GLL = (lon, lat, r = 10) => { const phi = (lon + 180) / 360 * Math.PI * 2, th = (90 - lat) / 180 * Math.PI; return V(-Math.cos(phi) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(phi) * Math.sin(th) * r); };
 function globeScene() {
@@ -52,10 +62,8 @@ function globeScene() {
   const st = []; const R = rng(31); for (let i = 0; i < 400; i++) { const v = V(R() - 0.5, R() - 0.5, R() - 0.5).normalize().multiplyScalar(300); st.push(v.x, v.y, v.z); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(st, 3)); scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false })));
   scene.add(new THREE.AmbientLight(0xffffff, 0.9)); const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(-5, 3, 8); scene.add(dl);
-  const tex = new THREE.TextureLoader().load('/datos/mundo.jpg'); tex.colorSpace = THREE.SRGBColorSpace;
   const globe = new THREE.Group(); scene.add(globe);
-  const gm = new THREE.MeshLambertMaterial({ map: tex }); gm.userData.outlineParameters = { thickness: 0.004, color: [0, 0, 0], alpha: 1 };
-  globe.add(new THREE.Mesh(new THREE.SphereGeometry(10, 96, 64), gm));
+  globe.add(new THREE.Mesh(new THREE.SphereGeometry(10, 720, 360), globeMat()));
   return { scene, globe };
 }
 function sphereSlab(parent, rings, topMat, wallMat) {
@@ -87,7 +95,7 @@ function sphereSlab(parent, rings, topMat, wallMat) {
   return {
     top: top.m, wall: wall.m,
     setLift(h) {
-      if (h === cur) return; cur = h; const r1 = 10.02 + h, r0 = 9.97;
+      if (h === cur) return; cur = h; const r1 = 10.18 + h, r0 = 9.97;
       const pa = top.g.attributes.position.array; top.list.forEach((p, i) => { const v = GLL(p[0], p[1], r1); pa.set([v.x, v.y, v.z], i * 3); });
       top.g.attributes.position.needsUpdate = true; top.g.computeVertexNormals();
       const pw = wall.g.attributes.position.array; wall.list.forEach((p, i) => { const v = GLL(p[0], p[1], kinds[i] ? r1 : r0); pw.set([v.x, v.y, v.z], i * 3); });
@@ -365,13 +373,11 @@ export function escenas(ctx) {
     const st = []; const R = rng(31); for (let i = 0; i < 400; i++) { const v = V(R() - 0.5, R() - 0.5, R() - 0.5).normalize().multiplyScalar(300); st.push(v.x, v.y, v.z); }
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(st, 3)); scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false })));
     scene.add(new THREE.AmbientLight(0xffffff, 0.9)); const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(-5, 3, 8); scene.add(dl);
-    const tex = new THREE.TextureLoader().load('/datos/mundo.jpg'); tex.colorSpace = THREE.SRGBColorSpace;
     const globe = new THREE.Group(); scene.add(globe);
-    const gm = new THREE.MeshLambertMaterial({ map: tex }); gm.userData.outlineParameters = { thickness: 0.004, color: [0, 0, 0], alpha: 1 };
-    globe.add(new THREE.Mesh(new THREE.SphereGeometry(10, 64, 48), gm));
+    globe.add(new THREE.Mesh(new THREE.SphereGeometry(10, 720, 360), globeMat()));
     const ll = (lon, lat, r = 10) => { const phi = (lon + 180) / 360 * Math.PI * 2, th = (90 - lat) / 180 * Math.PI; return V(-Math.cos(phi) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(phi) * Math.sin(th) * r); };
-    const eq = add(globe, new THREE.TorusGeometry(10.08, 0.09, 8, 120), basic(0xffd60a), [0, 0, 0], [Math.PI / 2, 0, 0]);
-    const kou = ll(-52.65, 5.2, 10.1); add(globe, new THREE.SphereGeometry(0.28, 12, 8), basic(0xff3b3b, { line: 0.004 }), kou.toArray());
+    const eq = add(globe, new THREE.TorusGeometry(10.2, 0.09, 8, 120), basic(0xffd60a), [0, 0, 0], [Math.PI / 2, 0, 0]);
+    const kou = ll(-52.65, 5.2, 10.25); add(globe, new THREE.SphereGeometry(0.28, 12, 8), basic(0xff3b3b, { line: 0.004 }), kou.toArray());
     // flechas de giro de la Tierra: larga en el Ecuador, corta lejos de él
     const spin = [[0, 44, 0xffd60a], [52, 14, 0x9cc3ff]].map(([lat, span, col]) => {
       const m = basic(col, { line: 0.004 }); const g = new THREE.Group(); globe.add(g); const lon0 = -82;
