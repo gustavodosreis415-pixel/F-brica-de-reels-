@@ -31,7 +31,7 @@ def d_de(P, rings, dx=0, dy=0):
 
 def linea(P, pts, col, w, dash=''):
     d='M'+'L'.join('%.1f,%.1f'%P(*p) for p in pts); da=f' stroke-dasharray="{dash}"' if dash else ''
-    return (f'<path d="{d}" fill="none" stroke="#000" stroke-width="{w+8}" stroke-linecap="round" stroke-linejoin="round"{da}/>'
+    return (f'<path d="{d}" fill="none" stroke="#000" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round"{da}/>'
             f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"{da}/>')
 
 def etiqueta(P, txt, p, dx, dy, oro=False, size=30):
@@ -46,7 +46,7 @@ def etiqueta(P, txt, p, dx, dy, oro=False, size=30):
 def pais_lab(P, txt, p, size=34):
     x,y=P(*p)
     return (f'<text x="{x}" y="{y}" font-family="Archivo Black" font-size="{size}" letter-spacing="4" text-anchor="middle" '
-            f'fill="rgba(255,255,255,.95)" stroke="rgba(0,0,0,.8)" stroke-width="7" paint-order="stroke fill">{txt}</text>')
+            f'fill="rgba(255,255,255,.95)" stroke="rgba(0,0,0,.8)" stroke-width="4" paint-order="stroke fill">{txt}</text>')
 
 def mapa(nombre, clon, clat, ancho, extra, oscurecer=0.0, cy=0.62):
     P, s = proyeccion(clon, clat, ancho, cy)
@@ -66,9 +66,9 @@ def mapa(nombre, clon, clat, ancho, extra, oscurecer=0.0, cy=0.62):
         tierras.append((iso, r, ORO if iso=='CHL' else PAL[(pr.get('MAPCOLOR9') or 1)%10]))
     for iso,r,c in tierras:   # sombra y lados (relieve)
         if iso=='CHL': o.append(f'<path d="{d_de(P,r,lift*1.2,lift*1.8)}" fill="rgba(0,0,0,.35)"/>')
-        o.append(f'<path d="{d_de(P,r,0,lift*(1.6 if iso=="CHL" else 0.8))}" fill="{ORO_LADO if iso=="CHL" else BORDE}" stroke="{BORDE}" stroke-width="3" stroke-linejoin="round"/>')
+        o.append(f'<path d="{d_de(P,r,0,lift*(1.6 if iso=="CHL" else 0.8))}" fill="{ORO_LADO if iso=="CHL" else BORDE}" stroke="{BORDE}" stroke-width="2" stroke-linejoin="round"/>')
     for iso,r,c in tierras:
-        o.append(f'<path d="{d_de(P,r)}" fill="{c}" stroke="{"#000" if iso=="CHL" else BORDE}" stroke-width="{4 if iso=="CHL" else 3}" stroke-linejoin="round"/>')
+        o.append(f'<path d="{d_de(P,r)}" fill="{c}" stroke="{"#000" if iso=="CHL" else BORDE}" stroke-width="{2.5 if iso=="CHL" else 2}" stroke-linejoin="round"/>')
     if oscurecer: o.append(f'<rect width="{W}" height="{H}" fill="#0b1830" opacity="{oscurecer}"/>')
     o.append(extra(P))
     o.append('</svg>'); open(f'{nombre}.svg','w').write('\n'.join(o))

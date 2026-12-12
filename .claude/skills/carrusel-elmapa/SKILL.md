@@ -63,14 +63,14 @@ grandes). Nada de fondo blanco/negro.
 
 - **Mapa a sangre de fondo** en cada diapositiva (1080x1350), estilo globo toon de Alaska:
   - océano azul `#2f6fb8` con meridianos/paralelos `#5b93d4`;
-  - países en pastel (paleta `PAL` por `MAPCOLOR9` de Natural Earth) con borde oscuro `#1b2535` grueso
+  - países en pastel (paleta `PAL` por `MAPCOLOR9` de Natural Earth) con borde oscuro `#1b2535` fino (2 px)
     y relieve (lado oscuro debajo);
   - **el país del tema en dorado `#F4B63F`**, más elevado, con contorno negro y sombra;
   - rutas/estrechos/fronteras clave en amarillo `#FFD23F` con borde negro; líneas punteadas blancas;
   - nombres de país en mayúsculas espaciadas, blancas con borde negro, sin fondo;
   - etiquetas chicas: pastilla azul oscuro `rgba(12,22,40,.88)` con borde blanco y flecha blanca a un
     punto (dorada con letra negra para el lugar protagonista). Nada de placas blancas grandes.
-- **Textos** como en el reel: título en **Anton** mayúscula, blanco con borde negro grueso y sombra,
+- **Textos** como en el reel: título en **Anton** mayúscula, blanco con borde negro **finito** (7 px; cifras 10 px) y sombra,
   palabra clave en amarillo `#FFD23F`; cifras enormes en Anton amarillo; texto chico en **Archivo Black**
   dentro de tarjeta azul oscuro con borde blanco (`.chico`). Número de diapositiva chico abajo a la
   derecha en pastilla; @elmapaen60segundos en la portada y en la última.
