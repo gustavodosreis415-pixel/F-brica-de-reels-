@@ -45,14 +45,14 @@ export function mapShots(ctx, map) {
     t0: 0, noPunch: true,
     render(t, lt) {
       base(t);
-      camAt({ lon: -57, lat: -14, dist: 66, pitch: 1.33, yaw: 0.0 }, { lon: -52.6, lat: 2.6, dist: 13, pitch: 1.05, yaw: 0.25 }, ease(lt / 4.6));
+      camAt({ lon: -55, lat: -4, dist: 88, pitch: 1.0, yaw: 0.12 }, { lon: -52.8, lat: 4.2, dist: 15, pitch: 0.95, yaw: 0.25 }, ease(lt / 4.6));
       U.uBol.value = 1; U.uLit.value = 1; U.uFlag.value = 1; U.uDim.value = 0.35; U.uBorder.value = 0.6;
-      U.uLG.value = lerp(0.6, 1.1, easeOut(lt / 1.6)) + 0.04 * Math.sin(t * 4);
+      U.uBraFlag.value = 1; U.uLB.value = 0.9; U.uLG.value = 2.2 + 0.08 * Math.sin(t * 4);
       return M.scene;
     },
     overlay(t) {
-      labelAt('BRASIL', P(-50, -9), 0, -120, fadeIn(t, 1.8));
-      labelAt('FRANCIA', P(-53.1, 4.0), 180, -200, fadeIn(t, 2.0));
+      labelAt('BRASIL', P(-50, -9), 0, -120, 1);
+      labelAt('FRANCIA', P(-53.1, 4.0), 200, 120, 1);
       const s = t < 0.2 ? 1 : 1 + 0.03 * Math.sin(t * 3);
       bigText('¿BRASIL LIMITA', W / 2, 300, fitSize('¿BRASIL LIMITA', 150, 980), '#ffffff', 1, s, 'Anton', 20);
       bigText('CON FRANCIA?', W / 2, 470, fitSize('CON FRANCIA?', 170, 980), '#FFD60A', 1, s, 'Anton', 22);
@@ -128,23 +128,39 @@ export function mapShots(ctx, map) {
   });
   // ---- "...desde ahí, en el puerto espacial de Kourou"
   const KOU = [-52.65, 5.17];
+  const trajPts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; trajPts.push([lerp(KOU[0], -45, Math.pow(u, 1.3)), lerp(KOU[1], 8.5, u), 0.05 + 3.2 * Math.sin(u * Math.PI / 2)]); }
+  const trajW = () => new THREE.CatmullRomCurve3(trajPts.map(([lo, la, h]) => { const v = P(KOU[0], KOU[1], 0); v.x += lo - KOU[0]; v.z -= la - KOU[1]; v.y += h; return v; }));
   S.push({
-    t0: 31.85,
+    t0: 29.9,
     render(t, lt) {
       base(t);
       U.uLit.value = 1; U.uFlag.value = 1; U.uBol.value = 0.5; U.uDim.value = 0.3; U.uBorder.value = 0.4;
-      U.uLG.value = lerp(0.15, 0.5, eback(lt / 0.8));
-      camAt({ lon: -53.0, lat: 4.3, dist: 8.5, pitch: 0.95, yaw: 0.5 }, { lon: -52.8, lat: 4.8, dist: 6.0, pitch: 0.75, yaw: -0.1 }, ease(lt / 2.35));
-      const p = P(KOU[0], KOU[1], 0.0); pad.visible = rk.visible = true; pad.position.copy(p);
-      const rise = Math.max(0, t - 32.7); rk.position.copy(p).add(new THREE.Vector3(0, 0.03 + 1.6 * rise * rise, 0));
-      rk.getObjectByName('fl').visible = t > 32.4; rk.getObjectByName('fl').scale.y = 0.8 + 0.3 * Math.sin(t * 40);
-      const h = rk.position.y - p.y; if (h > 0.1) { trail.visible = true; trail.scale.set(1, h, 1); trail.position.copy(p).add(new THREE.Vector3(0, h / 2, 0)); }
+      U.uLG.value = lerp(0.2, 0.5, eback(lt / 0.6));
+      const cm = ease((t - 30.6) / 3.4);
+      camAt({ lon: -52.9, lat: 4.4, dist: 6.5, pitch: 0.8, yaw: 0.15 }, { lon: -49.5, lat: 4.5, dist: 22, pitch: 1.3, yaw: 0.0 }, cm);
+      const p = P(KOU[0], KOU[1], 0.0); pad.visible = rk.visible = true; pad.position.copy(p); pad.scale.setScalar(1);
+      const u = clamp((t - 30.3) / 3.6, 0, 1), uu = u * u * (1.6 - 0.6 * u);
+      const curve = trajW(); const pos = curve.getPoint(Math.max(0.0001, uu)), tan = curve.getTangent(Math.max(0.0001, uu));
+      rk.position.copy(u > 0 ? pos : p.clone().add(new THREE.Vector3(0, 0.03, 0)));
+      rk.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), u > 0 ? tan : new THREE.Vector3(0, 1, 0));
+      rk.scale.setScalar(1 + 2.6 * cm);
+      rk.getObjectByName('fl').visible = t > 30.1; rk.getObjectByName('fl').scale.y = 0.8 + 0.3 * Math.sin(t * 40);
       return M.scene;
     },
     overlay(t) {
-      labelAt('KOUROU', P(KOU[0], KOU[1]), -150, -220, fadeIn(t, 32.0));
-      labelAt('CAYENA', P(-52.33, 4.93), 170, 150, fadeIn(t, 32.3), { size: 30 });
-          },
+      // flecha de la trayectoria
+      const u = clamp((t - 30.3) / 3.6, 0, 1), uu = u * u * (1.6 - 0.6 * u);
+      if (uu > 0.02) {
+        const curve = trajW(); const pts = curve.getPoints(80).slice(0, Math.max(2, Math.floor(81 * uu))).map(v => project(v));
+        g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash([26, 16]);
+        for (const [c, w] of [['#000', 18], ['#FFD60A', 10]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+        g.restore();
+      }
+      labelAt('KOUROU', P(KOU[0], KOU[1]), 40, 200, fadeIn(t, 30.0));
+      labelAt('GUAYANA FRANCESA', P(-53.3, 3.6), 130, 300, fadeIn(t, 31.5) * (1 - fadeIn(t, 33.7)), { size: 30, color: '#9cc3ff' });
+      labelAt('AL ESPACIO', trajW().getPoint(clamp(((t - 30.3) / 3.6) ** 2, 0, 1)), 120, 160, fadeIn(t, 31.8), { size: 32, color: '#FFD60A' });
+      labelAt('OCÉANO ATLÁNTICO', P(-46.5, 2.5), 0, 120, fadeIn(t, 32.6), { size: 28, color: '#bfe3ff' });
+    },
   });
   // ---- final: "...está en la Amazonia. ¿Lo sabías o te acabas de enterar?"
   S.push({

@@ -194,24 +194,34 @@ export function escenas(ctx) {
     scene.background = new THREE.Color(0x3b2a1e);
     lights(scene, { pos: [4, 10, 6], ext: 8, far: 30, int: 2.4, hemi: 1.0 });
     add(scene, new THREE.BoxGeometry(30, 0.4, 30), toon(0x7a4a28), [0, -0.2, 0]);
-    const face = (n) => canvasTex(256, 256, (g, w, h) => {
-      g.fillStyle = n === 2 ? '#d9b44a' : '#c9ccd2'; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill();
-      g.fillStyle = n === 2 ? '#c9ccd2' : '#d9b44a'; g.beginPath(); g.arc(128, 128, 88, 0, 7); g.fill();
-      g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 4; g.beginPath(); g.arc(128, 128, 88, 0, 7); g.stroke();
-      g.fillStyle = '#5a4a20'; g.font = 'bold 120px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n === 2 ? '2' : '1', 112, 130); g.font = 'bold 60px Arial'; g.fillText('€', 175, 105);
-      g.fillStyle = '#ffd94a'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.beginPath(); g.arc(128 + Math.cos(a) * 108, 128 + Math.sin(a) * 108, 6, 0, 7); g.fill(); }
+    // billetes de euro genéricos (diseño propio, no reproducen los reales)
+    const note = (v, c1, c2) => canvasTex(512, 256, (g, w, h) => {
+      const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(380, 128, 20 + i * 9, 0, 7); g.stroke(); }
+      g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(14, 14, w - 28, 6); g.fillRect(14, h - 20, w - 28, 6);
+      g.fillStyle = '#ffd94a'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.beginPath(); g.arc(380 + Math.cos(a) * 48, 128 + Math.sin(a) * 48, 6, 0, 7); g.fill(); }
+      g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 6; g.font = 'bold 120px Arial'; g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.strokeText(v, 40, 120); g.fillText(v, 40, 120); g.font = 'bold 76px Arial'; g.strokeText('€', 380 - 22, 132); g.fillText('€', 380 - 22, 132);
+      g.font = 'bold 30px Arial'; g.fillText('EURO', 44, 205);
     });
-    const f1 = face(1), f2 = face(2); const edge = toon(0xd9b44a);
+    const kinds = [note('20', '#3b6fc7', '#7fb0f0'), note('50', '#e07a1f', '#f5b569'), note('10', '#d1434a', '#f08a8e')].map(tx => toon(0xffffff, { map: tx, side: THREE.DoubleSide }));
     const coins = [];
-    for (let i = 0; i < 26; i++) {
-      const tf = i % 2 ? f1 : f2; const m = [edge, toon(0xffffff, { map: tf }), toon(0xffffff, { map: tf })];
-      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.11, 32), m); c.castShadow = true; scene.add(c);
-      coins.push({ c, x: (R() - 0.5) * 4.5, z: (R() - 0.5) * 3.5, t0: 18.7 + R() * 1.2, ry: R() * 6, sp: 2 + R() * 4, h: 0.06 + (i % 5) * 0.12 });
+    for (let i = 0; i < 28; i++) {
+      const geo = new THREE.PlaneGeometry(1.5, 0.75, 10, 2); geo.rotateX(-Math.PI / 2); const base = geo.attributes.position.array.slice();
+      const c = new THREE.Mesh(geo, kinds[i % 3]); c.castShadow = true; scene.add(c);
+      coins.push({ c, geo, base, x: (R() - 0.5) * 3.6, z: (R() - 0.5) * 2.6, t0: 18.6 + R() * 1.3, ry: R() * 6, sp: R() * 6, h: 0.02 + i * 0.012, ph: R() * 6 });
     }
     S.push({
       t0: 18.7,
       render(t, lt) {
-        coins.forEach(o => { const k = clamp((t - o.t0) / 0.45, 0, 1); o.c.position.set(o.x, lerp(7, o.h, easeOut(k)) + (k >= 1 ? Math.abs(Math.sin((t - o.t0 - 0.45) * 12)) * 0.15 * Math.exp(-(t - o.t0 - 0.45) * 6) : 0), o.z); o.c.rotation.set(lerp(o.sp * 3, 0.06, k), o.ry + t * (1 - k) * 4, lerp(1.2, 0.04, k)); o.c.visible = t > o.t0 - 0.05; });
+        coins.forEach(o => {
+          const k = clamp((t - o.t0) / 0.9, 0, 1); o.c.visible = t > o.t0 - 0.05;
+          const fall = easeOut(k); o.c.position.set(o.x + Math.sin(t * 3 + o.ph) * 0.4 * (1 - k), lerp(6, o.h, fall), o.z + Math.cos(t * 2.5 + o.ph) * 0.3 * (1 - k));
+          o.c.rotation.set(Math.sin(t * 4 + o.ph) * 0.6 * (1 - k), o.ry + (1 - k) * 2, Math.cos(t * 3.5 + o.sp) * 0.5 * (1 - k));
+          const p = o.geo.attributes.position.array, b = o.base, cr = 0.18 * (1 - k) + 0.03;
+          for (let j = 0; j < p.length; j += 3) p[j + 1] = b[j + 1] + Math.sin(b[j] * 2.2 + t * 6 + o.ph) * cr;
+          o.geo.attributes.position.needsUpdate = true; o.geo.computeVertexNormals();
+        });
         const k = ease(lt / 1.5); cameraLook(camera, V(lerp(1.5, -0.8, k), lerp(5.2, 4.2, k), lerp(5.5, 4.6, k)), V(0, 0.3, 0));
         return scene;
       },
@@ -318,17 +328,17 @@ export function escenas(ctx) {
     const flameM = basic(0xffb02e, { line: 0.004 }), coreM = basic(0xfff6c0);
     const flames = [[-2.1, 0.9], [2.1, 0.9], [0, 1.3]].map(([x, r]) => { const f = new THREE.Group(); f.position.set(x, -0.9, 0); rocket.add(f); add(f, new THREE.ConeGeometry(r, 6, 12), flameM, [0, -3, 0], [Math.PI, 0, 0]); add(f, new THREE.ConeGeometry(r * 0.55, 3.5, 10), coreM, [0, -1.8, 0], [Math.PI, 0, 0]); f.traverse(m => m.castShadow = false); return f; });
     const smokeM = toon(0xf2f2f2, { noLine: true }); const puffs = [];
-    for (let i = 0; i < 40; i++) { const a = R() * 6.28; const m = add(scene, new THREE.IcosahedronGeometry(2.5, 1), smokeM, [0, 2, 0]); m.userData = { a, sp: 6 + R() * 10, t0: 30.2 + R() * 1.2, up: R() * 4 }; m.castShadow = false; puffs.push(m); }
+    for (let i = 0; i < 40; i++) { const a = R() * 6.28; const m = add(scene, new THREE.IcosahedronGeometry(2.5, 1), smokeM, [0, 2, 0]); m.userData = { a, sp: 6 + R() * 10, t0: 28.75 + R() * 0.8, up: R() * 4 }; m.castShadow = false; puffs.push(m); }
     S.push({
       t0: 28.1,
       render(t, lt) {
-        const ign = t > 30.15, rise = Math.max(0, t - 30.55);
+        const ign = t > 28.7, rise = Math.max(0, t - 29.0);
         rocket.position.y = 2.2 + 3 * rise * rise + Math.sin(t * 60) * 0.03 * (ign ? 1 : 0);
         flames.forEach((f, i) => { f.visible = ign; const s = 0.8 + 0.3 * Math.sin(t * 40 + i) + Math.min(1, rise) * 0.8; f.scale.set(1, s, 1); });
         puffs.forEach(m => { const k = clamp((t - m.userData.t0) / 2.5, 0, 1); m.visible = k > 0; const r = 3 + easeOut(k) * m.userData.sp * 2.5; m.position.set(Math.cos(m.userData.a) * r, 2 + m.userData.up * k, Math.sin(m.userData.a) * r); m.scale.setScalar(0.6 + k * 2.2); });
         let pos, tgt;
-        if (t < 30.15) { const k = ease((t - 28.1) / 2.05); pos = V(lerp(-56, -40, k), lerp(12, 9, k), lerp(65, 50, k)); tgt = V(0, lerp(14, 11, k), 0); }
-        else { const k = ease((t - 30.15) / 1.7); pos = V(-40, lerp(9, 7, k), 50); tgt = V(0, Math.max(11, rocket.position.y + 10), 0); }
+        if (t < 28.7) { const k = ease((t - 28.1) / 0.6); pos = V(lerp(-56, -40, k), lerp(12, 9, k), lerp(65, 50, k)); tgt = V(0, lerp(14, 11, k), 0); }
+        else { const k = ease((t - 28.7) / 1.2); pos = V(-40, lerp(9, 7, k), 50); tgt = V(0, Math.max(11, rocket.position.y + 10), 0); }
         cameraLook(camera, pos, tgt);
         return scene;
       },
@@ -427,10 +437,11 @@ export function escenas(ctx) {
     sky(scene, 0x3d95e6, 0xe6f3ea); scene.fog = new THREE.Fog(0xd8ece0, 80, 360);
     lights(scene, { pos: [40, 60, 30], ext: 70, far: 220, int: 2.4 });
     ground(scene, 600, 600, 40, 0x3f7f35, (x, z) => Math.abs(z) < 34 ? -3 : -3 + Math.min(4.5, (Math.abs(z) - 34) * 0.6));
-    const rio = sea(scene, 600, 70, 60, { shoreDist: (x, z) => 35 - Math.abs(z), grad: 10, deep: 0x5b7f5a, shallow: 0x7f9a6a }); rio.mesh.position.set(0, -1.2, 0);
+    const rio = sea(scene, 600, 70, 60, { shoreDist: (x, z) => 35 - Math.abs(z), grad: 10, deep: 0x1f6e9e, shallow: 0x4aa3c4 }); rio.mesh.position.set(0, -1.2, 0);
     jungle(scene, R, 600, [-160, 160, -180, 180], (x, z) => Math.abs(z) < 40 || (Math.abs(x) < 8), 1.4);
     const deckM = toon(0xe6e2da), pyl = toon(0xf2f0ea), cab = toon(0xffffff);
     add(scene, new THREE.BoxGeometry(5, 0.8, 92), deckM, [0, 6, 0]);
+    for (const zp of [-30, 0, 30]) add(scene, new THREE.BoxGeometry(2.2, 9, 2.2), deckM, [0, 1.2, zp]);
     for (const s of [-1, 1]) add(scene, new THREE.BoxGeometry(0.2, 0.6, 92), toon(0xd0392b), [s * 2.45, 6.6, 0]);
     add(scene, new THREE.PlaneGeometry(4.4, 92), toon(0x4a4d52, { noLine: true }), [0, 6.42, 0], [-Math.PI / 2, 0, 0]);
     for (const zp of [-14, 14]) {
@@ -442,15 +453,20 @@ export function escenas(ctx) {
       }
     }
     for (const [zz, f] of [[52, flagBrasil(4, 2.8)], [-52, flagFrancia(4, 2.8)]]) { const p = pole(scene, 7, zz, 10); p.position.y = 1.5; f.group.position.y = 8.6; p.add(f.group); scene.userData[zz] = f; }
-    add(scene, new THREE.PlaneGeometry(4.4, 40), toon(0x4a4d52, { noLine: true }), [0, 1.6, 66], [-Math.PI / 2, 0, 0]);
-    add(scene, new THREE.PlaneGeometry(4.4, 40), toon(0x4a4d52, { noLine: true }), [0, 1.6, -66], [-Math.PI / 2, 0, 0]);
+    for (const sg of [-1, 1]) {
+      add(scene, new THREE.PlaneGeometry(4.4, 40), toon(0x4a4d52, { noLine: true }), [0, 1.62, sg * 82], [-Math.PI / 2, 0, 0]);
+      const L = Math.hypot(16, 4.82), ang = Math.atan2(4.82, 16) * sg;
+      add(scene, new THREE.BoxGeometry(5, 0.8, L), deckM, [0, 4.01 - 0.4 + 0.02, sg * 54], [ang, 0, 0]);
+      add(scene, new THREE.PlaneGeometry(4.4, L), toon(0x4a4d52, { noLine: true }), [0, 4.03, sg * 54], [-Math.PI / 2 + ang, 0, 0]);
+      for (const sx of [-1, 1]) add(scene, new THREE.BoxGeometry(0.2, 0.6, L), toon(0xd0392b), [sx * 2.45, 4.31, sg * 54], [ang, 0, 0]);
+    }
     const car = hatch(0xf2b51d); scene.add(car.root);
     S.push({
       t0: 41.5,
       render(t, lt) {
         scene.userData[52].update(t); scene.userData[-52].update(t + 1); rio.update(t, 0.3);
-        const z = lerp(60, -60, clamp((t - 41.8) / 6.6, 0, 1)); const y = Math.abs(z) > 47 ? 1.6 : Math.abs(z) > 40 ? lerp(6.4, 1.6, (Math.abs(z) - 40) / 7) : 6.4;
-        car.root.position.set(1.1, y, z); car.root.rotation.y = Math.PI / 2; car.wheels.forEach(w => w.spin.rotation.z = -z / 0.31);
+        const z = lerp(72, -72, clamp((t - 41.6) / 6.9, 0, 1)); const az = Math.abs(z); const y = az > 62 ? 1.62 : az > 46 ? lerp(6.42, 1.62, (az - 46) / 16) : 6.42;
+        car.root.position.set(1.1, y, z); car.root.rotation.set(0, Math.PI / 2, 0); if (az > 46 && az < 62) car.root.rotation.z = Math.sign(z) * Math.atan2(4.82, 16); car.wheels.forEach(w => w.spin.rotation.z = -z / 0.31);
         const a = lerp(-0.95, -0.35, ease(lt / 7.1));
         cameraLook(camera, V(Math.cos(a) * 75, lerp(30, 20, ease(lt / 7.1)), Math.sin(a) * 75 * -1 + 0), V(0, 6, lerp(10, -6, ease(lt / 7.1))));
         return scene;

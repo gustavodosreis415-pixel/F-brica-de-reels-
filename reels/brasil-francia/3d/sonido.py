@@ -62,7 +62,10 @@ put(whoosh(0.8), 4.3, 0.15); put(whoosh(0.8), 58.1, 0.13)
 def moneda(f0):
     n = int(0.5 * SR); t = np.arange(n) / SR
     s = sum(a * np.sin(2 * np.pi * f0 * r * t) for r, a in [(1, 1), (2.76, 0.6), (5.4, 0.3)]); return s * env(n, 0.001, 0.12)
-put(moneda(2100), 19.3, 0.12, -0.3); put(moneda(2500), 19.75, 0.10, 0.3)
+def papel(d=0.9):
+    n = int(d * SR); t = np.arange(n) / SR
+    return bp(noise(n), 1500, 6000) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 9 * t))) * fade(n, 0.05, 0.3)
+put(papel(), 18.9, 0.07, -0.3); put(papel(1.1), 19.5, 0.06, 0.3)
 def cohete(d=3.6):
     n = int(d * SR); s = lp(noise(n), 300, 4) * 2 + bp(noise(n), 400, 2000) * 0.6
     return s / np.abs(s).max() * fade(n, 0.15, 1.2)

@@ -47,7 +47,7 @@ export async function createMap() {
 
   const U = {
     uCol: { value: colTex }, uH: { value: hTex }, uM1: { value: mask1 }, uM1v: { value: mask1v }, uM2: { value: mask2 },
-    uExag: { value: EXAG }, uTime: { value: 0 }, uLB: { value: 0 }, uLG: { value: 0 }, uLD: { value: 0 },
+    uExag: { value: EXAG }, uTime: { value: 0 }, uLB: { value: 0 }, uBraFlag: { value: 0 }, uLG: { value: 0 }, uLD: { value: 0 },
     uBol: { value: 0 }, uBolC: { value: new THREE.Color(0x1fb24a) }, uFlag: { value: 0 }, uFlagX: { value: new THREE.Vector2((-54.62 + 84) / 52, (-51.6 + 84) / 52) },
     uLit: { value: 0 }, uLitMix: { value: 0 }, uWipe: { value: -1 }, uChiC: { value: new THREE.Color(0xff8a1a) },
     uChi: { value: 0 }, uPer: { value: 0 }, uPerC: { value: new THREE.Color(0xff7a2a) },
@@ -68,7 +68,7 @@ export async function createMap() {
         vec4 mv = modelViewMatrix * vec4(p,1.0); vDist = -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: /* glsl */`
       uniform sampler2D uCol, uH, uM1, uM2; uniform float uTime, uBol, uLit, uLitMix, uWipe, uChi, uPer, uPar, uBorder, uParch, uDim, uSnow, uRev, uSat, uFogN, uFogF;
-      uniform vec3 uBolC, uChiC, uPerC, uParC, uFogC; uniform vec2 uRevC, uTexel, uFlagX; uniform float uFlag, uLB, uLG, uLD; varying vec2 vUv; varying float vH; varying float vDist; varying vec3 vM; varying vec3 vPos;
+      uniform vec3 uBolC, uChiC, uPerC, uParC, uFogC; uniform vec2 uRevC, uTexel, uFlagX; uniform float uBraFlag; uniform float uFlag, uLB, uLG, uLD; varying vec2 vUv; varying float vH; varying float vDist; varying vec3 vM; varying vec3 vPos;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
       float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
         return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
@@ -118,6 +118,18 @@ export async function createMap() {
         litC = mix(litC, tri, uFlag);
         float lit = m1.g * uLit * rev;
         c = mix(c, litC, lit * mix(0.55, 0.85, uFlag)); c = mix(c, mix(vec3(1.0,0.95,0.7), vec3(1.0,0.8,0.8), litMix), edge(m1.g) * uLit * rev);
+        // bandera de Brasil pintada arriba de Brasil
+        if (uBraFlag > 0.0) {
+          vec2 ll = vec2(-84.0 + vUv.x * 52.0, -58.0 + vUv.y * 72.0);
+          vec2 f = vec2((ll.x + 73.0) / 38.5, (ll.y + 33.0) / 38.0);
+          vec3 bc = vec3(0.0, 0.61, 0.23);
+          if (abs(f.x - 0.5) / 0.44 + abs(f.y - 0.5) / 0.4 < 1.0) bc = vec3(1.0, 0.87, 0.0);
+          float rr = length((ll - vec2(-53.75, -14.0)) / vec2(1.0, 1.0));
+          if (rr < 8.2) bc = vec3(0.0, 0.15, 0.46);
+          if (rr < 8.2 && abs(length(ll - vec2(-53.75, -26.0)) - 13.5) < 0.9) bc = vec3(1.0);
+          bc *= 0.88 + 0.12 * sh;
+          c = mix(c, bc, m1.r * uBraFlag * 0.92);
+        }
         float chi = clamp(m1.b - m1.g, 0.0, 1.0) * uChi;
         c = mix(c, uChiC, chi * 0.45); c = mix(c, vec3(1.0,0.8,0.8), edge(m1.b) * uChi);
         c = mix(c, uPerC, m2.g * uPer * 0.45); c = mix(c, vec3(1.0,0.85,0.7), edge(m2.g) * uPer);
@@ -171,7 +183,7 @@ export async function createMap() {
   }
   function reset() {
     Object.assign(U.uBol, { value: 0 }); U.uLit.value = 0; U.uLitMix.value = 0; U.uWipe.value = -1; U.uChi.value = 0;
-    U.uPer.value = 0; U.uPar.value = 0; U.uBorder.value = 0.5; U.uParch.value = 0; U.uDim.value = 0; U.uSnow.value = 0; U.uRev.value = 2; U.uFlag.value = 0; U.uLB.value = 0; U.uLG.value = 0; U.uLD.value = 0;
+    U.uPer.value = 0; U.uPar.value = 0; U.uBorder.value = 0.5; U.uParch.value = 0; U.uDim.value = 0; U.uSnow.value = 0; U.uRev.value = 2; U.uFlag.value = 0; U.uLB.value = 0; U.uBraFlag.value = 0; U.uLG.value = 0; U.uLD.value = 0;
   }
   return { scene, mesh, U, world, liftAt, uvOf, setCam, reset, heightAt, geo };
 }
