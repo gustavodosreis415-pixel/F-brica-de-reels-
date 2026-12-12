@@ -1,0 +1,2 @@
+{ "name": "brasil-francia-3d", "private": true, "type": "module",
+  "dependencies": { "three": "^0.170.0", "@fontsource/anton": "^5.0.0", "@fontsource/archivo-black": "^5.0.0" } }

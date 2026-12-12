@@ -32,6 +32,7 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
     cabecera `x-goog-api-key`.
   - Nunca subas tokens ni claves a git (`.gemini_key`, `.cloudflare_token` y `.env` están en `.gitignore`).
   - Pollinations sin cuenta se probó y se descartó: baja resolución y marca de agua.
+- Si el usuario manda un video con fondo blanco (voz) + guion/prompt de animación: usar la skill **`reel-3d-lowpoly`** (estilo bloqueado, manda sobre este archivo).
 - Lee **`reglas/`** completo antes de planear un reel. Son las reglas del usuario y mandan sobre
   todo lo de este archivo.
 - Mira **`referencias/`**: describe el estilo al que apuntamos.
