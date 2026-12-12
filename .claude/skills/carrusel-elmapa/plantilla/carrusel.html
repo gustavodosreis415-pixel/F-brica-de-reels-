@@ -10,7 +10,8 @@
   body { background: #333; }
   .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; margin-bottom: 20px;
            background: #2f6fb8; color: #fff; }
-  .slide > svg.fondo { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+  .fondo, .fondo img, .fondo svg { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+  .slide.centro .fondo img { filter: brightness(.8); }
   .cont { position: absolute; left: 60px; right: 60px; top: 70px; display: flex; flex-direction: column;
           align-items: center; gap: 30px; text-align: center; }
   .centro .cont { top: 50%; transform: translateY(-50%); }
@@ -28,7 +29,7 @@
   .num { right: 40px; } .cuenta { left: 40px; }
 </style></head><body>
 <section class="slide">
-  <svg class="fondo"><!-- mapa de mapas.py (lo mete armar.py) --></svg>
+  <!--FONDO-->
   <div class="cont">
     <div class="grande">Gancho en blanco.<br><b>Golpe en amarillo.</b></div>
     <div class="chico">Texto chico en tarjeta, máx. 25 palabras, con <b>el dato</b> en amarillo.</div>
@@ -37,7 +38,7 @@
 </section>
 
 <section class="slide centro">
-  <svg class="fondo"></svg>
+  <!--FONDO-->
   <div class="cont"><div class="cifra">1881</div><div class="chico">Cifra enorme + explicación corta.</div></div>
   <div class="num">2/9</div>
 </section>
