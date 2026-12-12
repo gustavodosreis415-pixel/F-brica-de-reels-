@@ -1,0 +1,132 @@
+{
+ "bpm": 100,
+ "key": "D",
+ "music_db": -15,
+ "sfx_db": -4,
+ "sections": [
+  {
+   "t": 0,
+   "mode": "tense"
+  },
+  {
+   "t": 3.68,
+   "mode": "groove"
+  },
+  {
+   "t": 28.08,
+   "mode": "drop"
+  },
+  {
+   "t": 29.92,
+   "mode": "groove"
+  },
+  {
+   "t": 39.44,
+   "mode": "tense"
+  },
+  {
+   "t": 49.6,
+   "mode": "drop"
+  },
+  {
+   "t": 52.16,
+   "mode": "groove"
+  },
+  {
+   "t": 57.62,
+   "mode": "outro"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "type": "impact"
+  },
+  {
+   "t": 2.6,
+   "type": "riser",
+   "dur": 1.0,
+   "db": -10
+  },
+  {
+   "t": 3.68,
+   "type": "whoosh",
+   "db": -10
+  },
+  {
+   "t": 4.0,
+   "type": "pop",
+   "db": -3
+  },
+  {
+   "t": 7.5,
+   "type": "pop",
+   "db": -5
+  },
+  {
+   "t": 9.76,
+   "type": "sparkle",
+   "db": -8
+  },
+  {
+   "t": 15.2,
+   "type": "bigpop",
+   "db": -4
+  },
+  {
+   "t": 19.68,
+   "type": "ding",
+   "db": -6
+  },
+  {
+   "t": 22.72,
+   "type": "ding",
+   "db": -6
+  },
+  {
+   "t": 30.08,
+   "type": "thud",
+   "db": -4
+  },
+  {
+   "t": 31.6,
+   "type": "stamp",
+   "db": -3
+  },
+  {
+   "t": 40.88,
+   "type": "tick",
+   "db": -6
+  },
+  {
+   "t": 42.9,
+   "type": "boom",
+   "db": -3
+  },
+  {
+   "t": 49.1,
+   "type": "error",
+   "db": -6
+  },
+  {
+   "t": 52.16,
+   "type": "impact",
+   "db": -3
+  },
+  {
+   "t": 56.4,
+   "type": "thud",
+   "db": -5
+  },
+  {
+   "t": 57.62,
+   "type": "whoosh",
+   "db": -10
+  },
+  {
+   "t": 59.4,
+   "type": "sparkle",
+   "db": -6
+  }
+ ]
+}

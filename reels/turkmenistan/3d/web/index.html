@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2)}
+@font-face{font-family:ArchivoBlack;src:url(archivo-black-latin-400-normal.woff2)}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#0b1830}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden}
+#shot{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;font-family:Anton,sans-serif;color:#fff}
+.stroke{paint-order:stroke fill;-webkit-text-stroke:10px #000;text-shadow:0 6px 10px rgba(0,0,0,.5)}
+#cap{position:absolute;left:70px;right:150px;top:1455px;text-align:center;font-size:66px;line-height:1.1;text-transform:uppercase;letter-spacing:1px}
+#cap .w{display:inline-block;margin:0 7px}
+#cap .hl{color:#FFD23F}
+#hook{position:absolute;left:0;right:0;top:150px;text-align:center}
+#hook .l1{font-size:92px;line-height:1.02;color:#fff}
+#hook .l1 b{color:#FFD23F;font-weight:normal}
+#card{position:absolute;left:36px;top:120px;display:flex;align-items:center;gap:16px;background:rgba(10,20,40,.82);border:3px solid rgba(255,255,255,.85);border-radius:20px;padding:14px 22px 14px 14px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+#card .rk{font-family:Anton;font-size:64px;line-height:1;background:#F4B63F;color:#111;border-radius:14px;padding:4px 14px 8px;border:3px solid #000}
+#card .rk.out{background:#9aa3ad}
+#card .nm{font-family:ArchivoBlack;font-size:36px;line-height:1.1;display:flex;align-items:center;gap:10px}
+#card .nm img{width:54px;height:36px;border:2px solid #000;border-radius:4px}
+#card .sub{font-family:ArchivoBlack;font-size:24px;color:#bcd0e8;margin-top:2px}
+#card .km{font-family:Anton;font-size:44px;color:#FFD23F;line-height:1.1;margin-top:4px;letter-spacing:1px}
+#card .row{font-family:ArchivoBlack;font-size:24px;display:flex;align-items:center;gap:8px;margin-top:4px;color:#e6eef8}
+#card .row img{width:36px;height:24px;border:2px solid #000;border-radius:3px}
+#card .row b{font-family:Anton;font-weight:normal;font-size:30px;color:#FFD23F}
+.pie{width:64px;height:64px;border-radius:50%;border:3px solid #000;display:inline-block}
+.lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:ArchivoBlack;font-size:26px;color:#fff;background:rgba(12,22,40,.85);border:2px solid rgba(255,255,255,.9);border-radius:10px;padding:3px 10px 5px}
+.lab.city{transform:translate(14px,-50%);font-size:24px}
+.lab.cap::before{content:"★ ";color:#FFD23F}
+.lab.country{background:none;border:none;font-size:26px;letter-spacing:3px;color:rgba(255,255,255,.92);paint-order:stroke fill;-webkit-text-stroke:5px rgba(0,0,0,.75)}
+.lab.state{background:#F4B63F;color:#111;border-color:#000}
+.lab.bar{transform:translate(-50%,0);font-size:22px;padding:2px 8px 4px;text-align:center}
+.lab.bar small{display:block;font-family:Anton;font-size:24px;color:#FFD23F}
+.lab.gold{background:#F4B63F;color:#111;border-color:#000}
+.lab.gold small{color:#111}
+.lab.blue{background:#2f6fd0}.lab.red{background:#cf3b30}.lab.green{background:#2f9b52}
+.lab.q{font-family:Anton;font-size:120px;line-height:1;padding:0 26px 6px;border:5px solid #000;border-radius:24px}
+.lab.big{font-family:Anton;font-size:56px;letter-spacing:2px;padding:2px 22px 6px;border-width:4px}
+#card .km.yr{position:relative;display:inline-block;font-size:64px}
+#card .km.yr i{position:absolute;left:-4%;top:48%;height:9px;background:#e3262f;border:2px solid #000;transform:rotate(-8deg);border-radius:4px}
+</style>
+<script type="importmap">{"imports":{"three":"../../../../node_modules/three/build/three.module.js","three/addons/":"../../../../node_modules/three/examples/jsm/"}}</script>
+<script src="data.js"></script>
+<script src="geo.js"></script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<img id="shot">
+<div id="ov">
+  <div id="labs"></div>
+  <div id="card"></div>
+  <div id="hook"></div>
+  <div id="cap" class="stroke"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body></html>
