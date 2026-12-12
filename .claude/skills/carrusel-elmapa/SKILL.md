@@ -1,6 +1,6 @@
 ---
 name: carrusel-elmapa
-description: Proceso fijo de @elmapaen60segundos para carruseles de Instagram (geografía, fronteras, países). Usar SIEMPRE que el usuario pida un carrusel. Claude actúa como director de contenido - 1) Radar de temas en la web de los últimos 30 días y espera la elección, 2) 8 portadas de tipos distintos, 3) guion de 8-10 diapositivas en tabla + pie del post, 4) diseño HTML 1080x1350 por diapositiva renderizado a PNG.
+description: Proceso fijo de @elmapaen60segundos para carruseles de Instagram (geografía, fronteras, países). Usar SIEMPRE que el usuario pida un carrusel. Claude actúa como director de contenido - 1) Radar de temas en la web de los últimos 30 días y espera la elección, 2) 8 portadas de tipos distintos, 3) guion de 8-10 diapositivas en tabla + pie del post, 4) diseño 1080x1350 con los colores y mapas del reel de Alaska, renderizado a PNG.
 ---
 
 # Carrusel — @elmapaen60segundos
@@ -56,19 +56,33 @@ Salida en tabla:
 Después, el **pie del post**: el gancho repetido con otras palabras, la explicación corta, **las
 fuentes de cada cifra**, una pregunta para comentar y 3-5 hashtags.
 
-## Paso 4 — Diseño
+## Paso 4 — Diseño (mismo color y estilo que el reel de Alaska)
 
-- Un HTML con una `<section class="slide">` por diapositiva, **1080x1350**. Plantilla:
-  `.claude/skills/carrusel-elmapa/plantilla/carrusel.html`.
-- Letra grande (Inter Display Black ya instalada), mucho aire, **blanco/negro + un solo acento**
-  (`--acento`, por defecto amarillo `#FFD60A`), **número de diapositiva chico** abajo a la derecha
-  (`3/9`), @elmapaen60segundos chico en la portada.
-- Mapas: imagen limpia por diapositiva que marque el lugar (país resaltado en el color de acento, el resto
-  gris o en satélite apagado, etiquetas chicas). Fuentes de datos: Natural Earth (fronteras) y, si suma,
-  un cuadro del motor 3D del reel (`reel-3d-lowpoly`) renderizado a 1080x1350. Nada de mapas con logos
-  o marcas de agua de terceros.
-- Render: copiar la plantilla a `reels/<slug>/carrusel/`, editar, y
-  `node .claude/skills/carrusel-elmapa/plantilla/render.mjs reels/<slug>/carrusel/carrusel.html`
-  → `salida/01.png…` + `salida/hoja.png`. Revisar la hoja (texto que no se corte, que se lea en el
-  celular, nada encimado) antes de entregar.
-- Entregar los PNG y el pie del post. Subir a git solo el HTML y los mapas fuente, no `salida/`.
+El usuario pidió (2026-12-12) que los colores y los mapas sean **los del reel de Alaska** (estados más
+grandes). Nada de fondo blanco/negro.
+
+- **Mapa a sangre de fondo** en cada diapositiva (1080x1350), estilo globo toon de Alaska:
+  - océano azul `#2f6fb8` con meridianos/paralelos `#5b93d4`;
+  - países en pastel (paleta `PAL` por `MAPCOLOR9` de Natural Earth) con borde oscuro `#1b2535` grueso
+    y relieve (lado oscuro debajo);
+  - **el país del tema en dorado `#F4B63F`**, más elevado, con contorno negro y sombra;
+  - rutas/estrechos/fronteras clave en amarillo `#FFD23F` con borde negro; líneas punteadas blancas;
+  - nombres de país en mayúsculas espaciadas, blancas con borde negro, sin fondo;
+  - etiquetas chicas: pastilla azul oscuro `rgba(12,22,40,.88)` con borde blanco y flecha blanca a un
+    punto (dorada con letra negra para el lugar protagonista). Nada de placas blancas grandes.
+- **Textos** como en el reel: título en **Anton** mayúscula, blanco con borde negro grueso y sombra,
+  palabra clave en amarillo `#FFD23F`; cifras enormes en Anton amarillo; texto chico en **Archivo Black**
+  dentro de tarjeta azul oscuro con borde blanco (`.chico`). Número de diapositiva chico abajo a la
+  derecha en pastilla; @elmapaen60segundos en la portada y en la última.
+- Diapositivas sin mapa propio: un mapa de la zona de fondo apenas oscurecido (`oscurecer=0.2`) y el texto
+  centrado (`class="slide centro"`). Nunca fondo liso.
+- Archivos (en `plantilla/`): `mapas.py` (genera los SVG desde `ne_10m_admin_0_countries.geojson`, que se baja
+  de `raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/`; cambiar país dorado,
+  encuadres y etiquetas), `armar.py` (mete cada SVG inline en su diapositiva, así usan las fuentes),
+  `carrusel.html` (CSS del estilo), fuentes Anton y Archivo Black (`.woff2`), `render.mjs`.
+- Ejemplo completo: `reels/estrecho-magallanes/carrusel/`.
+- Render: copiar la plantilla a `reels/<slug>/carrusel/`, `python3 mapas.py <geojson>`, escribir las
+  diapositivas, `python3 armar.py`, y `node .claude/skills/carrusel-elmapa/plantilla/render.mjs carrusel.html`
+  → `salida/01.png…` + `salida/hoja.png`. Revisar la hoja (que ninguna etiqueta tape el título ni a otra,
+  que cada nombre esté sobre su país, texto legible en el celular) antes de entregar.
+- Entregar los PNG y el pie del post. Subir a git el HTML, los SVG y los scripts, no `salida/`.

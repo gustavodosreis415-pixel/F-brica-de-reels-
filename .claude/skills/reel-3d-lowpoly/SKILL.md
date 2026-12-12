@@ -121,5 +121,4 @@ Cada toma es `{ t0, render(t, lt, dur), overlay?(t, lt, dur), noPunch? }`; corta
 
 ## Carrusel
 
-Los carruseles siguen la skill **`carrusel-elmapa`** (radar → ángulo → guion → diseño HTML 1080x1350
-blanco/negro + un acento). Se hacen cuando el usuario pide un carrusel.
+Los carruseles siguen la skill **`carrusel-elmapa`** (radar → ángulo → guion → diseño 1080x1350 con los colores y mapas de este mismo estilo de Alaska). Se hacen cuando el usuario pide un carrusel.

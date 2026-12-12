@@ -1,38 +1,44 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <style>
-  /* Una <section class="slide"> por diapositiva. Blanco/negro + un acento (--acento). */
-  :root { --acento: #FFD60A; --negro: #0b0b0b; --blanco: #ffffff; }
+  /* Estilo del reel de Alaska: mapa a sangre de fondo, título Anton blanco/amarillo con borde negro,
+     texto chico en tarjeta azul oscuro con borde blanco (Archivo Black). */
+  @font-face { font-family: Anton; src: url(anton-latin-400-normal.woff2); }
+  @font-face { font-family: "Archivo Black"; src: url(archivo-black-latin-400-normal.woff2); }
+  :root { --amarillo: #FFD23F; --oro: #F4B63F; --tarjeta: rgba(10,20,40,.86); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #777; font-family: "Inter Display", "Inter", sans-serif; font-weight: 900; }
-  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden;
-           background: var(--blanco); color: var(--negro); padding: 110px 96px;
-           display: flex; flex-direction: column; justify-content: center; gap: 48px; margin-bottom: 20px; }
-  .slide.oscura { background: var(--negro); color: var(--blanco); }
-  .grande { font-weight: 900; font-size: 104px; line-height: 1.0; letter-spacing: -2px; text-transform: uppercase; }
-  .cifra { font-weight: 900; font-size: 230px; line-height: .9; color: var(--acento); -webkit-text-stroke: 6px var(--negro); }
-  .oscura .cifra { -webkit-text-stroke: 0; }
-  .chico { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 40px; line-height: 1.3; max-width: 860px; }
-  .acento { color: var(--acento); }
-  .slide:not(.oscura) .acento { background: var(--acento); color: var(--negro); padding: 0 12px; }
-  .mapa { width: 100%; flex: 1; max-height: 640px; object-fit: contain; }
-  .num { position: absolute; bottom: 44px; right: 56px; font-family: Arial, sans-serif; font-size: 26px; opacity: .55; }
-  .cuenta { position: absolute; bottom: 44px; left: 56px; font-family: Arial, sans-serif; font-size: 26px; opacity: .55; }
-  .fuente { font-family: Arial, sans-serif; font-size: 24px; opacity: .6; }
+  body { background: #333; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; margin-bottom: 20px;
+           background: #2f6fb8; color: #fff; }
+  .slide > svg.fondo { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+  .cont { position: absolute; left: 60px; right: 60px; top: 70px; display: flex; flex-direction: column;
+          align-items: center; gap: 30px; text-align: center; }
+  .centro .cont { top: 50%; transform: translateY(-50%); }
+  .grande { font-family: Anton; font-size: 112px; line-height: 1.02; text-transform: uppercase;
+            paint-order: stroke fill; -webkit-text-stroke: 14px #000; text-shadow: 0 8px 14px rgba(0,0,0,.5); }
+  .grande b { color: var(--amarillo); font-weight: normal; }
+  .cifra { font-family: Anton; font-size: 300px; line-height: .95; color: var(--amarillo);
+           paint-order: stroke fill; -webkit-text-stroke: 20px #000; text-shadow: 0 10px 18px rgba(0,0,0,.5); }
+  .chico { font-family: "Archivo Black"; font-size: 36px; line-height: 1.28; background: var(--tarjeta);
+           border: 3px solid rgba(255,255,255,.88); border-radius: 20px; padding: 18px 28px 22px; max-width: 900px;
+           box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+  .chico b { color: var(--amarillo); font-weight: normal; }
+  .num, .cuenta { position: absolute; bottom: 36px; font-family: "Archivo Black"; font-size: 24px;
+          background: var(--tarjeta); border: 2px solid rgba(255,255,255,.85); border-radius: 10px; padding: 3px 12px 5px; }
+  .num { right: 40px; } .cuenta { left: 40px; }
 </style></head><body>
-
-<section class="slide oscura">
-  <div class="grande">¿Brasil limita con <span class="acento">Francia</span>?</div>
-  <div class="chico">Sí. Y es la frontera terrestre más larga de Francia.</div>
+<section class="slide">
+  <svg class="fondo"><!-- mapa de mapas.py (lo mete armar.py) --></svg>
+  <div class="cont">
+    <div class="grande">Gancho en blanco.<br><b>Golpe en amarillo.</b></div>
+    <div class="chico">Texto chico en tarjeta, máx. 25 palabras, con <b>el dato</b> en amarillo.</div>
+  </div>
   <div class="cuenta">@elmapaen60segundos</div><div class="num">1/9</div>
 </section>
 
-<section class="slide">
-  <div class="cifra">730 km</div>
-  <div class="chico">Entre Amapá (Brasil) y la Guayana Francesa.</div>
-  <!-- <img class="mapa" src="mapa_02.png"> -->
-  <div class="fuente">Fuente: …</div>
+<section class="slide centro">
+  <svg class="fondo"></svg>
+  <div class="cont"><div class="cifra">1881</div><div class="chico">Cifra enorme + explicación corta.</div></div>
   <div class="num">2/9</div>
 </section>
-
 </body></html>
