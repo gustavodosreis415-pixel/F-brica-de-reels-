@@ -2,6 +2,7 @@
 import { THREE, W, H, toon, add, V, clamp, lerp, sstep, ease, easeOut, rng, sky, lights, canvasTex } from './base.js';
 import { person, mkPose, applyPose, rbox, basic, hatch } from './modelos.js';
 import { palm, building, sea, smoke, PAL, flag, pole } from './mundo.js';
+const FRA = await fetch('/datos/fra.json').then(r => r.json());
 
 // ---------- utilidades ----------
 const fadeIn = (t, t0, d = 0.3) => sstep(t0, t0 + d, t);
@@ -42,6 +43,59 @@ function walk(p, ph, amt = 1, extra = {}) {
 export const flagFrancia = (w, h) => flag(['#ffffff'], w, h, { draw(g, W, H) { g.fillStyle = '#0055A4'; g.fillRect(0, 0, W / 3, H); g.fillStyle = '#EF4135'; g.fillRect(W * 2 / 3, 0, W / 3, H); } });
 const flagUE = (w, h) => flag(['#003399'], w, h, { draw(g, W, H) { g.fillStyle = '#FFCC00'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, cx = W / 2 + Math.cos(a) * H * 0.33, cy = H / 2 + Math.sin(a) * H * 0.33; g.beginPath(); for (let k = 0; k < 10; k++) { const b = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? H * 0.022 : H * 0.055; g.lineTo(cx + Math.cos(b) * r, cy + Math.sin(b) * r); } g.fill(); } } });
 const flagBrasil = (w, h) => flag(['#009C3B'], w, h, { draw(g, W, H) { g.fillStyle = '#FFDF00'; g.beginPath(); g.moveTo(W * 0.08, H / 2); g.lineTo(W / 2, H * 0.1); g.lineTo(W * 0.92, H / 2); g.lineTo(W / 2, H * 0.9); g.fill(); g.fillStyle = '#002776'; g.beginPath(); g.arc(W / 2, H / 2, H * 0.23, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.arc(W / 2 + 30, H / 2 + 60, H * 0.38, 3.5, 4.6); g.stroke(); } });
+
+
+// ---------- globo con regiones que se levantan (estilo bloque) ----------
+const GLL = (lon, lat, r = 10) => { const phi = (lon + 180) / 360 * Math.PI * 2, th = (90 - lat) / 180 * Math.PI; return V(-Math.cos(phi) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(phi) * Math.sin(th) * r); };
+function globeScene() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x060b1c);
+  const st = []; const R = rng(31); for (let i = 0; i < 400; i++) { const v = V(R() - 0.5, R() - 0.5, R() - 0.5).normalize().multiplyScalar(300); st.push(v.x, v.y, v.z); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(st, 3)); scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false })));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.9)); const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(-5, 3, 8); scene.add(dl);
+  const tex = new THREE.TextureLoader().load('/datos/mundo.jpg'); tex.colorSpace = THREE.SRGBColorSpace;
+  const globe = new THREE.Group(); scene.add(globe);
+  const gm = new THREE.MeshLambertMaterial({ map: tex }); gm.userData.outlineParameters = { thickness: 0.004, color: [0, 0, 0], alpha: 1 };
+  globe.add(new THREE.Mesh(new THREE.SphereGeometry(10, 96, 64), gm));
+  return { scene, globe };
+}
+function sphereSlab(parent, rings, topMat, wallMat) {
+  const T = [], Wl = []; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  rings.forEach(r => r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
+  const cen = GLL((x0 + x1) / 2, (y0 + y1) / 2).normalize();
+  for (const ring of rings) {
+    const pts = ring.slice(); const f = pts[0], l = pts[pts.length - 1]; if (f[0] === l[0] && f[1] === l[1]) pts.pop();
+    const tris = THREE.ShapeUtils.triangulateShape(pts.map(([x, y]) => new THREE.Vector2(x, y)), []);
+    tris.forEach(([a, b, c]) => {
+      const A = GLL(...pts[a]), B = GLL(...pts[b]), C = GLL(...pts[c]);
+      const n = B.clone().sub(A).cross(C.clone().sub(A)); T.push(...(n.dot(A) >= 0 ? [pts[a], pts[b], pts[c]] : [pts[a], pts[c], pts[b]]));
+    });
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length]; const A = GLL(...a), B = GLL(...b);
+      const out = A.clone().add(B).multiplyScalar(0.5).normalize().sub(cen); const n = B.clone().sub(A).cross(A.clone().multiplyScalar(-0.02));
+      const q = [[a, 1], [a, 0], [b, 0], [a, 1], [b, 0], [b, 1]];
+      Wl.push(...(n.dot(out) >= 0 ? q : [q[0], q[2], q[1], q[3], q[5], q[4]]));
+    }
+  }
+  const mk = (list, top, mat) => {
+    const g = new THREE.BufferGeometry(); const n = list.length;
+    g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
+    if (top) g.setAttribute('uv', new THREE.Float32BufferAttribute(list.flatMap(([x, y]) => [(x - x0) / (x1 - x0), (y - y0) / (y1 - y0)]), 2));
+    const m = new THREE.Mesh(g, mat); m.frustumCulled = false; parent.add(m); return { m, g, list };
+  };
+  const top = mk(T, true, topMat), wall = mk(Wl.map(q => q[0]), false, wallMat); const kinds = Wl.map(q => q[1]);
+  let cur = -1;
+  return {
+    top: top.m, wall: wall.m,
+    setLift(h) {
+      if (h === cur) return; cur = h; const r1 = 10.02 + h, r0 = 9.97;
+      const pa = top.g.attributes.position.array; top.list.forEach((p, i) => { const v = GLL(p[0], p[1], r1); pa.set([v.x, v.y, v.z], i * 3); });
+      top.g.attributes.position.needsUpdate = true; top.g.computeVertexNormals();
+      const pw = wall.g.attributes.position.array; wall.list.forEach((p, i) => { const v = GLL(p[0], p[1], kinds[i] ? r1 : r0); pw.set([v.x, v.y, v.z], i * 3); });
+      wall.g.attributes.position.needsUpdate = true; wall.g.computeVertexNormals();
+    },
+  };
+}
+const FLAG_TEX = canvasTex(300, 200, (g, w, h) => { g.fillStyle = '#0055A4'; g.fillRect(0, 0, w / 3, h); g.fillStyle = '#ffffff'; g.fillRect(w / 3, 0, w / 3, h); g.fillStyle = '#EF4135'; g.fillRect(2 * w / 3, 0, w / 3, h); });
 
 export function escenas(ctx) {
   const { camera, labelAt, label, g, bigText, fitSize } = ctx;
@@ -98,7 +152,38 @@ export function escenas(ctx) {
           // subrayado tricolor
           g.save(); g.globalAlpha = a; const w = 600 * s; [['#0055A4', 0], ['#ffffff', 1], ['#EF4135', 2]].forEach(([c, i]) => { g.fillStyle = c; g.fillRect(W / 2 - w / 2 + i * w / 3, 860, w / 3, 26); }); g.strokeStyle = '#000'; g.lineWidth = 5; g.strokeRect(W / 2 - w / 2, 860, w, 26); g.restore();
         }
-        labelAt('DEPARTAMENTO DE ULTRAMAR', V(0, 10.5, -62), 0, -280, fadeIn(t, 16.1) * (1 - fadeIn(t, 18.5)), { size: 32 });
+      },
+    });
+  }
+
+
+  // ======================= 1b) Globo: "Es Francia misma, un departamento de ultramar en plena Sudamérica"
+  {
+    const { scene, globe } = globeScene();
+    const topM = toon(0xffffff, { map: FLAG_TEX }), wallM = toon(0x1d3f8f);
+    const fr = sphereSlab(globe, FRA.FRA_MET, topM, wallM), gu = sphereSlab(globe, FRA.GUF, topM, wallM);
+    const paris = [2.35, 48.85], cay = [-52.33, 4.93];
+    const arcPts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; arcPts.push(GLL(lerp(paris[0], cay[0], u), lerp(paris[1], cay[1], u), 10.6 + Math.sin(u * Math.PI) * 3.2)); }
+    const arcC = new THREE.CatmullRomCurve3(arcPts); let arcM = null; const arcMat = basic(0xffd60a, { line: 0.004 });
+    const c = GLL(-22, 25); const yaw = -Math.atan2(c.x, c.z);
+    S.push({
+      t0: 15.9,
+      render(t, lt) {
+        globe.rotation.set(24 * Math.PI / 180, yaw + 0.25 - lt * 0.09, 0, 'XYZ');
+        const lf = 0.25 + 0.5 * easeOut((lt - 0.1) / 0.6) - 0.25 * easeOut((lt - 0.7) / 0.6) + 0.03 * Math.sin(t * 4);
+        fr.setLift(Math.max(0.05, lf)); gu.setLift(Math.max(0.05, 0.25 + 0.6 * easeOut((lt - 0.4) / 0.6) - 0.3 * easeOut((lt - 1.1) / 0.6) + 0.03 * Math.sin(t * 4 + 1)));
+        const k = clamp((t - 16.3) / 1.2, 0.02, 1);
+        if (arcM) { globe.remove(arcM); arcM.geometry.dispose(); }
+        arcM = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcC.getPoints(80).slice(0, Math.max(2, Math.floor(81 * k)))), 50, 0.13, 8), arcMat); globe.add(arcM);
+        cameraLook(camera, V(0, 0, lerp(37, 33, ease(lt / 2.8))), V(0, 0.8, 0));
+        return scene;
+      },
+      overlay(t) {
+        globe.updateMatrixWorld(true);
+        labelAt('FRANCIA (EUROPA)', globe.localToWorld(GLL(2.5, 47, 10.8)), -190, -220, fadeIn(t, 16.0));
+        labelAt('GUAYANA FRANCESA', globe.localToWorld(GLL(-53, 4, 10.8)), 230, 90, fadeIn(t, 16.4));
+        labelAt('DEPARTAMENTO DE ULTRAMAR', globe.localToWorld(arcC.getPoint(0.5)), 0, -260, fadeIn(t, 16.9), { size: 32, color: '#FFD60A' });
+        labelAt('SUDAMÉRICA', globe.localToWorld(GLL(-60, -12, 10.1)), 120, 120, fadeIn(t, 17.6), { size: 30, color: '#9dff9d' });
       },
     });
   }
@@ -233,17 +318,17 @@ export function escenas(ctx) {
     const flameM = basic(0xffb02e, { line: 0.004 }), coreM = basic(0xfff6c0);
     const flames = [[-2.1, 0.9], [2.1, 0.9], [0, 1.3]].map(([x, r]) => { const f = new THREE.Group(); f.position.set(x, -0.9, 0); rocket.add(f); add(f, new THREE.ConeGeometry(r, 6, 12), flameM, [0, -3, 0], [Math.PI, 0, 0]); add(f, new THREE.ConeGeometry(r * 0.55, 3.5, 10), coreM, [0, -1.8, 0], [Math.PI, 0, 0]); f.traverse(m => m.castShadow = false); return f; });
     const smokeM = toon(0xf2f2f2, { noLine: true }); const puffs = [];
-    for (let i = 0; i < 40; i++) { const a = R() * 6.28; const m = add(scene, new THREE.IcosahedronGeometry(2.5, 1), smokeM, [0, 2, 0]); m.userData = { a, sp: 6 + R() * 10, t0: 30.7 + R() * 1.6, up: R() * 4 }; m.castShadow = false; puffs.push(m); }
+    for (let i = 0; i < 40; i++) { const a = R() * 6.28; const m = add(scene, new THREE.IcosahedronGeometry(2.5, 1), smokeM, [0, 2, 0]); m.userData = { a, sp: 6 + R() * 10, t0: 30.2 + R() * 1.2, up: R() * 4 }; m.castShadow = false; puffs.push(m); }
     S.push({
       t0: 28.1,
       render(t, lt) {
-        const ign = t > 30.6, rise = Math.max(0, t - 31.3);
+        const ign = t > 30.15, rise = Math.max(0, t - 30.55);
         rocket.position.y = 2.2 + 3 * rise * rise + Math.sin(t * 60) * 0.03 * (ign ? 1 : 0);
         flames.forEach((f, i) => { f.visible = ign; const s = 0.8 + 0.3 * Math.sin(t * 40 + i) + Math.min(1, rise) * 0.8; f.scale.set(1, s, 1); });
         puffs.forEach(m => { const k = clamp((t - m.userData.t0) / 2.5, 0, 1); m.visible = k > 0; const r = 3 + easeOut(k) * m.userData.sp * 2.5; m.position.set(Math.cos(m.userData.a) * r, 2 + m.userData.up * k, Math.sin(m.userData.a) * r); m.scale.setScalar(0.6 + k * 2.2); });
         let pos, tgt;
-        if (t < 30.6) { const k = ease((t - 28.1) / 2.5); pos = V(lerp(-56, -40, k), lerp(12, 9, k), lerp(65, 50, k)); tgt = V(0, lerp(14, 11, k), 0); }
-        else { const k = ease((t - 30.6) / 3.6); pos = V(-40, lerp(9, 7, k), 50); tgt = V(0, Math.max(11, rocket.position.y + 10), 0); }
+        if (t < 30.15) { const k = ease((t - 28.1) / 2.05); pos = V(lerp(-56, -40, k), lerp(12, 9, k), lerp(65, 50, k)); tgt = V(0, lerp(14, 11, k), 0); }
+        else { const k = ease((t - 30.15) / 1.7); pos = V(-40, lerp(9, 7, k), 50); tgt = V(0, Math.max(11, rocket.position.y + 10), 0); }
         cameraLook(camera, pos, tgt);
         return scene;
       },
@@ -264,6 +349,13 @@ export function escenas(ctx) {
     const ll = (lon, lat, r = 10) => { const phi = (lon + 180) / 360 * Math.PI * 2, th = (90 - lat) / 180 * Math.PI; return V(-Math.cos(phi) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(phi) * Math.sin(th) * r); };
     const eq = add(globe, new THREE.TorusGeometry(10.08, 0.09, 8, 120), basic(0xffd60a), [0, 0, 0], [Math.PI / 2, 0, 0]);
     const kou = ll(-52.65, 5.2, 10.1); add(globe, new THREE.SphereGeometry(0.28, 12, 8), basic(0xff3b3b, { line: 0.004 }), kou.toArray());
+    // flechas de giro de la Tierra: larga en el Ecuador, corta lejos de él
+    const spin = [[0, 44, 0xffd60a], [52, 14, 0x9cc3ff]].map(([lat, span, col]) => {
+      const m = basic(col, { line: 0.004 }); const g = new THREE.Group(); globe.add(g); const lon0 = -82;
+      const curve = new THREE.CatmullRomCurve3(Array.from({ length: 30 }, (_, i) => ll(lon0 + span * i / 29, lat, 10.45)));
+      return { g, m, curve, span, lat };
+    });
+    let spinMeshes = [];
     // trayectoria del cohete hacia el este
     const arcPts = []; for (let i = 0; i <= 40; i++) { const u = i / 40; arcPts.push(ll(-52.65 + u * 70, 5.2 - u * 3, 10.1 + Math.sin(u * Math.PI * 0.8) * 3.2 + u * 1.2)); }
     const arcCurve = new THREE.CatmullRomCurve3(arcPts); let trail = null; const trM = basic(0xffffff);
@@ -277,13 +369,23 @@ export function escenas(ctx) {
         const pts = arcCurve.getPoints(60).slice(0, Math.max(2, Math.floor(61 * k)));
         trail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.12, 6), trM); globe.add(trail);
         eq.scale.setScalar(1 + 0.004 * Math.sin(t * 8));
+        spinMeshes.forEach(m => { m.parent.remove(m); m.geometry.dispose(); }); spinMeshes = [];
+        spin.forEach(({ g, m, curve }, i) => {
+          const k = clamp((t - 34.5 - i * 0.25) / 0.7, 0, 1); if (k < 0.03) return;
+          const pts = curve.getPoints(40).slice(0, Math.max(2, Math.floor(41 * k)));
+          const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, i ? 0.13 : 0.2, 8), m); g.add(tube); spinMeshes.push(tube);
+          const a = pts[pts.length - 1], b = pts[pts.length - 2]; const cone = new THREE.Mesh(new THREE.ConeGeometry(i ? 0.32 : 0.48, i ? 0.8 : 1.1, 14), m);
+          cone.position.copy(a); cone.quaternion.setFromUnitVectors(V(0, 1, 0), a.clone().sub(b).normalize()); g.add(cone); spinMeshes.push(cone);
+        });
         cameraLook(camera, V(0, 3, lerp(34, 29, ease(lt / 3.7))), V(0, 1.2, 0));
         return scene;
       },
       overlay(t) {
         globe.updateMatrixWorld(true);
         labelAt('KOUROU', globe.localToWorld(kou.clone()), -200, -240, fadeIn(t, 34.4));
-        labelAt('ECUADOR', globe.localToWorld(ll(-25, 0, 10.1)), 60, -330, fadeIn(t, 35.0), { color: '#ffd60a' });
+        labelAt('ECUADOR', globe.localToWorld(ll(-25, 0, 10.1)), 60, -330, fadeIn(t, 34.6) * (1 - fadeIn(t, 35.3)), { color: '#ffd60a' });
+        labelAt('GIRA MÁS RÁPIDO', globe.localToWorld(spin[0].curve.getPoint(0.5)), -40, -170, fadeIn(t, 35.0) * (1 - fadeIn(t, 36.6)), { size: 32, color: '#ffd60a' });
+        labelAt('MÁS LENTO', globe.localToWorld(spin[1].curve.getPoint(0.5)), -60, -200, fadeIn(t, 35.3) * (1 - fadeIn(t, 36.6)), { size: 30, color: '#9cc3ff' });
         labelAt('MENOS COMBUSTIBLE', globe.localToWorld(arcCurve.getPoint(clamp((t - 35.6) / 1.8, 0, 1))), 60, -300, fadeIn(t, 36.5), { size: 32 });
       },
     });

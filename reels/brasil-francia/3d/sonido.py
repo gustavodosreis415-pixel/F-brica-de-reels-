@@ -66,7 +66,7 @@ put(moneda(2100), 19.3, 0.12, -0.3); put(moneda(2500), 19.75, 0.10, 0.3)
 def cohete(d=3.6):
     n = int(d * SR); s = lp(noise(n), 300, 4) * 2 + bp(noise(n), 400, 2000) * 0.6
     return s / np.abs(s).max() * fade(n, 0.15, 1.2)
-put(cohete(), 30.6, 0.30)
+put(cohete(1.9), 30.15, 0.30); put(cohete(1.6), 32.4, 0.10)
 def sello():
     n = int(0.6 * SR); s = lp(noise(n), 200, 4) * env(n, 0.002, 0.12) * 3 + lp(noise(n), 1500) * env(n, 0.001, 0.03)
     return s / np.abs(s).max()

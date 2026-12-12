@@ -27,11 +27,15 @@ export async function createMap() {
   const mk = (draw) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, cw, ch); g.globalCompositeOperation = 'lighter'; draw(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.flipY = true; return t; };
   // canales: m1.r = Brasil, m1.g = Guayana Francesa, m1.b = zona en disputa (Oyapock–Araguari), m2.r = Surinam
   const DISPUTA = [[-51.6, 4.25], [-51.1, 3.6], [-50.6, 2.6], [-50.0, 1.75], [-49.85, 1.25], [-51.0, 1.15], [-52.6, 1.3], [-54.3, 1.6], [-54.2, 2.25], [-52.9, 2.2], [-52.4, 2.6], [-51.9, 3.3], [-51.6, 4.25]];
+  let m1data = null;
   const mask1 = mk(g => {
     g.fillStyle = '#ff0000'; path(g, C.BRA); g.fill('evenodd');
     g.fillStyle = '#00ff00'; path(g, C.FRA); g.fill('evenodd');
     g.save(); path(g, C.BRA); g.clip('evenodd'); g.fillStyle = '#0000ff'; path(g, [DISPUTA]); g.fill(); g.restore();
+    m1data = g.getImageData(0, 0, cw, ch).data;
   });
+  // copia suavizada para levantar (bordes de bloque sin escalones)
+  const mask1v = mk(g => { g.globalCompositeOperation = 'source-over'; g.filter = 'blur(5px)'; g.drawImage(mask1.image, 0, 0); });
   const mask2 = mk(g => {
     g.fillStyle = '#ff0000'; path(g, C.SUR); g.fill('evenodd');
     g.strokeStyle = '#0000ff'; g.lineWidth = 3; g.lineJoin = 'round';
@@ -42,8 +46,8 @@ export async function createMap() {
   const hTex = new THREE.Texture(hImg); hTex.needsUpdate = true; hTex.colorSpace = THREE.NoColorSpace;
 
   const U = {
-    uCol: { value: colTex }, uH: { value: hTex }, uM1: { value: mask1 }, uM2: { value: mask2 },
-    uExag: { value: EXAG }, uTime: { value: 0 },
+    uCol: { value: colTex }, uH: { value: hTex }, uM1: { value: mask1 }, uM1v: { value: mask1v }, uM2: { value: mask2 },
+    uExag: { value: EXAG }, uTime: { value: 0 }, uLB: { value: 0 }, uLG: { value: 0 }, uLD: { value: 0 },
     uBol: { value: 0 }, uBolC: { value: new THREE.Color(0x1fb24a) }, uFlag: { value: 0 }, uFlagX: { value: new THREE.Vector2((-54.62 + 84) / 52, (-51.6 + 84) / 52) },
     uLit: { value: 0 }, uLitMix: { value: 0 }, uWipe: { value: -1 }, uChiC: { value: new THREE.Color(0xff8a1a) },
     uChi: { value: 0 }, uPer: { value: 0 }, uPerC: { value: new THREE.Color(0xff7a2a) },
@@ -56,13 +60,15 @@ export async function createMap() {
   const mat = new THREE.ShaderMaterial({
     uniforms: U,
     vertexShader: /* glsl */`
-      uniform sampler2D uH; uniform float uExag; varying vec2 vUv; varying float vH; varying float vDist;
+      uniform sampler2D uH, uM1v; uniform float uExag, uLB, uLG, uLD; varying vec2 vUv; varying float vH; varying float vDist;
+      varying vec3 vM; varying vec3 vPos;
       void main(){ vUv = uv; float h = texture2D(uH, uv).r; vH = h;
-        vec3 p = position; p.z += h * uExag;
+        vec3 m = texture2D(uM1v, uv).rgb; vM = m;
+        vec3 p = position; p.z += h * uExag + m.r * uLB + m.g * uLG + m.b * uLD; vPos = p;
         vec4 mv = modelViewMatrix * vec4(p,1.0); vDist = -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: /* glsl */`
       uniform sampler2D uCol, uH, uM1, uM2; uniform float uTime, uBol, uLit, uLitMix, uWipe, uChi, uPer, uPar, uBorder, uParch, uDim, uSnow, uRev, uSat, uFogN, uFogF;
-      uniform vec3 uBolC, uChiC, uPerC, uParC, uFogC; uniform vec2 uRevC, uTexel, uFlagX; uniform float uFlag; varying vec2 vUv; varying float vH; varying float vDist;
+      uniform vec3 uBolC, uChiC, uPerC, uParC, uFogC; uniform vec2 uRevC, uTexel, uFlagX; uniform float uFlag, uLB, uLG, uLD; varying vec2 vUv; varying float vH; varying float vDist; varying vec3 vM; varying vec3 vPos;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
       float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
         return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
@@ -118,13 +124,28 @@ export async function createMap() {
         c = mix(c, uParC, m2.r * uPar * 0.5); c = mix(c, vec3(0.8,0.95,1.0), edge(m2.r) * uPar);
         // brillo pulsante en Bolivia
         c += uBolC * bol * 0.12 * (0.5 + 0.5*sin(uTime*4.0));
+        // paredes de las regiones levantadas (estilo bloque 3D)
+        vec3 wm = vec3(uLB > 0.002 ? 1.0 : 0.0, uLG > 0.002 ? 1.0 : 0.0, uLD > 0.002 ? 1.0 : 0.0);
+        vec3 inW = step(vec3(0.015), vM) * step(vM, vec3(0.985)) * wm;
+        float wall = max(max(inW.r, inW.g), inW.b);
+        if (wall > 0.0) {
+          vec3 wc = inW.b > 0.0 ? mix(vec3(0.85,0.42,0.08), vec3(0.13,0.55,0.25), uFlag) : (inW.g > 0.0 ? mix(vec3(0.05,0.25,0.62), vec3(0.85,0.55,0.12), uLitMix) : vec3(0.10,0.48,0.22));
+          if (uParch > 0.5 && inW.b == 0.0) wc = mix(wc, vec3(0.55,0.40,0.22), 0.6);
+          vec3 nn = normalize(cross(dFdx(vPos), dFdy(vPos)));
+          float lam = 0.55 + 0.45 * abs(dot(nn, normalize(vec3(-0.5, 0.4, 0.75))));
+          float lam2 = lam > 0.8 ? 1.0 : (lam > 0.62 ? 0.82 : 0.66);
+          float mv = inW.b > 0.0 ? vM.b : (inW.g > 0.0 ? vM.g : vM.r);
+          vec3 cw = wc * lam2;
+          cw = mix(cw, vec3(0.02), step(0.9, mv) + step(mv, 0.08));
+          c = mix(c, cw, wall);
+        }
         float fog = smoothstep(uFogN, uFogF, vDist);
         gl_FragColor = vec4(mix(c, uFogC, fog), 1.0);
       }`,
   });
   mat.extensions = { derivatives: true };
   mat.userData.outlineParameters = { visible: false };
-  const geoP = new THREE.PlaneGeometry(MW, MH, 364, 504);
+  const geoP = new THREE.PlaneGeometry(MW, MH, 624, 864);
   const mesh = new THREE.Mesh(geoP, mat); mesh.rotation.x = -Math.PI / 2; mesh.frustumCulled = false;
   const scene = new THREE.Scene(); scene.add(mesh);
   // mar alrededor y fondo
@@ -133,7 +154,11 @@ export async function createMap() {
   scene.background = new THREE.Color(0x0b1d33);
   scene.fog = new THREE.Fog(0x0b1d33, 40, 140);
 
-  const world = (lon, lat, up = 0) => new THREE.Vector3(lon - LONC, heightAt(lon, lat) + up, LATC - lat);
+  const liftAt = (lon, lat) => {
+    const x = clamp(Math.floor((lon - LON0) * R), 0, cw - 1), y = clamp(Math.floor((LAT0 - lat) * R), 0, ch - 1), i = (y * cw + x) * 4;
+    return (m1data[i] * U.uLB.value + m1data[i + 1] * U.uLG.value + m1data[i + 2] * U.uLD.value) / 255;
+  };
+  const world = (lon, lat, up = 0) => new THREE.Vector3(lon - LONC, heightAt(lon, lat) + liftAt(lon, lat) + up, LATC - lat);
   const uvOf = (lon, lat) => new THREE.Vector2((lon - LON0) / MW, (lat - LAT1) / MH);
   // cámara orbital: mira a (lon,lat), distancia d, inclinación pitch (rad sobre el horizonte), rumbo yaw (0 = desde el sur)
   function setCam(cam, o) {
@@ -146,8 +171,8 @@ export async function createMap() {
   }
   function reset() {
     Object.assign(U.uBol, { value: 0 }); U.uLit.value = 0; U.uLitMix.value = 0; U.uWipe.value = -1; U.uChi.value = 0;
-    U.uPer.value = 0; U.uPar.value = 0; U.uBorder.value = 0.5; U.uParch.value = 0; U.uDim.value = 0; U.uSnow.value = 0; U.uRev.value = 2; U.uFlag.value = 0;
+    U.uPer.value = 0; U.uPar.value = 0; U.uBorder.value = 0.5; U.uParch.value = 0; U.uDim.value = 0; U.uSnow.value = 0; U.uRev.value = 2; U.uFlag.value = 0; U.uLB.value = 0; U.uLG.value = 0; U.uLD.value = 0;
   }
-  return { scene, mesh, U, world, uvOf, setCam, reset, heightAt, geo };
+  return { scene, mesh, U, world, liftAt, uvOf, setCam, reset, heightAt, geo };
 }
 export const lerpCam = (a, b, w) => { const o = {}; for (const k in a) o[k] = typeof a[k] === 'number' ? lerp(a[k], b[k] ?? a[k], w) : a[k]; return o; };
