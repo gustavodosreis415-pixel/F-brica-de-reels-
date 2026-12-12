@@ -1,0 +1,322 @@
+[
+ {
+  "text": "O",
+  "start": 0.0,
+  "end": 0.2
+ },
+ {
+  "text": "Sol",
+  "start": 0.2,
+  "end": 0.5
+ },
+ {
+  "text": "cabe",
+  "start": 0.5,
+  "end": 0.8
+ },
+ {
+  "text": "dentro",
+  "start": 0.8,
+  "end": 1.3
+ },
+ {
+  "text": "de",
+  "start": 1.3,
+  "end": 1.5
+ },
+ {
+  "text": "um",
+  "start": 1.5,
+  "end": 1.8
+ },
+ {
+  "text": "buraco",
+  "start": 1.8,
+  "end": 2.2
+ },
+ {
+  "text": "negro?",
+  "start": 2.2,
+  "end": 2.7
+ },
+ {
+  "text": "O",
+  "start": 2.7,
+  "end": 2.9
+ },
+ {
+  "text": "Sol",
+  "start": 2.9,
+  "end": 3.2
+ },
+ {
+  "text": "é",
+  "start": 3.2,
+  "end": 3.4
+ },
+ {
+  "text": "tão",
+  "start": 3.4,
+  "end": 3.7
+ },
+ {
+  "text": "grande",
+  "start": 3.7,
+  "end": 4.1
+ },
+ {
+  "text": "que",
+  "start": 4.1,
+  "end": 4.4
+ },
+ {
+  "text": "cabem",
+  "start": 4.4,
+  "end": 4.8
+ },
+ {
+  "text": "um",
+  "start": 4.8,
+  "end": 5.1
+ },
+ {
+  "text": "milhão",
+  "start": 5.1,
+  "end": 5.6
+ },
+ {
+  "text": "e",
+  "start": 5.6,
+  "end": 5.7
+ },
+ {
+  "text": "trezentas",
+  "start": 5.7,
+  "end": 6.4
+ },
+ {
+  "text": "mil",
+  "start": 6.4,
+  "end": 6.7
+ },
+ {
+  "text": "Terras",
+  "start": 6.7,
+  "end": 7.2
+ },
+ {
+  "text": "dentro",
+  "start": 7.2,
+  "end": 7.6
+ },
+ {
+  "text": "dele.",
+  "start": 7.6,
+  "end": 8.0
+ },
+ {
+  "text": "Mas",
+  "start": 8.0,
+  "end": 8.3
+ },
+ {
+  "text": "no",
+  "start": 8.3,
+  "end": 8.6
+ },
+ {
+  "text": "centro",
+  "start": 8.6,
+  "end": 9.0
+ },
+ {
+  "text": "da",
+  "start": 9.0,
+  "end": 9.3
+ },
+ {
+  "text": "nossa",
+  "start": 9.3,
+  "end": 9.7
+ },
+ {
+  "text": "galáxia",
+  "start": 9.7,
+  "end": 10.2
+ },
+ {
+  "text": "existe",
+  "start": 10.2,
+  "end": 10.7
+ },
+ {
+  "text": "um",
+  "start": 10.7,
+  "end": 10.9
+ },
+ {
+  "text": "buraco",
+  "start": 10.9,
+  "end": 11.4
+ },
+ {
+  "text": "negro",
+  "start": 11.4,
+  "end": 11.8
+ },
+ {
+  "text": "com",
+  "start": 11.8,
+  "end": 12.1
+ },
+ {
+  "text": "a",
+  "start": 12.1,
+  "end": 12.3
+ },
+ {
+  "text": "massa",
+  "start": 12.3,
+  "end": 12.7
+ },
+ {
+  "text": "de",
+  "start": 12.7,
+  "end": 12.9
+ },
+ {
+  "text": "quatro",
+  "start": 12.9,
+  "end": 13.4
+ },
+ {
+  "text": "milhões",
+  "start": 13.4,
+  "end": 14.0
+ },
+ {
+  "text": "de",
+  "start": 14.0,
+  "end": 14.2
+ },
+ {
+  "text": "sóis.",
+  "start": 14.2,
+  "end": 14.6
+ },
+ {
+  "text": "Perto",
+  "start": 14.6,
+  "end": 15.0
+ },
+ {
+  "text": "dele,",
+  "start": 15.0,
+  "end": 15.4
+ },
+ {
+  "text": "o",
+  "start": 15.4,
+  "end": 15.6
+ },
+ {
+  "text": "Sol",
+  "start": 15.6,
+  "end": 15.9
+ },
+ {
+  "text": "inteiro",
+  "start": 15.9,
+  "end": 16.4
+ },
+ {
+  "text": "desapareceria",
+  "start": 16.4,
+  "end": 17.3
+ },
+ {
+  "text": "como",
+  "start": 17.3,
+  "end": 17.7
+ },
+ {
+  "text": "uma",
+  "start": 17.7,
+  "end": 18.0
+ },
+ {
+  "text": "gota",
+  "start": 18.0,
+  "end": 18.3
+ },
+ {
+  "text": "no",
+  "start": 18.3,
+  "end": 18.6
+ },
+ {
+  "text": "oceano.",
+  "start": 18.6,
+  "end": 19.1
+ },
+ {
+  "text": "Cabe.",
+  "start": 19.1,
+  "end": 19.5
+ },
+ {
+  "text": "E",
+  "start": 19.5,
+  "end": 19.7
+ },
+ {
+  "text": "sobra",
+  "start": 19.7,
+  "end": 20.1
+ },
+ {
+  "text": "espaço.",
+  "start": 20.1,
+  "end": 20.6
+ },
+ {
+  "text": "Você",
+  "start": 20.6,
+  "end": 21.0
+ },
+ {
+  "text": "imaginava",
+  "start": 21.0,
+  "end": 21.6
+ },
+ {
+  "text": "que",
+  "start": 21.6,
+  "end": 21.9
+ },
+ {
+  "text": "existia",
+  "start": 21.9,
+  "end": 22.4
+ },
+ {
+  "text": "algo",
+  "start": 22.4,
+  "end": 22.8
+ },
+ {
+  "text": "tão",
+  "start": 22.8,
+  "end": 23.1
+ },
+ {
+  "text": "grande",
+  "start": 23.1,
+  "end": 23.6
+ },
+ {
+  "text": "assim?",
+  "start": 23.6,
+  "end": 24.0
+ }
+]
