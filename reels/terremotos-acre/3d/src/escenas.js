@@ -82,22 +82,80 @@ export function escenas(ctx) {
     const poles = [];
     for (let i = 0; i < 7; i++) { const z = 18 - i * 13; const p = new THREE.Group(); p.position.set(5.6, 0, z); scene.add(p); add(p, new THREE.CylinderGeometry(0.1, 0.13, 7, 8), toon(0x8a8178), [0, 3.5, 0]); add(p, new THREE.BoxGeometry(0.12, 0.12, 1.6), toon(0x8a8178), [0, 6.6, 0]); poles.push(p); }
     const cableM = toon(0x1e1e1e, { noLine: true });
+    const cables = [];
     for (let i = 0; i < 6; i++) for (const dz of [-0.7, 0.7]) {
-      const a = V(5.6 + dz * 0, 6.7, 18 - i * 13 + dz * 0), b = V(5.6, 6.7, 18 - (i + 1) * 13);
-      const c = new THREE.CatmullRomCurve3([a.clone().add(V(dz * 0.6, 0, 0)), a.clone().lerp(b, 0.5).add(V(dz * 0.6, -0.8, 0)), b.clone().add(V(dz * 0.6, 0, 0))]);
-      const m = new THREE.Mesh(new THREE.TubeGeometry(c, 20, 0.025, 4), cableM); scene.add(m);
+      const m = new THREE.Mesh(new THREE.BufferGeometry(), cableM); scene.add(m); cables.push({ m, i, dz, key: null });
     }
+    // cables que se balancean (sw = amplitud del balanceo; 0 = quietos como antes)
+    const setCables = (t, sw) => cables.forEach((cb, j) => {
+      const key = sw === 0 ? 'q' : t; if (cb.key === key) return; cb.key = key;
+      const { i, dz } = cb; const a = V(5.6 + dz * 0.6, 6.7, 18 - i * 13), b = V(5.6 + dz * 0.6, 6.7, 18 - (i + 1) * 13);
+      const pa = poles[i] ? poles[i].rotation.x : 0, pb = poles[i + 1] ? poles[i + 1].rotation.x : 0;
+      if (sw) { a.z += pa * 6.7; a.y -= Math.abs(pa) * 0.5; b.z += pb * 6.7; b.y -= Math.abs(pb) * 0.5; }
+      const mid = a.clone().lerp(b, 0.5).add(V(Math.sin(t * 5.3 + j * 0.9) * 0.9 * sw, -0.8 - Math.abs(Math.sin(t * 4.1 + j)) * 0.5 * sw, 0));
+      const c = new THREE.CatmullRomCurve3([a, a.clone().lerp(mid, 0.6).setY(lerp(a.y, mid.y, 0.8)), mid, b.clone().lerp(mid, 0.6).setY(lerp(b.y, mid.y, 0.8)), b]);
+      cb.m.geometry.dispose(); cb.m.geometry = new THREE.TubeGeometry(c, 24, 0.025, 4);
+    });
+    setCables(0, 0);
     // gente que se detiene y mira alrededor
     const ppl = [
       { o: { shirt: 0xe74c3c, pants: 0x2c3e50, skin: 0x8a5a3a }, p: [-2.2, 6], ry: -1.2 },
       { o: { shirt: 0x2e86de, pants: 0x34495e, skin: 0xc08a5c, hairStyle: 'long', hair: 0x1a1a1a }, p: [1.6, 3], ry: -2.0 },
       { o: { shirt: 0xf1c40f, pants: 0x1d2b3a, skin: 0x6b4430, mustache: true }, p: [-5.8, -2], ry: 0.2 },
       { o: { shirt: 0x27ae60, pants: 0x3b3b3b, skin: 0xd8a47f, hairStyle: 'bun', hair: 0x4a2a14 }, p: [6.0, -6], ry: -2.8 },
-    ].map(({ o, p, ry }, i) => { const f = figure(o); f.root.position.set(p[0], 0.76, p[1]); f.root.rotation.y = ry; f.root.scale.setScalar(1.6); scene.add(f.root); return { f, ry, i }; });
+    ].map(({ o, p, ry }, i) => { const f = figure(o); f.root.position.set(p[0], 0.76, p[1]); f.root.rotation.y = ry; f.root.scale.setScalar(1.6); scene.add(f.root); return { f, ry, i, p }; });
+    // ---- temblor fuerte del primer plano: grieta en la calle, cascotes, polvo al sol
+    const fx = new THREE.Group(); scene.add(fx);
+    const CW = 512, CH = 2048, CX = (x) => (x / CW - 0.5) * 6, CZ = (y) => -18 + (y / CH) * 32;
+    const cc = document.createElement('canvas'); cc.width = CW; cc.height = CH; const cg = cc.getContext('2d');
+    const crTex = new THREE.CanvasTexture(cc); crTex.colorSpace = THREE.SRGBColorSpace; crTex.anisotropy = 8;
+    const Rc = rng(21); const cMain = crackPath(Rc, 230, 120, Math.PI / 2, 1900, 46).map(([x, y], i, a) => [x + (256 - a[a.length - 1][0]) * (i / (a.length - 1)) * 0.85, y]);
+    const cBr = [crackPath(Rc, ...cMain[14], 2.4, 420, 12), crackPath(Rc, ...cMain[24], 0.5, 380, 11), crackPath(Rc, ...cMain[33], 2.6, 360, 10), crackPath(Rc, ...cMain[40], 0.7, 300, 9)];
+    let crLast = -1;
+    const paintRoadCrack = (k) => {
+      k = Math.round(k * 90) / 90; if (k === crLast) return; crLast = k;
+      cg.clearRect(0, 0, CW, CH);
+      const wide = 22 + 40 * sstep(0.2, 1, k);
+      drawCrack(cg, cMain, k, wide + 12, 'rgba(120,70,40,0.85)');
+      drawCrack(cg, cMain, k, wide, '#160d08');
+      cBr.forEach((b, i) => { const kb = (k - 0.25 - i * 0.12) * 2.4; drawCrack(cg, b, kb, wide * 0.55 + 6, 'rgba(120,70,40,0.8)'); drawCrack(cg, b, kb, wide * 0.5, '#160d08'); });
+      crTex.needsUpdate = true;
+    };
+    paintRoadCrack(0);
+    add(fx, new THREE.PlaneGeometry(6, 32), toon(0xffffff, { map: crTex, transparent: true, noLine: true }), [0, 0.04, -2], [-Math.PI / 2, 0, 0]).castShadow = false;
+    const crackAt = (u) => { const f = u * (cMain.length - 1), i = Math.min(cMain.length - 2, Math.floor(f)), w = f - i; return V(CX(lerp(cMain[i][0], cMain[i + 1][0], w)), 0, CZ(lerp(cMain[i][1], cMain[i + 1][1], w))); };
+    const CR0 = -1.1, CR1 = 1.6; // la grieta avanza hacia la cámara
+    const crackK = (t) => ease((t - CR0) / (CR1 - CR0));
+    const rockM = [toon(0x7a5a44), toon(0x5e4636), toon(0x9a7a5c)];
+    const rocks = Array.from({ length: 34 }, (_, i) => { const u = 0.06 + 0.9 * (i / 34) + (R() - 0.5) * 0.02; const b = crackAt(u); b.x += (R() < 0.5 ? -1 : 1) * (0.25 + R() * 0.4);
+      const m = add(fx, new THREE.DodecahedronGeometry(0.05 + R() * 0.08, 0), rockM[i % 3], [b.x, 0.1, b.z], [R() * 3, R() * 3, R() * 3]); return { m, b, u, ph: R() * 6, sp: 9 + R() * 6 }; });
+    const dustTex = canvasTex(128, 128, (c, w, h) => { const gr = c.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,236,200,0.95)'); gr.addColorStop(0.45, 'rgba(236,200,150,0.55)'); gr.addColorStop(1, 'rgba(220,180,130,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+    const dust = Array.from({ length: 46 }, (_, i) => {
+      const fromCrack = i < 30; const u = fromCrack ? 0.05 + 0.9 * R() : 0;
+      const b = fromCrack ? crackAt(u) : V((R() < 0.5 ? -1 : 1) * (7.5 + R() * 1.5), 0, 14 - R() * 60);
+      const mat = new THREE.SpriteMaterial({ map: dustTex, transparent: true, depthWrite: false, opacity: 0, color: new THREE.Color().setHSL(0.09, 0.45, 0.72 + R() * 0.15) });
+      mat.userData.outlineParameters = { visible: false };
+      const sp = new THREE.Sprite(mat); fx.add(sp);
+      return { sp, b, t0: fromCrack ? CR0 + u * (CR1 - CR0) + R() * 0.3 : 0.1 + R() * 1.2, sz: (fromCrack ? 1.6 : 2.6) + R() * 1.6, dx: (R() - 0.5) * 1.2, rise: 0.8 + R() * 1.2 };
+    });
+    // sol bajo al fondo de la calle: el polvo brilla a contraluz
+    const sunTex = canvasTex(256, 256, (c, w, h) => { const gr = c.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,250,225,1)'); gr.addColorStop(0.18, 'rgba(255,226,150,0.9)'); gr.addColorStop(0.5, 'rgba(255,190,110,0.25)'); gr.addColorStop(1, 'rgba(255,170,90,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+    const sunM = new THREE.SpriteMaterial({ map: sunTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); sunM.userData.outlineParameters = { visible: false };
+    const sunS = new THREE.Sprite(sunM); sunS.position.set(-14, 30, -170); sunS.scale.setScalar(70); fx.add(sunS);
+    const quake = (t) => {
+      paintRoadCrack(crackK(t));
+      const kc = crackK(t);
+      rocks.forEach((r) => { const on = sstep(r.u - 0.04, r.u + 0.02, kc); r.m.visible = on > 0; r.m.scale.setScalar(Math.max(0.01, on));
+        r.m.position.set(r.b.x + Math.sin(t * 7 + r.ph) * 0.05, 0.08 + Math.abs(Math.sin(t * r.sp + r.ph)) * 0.35 * on, r.b.z); r.m.rotation.x += 0; r.m.rotation.set(t * 3 + r.ph, t * 2 + r.ph, 0); });
+      dust.forEach((d) => { const a = t - d.t0; const v = a > 0 ? clamp(a / 0.35, 0, 1) * (1 - clamp((a - 1.6) / 1.2, 0, 1)) : 0;
+        d.sp.material.opacity = v * 0.5; d.sp.visible = v > 0.01;
+        const g = clamp(a, 0, 3), sc = d.sz * (0.5 + Math.min(g, 1.6) * 0.4); d.sp.position.set(d.b.x + d.dx * g, sc * 0.42 + d.rise * g, d.b.z); d.sp.scale.setScalar(sc); });
+    };
     const street = (t, amp) => {
       houses.forEach((b, i) => { b.rotation.z = Math.sin(t * 23 + i) * 0.012 * amp; b.position.y = Math.abs(Math.sin(t * 31 + i)) * 0.04 * amp; });
       poles.forEach((p, i) => { p.rotation.x = Math.sin(t * 9 + i) * 0.03 * amp; });
-      ppl.forEach(({ f, ry, i }) => {
+      ppl.forEach(({ f, ry, i, p }) => {
+        f.root.position.set(p[0], 0.76, p[1]);
         applyPose(f, mkPose({ lsz: 0.7 + 0.12 * Math.sin(t * 9 + i), rsz: 0.7 + 0.12 * Math.sin(t * 8 + i), lsx: 0.25, rsx: -0.25, lez: 0.9, rez: 0.9, hy: 0.6 * Math.sin(t * 2.2 + i * 2) * amp, browUp: 1, mouth: 0.3 * amp }));
         legs(f, 0, -0.1); f.root.rotation.y = ry + Math.sin(t * 1.5 + i) * 0.2 * amp;
       });
@@ -105,10 +163,23 @@ export function escenas(ctx) {
     S.push({
       t0: 0, noPunch: true,
       render(t, lt) {
-        const amp = 1 - 0.5 * sstep(1.6, 2.4, t);
-        street(t, amp);
-        const k = ease(lt / 2.4); cameraLook(camera, V(lerp(-1.2, 0.2, k), lerp(2.0, 2.6, k), lerp(17, 13, k)), V(0.5, 2.6, -12));
-        shakeCam(camera, t, 0.09 * amp);
+        fx.visible = true;
+        street(t, 2.2);
+        poles.forEach((p, i) => { p.rotation.x = Math.sin(t * 5.5 + i * 1.3) * 0.07; p.rotation.z = Math.sin(t * 4.3 + i) * 0.03; });
+        setCables(t, 1);
+        quake(t);
+        // gente agarrándose entre sí, medio agachada, mirando el suelo con miedo
+        const kc = crackK(t);
+        const crouch = (f, x, z, ry, q, kn) => { f.root.position.set(x, 0.76 - 0.14 * kn, z); f.root.rotation.y = ry; applyPose(f, mkPose(q)); legs(f, 0.35 * kn, -0.75 * kn); f.torso.rotation.z = -0.25 * kn; };
+        const wob = (i) => 0.06 * Math.sin(t * 11 + i);
+        const look = (i) => -0.55 - 0.1 * Math.sin(t * 3 + i);
+        const [A, B, C, D] = ppl.map((o) => o.f);
+        crouch(A, -2.05, 4.6, -Math.PI / 2 + 0.25, { lsz: 0.35, lsx: 1.25 + wob(1), lez: 1.2, rsz: 0.9 + wob(2), rsx: 0.2, rez: 1.4, hp: look(1), hy: -0.25, browUp: 1, mouth: 0.45 }, 1);
+        crouch(B, -1.15, 4.6, -Math.PI / 2 - 0.25, { rsz: 0.35, rsx: -1.25 + wob(3), rez: 1.2, lsz: 0.9 + wob(4), lsx: -0.2, lez: 1.4, hp: look(2), hy: 0.25, browUp: 1, mouth: 0.5 }, 1);
+        crouch(C, 2.0, 2.6, -Math.PI / 2 - 0.35, { lsz: 0.35, lsx: 1.2 + wob(5), lez: 1.2, rsz: 0.6, rsx: -1.0 + wob(6), rez: 0.4, hp: look(3), hy: 0.35, browUp: 1, mouth: 0.5 }, 1);
+        crouch(D, 2.95, 2.4, -Math.PI / 2 - 0.1, { rsz: 0.35, rsx: -1.25 + wob(7), rez: 1.2, lsz: 1.0 + wob(8), lsx: -0.25, lez: 1.0, hp: look(4), hy: -0.1, browUp: 1, mouth: 0.4 }, 1);
+        const k = ease(lt / 2.4); cameraLook(camera, V(lerp(0.3, 0.5, k), lerp(4.6, 3.9, k), lerp(17.5, 15, k)), V(0.45, lerp(1.4, 1.3, k), -2));
+        shakeCam(camera, t, 0.11);
         return scene;
       },
       overlay(t) { labelAt('TARAUACÁ (ACRE)', V(0, 3.4, -18), 160, 360, fadeIn(t, 0.4), { color: '#ffb15c' }); },
@@ -116,6 +187,7 @@ export function escenas(ctx) {
     S.push({
       t0: 61.75,
       render(t, lt) {
+        fx.visible = false; setCables(0, 0); poles.forEach((p) => { p.rotation.z = 0; });
         street(t, 0.6);
         const k = ease(lt / 1.85); cameraLook(camera, V(lerp(0.4, -0.6, k), lerp(4.5, 3.4, k), lerp(16, 19, k)), V(0, 2.4, -10));
         shakeCam(camera, t, 0.05);
@@ -145,7 +217,7 @@ export function escenas(ctx) {
       wallTex.needsUpdate = true;
     };
     paintWall(0);
-    add(scene, new THREE.PlaneGeometry(4.6, 3.45), toon(0xffffff, { map: wallTex, noLine: true }), [0, 1.9, -0.9]);
+    const oldWall = add(scene, new THREE.PlaneGeometry(4.6, 3.45), toon(0xffffff, { map: wallTex, noLine: true }), [0, 1.9, -0.9]);
     // cuadro en la pared
     const pic = new THREE.Group(); pic.position.set(0.95, 1.95, -0.86); scene.add(pic);
     add(pic, new THREE.BoxGeometry(0.62, 0.46, 0.03), toon(0x5b3a1e), [0, -0.23, 0]);
@@ -162,24 +234,100 @@ export function escenas(ctx) {
     // plato y cuchara
     add(scene, new THREE.CylinderGeometry(0.2, 0.13, 0.025, 32), toon(0xf7f7f2), [-0.38, 0.76, 0.05]);
     add(scene, new THREE.CylinderGeometry(0.06, 0.05, 0.12, 20), toon(0xc0533a), [0.55, 0.81, -0.45]);
+    // ---- casa de verdad (solo en el primer plano del vaso): cocina al fondo, ventana con sol, cuadro que se tuerce
+    const kit = new THREE.Group(); scene.add(kit);
+    const Rk2 = rng(31);
+    const KZ = -2.0;
+    // pared del fondo (con la misma grieta), techo, piso y pared lateral
+    add(kit, new THREE.PlaneGeometry(7, 3.4), toon(0xffffff, { map: wallTex, noLine: true }), [0.69, 1.7, KZ]);
+    add(kit, new THREE.PlaneGeometry(9, 9), toon(0xf4ecdd, { noLine: true }), [0, 3.1, 1], [Math.PI / 2, 0, 0]);
+    const floorTex = canvasTex(512, 512, (c, w, h) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { c.fillStyle = (x + y) % 2 ? '#c9a77c' : '#e6d2b0'; c.fillRect(x * 64, y * 64, 64, 64); } c.strokeStyle = 'rgba(90,60,30,0.25)'; c.lineWidth = 2; for (let i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(i * 64, 0); c.lineTo(i * 64, h); c.stroke(); c.beginPath(); c.moveTo(0, i * 64); c.lineTo(w, i * 64); c.stroke(); } });
+    floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(3, 3);
+    add(kit, new THREE.PlaneGeometry(9, 9), toon(0xffffff, { map: floorTex, noLine: true }), [0, 0, 1], [-Math.PI / 2, 0, 0]);
+    add(kit, new THREE.PlaneGeometry(6, 3.4), toon(0xe6d6b8, { noLine: true }), [-2.6, 1.7, 1], [0, Math.PI / 2, 0]);
+    // patas de la mesa y una silla
+    const legM = toon(0x7a5230);
+    for (const [x, z] of [[-1.38, 0.68], [1.38, 0.68], [-1.38, -0.68], [1.38, -0.68]]) add(kit, new THREE.BoxGeometry(0.08, 0.67, 0.08), legM, [x, 0.335, z]);
+    const chair = new THREE.Group(); chair.position.set(-1.85, 0, -0.95); kit.add(chair);
+    add(chair, new THREE.BoxGeometry(0.5, 0.05, 0.46), toon(0xb07a46), [0, 0.47, 0]);
+    add(chair, new THREE.BoxGeometry(0.5, 0.55, 0.05), toon(0xb07a46), [0, 0.76, -0.21]);
+    for (const [x, z] of [[-0.22, 0.2], [0.22, 0.2], [-0.22, -0.2], [0.22, -0.2]]) add(chair, new THREE.BoxGeometry(0.05, 0.47, 0.05), legM, [x, 0.235, z]);
+    // mesada con puertas, cocina, pileta, heladera y alacenas
+    const cab = toon(0x6f9fb8), cabD = toon(0x5b8aa3), top = toon(0xeae6de), metal = toon(0xb9bec4);
+    add(kit, new THREE.BoxGeometry(5.0, 0.86, 0.62), cab, [-0.1, 0.43, KZ + 0.32]);
+    add(kit, new THREE.BoxGeometry(5.1, 0.05, 0.66), top, [-0.1, 0.885, KZ + 0.33]);
+    for (let i = 0; i < 8; i++) { const x = -2.4 + i * 0.6; add(kit, new THREE.BoxGeometry(0.54, 0.7, 0.02), cabD, [x, 0.45, KZ + 0.64]); add(kit, new THREE.BoxGeometry(0.12, 0.025, 0.03), metal, [x, 0.72, KZ + 0.66]); }
+    // anafe con ollas
+    add(kit, new THREE.BoxGeometry(0.7, 0.04, 0.5), toon(0x2b2b2b), [1.05, 0.93, KZ + 0.32]);
+    const pot = new THREE.Group(); pot.position.set(0.9, 0.95, KZ + 0.3); kit.add(pot);
+    add(pot, new THREE.CylinderGeometry(0.16, 0.15, 0.2, 24), toon(0xd94f3d), [0, 0.1, 0]); add(pot, new THREE.CylinderGeometry(0.165, 0.165, 0.02, 24), toon(0xb8402f), [0, 0.21, 0]);
+    const kettle = new THREE.Group(); kettle.position.set(1.25, 0.95, KZ + 0.35); kit.add(kettle);
+    add(kettle, new THREE.SphereGeometry(0.12, 18, 12), toon(0xf2c14e), [0, 0.1, 0], [0, 0, 0], [1, 0.85, 1]); add(kettle, new THREE.CylinderGeometry(0.015, 0.02, 0.12, 8), toon(0xf2c14e), [0.13, 0.15, 0], [0, 0, -0.8]);
+    // pileta bajo la ventana
+    add(kit, new THREE.BoxGeometry(0.6, 0.02, 0.4), metal, [-1.25, 0.915, KZ + 0.3]);
+    add(kit, new THREE.CylinderGeometry(0.02, 0.02, 0.3, 8), metal, [-1.25, 1.05, KZ + 0.08]);
+    // frascos y frutero (tiemblan)
+    const jars = [];
+    for (let i = 0; i < 4; i++) { const j = add(kit, new THREE.CylinderGeometry(0.06, 0.06, 0.16 + i * 0.03, 16), toon([0xe8b04a, 0x9c5b2e, 0x6aa84f, 0xd8d0c0][i]), [-0.55 + i * 0.15, 0.99 + i * 0.015, KZ + 0.2]); jars.push(j); }
+    const bowl = add(kit, new THREE.SphereGeometry(0.16, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), toon(0x8fbcd4, { side: THREE.DoubleSide }), [0.25, 1.06, KZ + 0.35]);
+    const fruits = [[0x3f9a3e, 0.2, 0.32], [0xf2c14e, 0.3, 0.38], [0xe2543a, 0.24, 0.42]].map(([c, x, z]) => add(kit, new THREE.SphereGeometry(0.065, 14, 10), toon(c), [x, 1.0, KZ + z]));
+    // heladera
+    add(kit, new THREE.BoxGeometry(0.85, 1.9, 0.7), toon(0xf4f4f2), [2.65, 0.95, KZ + 0.36]);
+    add(kit, new THREE.BoxGeometry(0.03, 0.5, 0.04), metal, [2.3, 1.2, KZ + 0.73]); add(kit, new THREE.BoxGeometry(0.03, 0.3, 0.04), metal, [2.3, 0.5, KZ + 0.73]);
+    // alacenas
+    for (const x of [-2.2, -1.65, 1.6, 2.15]) { add(kit, new THREE.BoxGeometry(0.54, 0.7, 0.36), cab, [x, 2.4, KZ + 0.18]); add(kit, new THREE.BoxGeometry(0.025, 0.12, 0.03), metal, [x + 0.2, 2.2, KZ + 0.37]); }
+    // estante con platos que tiemblan
+    add(kit, new THREE.BoxGeometry(1.0, 0.04, 0.22), toon(0x8a5a32), [1.3, 1.62, KZ + 0.11]);
+    const plates = []; for (let i = 0; i < 5; i++) plates.push(add(kit, new THREE.CylinderGeometry(0.1, 0.1, 0.015, 20), toon([0xffffff, 0xf0d7a0, 0x9cc6ea][i % 3]), [0.92 + i * 0.19, 1.74, KZ + 0.12], [Math.PI / 2, 0, 0]));
+    // ventana con luz del sol
+    const winTex = canvasTex(256, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7cc0f0'); gr.addColorStop(1, '#e8f6ff'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = '#4f9a3e'; c.beginPath(); c.arc(60, 230, 90, 0, 7); c.arc(200, 250, 80, 0, 7); c.fill(); c.fillStyle = '#fff6c8'; c.beginPath(); c.arc(190, 60, 34, 0, 7); c.fill(); });
+    add(kit, new THREE.PlaneGeometry(1.0, 0.9), basic(0xffffff, {}), [-1.25, 1.6, KZ + 0.01]).material.map = winTex;
+    const frameM = toon(0xffffff);
+    for (const [x, y, w, h] of [[-1.25, 2.08, 1.1, 0.07], [-1.25, 1.12, 1.1, 0.07], [-1.78, 1.6, 0.07, 1.0], [-0.72, 1.6, 0.07, 1.0], [-1.25, 1.6, 0.04, 0.9], [-1.25, 1.6, 1.0, 0.04]]) add(kit, new THREE.BoxGeometry(w, h, 0.05), frameM, [x, y, KZ + 0.03]);
+    const curtains = [-1.88, -0.62].map((x) => { const c = new THREE.Group(); c.position.set(x, 2.15, KZ + 0.08); kit.add(c); add(c, new THREE.BoxGeometry(0.16, 1.15, 0.03), toon(0xf6c48a), [0, -0.575, 0]); return c; });
+    const potPlant = new THREE.Group(); potPlant.position.set(-1.0, 1.15, KZ + 0.1); kit.add(potPlant);
+    add(potPlant, new THREE.CylinderGeometry(0.07, 0.05, 0.12, 12), toon(0xc0533a), [0, 0.06, 0]); for (let i = 0; i < 4; i++) add(potPlant, new THREE.IcosahedronGeometry(0.07, 0), LEAF[i], [Math.cos(i * 1.6) * 0.05, 0.16 + i * 0.02, Math.sin(i * 1.6) * 0.05]);
+    const winLight = new THREE.PointLight(0xffd59a, 2.2, 6, 1.2); winLight.position.set(-1.25, 1.7, KZ + 0.5); kit.add(winLight);
+    // cuadro que se tuerce, reloj y lámpara colgante
+    const pic2 = new THREE.Group(); pic2.position.set(0.85, 2.3, KZ + 0.03); kit.add(pic2);
+    add(pic2, new THREE.BoxGeometry(0.6, 0.44, 0.03), toon(0x5b3a1e), [0, -0.24, 0]);
+    add(pic2, new THREE.PlaneGeometry(0.5, 0.34), toon(0xffffff, { map: canvasTex(256, 180, (c, w, h) => { c.fillStyle = '#f3c77a'; c.fillRect(0, 0, w, h); c.fillStyle = '#e2603a'; c.beginPath(); c.arc(w * 0.7, h * 0.35, 26, 0, 7); c.fill(); c.fillStyle = '#3d7d4a'; c.beginPath(); c.moveTo(0, h); c.lineTo(w * 0.3, h * 0.45); c.lineTo(w * 0.55, h * 0.8); c.lineTo(w, h * 0.5); c.lineTo(w, h); c.fill(); }), noLine: true }), [0, -0.24, 0.02]);
+    const lampK = new THREE.Group(); lampK.position.set(0.1, 3.1, 0); kit.add(lampK);
+    add(lampK, new THREE.CylinderGeometry(0.01, 0.01, 0.9, 6), toon(0x222222), [0, -0.45, 0]);
+    add(lampK, new THREE.ConeGeometry(0.28, 0.25, 20, 1, true), toon(0x3f8f8a, { side: THREE.DoubleSide }), [0, -1.0, 0]);
+    add(lampK, new THREE.SphereGeometry(0.07, 12, 8), basic(0xfff7d0), [0, -1.1, 0]);
+    const kitchen = (t, amp) => {
+      kit.position.copy(shk(t, 0.012 * amp));
+      pic2.rotation.z = -0.32 * ease((t - 2.5) / 2.6) + Math.sin(t * 7) * 0.06 * amp;
+      lampK.rotation.z = Math.sin(t * 4.2) * 0.22 * amp; lampK.rotation.x = Math.sin(t * 3.3) * 0.1 * amp;
+      curtains.forEach((c, i) => { c.rotation.z = Math.sin(t * 5 + i * 2) * 0.08 * amp; });
+      jars.forEach((j, i) => { j.rotation.z = Math.sin(t * 31 + i) * 0.08 * amp; j.rotation.x = Math.sin(t * 27 + i * 2) * 0.06 * amp; });
+      plates.forEach((pl, i) => { pl.rotation.z = Math.sin(t * 29 + i) * 0.12 * amp; pl.position.y = 1.74 + Math.abs(Math.sin(t * 23 + i)) * 0.015 * amp; });
+      fruits.forEach((f, i) => { f.position.y = 1.0 + Math.abs(Math.sin(t * 19 + i * 2)) * 0.03 * amp; });
+      pot.rotation.z = Math.sin(t * 21) * 0.05 * amp; kettle.rotation.z = Math.sin(t * 25 + 1) * 0.06 * amp; chair.rotation.y = Math.sin(t * 13) * 0.04 * amp;
+    };
     S.push({
       t0: 2.4,
       render(t, lt) {
-        const amp = t < 3.84 ? 1 : 0.7;
+        const amp = t < 3.84 ? 1 : 0.8;
+        kit.visible = true; oldWall.visible = false; pic.visible = false;
+        kitchen(t, amp);
         paintWall(ease((t - 2.55) / 1.3));
-        for (let i = 0; i < sp.count; i++) { const x = base0[i * 3], z = base0[i * 3 + 2], r = Math.hypot(x, z); sp.setY(i, amp * 0.006 * Math.sin(r * 160 - t * 28) * (0.4 + r * 9)); }
+        for (let i = 0; i < sp.count; i++) { const x = base0[i * 3], z = base0[i * 3 + 2], r = Math.hypot(x, z); sp.setY(i, amp * 0.011 * Math.sin(r * 150 - t * 30) * (0.4 + r * 10) + amp * 0.004 * Math.sin(x * 90 + t * 19)); }
         sp.needsUpdate = true;
+        water.rotation.x = Math.sin(t * 9) * 0.1 * amp; water.rotation.z = Math.sin(t * 7.3 + 1) * 0.09 * amp;
         glass.position.x = Math.sin(t * 43) * 0.004 * amp; glass.rotation.z = Math.sin(t * 37) * 0.025 * amp; glass.rotation.x = Math.sin(t * 29) * 0.02 * amp;
-        pic.rotation.z = Math.sin(t * 6) * 0.12 * amp;
-        const k = ease(lt / 4.1); cameraLook(camera, V(lerp(0.6, 0.38, k), lerp(1.12, 1.05, k), lerp(1.45, 1.05, k)), V(0.08, 0.98, 0));
-        shakeCam(camera, t, 0.006 * amp);
+        const k = ease(lt / 4.08);
+        cameraLook(camera, V(lerp(0.75, 0.22, k), lerp(1.55, 1.12, k), lerp(3.1, 0.95, k)), V(lerp(-0.05, 0.0, k), lerp(1.2, 0.9, k), lerp(-0.6, -0.05, k)));
+        shakeCam(camera, t, 0.008 * amp);
         return scene;
       },
-      overlay(t) { labelAt('NO SE CAYÓ', V(0, 0.98, 0.1), -220, 280, fadeIn(t, 2.7) * (1 - fadeIn(t, 3.75, 0.1)), { color: '#7dff9a' }); },
+      overlay(t) { labelAt('NO SE CAYÓ NI UN VASO', V(0, 0.98, 0.1), -120, -330, fadeIn(t, 2.7) * (1 - fadeIn(t, 3.75, 0.1)), { color: '#7dff9a' }); },
     });
     S.push({
       t0: 33.2,
       render(t, lt) {
+        kit.visible = false; oldWall.visible = true; pic.visible = true; water.rotation.set(0, 0, 0);
         paintWall(0.25);
         for (let i = 0; i < sp.count; i++) { const x = base0[i * 3], z = base0[i * 3 + 2], r = Math.hypot(x, z); sp.setY(i, 0.0025 * Math.sin(r * 160 - t * 22) * (0.4 + r * 9)); }
         sp.needsUpdate = true; glass.position.x = 0; glass.rotation.set(0, 0, 0); pic.rotation.z = Math.sin(t * 3) * 0.03;
