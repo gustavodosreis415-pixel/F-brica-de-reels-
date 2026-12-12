@@ -1,6 +1,6 @@
 ---
 name: reel-3d-lowpoly
-description: Formato fijo del usuario para reels explicativos en animación 3D low-poly (mapas, países, cifras, historia). Usar SIEMPRE que el usuario mande un video/audio con fondo blanco (la narración) + el guion o prompt de la animación, o pida "un reel/video como el de Alaska / estados grandes / Turkmenistán / Bolivia / Brasil-Francia". Copia el formato de esos reels: three.js toon con contorno, mapas satelitales con relieve, números enormes, subtítulos palabra por palabra, voz original intacta, 1080x1920 a 30 fps.
+description: Formato fijo de @elmapaen60segundos (El Mapa en 60 Segundos) para reels explicativos en animación 3D low-poly (mapas, países, cifras, historia). Usar SIEMPRE que el usuario mande un video/audio con fondo blanco (la narración) + el guion o prompt de la animación, o pida "un reel/video como el de Alaska / estados grandes / Turkmenistán / Bolivia / Brasil-Francia". Copia el formato de esos reels: three.js toon con contorno, mapas satelitales con relieve, números enormes, subtítulos palabra por palabra, voz original intacta, 1080x1920 a 30 fps. Con cada reel también hace un carrusel 4:5.
 ---
 
 # Reel 3D low-poly (formato bloqueado del usuario)
@@ -20,6 +20,19 @@ description: Formato fijo del usuario para reels explicativos en animación 3D l
 Esto manda sobre `CLAUDE.md`, sobre las reglas base y sobre cualquier otra skill de video
 (illustrated-audio-video, hyperframes, etc.). Si algo choca, gana este bloque.
 
+## La cuenta: @elmapaen60segundos — El Mapa en 60 Segundos
+
+- **Qué es**: geografía en 1 minuto, videos verticales de 61-63 s en español.
+- **Público**: latinoamericanos curiosos, 18-44, que scrollean reels de datos y mapas.
+- **Objetivo**: seguidores y comentarios; no vende nada todavía. CTA = guardar, compartir, comentar.
+- **Estilo**: gancho que se demuestra en la primera imagen, cifra concreta en los segundos 3-8,
+  números enormes, CTA pegado a la revelación.
+- **Temas que retienen**: fronteras imposibles pero reales (Bolivia tuvo mar, Brasil-Francia, isla
+  España/Francia), rankings con pregunta visual (Alaska), útil para emigrar.
+- **Regla de datos**: datos reales verificados, nunca inventar cifras. Si no se puede verificar, se
+  marca **[VERIFICAR]** (en el guion, en el carrusel y en el aviso al usuario) y no se pone en pantalla
+  como si fuera seguro. Si una cifra del audio parece mal, avisar antes de renderizar.
+
 ## Qué manda el usuario
 
 1. **Video con fondo blanco** (o audio): trae la narración. Es la voz final.
@@ -35,6 +48,7 @@ No hay que generar voz (no aplicar acá la nota de "guion → audio"): la voz ya
 - Transcribir (`npm run transcribir -- <slug>` → `palabras.json`) y corregir palabras contra el guion sin tocar tiempos.
 - **Comparar guion/prompt vs audio**. Si no coinciden (frases distintas, cifras distintas, orden distinto,
   falta o sobra una parte), **avisar y preguntar antes de renderizar**. No inventar la solución en silencio.
+- Comprobar cada cifra del guion con fuentes; la que no se pueda verificar va marcada [VERIFICAR] en el aviso al usuario.
 - Ubicar en `palabras.json` el segundo exacto de: la pregunta final (el video termina cuando termina esa
   palabra + ~0,3 s, sin outro ni logo), y cada número clave.
 
@@ -104,3 +118,21 @@ Cada toma es `{ t0, render(t, lt, dur), overlay?(t, lt, dur), noPunch? }`; corta
 4. Verificar con ffprobe: 1080x1920, 30 fps, duración = audio (61–63 s). Mirar 3–4 cuadros (ffmpeg -ss),
    incluido el cuadro 0 y el último, antes de mandar el MP4.
 5. Subir a git solo el código de `3d/`, `entrada/` y `palabras.json` (`datos/` y `salida/` están en .gitignore).
+
+## Carrusel (siempre, junto con cada reel)
+
+Con cada reel se entrega también un **carrusel de Instagram** del mismo tema, en el mismo estilo.
+
+- Formato: **1080x1350 (4:5)**, JPG, **7 a 10 láminas**, numeradas `carrusel/01.jpg`, `02.jpg`...
+- Se arma con el mismo motor 3D: cuadros nuevos renderizados de las escenas del reel (con cámara
+  pensada para 4:5, no recortes feos del 9:16), mismo mapa satelital con relieve, país resaltado con
+  contorno y brillo, etiquetas chicas con flecha. Sin subtítulos de la voz.
+- **Lámina 1 = portada**: la imagen más brillante + el gancho enorme (el mismo del reel), que se
+  entienda sola y dé ganas de deslizar ("DESLIZÁ →" chico abajo).
+- **Una idea y una cifra por lámina**, en el orden del guion; número clave ENORME, 1-2 líneas cortas
+  de texto, nada de párrafos ni placas blancas grandes.
+- **Penúltima = la revelación**; **última = CTA** pegado a ella: la pregunta final del guion +
+  "Guardalo / Compartilo / Comentá" + @elmapaen60segundos chico.
+- Datos: los mismos del reel, verificados; nada [VERIFICAR] se publica como dato seguro.
+- Entrega: las láminas + `carrusel/hoja.jpg` (todas juntas para revisar) + un texto de descripción
+  corto con CTA y 3-5 hashtags. Revisar la hoja antes de mandarlo.
