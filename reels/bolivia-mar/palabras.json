@@ -1,0 +1,1142 @@
+[
+ {
+  "id": "w0",
+  "text": "Antes",
+  "start": 0,
+  "end": 0.24
+ },
+ {
+  "id": "w1",
+  "text": "de",
+  "start": 0.24,
+  "end": 0.32
+ },
+ {
+  "id": "w2",
+  "text": "ir",
+  "start": 0.32,
+  "end": 0.48
+ },
+ {
+  "id": "w3",
+  "text": "a",
+  "start": 0.48,
+  "end": 0.56
+ },
+ {
+  "id": "w4",
+  "text": "la",
+  "start": 0.56,
+  "end": 0.64
+ },
+ {
+  "id": "w5",
+  "text": "playa",
+  "start": 0.64,
+  "end": 0.96
+ },
+ {
+  "id": "w6",
+  "text": "en",
+  "start": 0.96,
+  "end": 1.04
+ },
+ {
+  "id": "w7",
+  "text": "Bolivia,",
+  "start": 1.04,
+  "end": 1.6
+ },
+ {
+  "id": "w8",
+  "text": "tienes",
+  "start": 1.6,
+  "end": 1.84
+ },
+ {
+  "id": "w9",
+  "text": "que",
+  "start": 1.84,
+  "end": 2
+ },
+ {
+  "id": "w10",
+  "text": "saber",
+  "start": 2,
+  "end": 2.4
+ },
+ {
+  "id": "w11",
+  "text": "estas",
+  "start": 2.4,
+  "end": 2.72
+ },
+ {
+  "id": "w12",
+  "text": "tres",
+  "start": 2.72,
+  "end": 3.2
+ },
+ {
+  "id": "w13",
+  "text": "cosas.",
+  "start": 3.2,
+  "end": 4.16
+ },
+ {
+  "id": "w14",
+  "text": "Esto",
+  "start": 5.2,
+  "end": 5.68
+ },
+ {
+  "id": "w15",
+  "text": "es",
+  "start": 5.68,
+  "end": 5.84
+ },
+ {
+  "id": "w16",
+  "text": "lo",
+  "start": 5.84,
+  "end": 6
+ },
+ {
+  "id": "w17",
+  "text": "que",
+  "start": 6,
+  "end": 6.24
+ },
+ {
+  "id": "w18",
+  "text": "estarías",
+  "start": 6.24,
+  "end": 6.64
+ },
+ {
+  "id": "w19",
+  "text": "mirando",
+  "start": 6.64,
+  "end": 6.96
+ },
+ {
+  "id": "w20",
+  "text": "en",
+  "start": 6.96,
+  "end": 7.04
+ },
+ {
+  "id": "w21",
+  "text": "el",
+  "start": 7.04,
+  "end": 7.2
+ },
+ {
+  "id": "w22",
+  "text": "verano",
+  "start": 7.2,
+  "end": 7.6
+ },
+ {
+  "id": "w23",
+  "text": "de",
+  "start": 7.6,
+  "end": 7.76
+ },
+ {
+  "id": "w24",
+  "text": "1878,",
+  "start": 7.76,
+  "end": 9.12
+ },
+ {
+  "id": "w25",
+  "text": "cuando",
+  "start": 9.12,
+  "end": 9.36
+ },
+ {
+  "id": "w26",
+  "text": "Bolivia",
+  "start": 9.36,
+  "end": 9.84
+ },
+ {
+  "id": "w27",
+  "text": "sí",
+  "start": 9.84,
+  "end": 10.08
+ },
+ {
+  "id": "w28",
+  "text": "tenía",
+  "start": 10.08,
+  "end": 10.48
+ },
+ {
+  "id": "w29",
+  "text": "mar.",
+  "start": 10.48,
+  "end": 10.96
+ },
+ {
+  "id": "w30",
+  "text": "Primera,",
+  "start": 10.96,
+  "end": 11.52
+ },
+ {
+  "id": "w31",
+  "text": "tuvo",
+  "start": 11.52,
+  "end": 11.92
+ },
+ {
+  "id": "w32",
+  "text": "400",
+  "start": 11.92,
+  "end": 12.4
+ },
+ {
+  "id": "w33",
+  "text": "kilómetros",
+  "start": 12.4,
+  "end": 12.8
+ },
+ {
+  "id": "w34",
+  "text": "de",
+  "start": 12.8,
+  "end": 12.88
+ },
+ {
+  "id": "w35",
+  "text": "costa",
+  "start": 12.88,
+  "end": 13.2
+ },
+ {
+  "id": "w36",
+  "text": "en",
+  "start": 13.2,
+  "end": 13.28
+ },
+ {
+  "id": "w37",
+  "text": "el",
+  "start": 13.28,
+  "end": 13.36
+ },
+ {
+  "id": "w38",
+  "text": "Pacífico,",
+  "start": 13.36,
+  "end": 13.92
+ },
+ {
+  "id": "w39",
+  "text": "con",
+  "start": 13.92,
+  "end": 14.08
+ },
+ {
+  "id": "w40",
+  "text": "puertos",
+  "start": 14.08,
+  "end": 14.4
+ },
+ {
+  "id": "w41",
+  "text": "como",
+  "start": 14.4,
+  "end": 14.56
+ },
+ {
+  "id": "w42",
+  "text": "Antofagasta.",
+  "start": 14.56,
+  "end": 15.68
+ },
+ {
+  "id": "w43",
+  "text": "Cuando",
+  "start": 15.68,
+  "end": 15.92
+ },
+ {
+  "id": "w44",
+  "text": "Bolivia",
+  "start": 15.92,
+  "end": 16.4
+ },
+ {
+  "id": "w45",
+  "text": "nació,",
+  "start": 16.4,
+  "end": 16.72
+ },
+ {
+  "id": "w46",
+  "text": "en",
+  "start": 16.72,
+  "end": 16.88
+ },
+ {
+  "id": "w47",
+  "text": "1825,",
+  "start": 16.88,
+  "end": 17.92
+ },
+ {
+  "id": "w48",
+  "text": "su",
+  "start": 17.92,
+  "end": 18.08
+ },
+ {
+  "id": "w49",
+  "text": "mapa",
+  "start": 18.08,
+  "end": 18.4
+ },
+ {
+  "id": "w50",
+  "text": "llegaba",
+  "start": 18.4,
+  "end": 18.72
+ },
+ {
+  "id": "w51",
+  "text": "hasta",
+  "start": 18.72,
+  "end": 18.88
+ },
+ {
+  "id": "w52",
+  "text": "el",
+  "start": 18.88,
+  "end": 19.04
+ },
+ {
+  "id": "w53",
+  "text": "océano",
+  "start": 19.04,
+  "end": 19.52
+ },
+ {
+  "id": "w54",
+  "text": "por",
+  "start": 19.52,
+  "end": 19.6
+ },
+ {
+  "id": "w55",
+  "text": "el",
+  "start": 19.6,
+  "end": 19.68
+ },
+ {
+  "id": "w56",
+  "text": "desierto",
+  "start": 19.68,
+  "end": 20
+ },
+ {
+  "id": "w57",
+  "text": "de",
+  "start": 20,
+  "end": 20.08
+ },
+ {
+  "id": "w58",
+  "text": "Atacama.",
+  "start": 20.08,
+  "end": 21.04
+ },
+ {
+  "id": "w59",
+  "text": "Segunda,",
+  "start": 21.04,
+  "end": 21.68
+ },
+ {
+  "id": "w60",
+  "text": "perdió",
+  "start": 21.68,
+  "end": 22.16
+ },
+ {
+  "id": "w61",
+  "text": "todo",
+  "start": 22.16,
+  "end": 22.32
+ },
+ {
+  "id": "w62",
+  "text": "en",
+  "start": 22.32,
+  "end": 22.4
+ },
+ {
+  "id": "w63",
+  "text": "una",
+  "start": 22.4,
+  "end": 22.56
+ },
+ {
+  "id": "w64",
+  "text": "guerra",
+  "start": 22.56,
+  "end": 22.8
+ },
+ {
+  "id": "w65",
+  "text": "por",
+  "start": 22.8,
+  "end": 22.88
+ },
+ {
+  "id": "w66",
+  "text": "un",
+  "start": 22.88,
+  "end": 23.04
+ },
+ {
+  "id": "w67",
+  "text": "tesoro",
+  "start": 23.04,
+  "end": 23.52
+ },
+ {
+  "id": "w68",
+  "text": "escondido.",
+  "start": 23.52,
+  "end": 24.16
+ },
+ {
+  "id": "w69",
+  "text": "Debajo",
+  "start": 24.16,
+  "end": 24.56
+ },
+ {
+  "id": "w70",
+  "text": "de",
+  "start": 24.56,
+  "end": 24.64
+ },
+ {
+  "id": "w71",
+  "text": "ese",
+  "start": 24.64,
+  "end": 24.88
+ },
+ {
+  "id": "w72",
+  "text": "desierto",
+  "start": 24.88,
+  "end": 25.28
+ },
+ {
+  "id": "w73",
+  "text": "estaba",
+  "start": 25.28,
+  "end": 25.52
+ },
+ {
+  "id": "w74",
+  "text": "el",
+  "start": 25.52,
+  "end": 25.68
+ },
+ {
+  "id": "w75",
+  "text": "salitre,",
+  "start": 25.68,
+  "end": 26.48
+ },
+ {
+  "id": "w76",
+  "text": "el",
+  "start": 26.48,
+  "end": 26.64
+ },
+ {
+  "id": "w77",
+  "text": "fertilizante",
+  "start": 26.64,
+  "end": 27.28
+ },
+ {
+  "id": "w78",
+  "text": "que",
+  "start": 27.28,
+  "end": 27.44
+ },
+ {
+  "id": "w79",
+  "text": "el",
+  "start": 27.44,
+  "end": 27.52
+ },
+ {
+  "id": "w80",
+  "text": "mundo",
+  "start": 27.52,
+  "end": 27.68
+ },
+ {
+  "id": "w81",
+  "text": "entero",
+  "start": 27.68,
+  "end": 28
+ },
+ {
+  "id": "w82",
+  "text": "quería",
+  "start": 28,
+  "end": 28.32
+ },
+ {
+  "id": "w83",
+  "text": "comprar.",
+  "start": 28.32,
+  "end": 28.88
+ },
+ {
+  "id": "w84",
+  "text": "En",
+  "start": 28.88,
+  "end": 29.04
+ },
+ {
+  "id": "w85",
+  "text": "1879,",
+  "start": 29.04,
+  "end": 30.16
+ },
+ {
+  "id": "w86",
+  "text": "Chile",
+  "start": 30.16,
+  "end": 30.48
+ },
+ {
+  "id": "w87",
+  "text": "ocupó",
+  "start": 30.48,
+  "end": 30.88
+ },
+ {
+  "id": "w88",
+  "text": "Antofagasta",
+  "start": 30.88,
+  "end": 31.6
+ },
+ {
+  "id": "w89",
+  "text": "y",
+  "start": 31.68,
+  "end": 31.76
+ },
+ {
+  "id": "w90",
+  "text": "estalló",
+  "start": 31.76,
+  "end": 32.16
+ },
+ {
+  "id": "w91",
+  "text": "la",
+  "start": 32.24,
+  "end": 32.32
+ },
+ {
+  "id": "w92",
+  "text": "Guerra",
+  "start": 32.32,
+  "end": 32.56
+ },
+ {
+  "id": "w93",
+  "text": "del",
+  "start": 32.56,
+  "end": 32.72
+ },
+ {
+  "id": "w94",
+  "text": "Pacífico",
+  "start": 32.72,
+  "end": 33.12
+ },
+ {
+  "id": "w95",
+  "text": "contra",
+  "start": 33.12,
+  "end": 33.36
+ },
+ {
+  "id": "w96",
+  "text": "Bolivia",
+  "start": 33.36,
+  "end": 33.76
+ },
+ {
+  "id": "w97",
+  "text": "y",
+  "start": 33.76,
+  "end": 33.84
+ },
+ {
+  "id": "w98",
+  "text": "Perú.",
+  "start": 33.84,
+  "end": 34.4
+ },
+ {
+  "id": "w99",
+  "text": "Bolivia",
+  "start": 34.4,
+  "end": 34.88
+ },
+ {
+  "id": "w100",
+  "text": "casi",
+  "start": 34.88,
+  "end": 35.12
+ },
+ {
+  "id": "w101",
+  "text": "no",
+  "start": 35.12,
+  "end": 35.2
+ },
+ {
+  "id": "w102",
+  "text": "tenía",
+  "start": 35.2,
+  "end": 35.52
+ },
+ {
+  "id": "w103",
+  "text": "barcos",
+  "start": 35.52,
+  "end": 35.84
+ },
+ {
+  "id": "w104",
+  "text": "ni",
+  "start": 35.92,
+  "end": 36.08
+ },
+ {
+  "id": "w105",
+  "text": "ejército",
+  "start": 36.08,
+  "end": 36.48
+ },
+ {
+  "id": "w106",
+  "text": "en",
+  "start": 36.48,
+  "end": 36.56
+ },
+ {
+  "id": "w107",
+  "text": "la",
+  "start": 36.56,
+  "end": 36.64
+ },
+ {
+  "id": "w108",
+  "text": "costa",
+  "start": 36.64,
+  "end": 36.96
+ },
+ {
+  "id": "w109",
+  "text": "y",
+  "start": 37.04,
+  "end": 37.2
+ },
+ {
+  "id": "w110",
+  "text": "perdió.",
+  "start": 37.2,
+  "end": 37.76
+ },
+ {
+  "id": "w111",
+  "text": "En",
+  "start": 37.76,
+  "end": 38
+ },
+ {
+  "id": "w112",
+  "text": "1904",
+  "start": 38,
+  "end": 38.8
+ },
+ {
+  "id": "w113",
+  "text": "firmó",
+  "start": 38.88,
+  "end": 39.28
+ },
+ {
+  "id": "w114",
+  "text": "un",
+  "start": 39.28,
+  "end": 39.36
+ },
+ {
+  "id": "w115",
+  "text": "tratado",
+  "start": 39.36,
+  "end": 39.68
+ },
+ {
+  "id": "w116",
+  "text": "cediendo",
+  "start": 39.68,
+  "end": 40.24
+ },
+ {
+  "id": "w117",
+  "text": "su",
+  "start": 40.24,
+  "end": 40.4
+ },
+ {
+  "id": "w118",
+  "text": "litoral",
+  "start": 40.4,
+  "end": 40.96
+ },
+ {
+  "id": "w119",
+  "text": "para",
+  "start": 40.96,
+  "end": 41.12
+ },
+ {
+  "id": "w120",
+  "text": "siempre.",
+  "start": 41.12,
+  "end": 41.52
+ },
+ {
+  "id": "w121",
+  "text": "120.000",
+  "start": 41.68,
+  "end": 42.48
+ },
+ {
+  "id": "w122",
+  "text": "kilómetros",
+  "start": 42.64,
+  "end": 43.12
+ },
+ {
+  "id": "w123",
+  "text": "cuadrados",
+  "start": 43.12,
+  "end": 43.44
+ },
+ {
+  "id": "w124",
+  "text": "con",
+  "start": 43.44,
+  "end": 43.6
+ },
+ {
+  "id": "w125",
+  "text": "cobre",
+  "start": 43.6,
+  "end": 43.92
+ },
+ {
+  "id": "w126",
+  "text": "y",
+  "start": 43.92,
+  "end": 44
+ },
+ {
+  "id": "w127",
+  "text": "salitre,",
+  "start": 44,
+  "end": 44.64
+ },
+ {
+  "id": "w128",
+  "text": "que",
+  "start": 44.64,
+  "end": 44.8
+ },
+ {
+  "id": "w129",
+  "text": "hoy",
+  "start": 44.8,
+  "end": 44.96
+ },
+ {
+  "id": "w130",
+  "text": "son",
+  "start": 44.96,
+  "end": 45.12
+ },
+ {
+  "id": "w131",
+  "text": "el",
+  "start": 45.12,
+  "end": 45.2
+ },
+ {
+  "id": "w132",
+  "text": "norte",
+  "start": 45.2,
+  "end": 45.52
+ },
+ {
+  "id": "w133",
+  "text": "minero",
+  "start": 45.52,
+  "end": 45.92
+ },
+ {
+  "id": "w134",
+  "text": "de",
+  "start": 45.92,
+  "end": 46
+ },
+ {
+  "id": "w135",
+  "text": "Chile.",
+  "start": 46,
+  "end": 46.48
+ },
+ {
+  "id": "w136",
+  "text": "Y",
+  "start": 46.48,
+  "end": 46.64
+ },
+ {
+  "id": "w137",
+  "text": "tercera,",
+  "start": 46.64,
+  "end": 47.28
+ },
+ {
+  "id": "w138",
+  "text": "la",
+  "start": 47.28,
+  "end": 47.44
+ },
+ {
+  "id": "w139",
+  "text": "más",
+  "start": 47.44,
+  "end": 47.6
+ },
+ {
+  "id": "w140",
+  "text": "rara,",
+  "start": 47.6,
+  "end": 48.08
+ },
+ {
+  "id": "w141",
+  "text": "Bolivia",
+  "start": 48.08,
+  "end": 48.56
+ },
+ {
+  "id": "w142",
+  "text": "quedó",
+  "start": 48.56,
+  "end": 48.8
+ },
+ {
+  "id": "w143",
+  "text": "encerrada",
+  "start": 48.8,
+  "end": 49.36
+ },
+ {
+  "id": "w144",
+  "text": "entre",
+  "start": 49.36,
+  "end": 49.6
+ },
+ {
+  "id": "w145",
+  "text": "montañas,",
+  "start": 49.6,
+  "end": 50.16
+ },
+ {
+  "id": "w146",
+  "text": "uno",
+  "start": 50.16,
+  "end": 50.4
+ },
+ {
+  "id": "w147",
+  "text": "de",
+  "start": 50.4,
+  "end": 50.48
+ },
+ {
+  "id": "w148",
+  "text": "los",
+  "start": 50.48,
+  "end": 50.64
+ },
+ {
+  "id": "w149",
+  "text": "dos",
+  "start": 50.64,
+  "end": 50.88
+ },
+ {
+  "id": "w150",
+  "text": "únicos",
+  "start": 50.88,
+  "end": 51.2
+ },
+ {
+  "id": "w151",
+  "text": "países",
+  "start": 51.2,
+  "end": 51.52
+ },
+ {
+  "id": "w152",
+  "text": "de",
+  "start": 51.52,
+  "end": 51.6
+ },
+ {
+  "id": "w153",
+  "text": "América",
+  "start": 51.6,
+  "end": 52
+ },
+ {
+  "id": "w154",
+  "text": "sin",
+  "start": 52,
+  "end": 52.24
+ },
+ {
+  "id": "w155",
+  "text": "salida",
+  "start": 52.24,
+  "end": 52.56
+ },
+ {
+  "id": "w156",
+  "text": "al",
+  "start": 52.56,
+  "end": 52.72
+ },
+ {
+  "id": "w157",
+  "text": "mar,",
+  "start": 52.72,
+  "end": 53.2
+ },
+ {
+  "id": "w158",
+  "text": "pero",
+  "start": 53.2,
+  "end": 53.44
+ },
+ {
+  "id": "w159",
+  "text": "mantiene",
+  "start": 53.44,
+  "end": 54
+ },
+ {
+  "id": "w160",
+  "text": "una",
+  "start": 54,
+  "end": 54.16
+ },
+ {
+  "id": "w161",
+  "text": "Armada",
+  "start": 54.16,
+  "end": 54.48
+ },
+ {
+  "id": "w162",
+  "text": "esperando",
+  "start": 54.56,
+  "end": 55.04
+ },
+ {
+  "id": "w163",
+  "text": "volver",
+  "start": 55.04,
+  "end": 55.28
+ },
+ {
+  "id": "w164",
+  "text": "al",
+  "start": 55.28,
+  "end": 55.44
+ },
+ {
+  "id": "w165",
+  "text": "océano.",
+  "start": 55.52,
+  "end": 56.16
+ },
+ {
+  "id": "w166",
+  "text": "Por",
+  "start": 56.16,
+  "end": 56.32
+ },
+ {
+  "id": "w167",
+  "text": "eso",
+  "start": 56.32,
+  "end": 56.48
+ },
+ {
+  "id": "w168",
+  "text": "hoy",
+  "start": 56.56,
+  "end": 56.8
+ },
+ {
+  "id": "w169",
+  "text": "no",
+  "start": 56.8,
+  "end": 56.96
+ },
+ {
+  "id": "w170",
+  "text": "puedes",
+  "start": 56.96,
+  "end": 57.28
+ },
+ {
+  "id": "w171",
+  "text": "ir",
+  "start": 57.28,
+  "end": 57.44
+ },
+ {
+  "id": "w172",
+  "text": "a",
+  "start": 57.44,
+  "end": 57.52
+ },
+ {
+  "id": "w173",
+  "text": "la",
+  "start": 57.52,
+  "end": 57.6
+ },
+ {
+  "id": "w174",
+  "text": "playa",
+  "start": 57.6,
+  "end": 57.84
+ },
+ {
+  "id": "w175",
+  "text": "en",
+  "start": 57.84,
+  "end": 57.92
+ },
+ {
+  "id": "w176",
+  "text": "Bolivia.",
+  "start": 57.92,
+  "end": 58.4
+ },
+ {
+  "id": "w177",
+  "text": "¿Sabías",
+  "start": 58.45,
+  "end": 59.01
+ },
+ {
+  "id": "w178",
+  "text": "que",
+  "start": 59.01,
+  "end": 59.17
+ },
+ {
+  "id": "w179",
+  "text": "antes",
+  "start": 59.17,
+  "end": 59.33
+ },
+ {
+  "id": "w180",
+  "text": "tuvo",
+  "start": 59.33,
+  "end": 59.57
+ },
+ {
+  "id": "w181",
+  "text": "mar?",
+  "start": 59.73,
+  "end": 60.21
+ },
+ {
+  "id": "w182",
+  "text": "Si",
+  "start": 60.21,
+  "end": 60.37
+ },
+ {
+  "id": "w183",
+  "text": "te",
+  "start": 60.37,
+  "end": 60.45
+ },
+ {
+  "id": "w184",
+  "text": "gustó,",
+  "start": 60.45,
+  "end": 60.85
+ },
+ {
+  "id": "w185",
+  "text": "sígueme",
+  "start": 60.85,
+  "end": 61.33
+ },
+ {
+  "id": "w186",
+  "text": "y",
+  "start": 61.33,
+  "end": 61.49
+ },
+ {
+  "id": "w187",
+  "text": "comenta",
+  "start": 61.49,
+  "end": 61.81
+ },
+ {
+  "id": "w188",
+  "text": "aquí",
+  "start": 61.81,
+  "end": 61.97
+ },
+ {
+  "id": "w189",
+  "text": "abajo.",
+  "start": 61.97,
+  "end": 62.29
+ }
+]
