@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2)}
+@font-face{font-family:ArchivoBlack;src:url(archivo-black-latin-400-normal.woff2)}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#8fc8f0}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden}
+#shot{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;font-family:Anton,sans-serif;color:#fff}
+.stroke{paint-order:stroke fill;-webkit-text-stroke:12px #000;text-shadow:0 7px 12px rgba(0,0,0,.45)}
+#cap{position:absolute;left:60px;right:60px;top:1500px;text-align:center;font-size:74px;line-height:1.12;text-transform:uppercase;letter-spacing:1px}
+#cap .w{display:inline-block;margin:0 8px;transform-origin:50% 70%}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center}
+#hook .l1{font-size:128px;line-height:1.0;color:#fff}
+#hook .l1 b{color:#FFD23F;font-weight:normal}
+#big{position:absolute;left:0;right:0;top:230px;text-align:center;font-size:270px;line-height:1;color:#FFD23F}
+#big.s2{font-size:230px}
+#big small{display:block;font-size:80px;color:#fff;margin-top:-6px}
+#end{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:124px;line-height:1.02;color:#fff}
+#end b{color:#FFD23F;font-weight:normal}
+#svg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.lab{position:absolute;white-space:nowrap;font-family:ArchivoBlack;font-size:32px;color:#fff;paint-order:stroke fill;-webkit-text-stroke:7px rgba(0,0,0,.92);letter-spacing:1px;transform:translate(-50%,-50%)}
+.lab.y{color:#FFD23F}.lab.r{color:#ff6b5e}.lab.b{color:#8fc1ff}
+.lab.s{font-size:26px}
+.lab.l{font-size:40px}
+.vig{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%);opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script src="data.js"></script>
+<script src="hgt.js"></script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<img id="shot">
+<div id="ov">
+  <div class="vig" id="vig"></div>
+  <svg id="svg" viewBox="0 0 1080 1920"></svg>
+  <div id="labs"></div>
+  <div id="hook"></div>
+  <div id="big" class="stroke"></div>
+  <div id="end"></div>
+  <div id="cap" class="stroke"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body></html>
