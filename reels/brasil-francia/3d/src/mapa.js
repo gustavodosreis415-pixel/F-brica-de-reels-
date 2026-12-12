@@ -141,7 +141,7 @@ export async function createMap() {
         vec3 inW = step(vec3(0.015), vM) * step(vM, vec3(0.985)) * wm;
         float wall = max(max(inW.r, inW.g), inW.b);
         if (wall > 0.0) {
-          vec3 wc = inW.b > 0.0 ? mix(vec3(0.85,0.42,0.08), vec3(0.13,0.55,0.25), uFlag) : (inW.g > 0.0 ? mix(vec3(0.05,0.25,0.62), vec3(0.85,0.55,0.12), uLitMix) : vec3(0.10,0.48,0.22));
+          vec3 wc = inW.b > 0.0 ? vec3(0.85,0.42,0.08) : (inW.g > 0.0 ? mix(vec3(0.05,0.25,0.62), vec3(0.85,0.55,0.12), uLitMix) : vec3(0.10,0.48,0.22));
           if (uParch > 0.5 && inW.b == 0.0) wc = mix(wc, vec3(0.55,0.40,0.22), 0.6);
           vec3 nn = normalize(cross(dFdx(vPos), dFdy(vPos)));
           float lam = 0.55 + 0.45 * abs(dot(nn, normalize(vec3(-0.5, 0.4, 0.75))));

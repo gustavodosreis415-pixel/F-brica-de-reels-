@@ -99,7 +99,7 @@ export function mapShots(ctx, map) {
       camAt({ lon: -52.0, lat: 2.4, dist: 11.5, pitch: 1.35, yaw: 0.2 }, { lon: -51.8, lat: 2.5, dist: 9.0, pitch: 1.15, yaw: -0.15 }, ease(lt / 7.4));
       const win = sstep(54.3, 54.9, t);
       U.uParch.value = 1 - win; U.uBorder.value = 0.7;
-      U.uLit.value = 1; U.uFlag.value = win; U.uBol.value = win * 0.8;
+      U.uLit.value = 1; U.uFlag.value = 1; U.uBol.value = win * 0.8;
       U.uChi.value = (0.55 + 0.35 * Math.sin(t * 6)) * (1 - win);
       U.uLG.value = 0.25 + 0.3 * sstep(49.6, 50.2, t) * (1 - win);
       U.uLD.value = 0.45 * sstep(50.2, 50.9, t) * (1 + 0.15 * Math.sin(t * 5)) * (1 - sstep(54.3, 54.75, t));
@@ -174,10 +174,10 @@ export function mapShots(ctx, map) {
     },
     overlay(t) {
       labelAt('AMAZONIA', P(-62, -4), 0, 160, fadeIn(t, 59.6), { color: '#9dff9d' });
-      labelAt('FRANCIA', P(-53.1, 4.0), 140, -160, fadeIn(t, 58.6));
+      labelAt('FRANCIA', P(-53.1, 4.0), 160, 170, fadeIn(t, 58.6));
       if (t > 60.45) {
         const lt = t - 60.45, s = lt < 0.18 ? lerp(0.3, 1.12, easeOut(lt / 0.18)) : lt < 0.3 ? lerp(1.12, 1, (lt - 0.18) / 0.12) : 1;
-        bigText('¿LO SABÍAS?', W / 2, 640, fitSize('¿LO SABÍAS?', 260, 980), '#FFD60A', 1, s, 'Anton', 24);
+        bigText('¿LO SABÍAS?', W / 2, 330, fitSize('¿LO SABÍAS?', 260, 980), '#FFD60A', 1, s, 'Anton', 24);
       }
     },
   });

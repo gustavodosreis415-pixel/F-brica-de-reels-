@@ -435,3 +435,38 @@ export function banana() {
   }
   return g;
 }
+
+// ---------- Auto redondeado (caricatura) ----------
+export function roundCar(color) {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const paint = toon(color), glass = toon(0x2a4560), dark = toon(0x2b2c30);
+  const s = new THREE.Shape();
+  s.moveTo(-1.95, 0.36); s.lineTo(-1.75, 0.34); s.absarc(-1.27, 0.34, 0.46, Math.PI, 0, true);
+  s.lineTo(0.81, 0.34); s.absarc(1.27, 0.34, 0.46, Math.PI, 0, true); s.lineTo(1.9, 0.36);
+  s.quadraticCurveTo(2.1, 0.42, 2.08, 0.64); s.quadraticCurveTo(2.04, 0.92, 1.55, 0.96);
+  s.lineTo(-1.55, 0.98); s.quadraticCurveTo(-2.04, 0.96, -2.05, 0.64); s.quadraticCurveTo(-2.06, 0.4, -1.95, 0.36);
+  const g = new THREE.ExtrudeGeometry(s, { depth: 1.3, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.16, bevelSegments: 8, curveSegments: 24 });
+  g.translate(0, 0, -0.65); add(body, g, paint);
+  const c = new THREE.Shape();
+  c.moveTo(0.95, 0.9); c.quadraticCurveTo(0.45, 1.56, -0.25, 1.58); c.lineTo(-0.85, 1.58);
+  c.quadraticCurveTo(-1.55, 1.56, -1.72, 0.9); c.lineTo(0.95, 0.9);
+  const cg = new THREE.ExtrudeGeometry(c, { depth: 1.0, bevelEnabled: true, bevelThickness: 0.17, bevelSize: 0.12, bevelSegments: 8, curveSegments: 20 });
+  cg.translate(0, 0, -0.5); add(body, cg, glass);
+  // techo pintado y parantes
+  const r = new THREE.Shape();
+  r.moveTo(0.35, 1.5); r.quadraticCurveTo(0.1, 1.66, -0.3, 1.67); r.lineTo(-0.85, 1.67); r.quadraticCurveTo(-1.25, 1.66, -1.4, 1.5); r.lineTo(0.35, 1.5);
+  const rg = new THREE.ExtrudeGeometry(r, { depth: 1.12, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.06, bevelSegments: 6, curveSegments: 16 });
+  rg.translate(0, 0, -0.56); add(body, rg, paint);
+  for (const sg of [-1, 1]) add(body, rbox(0.16, 0.62, 0.08, 0.035), paint, [-0.5, 1.22, sg * 0.66], [0, 0, 0.08]);
+  // luces y paragolpes
+  const headM = toon(0xfff6d0), tailM = toon(0xd0141b);
+  for (const sg of [-1, 1]) {
+    add(body, new THREE.SphereGeometry(0.15, 16, 12), headM, [2.08, 0.68, sg * 0.55], [0, 0, 0], [0.5, 1, 1]);
+    add(body, new THREE.SphereGeometry(0.13, 16, 12), tailM, [-2.12, 0.7, sg * 0.58], [0, 0, 0], [0.5, 1, 1]);
+  }
+  add(body, rbox(0.22, 0.2, 1.82, 0.09), dark, [2.12, 0.42, 0]);
+  add(body, rbox(0.22, 0.2, 1.82, 0.09), dark, [-2.14, 0.44, 0]);
+  const wheels = [];
+  for (const x of [1.27, -1.27]) for (const sg of [-1, 1]) wheels.push(wheel(root, x, 0.33, sg * 0.72, 0.33, 0.24, sg));
+  return { root, body, wheels, L: 4.2 };
+}

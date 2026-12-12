@@ -1,6 +1,6 @@
 // Escenas 3D low-poly del reel "¿Brasil limita con Francia?".
 import { THREE, W, H, toon, add, V, clamp, lerp, sstep, ease, easeOut, rng, sky, lights, canvasTex } from './base.js';
-import { person, mkPose, applyPose, rbox, basic, hatch } from './modelos.js';
+import { person, mkPose, applyPose, rbox, basic, hatch, roundCar } from './modelos.js';
 import { palm, building, sea, smoke, PAL, flag, pole } from './mundo.js';
 const FRA = await fetch('/datos/fra.json').then(r => r.json());
 
@@ -124,19 +124,23 @@ export function escenas(ctx) {
     const hall = new THREE.Group(); hall.position.set(0, 0, -62); scene.add(hall);
     add(hall, new THREE.BoxGeometry(24, 9, 8), toon(0xf7f3ea), [0, 4.5, 0]); add(hall, new THREE.BoxGeometry(25, 0.8, 9), toon(0x9aa3ad), [0, 9.4, 0]);
     for (let i = 0; i < 6; i++) add(hall, new THREE.CylinderGeometry(0.35, 0.4, 7.5, 10), toon(0xffffff), [-8.5 + i * 3.4, 3.75, 4.6]);
-    add(hall, new THREE.BoxGeometry(4, 5, 0.3), toon(0x5a3d2a), [0, 2.5, 4.05]);
+    // portón grande (arco) por donde pasa la calle
+    add(hall, new THREE.BoxGeometry(10, 6.2, 0.3), toon(0x2a2320), [0, 3.1, 4.06]);
+    add(hall, new THREE.TorusGeometry(5, 0.35, 10, 32, Math.PI), toon(0xe9e1cf), [0, 6.1, 4.25]);
     const fF = flagFrancia(4, 2.7), fE = flagUE(4, 2.7);
     const p1 = pole(hall, -3, 5.5, 9); p1.position.y = 9.8; fF.group.position.y = 7.8; p1.add(fF.group);
     const p2 = pole(hall, 3, 5.5, 9); p2.position.y = 9.8; fE.group.position.y = 7.8; p2.add(fE.group);
     // autos y gente
-    const cars = [hatch(0xd23b3b), hatch(0x2f7fbf), hatch(0xf2f2f2)]; cars.forEach((c, i) => { c.root.position.set(i % 2 ? 2.2 : -2.2, 0, -6 - i * 16); c.root.rotation.y = Math.PI / 2; scene.add(c.root); });
+    // tránsito de ida (carril derecho, se aleja) y de vuelta (carril izquierdo, viene)
+    const cars = [[0xd23b3b, 1, -4], [0x2f7fbf, 1, -21], [0xf2f2f2, -1, -52], [0x2bb673, -1, -30], [0xffc300, -1, -74]].map(([col, dir, z0]) => {
+      const c = roundCar(col); c.dir = dir; c.z0 = z0; c.root.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2; scene.add(c.root); return c; });
     const shirts = [0xe63946, 0x1d7fd6, 0xffc300, 0x2bb673, 0xff6fa8, 0xffffff, 0x8e44ad];
     const people = []; for (let i = 0; i < 10; i++) { const p = figure({ shirt: shirts[i % shirts.length], pants: [0x3b5b8c, 0x2b2b2b, 0xd9c7a0][i % 3], skin: [0xb57850, 0x8a5a3a, 0xe0ac84, 0x6e4630][i % 4], hairStyle: i % 3 === 0 ? 'long' : 'short' }); scene.add(p.root); people.push({ p, sg: i % 2 ? 1 : -1, z0: 24 - i * 6.5, sp: 1 + R() * 0.4 }); }
     S.push({
       t0: 11.4,
       render(t, lt) {
         fF.update(t); fE.update(t);
-        cars.forEach((c, i) => { c.root.position.z = (-6 - i * 16) - lt * 5; });
+        cars.forEach(c => { const z = c.z0 - c.dir * lt * 5.5; c.root.position.set(c.dir > 0 ? 2.2 : -2.2, 0, z); c.root.visible = z > -55; c.wheels.forEach(w => w.spin.rotation.z = -lt * 5.5 / 0.33); });
         people.forEach(({ p, sg, z0, sp }, i) => { p.root.position.set(sg * 6.2 + (i % 3) * 0.3 * sg, 0.76 + 0.18, z0 - sg * lt * sp * 1.3); p.root.rotation.y = sg > 0 ? Math.PI / 2 : -Math.PI / 2; walk(p, t * 6 * sp + i, 1); });
         const k = ease(lt / 7.3);
         const pos = lt < 3.3 ? V(lerp(0.5, 0, ease(lt / 3.3)), lerp(2.4, 2.8, ease(lt / 3.3)), lerp(24, 6, ease(lt / 3.3))) : V(0, lerp(2.6, 5.5, ease((lt - 3.3) / 4)), lerp(6, -24, ease((lt - 3.3) / 4)));
@@ -183,7 +187,6 @@ export function escenas(ctx) {
         labelAt('FRANCIA (EUROPA)', globe.localToWorld(GLL(2.5, 47, 10.8)), -190, -220, fadeIn(t, 16.0));
         labelAt('GUAYANA FRANCESA', globe.localToWorld(GLL(-53, 4, 10.8)), 230, 90, fadeIn(t, 16.4));
         labelAt('DEPARTAMENTO DE ULTRAMAR', globe.localToWorld(arcC.getPoint(0.5)), 0, -260, fadeIn(t, 16.9), { size: 32, color: '#FFD60A' });
-        labelAt('SUDAMÉRICA', globe.localToWorld(GLL(-60, -12, 10.1)), 120, 120, fadeIn(t, 17.6), { size: 30, color: '#9dff9d' });
       },
     });
   }
@@ -256,28 +259,38 @@ export function escenas(ctx) {
     add(scene, new THREE.PlaneGeometry(2.4, 1.6), toon(0xffffff, { map: flatF }), [-3.5, 4.3, -5.8]);
     // cabinas con cortina
     for (let i = 0; i < 3; i++) { const b = new THREE.Group(); b.position.set(1.5 + i * 2.1, 0, -4.2); scene.add(b); for (const x of [-0.9, 0.9]) add(b, new THREE.BoxGeometry(0.08, 2.4, 1.6), toon(0x8a8f99), [x, 1.2, 0]); add(b, new THREE.BoxGeometry(1.9, 0.08, 1.6), toon(0x8a8f99), [0, 2.4, 0]); const cur = add(b, new THREE.BoxGeometry(1.7, 1.7, 0.04), toon(0x2f4f9a), [0, 1.45, 0.78]); cur.userData.ph = i; b.userData.cur = cur; }
-    add(scene, new THREE.BoxGeometry(3.2, 0.12, 1.4), toon(0x8b5a2b), [-1.2, 1.0, -0.5]);
-    for (const [x, z] of [[-2.6, -1.0], [0.2, -1.0], [-2.6, 0], [0.2, 0]]) add(scene, new THREE.BoxGeometry(0.1, 1.0, 0.1), toon(0x6b4423), [x, 0.5, z]);
+    add(scene, new THREE.BoxGeometry(3.2, 0.1, 1.1), toon(0x8b5a2b), [-1.2, 0.7, -0.75]);
+    for (const [x, z] of [[-2.6, -1.2], [0.2, -1.2], [-2.6, -0.32], [0.2, -0.32]]) add(scene, new THREE.BoxGeometry(0.1, 0.7, 0.1), toon(0x6b4423), [x, 0.35, z]);
     // urna transparente
-    const urn = new THREE.Group(); urn.position.set(-1.2, 1.06, -0.5); scene.add(urn);
+    const urn = new THREE.Group(); urn.position.set(-1.2, 0.75, -0.5); urn.scale.set(1, 0.7, 0.75); scene.add(urn);
     add(urn, new THREE.BoxGeometry(1.0, 0.9, 0.8), toon(0xbfe3ff, { transparent: true, opacity: 0.35, depthWrite: false }), [0, 0.45, 0]);
     add(urn, new THREE.BoxGeometry(1.06, 0.08, 0.86), toon(0x2b2b2b), [0, 0.92, 0]); add(urn, new THREE.BoxGeometry(1.06, 0.06, 0.86), toon(0x2b2b2b), [0, 0.0, 0]);
     for (let i = 0; i < 9; i++) add(urn, new THREE.BoxGeometry(0.28, 0.02, 0.2), toon(0x7aa7e0), [(i % 3 - 1) * 0.25, 0.05 + Math.floor(i / 3) * 0.03, (i % 2 - 0.5) * 0.2], [0, i, 0.1]);
     const env = add(scene, new THREE.BoxGeometry(0.32, 0.02, 0.22), toon(0x7aa7e0), [0, 0, 0]);
+    add(urn, new THREE.BoxGeometry(0.42, 0.03, 0.07), toon(0x0a0a0a, { noLine: true }), [0, 0.965, 0]); // ranura
     const voter = figure({ shirt: 0xe67e22, pants: 0x2b2b2b, skin: 0x8a5a3a, hairStyle: 'long', hair: 0x1a1a1a }); voter.root.position.set(-1.2, 0.76, 1.0); voter.root.rotation.y = Math.PI / 2; scene.add(voter.root);
+    const SLOT = V(-1.2, 0.75 + 0.965 * 0.7, -0.5);
+    // buscar el gesto del brazo que deja la mano justo arriba de la ranura
+    let RS = 1.4; { let best = 1e9; for (let a = 0.6; a <= 2.6; a += 0.02) { applyPose(voter, mkPose({ rsz: a, rez: 0.25, lsz: 0.1 })); voter.root.updateMatrixWorld(true); const y = voter.armR.hand.localToWorld(V(0, -0.09, 0)).y; const d = Math.abs(y - (SLOT.y + 0.2)); if (d < best) { best = d; RS = a; } } }
+    const POSE_UP = (k, drop) => mkPose({ rsz: lerp(0.1, RS, k) - (RS - 0.2) * drop, rez: lerp(0.2, 0.25, k), lsz: 0.1, hr: 0.35, mouth: 0 });
+    // acercar a la votante para que la mano llegue justo arriba de la ranura
+    applyPose(voter, POSE_UP(1, 0)); voter.root.updateMatrixWorld(true);
+    { const hp = voter.armR.hand.localToWorld(V(0, -0.09, 0)); voter.root.position.x += SLOT.x - hp.x; voter.root.position.z += SLOT.z - hp.z; }
     S.push({
       t0: 21.8,
       render(t, lt) {
-        const k = ease((t - 22.0) / 0.8), drop = ease((t - 22.9) / 0.4);
-        applyPose(voter, mkPose({ rsz: lerp(0.1, 1.2, k) - 0.5 * drop, rez: lerp(0.2, 0.5, k), lsz: 0.1, hr: 0.25, mouth: 0 }));
+        const k = ease((t - 22.0) / 0.75), drop = ease((t - 23.05) / 0.4);
+        applyPose(voter, POSE_UP(k, drop));
         voter.root.updateMatrixWorld(true);
         const hp = voter.armR.hand.localToWorld(V(0, -0.09, 0));
-        env.position.copy(drop > 0 ? V(-1.2, lerp(2.1, 1.25, drop), -0.5) : hp); env.rotation.set(Math.PI / 2 * (1 - drop), 0, 0);
-        if (t > 22.9) env.position.set(-1.2, lerp(2.1, 1.2, drop), -0.5);
-        const kk = ease(lt / 2.3); cameraLook(camera, V(lerp(2.5, 1.2, kk), lerp(2.6, 2.3, kk), lerp(4.2, 3.4, kk)), V(-1.2, 1.5, -0.6));
+        const top = SLOT.clone().add(V(0, 0.12, 0));
+        if (t < 22.75) { env.position.copy(hp); env.rotation.set(lerp(0, Math.PI / 2, k), 0, 0); }
+        else if (t < 22.95) { const u = ease((t - 22.75) / 0.2); env.position.copy(hp.clone().lerp(top, u)); env.rotation.set(Math.PI / 2, 0, 0); }
+        else { const u = clamp((t - 22.95) / 0.45, 0, 1); env.position.set(SLOT.x, lerp(top.y, 0.83, u * u), SLOT.z); env.rotation.set(Math.PI / 2 * (1 - sstep(0.8, 1, u)), 0, 0); }
+        const kk = ease(lt / 2.3); cameraLook(camera, V(lerp(2.4, 1.5, kk), lerp(2.3, 2.0, kk), lerp(3.4, 2.8, kk)), V(-1.2, 1.15, -0.5));
         return scene;
       },
-      overlay(t) { labelAt('ELECCIÓN DEL PRESIDENTE DE FRANCIA', V(-1.2, 2.1, -0.5), 30, -420, fadeIn(t, 22.2), { size: 28 }); },
+      overlay(t) { labelAt('ELECCIÓN DEL PRESIDENTE DE FRANCIA', V(-1.2, 1.5, -0.5), 30, -380, fadeIn(t, 22.2), { size: 28 }); },
     });
   }
 
@@ -292,19 +305,19 @@ export function escenas(ctx) {
     const onRiver = (x, z) => { for (let i = 0; i <= 60; i++) { const p = rio.curve.getPoint(i / 60); if (Math.hypot(p.x - x, p.z - z) < 9) return true; } return false; };
     jungle(scene, R, 650, [-90, 90, -200, 70], onRiver, 1.3);
     const mist = []; const mm = toon(0xffffff, { transparent: true, opacity: 0.35, noLine: true });
-    for (let i = 0; i < 14; i++) { const m = add(scene, new THREE.SphereGeometry(6 + R() * 6, 10, 6), mm, [(R() - 0.5) * 120, 9 + R() * 4, -R() * 180], [0, 0, 0], [2, 0.35, 1]); m.castShadow = false; mist.push(m); }
+    for (let i = 0; i < 0; i++) { const m = add(scene, new THREE.SphereGeometry(6 + R() * 6, 10, 6), mm, [(R() - 0.5) * 120, 9 + R() * 4, -R() * 180], [0, 0, 0], [2, 0.35, 1]); m.castShadow = false; mist.push(m); }
     const birds = []; for (let i = 0; i < 5; i++) { const b = new THREE.Group(); scene.add(b); const col = [0xe74c3c, 0x2e86de, 0xf1c40f][i % 3]; add(b, new THREE.CapsuleGeometry(0.25, 0.7, 4, 8), toon(col), [0, 0, 0], [0, 0, Math.PI / 2]); const w1 = add(b, new THREE.BoxGeometry(0.5, 0.05, 1.3), toon(col), [0, 0, 0.7]); const w2 = add(b, new THREE.BoxGeometry(0.5, 0.05, 1.3), toon(col), [0, 0, -0.7]); add(b, new THREE.BoxGeometry(0.9, 0.04, 0.25), toon(0x2e86de), [-0.75, 0, 0]); birds.push({ b, w1, w2, i }); }
     const tw = tower(); tw.position.set(4, 0, -175); scene.add(tw);
     S.push({
       t0: 24.1,
       render(t, lt) {
         const z = lerp(50, -70, ease(lt / 4.0) * 0.6 + lt / 4.0 * 0.4);
-        birds.forEach(({ b, w1, w2, i }) => { b.position.set(-6 + i * 3, 16 + Math.sin(t * 2 + i) * 0.6, z - 20 - i * 3 - lt * 8); b.rotation.y = Math.PI / 2; const f = Math.sin(t * 14 + i) * 0.7; w1.rotation.x = f; w2.rotation.x = -f; });
+        birds.forEach(({ b, w1, w2, i }) => { b.position.set(-6 + i * 3, 22 + Math.sin(t * 2 + i) * 0.6, z - 20 - i * 3 - lt * 8); b.rotation.y = Math.PI / 2; const f = Math.sin(t * 14 + i) * 0.7; w1.rotation.x = f; w2.rotation.x = -f; });
         mist.forEach((m, i) => m.position.x += 0);
-        cameraLook(camera, V(lerp(-4, 2, lt / 4), lerp(18, 23, lt / 4), z), V(lerp(-2, 4, lt / 4), lerp(10, 16, lt / 4), z - 60));
+        cameraLook(camera, V(lerp(-4, 2, lt / 4), lerp(25, 28, lt / 4), z), V(lerp(-2, 4, lt / 4), lerp(14, 19, lt / 4), z - 60));
         return scene;
       },
-      overlay(t) { labelAt('SELVA AMAZÓNICA', V(0, 12, -60), 0, -300, fadeIn(t, 24.3) * (1 - fadeIn(t, 26.4)), { size: 32 }); labelAt('¿Y ESO?', V(4, 31, -175), -60, -220, fadeIn(t, 27.0), { size: 30 }); },
+      overlay(t) { labelAt('SELVA AMAZÓNICA', V(0, 20, -60), 0, -300, fadeIn(t, 24.3) * (1 - fadeIn(t, 25.7)), { size: 32 }); labelAt('¿Y ESO?', V(4, 31, -175), -60, -220, fadeIn(t, 27.0), { size: 30 }); },
     });
   }
 
@@ -414,11 +427,11 @@ export function escenas(ctx) {
     add(sign, new THREE.BoxGeometry(0.15, 3, 0.15), toon(0x777777), [0, 1.5, 0]);
     const st = canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#1a7a3a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20); g.fillStyle = '#fff'; g.font = 'bold 64px Arial'; g.textAlign = 'center'; g.fillText('OIAPOQUE', w / 2, 110); g.font = 'bold 44px Arial'; g.fillText('GUIANA FRANCESA →', w / 2, 190); });
     add(sign, new THREE.BoxGeometry(3.6, 1.8, 0.1), [toon(0x1a7a3a), toon(0x1a7a3a), toon(0x1a7a3a), toon(0x1a7a3a), toon(0xffffff, { map: st }), toon(0x1a7a3a)], [0, 3.6, 0]);
-    const car = hatch(0xf2b51d); car.root.rotation.y = Math.PI / 2; scene.add(car.root);
+    const car = roundCar(0xf2b51d); car.root.rotation.y = Math.PI / 2; scene.add(car.root);
     S.push({
       t0: 37.9,
       render(t, lt) {
-        const z = 20 - lt * 14; car.root.position.set(1.8, 0, z); car.wheels.forEach(w => w.spin.rotation.z = -lt * 14 / 0.31);
+        const z = 20 - lt * 14; car.root.position.set(1.8, 0, z); car.wheels.forEach(w => w.spin.rotation.z = -lt * 14 / 0.33);
         const k = ease(lt / 3.6); cameraLook(camera, V(lerp(-3, 4, k), lerp(2.4, 3.2, k), z + lerp(8, 9, k)), V(1.8, 1.2, z - 12));
         return scene;
       },
@@ -460,13 +473,17 @@ export function escenas(ctx) {
       add(scene, new THREE.PlaneGeometry(4.4, L), toon(0x4a4d52, { noLine: true }), [0, 4.03, sg * 54], [-Math.PI / 2 + ang, 0, 0]);
       for (const sx of [-1, 1]) add(scene, new THREE.BoxGeometry(0.2, 0.6, L), toon(0xd0392b), [sx * 2.45, 4.31, sg * 54], [ang, 0, 0]);
     }
-    const car = hatch(0xf2b51d); scene.add(car.root);
+    const bcars = [[0xf2b51d, 1, 72], [0xd23b3b, 1, 104], [0x2f7fbf, 1, 136], [0xffffff, -1, -60], [0x2bb673, -1, -92], [0x8e44ad, -1, -30]].map(([col, dir, z0]) => { const c = roundCar(col); c.dir = dir; c.z0 = z0; scene.add(c.root); return c; });
     S.push({
       t0: 41.5,
       render(t, lt) {
         scene.userData[52].update(t); scene.userData[-52].update(t + 1); rio.update(t, 0.3);
-        const z = lerp(72, -72, clamp((t - 41.6) / 6.9, 0, 1)); const az = Math.abs(z); const y = az > 62 ? 1.62 : az > 46 ? lerp(6.42, 1.62, (az - 46) / 16) : 6.42;
-        car.root.position.set(1.1, y, z); car.root.rotation.set(0, Math.PI / 2, 0); if (az > 46 && az < 62) car.root.rotation.z = Math.sign(z) * Math.atan2(4.82, 16); car.wheels.forEach(w => w.spin.rotation.z = -z / 0.31);
+        bcars.forEach(c => {
+          const z = c.z0 - c.dir * lt * 20; const az = Math.abs(z); const y = az > 62 ? 1.62 : az > 46 ? lerp(6.42, 1.62, (az - 46) / 16) : 6.42;
+          c.root.visible = az < 100; c.root.position.set(c.dir * 1.1, y, z); c.root.rotation.set(0, c.dir > 0 ? Math.PI / 2 : -Math.PI / 2, 0);
+          if (az > 46 && az < 62) c.root.rotation.z = (Math.sign(z) * c.dir) * Math.atan2(4.82, 16);
+          c.wheels.forEach(w => w.spin.rotation.z = -lt * 20 / 0.33);
+        });
         const a = lerp(-0.95, -0.35, ease(lt / 7.1));
         cameraLook(camera, V(Math.cos(a) * 75, lerp(30, 20, ease(lt / 7.1)), Math.sin(a) * 75 * -1 + 0), V(0, 6, lerp(10, -6, ease(lt / 7.1))));
         return scene;
