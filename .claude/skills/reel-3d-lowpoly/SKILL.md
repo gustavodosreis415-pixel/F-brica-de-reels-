@@ -1,6 +1,6 @@
 ---
 name: reel-3d-lowpoly
-description: Formato fijo de @elmapaen60segundos (El Mapa en 60 Segundos) para reels explicativos en animación 3D low-poly (mapas, países, cifras, historia). Usar SIEMPRE que el usuario mande un video/audio con fondo blanco (la narración) + el guion o prompt de la animación, o pida "un reel/video como el de Alaska / estados grandes / Turkmenistán / Bolivia / Brasil-Francia". Copia el formato de esos reels: three.js toon con contorno, mapas satelitales con relieve, números enormes, subtítulos palabra por palabra, voz original intacta, 1080x1920 a 30 fps. Con cada reel también hace un carrusel 4:5.
+description: Formato fijo de @elmapaen60segundos (El Mapa en 60 Segundos) para reels explicativos en animación 3D low-poly (mapas, países, cifras, historia). Usar SIEMPRE que el usuario mande un video/audio con fondo blanco (la narración) + el guion o prompt de la animación, o pida "un reel/video como el de Alaska / estados grandes / Turkmenistán / Bolivia / Brasil-Francia". Copia el formato de esos reels: three.js toon con contorno, mapas satelitales con relieve, números enormes, subtítulos palabra por palabra, voz original intacta, 1080x1920 a 30 fps.
 ---
 
 # Reel 3D low-poly (formato bloqueado del usuario)
@@ -119,20 +119,7 @@ Cada toma es `{ t0, render(t, lt, dur), overlay?(t, lt, dur), noPunch? }`; corta
    incluido el cuadro 0 y el último, antes de mandar el MP4.
 5. Subir a git solo el código de `3d/`, `entrada/` y `palabras.json` (`datos/` y `salida/` están en .gitignore).
 
-## Carrusel (siempre, junto con cada reel)
+## Carrusel
 
-Con cada reel se entrega también un **carrusel de Instagram** del mismo tema, en el mismo estilo.
-
-- Formato: **1080x1350 (4:5)**, JPG, **7 a 10 láminas**, numeradas `carrusel/01.jpg`, `02.jpg`...
-- Se arma con el mismo motor 3D: cuadros nuevos renderizados de las escenas del reel (con cámara
-  pensada para 4:5, no recortes feos del 9:16), mismo mapa satelital con relieve, país resaltado con
-  contorno y brillo, etiquetas chicas con flecha. Sin subtítulos de la voz.
-- **Lámina 1 = portada**: la imagen más brillante + el gancho enorme (el mismo del reel), que se
-  entienda sola y dé ganas de deslizar ("DESLIZÁ →" chico abajo).
-- **Una idea y una cifra por lámina**, en el orden del guion; número clave ENORME, 1-2 líneas cortas
-  de texto, nada de párrafos ni placas blancas grandes.
-- **Penúltima = la revelación**; **última = CTA** pegado a ella: la pregunta final del guion +
-  "Guardalo / Compartilo / Comentá" + @elmapaen60segundos chico.
-- Datos: los mismos del reel, verificados; nada [VERIFICAR] se publica como dato seguro.
-- Entrega: las láminas + `carrusel/hoja.jpg` (todas juntas para revisar) + un texto de descripción
-  corto con CTA y 3-5 hashtags. Revisar la hoja antes de mandarlo.
+Los carruseles siguen la skill **`carrusel-elmapa`** (radar → ángulo → guion → diseño HTML 1080x1350
+blanco/negro + un acento). Se hacen cuando el usuario pide un carrusel.

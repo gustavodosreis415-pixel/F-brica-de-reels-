@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+  /* Una <section class="slide"> por diapositiva. Blanco/negro + un acento (--acento). */
+  :root { --acento: #FFD60A; --negro: #0b0b0b; --blanco: #ffffff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #777; font-family: "Inter Display", "Inter", sans-serif; font-weight: 900; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden;
+           background: var(--blanco); color: var(--negro); padding: 110px 96px;
+           display: flex; flex-direction: column; justify-content: center; gap: 48px; margin-bottom: 20px; }
+  .slide.oscura { background: var(--negro); color: var(--blanco); }
+  .grande { font-weight: 900; font-size: 104px; line-height: 1.0; letter-spacing: -2px; text-transform: uppercase; }
+  .cifra { font-weight: 900; font-size: 230px; line-height: .9; color: var(--acento); -webkit-text-stroke: 6px var(--negro); }
+  .oscura .cifra { -webkit-text-stroke: 0; }
+  .chico { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 40px; line-height: 1.3; max-width: 860px; }
+  .acento { color: var(--acento); }
+  .slide:not(.oscura) .acento { background: var(--acento); color: var(--negro); padding: 0 12px; }
+  .mapa { width: 100%; flex: 1; max-height: 640px; object-fit: contain; }
+  .num { position: absolute; bottom: 44px; right: 56px; font-family: Arial, sans-serif; font-size: 26px; opacity: .55; }
+  .cuenta { position: absolute; bottom: 44px; left: 56px; font-family: Arial, sans-serif; font-size: 26px; opacity: .55; }
+  .fuente { font-family: Arial, sans-serif; font-size: 24px; opacity: .6; }
+</style></head><body>
+
+<section class="slide oscura">
+  <div class="grande">¿Brasil limita con <span class="acento">Francia</span>?</div>
+  <div class="chico">Sí. Y es la frontera terrestre más larga de Francia.</div>
+  <div class="cuenta">@elmapaen60segundos</div><div class="num">1/9</div>
+</section>
+
+<section class="slide">
+  <div class="cifra">730 km</div>
+  <div class="chico">Entre Amapá (Brasil) y la Guayana Francesa.</div>
+  <!-- <img class="mapa" src="mapa_02.png"> -->
+  <div class="fuente">Fuente: …</div>
+  <div class="num">2/9</div>
+</section>
+
+</body></html>
