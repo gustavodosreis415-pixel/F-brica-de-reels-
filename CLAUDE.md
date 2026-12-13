@@ -119,3 +119,11 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 - CLI: `npx -y sculta-3d eval --strict ...` (ejecutar desde fuera del repo o con rutas absolutas).
 - Skill en `.claude/skills/sculta/SKILL.md`. Unidad por defecto: metros.
 - Archivos de prueba en `/tmp/sculta-setup-check`, nunca en el repo.
+
+## Serie SUBSTITUÍDOS
+
+Si el usuario menciona **Sustituidos / Substituidos / Substituídos / SUBSTITUÍDOS** (sin importar
+mayúsculas ni acentos) o usa `/substituidos`, carga la skill `substituidos`
+(`.claude/skills/substituidos/SKILL.md`) y síguela: es un flujo aparte (episodios 16:9 en 3D
+cel-shaded a partir del audio narrado), no el de reels verticales. Biblioteca y continuidad de la
+serie en `substituidos/`.

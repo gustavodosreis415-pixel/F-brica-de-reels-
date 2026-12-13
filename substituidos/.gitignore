@@ -1,0 +1,8 @@
+episodios/*/renders_teste/
+episodios/*/renders_finais/
+episodios/*/videos/
+episodios/*/animatics/*.mp4
+*.blend1
+*.mp4
+!referencias/**/*.mp4
+!episodios/*/audio/**
