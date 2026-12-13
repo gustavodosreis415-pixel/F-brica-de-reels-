@@ -289,7 +289,9 @@ def iluminar_escritorio(scene, noite=False):
         s = bpy.data.lights.new("sol_janela", "SUN")
         s.energy = 2.2
         s.color = (1.0, 0.96, 0.9)
-        s.angle = math.radians(3)
+        s.angle = math.radians(7)              # penumbra suave
+        if hasattr(s, "shadow_filter_radius"):
+            s.shadow_filter_radius = 2.0
         o = bpy.data.objects.new("sol_janela", s)
         o.rotation_euler = Euler((math.radians(-58), math.radians(14), math.radians(-12)))
         scene.collection.objects.link(o)
@@ -300,7 +302,9 @@ def iluminar_escritorio(scene, noite=False):
             a.shape = "RECTANGLE"
             a.size, a.size_y = 1.2, 0.3
             a.energy = 90 if not noite else 140
-            a.use_shadow = (ix, iy) in ((1, 1), (2, 1))   # poucas luzes com sombra (pool de sombras)
+            a.use_shadow = (ix, iy) in ((0, 1), (1, 1), (2, 1))   # poucas luzes com sombra (pool de sombras)
+            if hasattr(a, "shadow_filter_radius"):
+                a.shadow_filter_radius = 3.0          # sombras de contato macias sob mãos/objetos
             a.color = (1.0, 0.97, 0.92)
             o = bpy.data.objects.new(f"teto{ix}{iy}", a)
             o.location = (2 + ix * 3.3, 2.0 + iy * 3.0, 2.86)

@@ -23,21 +23,28 @@ class Plano:
         return self.f(self.fim) - 1
 
 
-def piscar(obj, plano, semente=1, intervalo=(2.2, 5.5), desligado=False):
-    """Piscadas naturais com intervalos irregulares; desligado=True => nunca pisca (LUCAS_SUBSTITUTO)."""
+def piscar(obj, plano, semente=1, intervalo=(2.2, 5.5), desligado=False, tempos=None):
+    """Piscadas naturais com intervalos irregulares; desligado=True => nunca pisca (LUCAS_SUBSTITUTO).
+    tempos=[t, ...] fixa os instantes (atuação dirigida pelo áudio). Duração de cada piscada varia
+    um pouco (fecha em 2 quadros, abre em 3–5) para não parecer mecânica."""
     kb = obj.data.shape_keys.key_blocks["piscar"]
     kb.value = 0.0
     kb.keyframe_insert("value", frame=1)
     if desligado:
         return
     r = random.Random(semente)
-    t = plano.inicio + r.uniform(0.3, 1.8)
-    while t < plano.fim - 0.3:
+    if tempos is None:
+        tempos = []
+        t = plano.inicio + r.uniform(0.3, 1.8)
+        while t < plano.fim - 0.3:
+            tempos.append(t)
+            t += r.uniform(*intervalo)
+    for t in tempos:
         q = plano.f(t)
-        for dq, v in ((0, 0.0), (2, 1.0), (3, 1.0), (6, 0.0)):
+        abre = r.choice((4, 5, 6))
+        for dq, v in ((0, 0.0), (2, 1.0), (3, 1.0), (abre, 0.0)):
             kb.value = v
             kb.keyframe_insert("value", frame=q + dq)
-        t += r.uniform(*intervalo)
 
 
 def respirar(rig, plano, amp=1.0, periodo=(3.6, 4.6), semente=2):
@@ -81,6 +88,42 @@ def digitar(rig, plano, inicio, fim, ritmo=6.0, regular=False, semente=3):
         pb.keyframe_insert("rotation_quaternion", frame=q0 + 3)
         t += (1.0 / ritmo) if regular else r.uniform(0.6, 1.6) / ritmo
         i += 1
+
+
+def ruido_osso(rig, osso, plano, amp=0.6, semente=1, inicio=None, fim=None, passo=3, eixos="XYZ"):
+    """Micro-movimento contínuo e NÃO periódico: soma de 3 senoides de frequências incomensuráveis
+    (0,07–0,6 Hz) por eixo, aplicada sobre a pose atual do osso. amp em graus."""
+    r = random.Random(semente)
+    pb = rig.pose.bones[osso]
+    pb.rotation_mode = "QUATERNION"
+    base = pb.rotation_quaternion.copy()
+    rest = pb.bone.matrix_local.to_3x3().inverted()
+    comps = {e: [(r.uniform(0.07, 0.6), r.uniform(0, 6.283), r.uniform(0.5, 1.0)) for _ in range(3)] for e in eixos}
+    t0 = plano.inicio if inicio is None else inicio
+    t1 = plano.fim if fim is None else fim
+    q = plano.f(t0)
+    while q <= plano.f(t1):
+        t = t0 + (q - plano.f(t0)) / plano.fps
+        rot = Quaternion()
+        for e, ondas in comps.items():
+            ang = sum(a * math.sin(2 * math.pi * fr * t + ph) for fr, ph, a in ondas) / 2.2 * amp
+            eixo = (rest @ Vector({"X": (1, 0, 0), "Y": (0, 1, 0), "Z": (0, 0, 1)}[e])).normalized()
+            rot = Quaternion(eixo, math.radians(ang)) @ rot
+        pb.rotation_quaternion = rot @ base
+        pb.keyframe_insert("rotation_quaternion", frame=q)
+        q += passo
+
+
+def camera_viva(cam, forca=0.004, rot_graus=0.12, escala=60, semente=1):
+    """Câmera na mão muito sutil: modificador Noise (não repete) na posição e rotação."""
+    for fc in _fcurves(cam.animation_data.action):
+        if fc.data_path not in ("location", "rotation_euler"):
+            continue
+        n = fc.modifiers.new("NOISE")
+        n.scale = escala * (1.0 + 0.23 * fc.array_index)
+        n.strength = forca if fc.data_path == "location" else math.radians(rot_graus)
+        n.phase = semente * 17 + fc.array_index * 5 + (31 if fc.data_path == "location" else 0)
+        n.blend_type = "ADD"
 
 
 def cabeca(rig, plano, chaves, osso="head"):

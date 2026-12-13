@@ -38,18 +38,30 @@ def configurar_render(scene, largura=1920, altura=1080, fps=24, borrador=False):
         ee.taa_render_samples = 16 if borrador else 64  # antialiasing (preferência: máxima nitidez)
     if hasattr(ee, "shadow_pool_size"):
         ee.shadow_pool_size = "1024"
+    # sombras suaves (penumbra pelo tamanho da luz) e oclusão/GI rápida para dar profundidade
+    for attr, val in (("shadow_ray_count", 2), ("shadow_step_count", 6), ("use_fast_gi", True),
+                      ("fast_gi_distance", 0.6), ("fast_gi_quality", 0.25)):
+        if hasattr(ee, attr):
+            setattr(ee, attr, val)
     for attr in ("use_soft_shadows", "use_gtao"):
         if hasattr(ee, attr):
             setattr(ee, attr, True)
 
 
-def material_toon(nome, cor_base, cor_sombra=None, cor_meia=None, faixas=(0.33, 0.62), suave=False):
-    """Material de 3 faixas (sombra, meia-sombra, luz). Reutiliza se já existir com o mesmo nome."""
+def material_toon(nome, cor_base, cor_sombra=None, cor_meia=None, faixas=(0.33, 0.62), suave=False,
+                  borda=0.035, brilho=0.10, oclusao=0.30):
+    """Material cel-shaded de 3 faixas (sombra, meia-sombra, luz) + faixa de brilho estreita.
+
+    Volume sem perder o desenho: as bordas entre faixas têm uma transição curta (`borda`, ou mais
+    larga se `suave`), a faixa de luz ganha um brilho leve no topo (`brilho`) e a oclusão ambiente
+    escurece cantos e contatos (`oclusao`, 0 = desligada). Reutiliza se já existir com o mesmo nome."""
     if nome in bpy.data.materials:
         return bpy.data.materials[nome]
     r, g, b = cor_base[:3]
     cor_sombra = cor_sombra or (r * 0.42, g * 0.42, b * 0.5)          # sombra levemente fria
     cor_meia = cor_meia or (r * 0.72, g * 0.72, b * 0.76)
+    cor_luz = tuple(min(1.0, c * (1 + brilho) + 0.02 * brilho) for c in (r, g, b))
+    w = borda * (2.2 if suave else 1.0)
 
     m = bpy.data.materials.new(nome)
     m.use_nodes = True
@@ -60,16 +72,36 @@ def material_toon(nome, cor_base, cor_sombra=None, cor_meia=None, faixas=(0.33, 
     dif.inputs["Color"].default_value = (1, 1, 1, 1)
     s2r = nt.nodes.new("ShaderNodeShaderToRGB")
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.interpolation = "EASE" if suave else "CONSTANT"
+    ramp.color_ramp.interpolation = "LINEAR"
     els = ramp.color_ramp.elements
-    els[0].position, els[0].color = 0.0, (*cor_sombra, 1)
-    els[1].position, els[1].color = faixas[1], (r, g, b, 1)
-    meio = els.new(faixas[0])
-    meio.color = (*cor_meia, 1)
+    pontos = [(0.0, cor_sombra), (faixas[0] - w, cor_sombra), (faixas[0] + w, cor_meia),
+              (faixas[1] - w, cor_meia), (faixas[1] + w, (r, g, b))]
+    if brilho > 0:
+        pontos += [(0.86, (r, g, b)), (0.86 + w, cor_luz)]
+    els[0].position, els[0].color = pontos[0][0], (*pontos[0][1], 1)
+    els[1].position, els[1].color = pontos[-1][0], (*pontos[-1][1], 1)
+    for pos, cor in pontos[1:-1]:
+        e = els.new(pos)
+        e.color = (*cor, 1)
     emis = nt.nodes.new("ShaderNodeEmission")
     nt.links.new(dif.outputs[0], s2r.inputs[0])
     nt.links.new(s2r.outputs["Color"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], emis.inputs["Color"])
+    cor_final = ramp.outputs["Color"]
+    if oclusao > 0:
+        ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        ao.inputs["Distance"].default_value = 0.35
+        ao.samples = 8
+        mapa = nt.nodes.new("ShaderNodeMapRange")          # AO 0..1 -> (1-oclusao)..1
+        mapa.inputs["To Min"].default_value = 1.0 - oclusao
+        nt.links.new(ao.outputs["AO"], mapa.inputs["Value"])
+        mult = nt.nodes.new("ShaderNodeMix")
+        mult.data_type = "RGBA"
+        mult.blend_type = "MULTIPLY"
+        mult.inputs["Factor"].default_value = 1.0
+        nt.links.new(cor_final, mult.inputs["A"])
+        nt.links.new(mapa.outputs["Result"], mult.inputs["B"])
+        cor_final = mult.outputs["Result"]
+    nt.links.new(cor_final, emis.inputs["Color"])
     nt.links.new(emis.outputs[0], out.inputs["Surface"])
     m["substituidos_toon"] = True
     return m
