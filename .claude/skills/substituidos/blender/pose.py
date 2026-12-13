@@ -113,23 +113,50 @@ def sentar(rig, assento_xyz, frente=(0, -1, 0), altura_assento=0.47, pes_afastad
     return rig
 
 
-def maos_no_teclado(rig, teclado_xyz, frente=(0, -1, 0), afastamento=0.11):
+def maos_no_teclado(rig, teclado_xyz, frente=(0, -1, 0), afastamento=0.15):
     """Antebraços até o teclado (IK no fim do antebraço) e mãos inclinadas para as teclas."""
     from mathutils import Vector
     f = Vector(frente).normalized()
     lado = Vector((-f.y, f.x, 0))
     for s, sinal in (("L", 1), ("R", -1)):
-        pulso = Vector(teclado_xyz) + lado * sinal * afastamento - f * 0.10 + Vector((0, 0, 0.05))
+        pulso = Vector(teclado_xyz) + lado * sinal * afastamento - f * 0.03 + Vector((0, 0, 0.045))
         ombro = rig.matrix_world @ rig.pose.bones[f"upperarm01.{s}"].bone.head_local
-        cot = ombro + f * 0.02 + lado * sinal * 0.24 + Vector((0, 0, -0.45))
+        # polo atrás e abaixo do ombro: cotovelo cai junto ao corpo (sem "asa")
+        cot = ombro - f * 0.35 + lado * sinal * 0.10 + Vector((0, 0, -0.55))
         alvo_ik(rig, f"lowerarm02.{s}", 4, f"{rig.name}_mao_{s}", pulso, cot, math.radians(0))
-        # palmas para baixo: torce o punho em torno do próprio eixo e dobra os dedos de leve
-        pb = rig.pose.bones[f"wrist.{s}"]
-        pb.rotation_mode = "QUATERNION"
-        from mathutils import Quaternion
-        pb.rotation_quaternion = Quaternion((0, 1, 0), math.radians(40 * sinal)) @ Quaternion((1, 0, 0), math.radians(12))
+        # palmas para baixo: procura o giro do punho (em torno do antebraço) que deixa a linha dos
+        # nós dos dedos horizontal com o polegar para dentro; depois dobra a mão de leve para as teclas
+        _palma_para_baixo(rig, s, lado * sinal)
         for d in range(2, 6):
             for j in (1, 2, 3):
                 q = rig.pose.bones[f"finger{d}-{j}.{s}"]
                 q.rotation_mode = "QUATERNION"
                 q.rotation_quaternion = Quaternion((1, 0, 0), math.radians(14))
+
+
+def _palma_para_baixo(rig, s, fora, dobra=8):
+    """Escolhe o giro do osso wrist.<s> que põe a palma virada para baixo.
+
+    fora: vetor horizontal apontando para fora do corpo, do lado desta mão. Critério medido no
+    próprio rig (não depende da orientação de repouso): nós dos dedos (finger2→finger5) na
+    horizontal, polegar apontando para dentro e dorso para cima."""
+    import bpy
+    pb = rig.pose.bones[f"wrist.{s}"]
+    pb.rotation_mode = "QUATERNION"
+    mw = rig.matrix_world
+    melhor = None
+    for g in range(-180, 180, 5):
+        pb.rotation_quaternion = Quaternion((0, 1, 0), math.radians(g))
+        bpy.context.view_layer.update()
+        p = lambda n: mw @ rig.pose.bones[n].head
+        n2, n5, pol = p(f"finger2-1.{s}"), p(f"finger5-1.{s}"), p(f"finger1-2.{s}")
+        pulso = mw @ pb.head
+        mao = ((n2 + n5) / 2 - pulso).normalized()
+        nos = (n5 - n2).normalized()
+        dorso = mao.cross(nos) if s == "L" else nos.cross(mao)
+        custo = abs(nos.z) * 2 + (1 if (pol - pulso).dot(fora) > 0 else 0) + (1 - dorso.z) * 0.5
+        if melhor is None or custo < melhor[0]:
+            melhor = (custo, g)
+    pb.rotation_quaternion = Quaternion((0, 1, 0), math.radians(melhor[1])) @ Quaternion((1, 0, 0), math.radians(dobra))
+    bpy.context.view_layer.update()
+    return melhor[1]
