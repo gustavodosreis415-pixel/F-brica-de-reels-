@@ -1,0 +1,998 @@
+[
+ {
+  "id": "w0",
+  "text": "¿Brasil",
+  "start": 0,
+  "end": 0.56
+ },
+ {
+  "id": "w1",
+  "text": "limita",
+  "start": 0.56,
+  "end": 0.96
+ },
+ {
+  "id": "w2",
+  "text": "con",
+  "start": 0.96,
+  "end": 1.12
+ },
+ {
+  "id": "w3",
+  "text": "Francia?",
+  "start": 1.12,
+  "end": 1.76
+ },
+ {
+  "id": "w4",
+  "text": "Sí,",
+  "start": 1.76,
+  "end": 2.24
+ },
+ {
+  "id": "w5",
+  "text": "y",
+  "start": 2.24,
+  "end": 2.48
+ },
+ {
+  "id": "w6",
+  "text": "es",
+  "start": 2.48,
+  "end": 2.64
+ },
+ {
+  "id": "w7",
+  "text": "la",
+  "start": 2.64,
+  "end": 2.8
+ },
+ {
+  "id": "w8",
+  "text": "frontera",
+  "start": 2.8,
+  "end": 3.36
+ },
+ {
+  "id": "w9",
+  "text": "más",
+  "start": 3.36,
+  "end": 3.52
+ },
+ {
+  "id": "w10",
+  "text": "larga",
+  "start": 3.52,
+  "end": 3.92
+ },
+ {
+  "id": "w11",
+  "text": "de",
+  "start": 3.92,
+  "end": 4.08
+ },
+ {
+  "id": "w12",
+  "text": "Francia.",
+  "start": 4.08,
+  "end": 4.64
+ },
+ {
+  "id": "w13",
+  "text": "Son",
+  "start": 4.64,
+  "end": 5.04
+ },
+ {
+  "id": "w14",
+  "text": "730",
+  "start": 5.04,
+  "end": 6
+ },
+ {
+  "id": "w15",
+  "text": "kilómetros",
+  "start": 6,
+  "end": 6.48
+ },
+ {
+  "id": "w16",
+  "text": "de",
+  "start": 6.48,
+  "end": 6.64
+ },
+ {
+  "id": "w17",
+  "text": "selva",
+  "start": 6.64,
+  "end": 7.12
+ },
+ {
+  "id": "w18",
+  "text": "entre",
+  "start": 7.12,
+  "end": 7.36
+ },
+ {
+  "id": "w20",
+  "text": "Amapá",
+  "start": 7.36,
+  "end": 8
+ },
+ {
+  "id": "w21",
+  "text": "y",
+  "start": 8.08,
+  "end": 8.16
+ },
+ {
+  "id": "w22",
+  "text": "la",
+  "start": 8.16,
+  "end": 8.32
+ },
+ {
+  "id": "w23",
+  "text": "Guayana",
+  "start": 8.32,
+  "end": 8.88
+ },
+ {
+  "id": "w24",
+  "text": "Francesa,",
+  "start": 8.88,
+  "end": 9.6
+ },
+ {
+  "id": "w25",
+  "text": "más",
+  "start": 9.6,
+  "end": 9.84
+ },
+ {
+  "id": "w26",
+  "text": "que",
+  "start": 9.84,
+  "end": 10
+ },
+ {
+  "id": "w27",
+  "text": "su",
+  "start": 10,
+  "end": 10.24
+ },
+ {
+  "id": "w28",
+  "text": "frontera",
+  "start": 10.24,
+  "end": 10.64
+ },
+ {
+  "id": "w29",
+  "text": "con",
+  "start": 10.64,
+  "end": 10.8
+ },
+ {
+  "id": "w30",
+  "text": "España.",
+  "start": 10.8,
+  "end": 11.44
+ },
+ {
+  "id": "w31",
+  "text": "Y",
+  "start": 11.44,
+  "end": 11.52
+ },
+ {
+  "id": "w32",
+  "text": "ojo,",
+  "start": 11.68,
+  "end": 12.16
+ },
+ {
+  "id": "w33",
+  "text": "la",
+  "start": 12.16,
+  "end": 12.4
+ },
+ {
+  "id": "w34",
+  "text": "Guayana",
+  "start": 12.4,
+  "end": 13.04
+ },
+ {
+  "id": "w35",
+  "text": "Francesa",
+  "start": 13.04,
+  "end": 13.6
+ },
+ {
+  "id": "w36",
+  "text": "no",
+  "start": 13.6,
+  "end": 13.84
+ },
+ {
+  "id": "w37",
+  "text": "es",
+  "start": 13.84,
+  "end": 14
+ },
+ {
+  "id": "w38",
+  "text": "un",
+  "start": 14,
+  "end": 14.16
+ },
+ {
+  "id": "w39",
+  "text": "país.",
+  "start": 14.16,
+  "end": 14.72
+ },
+ {
+  "id": "w40",
+  "text": "Es",
+  "start": 14.72,
+  "end": 14.96
+ },
+ {
+  "id": "w41",
+  "text": "Francia",
+  "start": 14.96,
+  "end": 15.44
+ },
+ {
+  "id": "w42",
+  "text": "misma,",
+  "start": 15.44,
+  "end": 15.92
+ },
+ {
+  "id": "w43",
+  "text": "un",
+  "start": 15.92,
+  "end": 16.08
+ },
+ {
+  "id": "w44",
+  "text": "departamento",
+  "start": 16.08,
+  "end": 16.64
+ },
+ {
+  "id": "w45",
+  "text": "de",
+  "start": 16.64,
+  "end": 16.8
+ },
+ {
+  "id": "w46",
+  "text": "ultramar",
+  "start": 16.8,
+  "end": 17.36
+ },
+ {
+  "id": "w47",
+  "text": "en",
+  "start": 17.36,
+  "end": 17.52
+ },
+ {
+  "id": "w48",
+  "text": "plena",
+  "start": 17.52,
+  "end": 17.84
+ },
+ {
+  "id": "w49",
+  "text": "Sudamérica.",
+  "start": 17.84,
+  "end": 18.72
+ },
+ {
+  "id": "w50",
+  "text": "Ahí",
+  "start": 18.72,
+  "end": 19.04
+ },
+ {
+  "id": "w51",
+  "text": "se",
+  "start": 19.04,
+  "end": 19.2
+ },
+ {
+  "id": "w52",
+  "text": "paga",
+  "start": 19.2,
+  "end": 19.52
+ },
+ {
+  "id": "w53",
+  "text": "con",
+  "start": 19.52,
+  "end": 19.68
+ },
+ {
+  "id": "w54",
+  "text": "euros,",
+  "start": 19.68,
+  "end": 20.24
+ },
+ {
+  "id": "w55",
+  "text": "rigen",
+  "start": 20.24,
+  "end": 20.64
+ },
+ {
+  "id": "w56",
+  "text": "las",
+  "start": 20.64,
+  "end": 20.72
+ },
+ {
+  "id": "w57",
+  "text": "leyes",
+  "start": 20.72,
+  "end": 21.12
+ },
+ {
+  "id": "w58",
+  "text": "europeas",
+  "start": 21.12,
+  "end": 21.68
+ },
+ {
+  "id": "w59",
+  "text": "y",
+  "start": 21.76,
+  "end": 21.92
+ },
+ {
+  "id": "w60",
+  "text": "se",
+  "start": 21.92,
+  "end": 22.08
+ },
+ {
+  "id": "w61",
+  "text": "vota",
+  "start": 22.08,
+  "end": 22.48
+ },
+ {
+  "id": "w62",
+  "text": "para",
+  "start": 22.48,
+  "end": 22.72
+ },
+ {
+  "id": "w63",
+  "text": "presidente",
+  "start": 22.72,
+  "end": 23.2
+ },
+ {
+  "id": "w64",
+  "text": "de",
+  "start": 23.2,
+  "end": 23.36
+ },
+ {
+  "id": "w65",
+  "text": "Francia.",
+  "start": 23.36,
+  "end": 24.08
+ },
+ {
+  "id": "w66",
+  "text": "Pero",
+  "start": 24.08,
+  "end": 24.32
+ },
+ {
+  "id": "w67",
+  "text": "espera,",
+  "start": 24.48,
+  "end": 25.12
+ },
+ {
+  "id": "w68",
+  "text": "porque",
+  "start": 25.12,
+  "end": 25.44
+ },
+ {
+  "id": "w69",
+  "text": "hay",
+  "start": 25.52,
+  "end": 25.76
+ },
+ {
+  "id": "w70",
+  "text": "algo",
+  "start": 25.76,
+  "end": 26.08
+ },
+ {
+  "id": "w71",
+  "text": "todavía",
+  "start": 26.08,
+  "end": 26.56
+ },
+ {
+  "id": "w72",
+  "text": "más",
+  "start": 26.56,
+  "end": 26.8
+ },
+ {
+  "id": "w73",
+  "text": "raro",
+  "start": 26.8,
+  "end": 27.12
+ },
+ {
+  "id": "w74",
+  "text": "en",
+  "start": 27.12,
+  "end": 27.28
+ },
+ {
+  "id": "w75",
+  "text": "esa",
+  "start": 27.28,
+  "end": 27.52
+ },
+ {
+  "id": "w76",
+  "text": "selva.",
+  "start": 27.52,
+  "end": 28.16
+ },
+ {
+  "id": "w77",
+  "text": "Desde",
+  "start": 28.16,
+  "end": 28.56
+ },
+ {
+  "id": "w78",
+  "text": "1968,",
+  "start": 28.56,
+  "end": 30.16
+ },
+ {
+  "id": "w79",
+  "text": "Europa",
+  "start": 30.16,
+  "end": 30.48
+ },
+ {
+  "id": "w80",
+  "text": "lanza",
+  "start": 30.64,
+  "end": 31.04
+ },
+ {
+  "id": "w81",
+  "text": "sus",
+  "start": 31.04,
+  "end": 31.2
+ },
+ {
+  "id": "w82",
+  "text": "cohetes",
+  "start": 31.2,
+  "end": 31.84
+ },
+ {
+  "id": "w83",
+  "text": "desde",
+  "start": 31.84,
+  "end": 32
+ },
+ {
+  "id": "w84",
+  "text": "ahí,",
+  "start": 32,
+  "end": 32.32
+ },
+ {
+  "id": "w85",
+  "text": "en",
+  "start": 32.32,
+  "end": 32.48
+ },
+ {
+  "id": "w86",
+  "text": "el",
+  "start": 32.48,
+  "end": 32.64
+ },
+ {
+  "id": "w87",
+  "text": "puerto espacial",
+  "start": 32.64,
+  "end": 33.28
+ },
+ {
+  "id": "w88",
+  "text": "de",
+  "start": 33.28,
+  "end": 33.44
+ },
+ {
+  "id": "w89",
+  "text": "Kourou,",
+  "start": 33.44,
+  "end": 34.08
+ },
+ {
+  "id": "w90",
+  "text": "porque",
+  "start": 34.24,
+  "end": 34.56
+ },
+ {
+  "id": "w91",
+  "text": "cerca",
+  "start": 34.56,
+  "end": 34.88
+ },
+ {
+  "id": "w92",
+  "text": "del",
+  "start": 34.88,
+  "end": 35.04
+ },
+ {
+  "id": "w93",
+  "text": "Ecuador",
+  "start": 35.04,
+  "end": 35.44
+ },
+ {
+  "id": "w94",
+  "text": "el",
+  "start": 35.6,
+  "end": 35.68
+ },
+ {
+  "id": "w95",
+  "text": "cohete",
+  "start": 35.68,
+  "end": 36.24
+ },
+ {
+  "id": "w96",
+  "text": "gasta",
+  "start": 36.24,
+  "end": 36.64
+ },
+ {
+  "id": "w97",
+  "text": "menos",
+  "start": 36.64,
+  "end": 36.96
+ },
+ {
+  "id": "w98",
+  "text": "combustible.",
+  "start": 36.96,
+  "end": 37.92
+ },
+ {
+  "id": "w99",
+  "text": "Y",
+  "start": 37.92,
+  "end": 38.16
+ },
+ {
+  "id": "w100",
+  "text": "cruzar",
+  "start": 38.16,
+  "end": 38.64
+ },
+ {
+  "id": "w101",
+  "text": "de",
+  "start": 38.64,
+  "end": 38.8
+ },
+ {
+  "id": "w102",
+  "text": "Brasil",
+  "start": 38.8,
+  "end": 39.12
+ },
+ {
+  "id": "w103",
+  "text": "a",
+  "start": 39.12,
+  "end": 39.28
+ },
+ {
+  "id": "w104",
+  "text": "Francia",
+  "start": 39.28,
+  "end": 39.68
+ },
+ {
+  "id": "w105",
+  "text": "no",
+  "start": 39.68,
+  "end": 39.84
+ },
+ {
+  "id": "w106",
+  "text": "pide",
+  "start": 39.84,
+  "end": 40.24
+ },
+ {
+  "id": "w107",
+  "text": "avión",
+  "start": 40.24,
+  "end": 40.64
+ },
+ {
+  "id": "w108",
+  "text": "ni",
+  "start": 40.72,
+  "end": 40.88
+ },
+ {
+  "id": "w109",
+  "text": "barco.",
+  "start": 40.88,
+  "end": 41.36
+ },
+ {
+  "id": "w110",
+  "text": "Hay",
+  "start": 41.52,
+  "end": 41.84
+ },
+ {
+  "id": "w111",
+  "text": "un",
+  "start": 41.84,
+  "end": 42
+ },
+ {
+  "id": "w112",
+  "text": "solo",
+  "start": 42,
+  "end": 42.24
+ },
+ {
+  "id": "w113",
+  "text": "puente,",
+  "start": 42.4,
+  "end": 42.96
+ },
+ {
+  "id": "w114",
+  "text": "de",
+  "start": 42.96,
+  "end": 43.2
+ },
+ {
+  "id": "w115",
+  "text": "378",
+  "start": 43.2,
+  "end": 44.4
+ },
+ {
+  "id": "w116",
+  "text": "metros",
+  "start": 44.4,
+  "end": 44.72
+ },
+ {
+  "id": "w117",
+  "text": "sobre",
+  "start": 44.72,
+  "end": 44.88
+ },
+ {
+  "id": "w118",
+  "text": "el",
+  "start": 44.88,
+  "end": 44.96
+ },
+ {
+  "id": "w119",
+  "text": "río",
+  "start": 44.96,
+  "end": 45.28
+ },
+ {
+  "id": "w120",
+  "text": "Oyapoque,",
+  "start": 45.28,
+  "end": 46.32
+ },
+ {
+  "id": "w121",
+  "text": "abierto",
+  "start": 46.32,
+  "end": 46.8
+ },
+ {
+  "id": "w122",
+  "text": "recién",
+  "start": 46.8,
+  "end": 47.12
+ },
+ {
+  "id": "w123",
+  "text": "en",
+  "start": 47.12,
+  "end": 47.28
+ },
+ {
+  "id": "w124",
+  "text": "2017.",
+  "start": 47.28,
+  "end": 48.64
+ },
+ {
+  "id": "w125",
+  "text": "Antes,",
+  "start": 48.64,
+  "end": 49.2
+ },
+ {
+  "id": "w126",
+  "text": "esa",
+  "start": 49.2,
+  "end": 49.44
+ },
+ {
+  "id": "w127",
+  "text": "frontera",
+  "start": 49.44,
+  "end": 49.76
+ },
+ {
+  "id": "w128",
+  "text": "se",
+  "start": 49.76,
+  "end": 49.92
+ },
+ {
+  "id": "w129",
+  "text": "peleó",
+  "start": 49.92,
+  "end": 50.4
+ },
+ {
+  "id": "w130",
+  "text": "durante",
+  "start": 50.4,
+  "end": 50.72
+ },
+ {
+  "id": "w131",
+  "text": "siglos,",
+  "start": 50.8,
+  "end": 51.52
+ },
+ {
+  "id": "w132",
+  "text": "hasta",
+  "start": 51.52,
+  "end": 51.76
+ },
+ {
+  "id": "w133",
+  "text": "que",
+  "start": 51.76,
+  "end": 51.92
+ },
+ {
+  "id": "w134",
+  "text": "un",
+  "start": 51.92,
+  "end": 52.08
+ },
+ {
+  "id": "w135",
+  "text": "arbitraje",
+  "start": 52.08,
+  "end": 52.64
+ },
+ {
+  "id": "w136",
+  "text": "en",
+  "start": 52.64,
+  "end": 52.8
+ },
+ {
+  "id": "w137",
+  "text": "Suiza",
+  "start": 52.8,
+  "end": 53.28
+ },
+ {
+  "id": "w138",
+  "text": "en",
+  "start": 53.28,
+  "end": 53.44
+ },
+ {
+  "id": "w139",
+  "text": "1900",
+  "start": 53.44,
+  "end": 54.16
+ },
+ {
+  "id": "w140",
+  "text": "le",
+  "start": 54.32,
+  "end": 54.48
+ },
+ {
+  "id": "w141",
+  "text": "dio",
+  "start": 54.48,
+  "end": 54.72
+ },
+ {
+  "id": "w142",
+  "text": "la",
+  "start": 54.72,
+  "end": 54.88
+ },
+ {
+  "id": "w143",
+  "text": "razón",
+  "start": 54.88,
+  "end": 55.2
+ },
+ {
+  "id": "w144",
+  "text": "a",
+  "start": 55.2,
+  "end": 55.28
+ },
+ {
+  "id": "w145",
+  "text": "Brasil.",
+  "start": 55.28,
+  "end": 55.68
+ },
+ {
+  "id": "w146",
+  "text": "La",
+  "start": 55.99,
+  "end": 56.31
+ },
+ {
+  "id": "w147",
+  "text": "frontera",
+  "start": 56.31,
+  "end": 56.87
+ },
+ {
+  "id": "w148",
+  "text": "más",
+  "start": 56.87,
+  "end": 57.03
+ },
+ {
+  "id": "w149",
+  "text": "larga",
+  "start": 57.03,
+  "end": 57.43
+ },
+ {
+  "id": "w150",
+  "text": "de",
+  "start": 57.43,
+  "end": 57.59
+ },
+ {
+  "id": "w151",
+  "text": "Francia",
+  "start": 57.59,
+  "end": 57.99
+ },
+ {
+  "id": "w152",
+  "text": "no",
+  "start": 57.99,
+  "end": 58.23
+ },
+ {
+  "id": "w153",
+  "text": "está",
+  "start": 58.23,
+  "end": 58.39
+ },
+ {
+  "id": "w154",
+  "text": "en",
+  "start": 58.39,
+  "end": 58.63
+ },
+ {
+  "id": "w155",
+  "text": "Europa,",
+  "start": 58.63,
+  "end": 59.19
+ },
+ {
+  "id": "w156",
+  "text": "está",
+  "start": 59.19,
+  "end": 59.35
+ },
+ {
+  "id": "w157",
+  "text": "en",
+  "start": 59.35,
+  "end": 59.51
+ },
+ {
+  "id": "w158",
+  "text": "la",
+  "start": 59.51,
+  "end": 59.67
+ },
+ {
+  "id": "w159",
+  "text": "Amazonia.",
+  "start": 59.67,
+  "end": 60.47
+ },
+ {
+  "id": "w160",
+  "text": "¿Lo",
+  "start": 60.47,
+  "end": 60.71
+ },
+ {
+  "id": "w161",
+  "text": "sabías",
+  "start": 60.79,
+  "end": 61.19
+ },
+ {
+  "id": "w162",
+  "text": "o",
+  "start": 61.27,
+  "end": 61.43
+ },
+ {
+  "id": "w163",
+  "text": "te",
+  "start": 61.43,
+  "end": 61.59
+ },
+ {
+  "id": "w164",
+  "text": "acabas",
+  "start": 61.59,
+  "end": 61.99
+ },
+ {
+  "id": "w165",
+  "text": "de",
+  "start": 61.99,
+  "end": 62.07
+ },
+ {
+  "id": "w166",
+  "text": "enterar?",
+  "start": 62.07,
+  "end": 62.47
+ }
+]
