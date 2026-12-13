@@ -30,3 +30,8 @@ brasil-francia, itaipú y otros). Vale para todos los videos.
 - Al corregir, cambiar solo lo pedido: re-renderizar solo los tramos afectados y empalmarlos
   en el video existente (mismo audio, misma duración, el resto idéntico).
 - Solo herramientas gratis.
+
+## 4. Resolución y nitidez al máximo (desde el reel siguiente a brasilia-candangos)
+- Siempre 1080x1920 a 30 fps.
+- Render 3D con supersampling (2x y reducir) o antialiasing; cuadros en PNG o JPEG de calidad ~95.
+- MP4 final con CRF 16–17, preset slow (~8–12 Mbps) y audio AAC de 192 kbps.
