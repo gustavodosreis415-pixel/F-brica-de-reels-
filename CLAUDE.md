@@ -32,6 +32,10 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
     cabecera `x-goog-api-key`.
   - Nunca subas tokens ni claves a git (`.gemini_key`, `.cloudflare_token` y `.env` están en `.gitignore`).
   - Pollinations sin cuenta se probó y se descartó: baja resolución y marca de agua.
+- **Skill `a-mano` siempre** (`.claude/skills/a-mano/SKILL.md`): cualquier texto que Claude escriba
+  para el usuario (guiones, narraciones, posts, descripciones, emails) se planea, escribe y repasa
+  con ella, aunque no la pida. Si el guion lo manda el usuario, no se reescribe sin permiso: se
+  marcan los puntos que fallan y se ofrece la versión corregida.
 - Lee **`reglas/`** completo antes de planear un reel. Son las reglas del usuario y mandan sobre
   todo lo de este archivo.
 - Mira **`referencias/`**: describe el estilo al que apuntamos.
