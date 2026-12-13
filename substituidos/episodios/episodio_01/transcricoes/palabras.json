@@ -1,0 +1,10046 @@
+[
+{
+"text": "Seu",
+"start": 0.17,
+"end": 0.25,
+"id": "w0"
+},
+{
+"text": "colega",
+"start": 0.25,
+"end": 0.76,
+"id": "w1"
+},
+{
+"text": "voltou",
+"start": 0.76,
+"end": 1.26,
+"id": "w2"
+},
+{
+"text": "das",
+"start": 1.27,
+"end": 1.48,
+"id": "w3"
+},
+{
+"text": "férias",
+"start": 1.53,
+"end": 2.03,
+"id": "w4"
+},
+{
+"text": "hoje,",
+"start": 2.03,
+"end": 2.63,
+"id": "w5"
+},
+{
+"text": "mesmo",
+"start": 2.64,
+"end": 3.13,
+"id": "w6"
+},
+{
+"text": "rosto,",
+"start": 3.13,
+"end": 3.77,
+"id": "w7"
+},
+{
+"text": "mesma",
+"start": 3.96,
+"end": 4.42,
+"id": "w8"
+},
+{
+"text": "voz,",
+"start": 4.42,
+"end": 5,
+"id": "w9"
+},
+{
+"text": "mesma",
+"start": 5,
+"end": 5.43,
+"id": "w10"
+},
+{
+"text": "roupa",
+"start": 5.43,
+"end": 5.86,
+"id": "w11"
+},
+{
+"text": "de",
+"start": 5.86,
+"end": 6.12,
+"id": "w12"
+},
+{
+"text": "sempre,",
+"start": 6.12,
+"end": 7.2,
+"id": "w13"
+},
+{
+"text": "mas",
+"start": 7.37,
+"end": 7.49,
+"id": "w14"
+},
+{
+"text": "há",
+"start": 7.49,
+"end": 7.68,
+"id": "w15"
+},
+{
+"text": "dez",
+"start": 7.68,
+"end": 7.97,
+"id": "w16"
+},
+{
+"text": "minutos",
+"start": 7.97,
+"end": 8.66,
+"id": "w17"
+},
+{
+"text": "ele",
+"start": 8.66,
+"end": 8.95,
+"id": "w18"
+},
+{
+"text": "está",
+"start": 8.95,
+"end": 9.32,
+"id": "w19"
+},
+{
+"text": "sentado",
+"start": 9.32,
+"end": 10,
+"id": "w20"
+},
+{
+"text": "na",
+"start": 10.05,
+"end": 10.15,
+"id": "w21"
+},
+{
+"text": "sua",
+"start": 10.25,
+"end": 10.49,
+"id": "w22"
+},
+{
+"text": "frente",
+"start": 10.49,
+"end": 10.97,
+"id": "w23"
+},
+{
+"text": "e",
+"start": 11.16,
+"end": 11.25,
+"id": "w24"
+},
+{
+"text": "ainda",
+"start": 11.25,
+"end": 11.72,
+"id": "w25"
+},
+{
+"text": "não",
+"start": 11.72,
+"end": 11.99,
+"id": "w26"
+},
+{
+"text": "piscou",
+"start": 11.99,
+"end": 12.55,
+"id": "w27"
+},
+{
+"text": "nenhuma",
+"start": 12.55,
+"end": 13.2,
+"id": "w28"
+},
+{
+"text": "vez.",
+"start": 13.2,
+"end": 13.8,
+"id": "w29"
+},
+{
+"text": "Você",
+"start": 13.98,
+"end": 14.19,
+"id": "w30"
+},
+{
+"text": "tenta",
+"start": 14.19,
+"end": 14.66,
+"id": "w31"
+},
+{
+"text": "não",
+"start": 14.66,
+"end": 14.89,
+"id": "w32"
+},
+{
+"text": "olhar,",
+"start": 14.96,
+"end": 15.64,
+"id": "w33"
+},
+{
+"text": "tenta",
+"start": 15.64,
+"end": 16.08,
+"id": "w34"
+},
+{
+"text": "trabalhar,",
+"start": 16.44,
+"end": 17.19,
+"id": "w35"
+},
+{
+"text": "mas",
+"start": 17.3,
+"end": 17.44,
+"id": "w36"
+},
+{
+"text": "tem",
+"start": 17.44,
+"end": 17.57,
+"id": "w37"
+},
+{
+"text": "alguma",
+"start": 17.76,
+"end": 18.17,
+"id": "w38"
+},
+{
+"text": "coisa",
+"start": 18.17,
+"end": 18.57,
+"id": "w39"
+},
+{
+"text": "errada",
+"start": 18.57,
+"end": 19.12,
+"id": "w40"
+},
+{
+"text": "e",
+"start": 19.12,
+"end": 19.27,
+"id": "w41"
+},
+{
+"text": "você",
+"start": 19.39,
+"end": 19.93,
+"id": "w42"
+},
+{
+"text": "sabe.",
+"start": 19.93,
+"end": 20.6,
+"id": "w43"
+},
+{
+"text": "Vocês",
+"start": 20.78,
+"end": 21,
+"id": "w44"
+},
+{
+"text": "trabalham",
+"start": 21,
+"end": 21.69,
+"id": "w45"
+},
+{
+"text": "juntos",
+"start": 21.76,
+"end": 22.2,
+"id": "w46"
+},
+{
+"text": "há",
+"start": 22.2,
+"end": 22.36,
+"id": "w47"
+},
+{
+"text": "três",
+"start": 22.36,
+"end": 22.67,
+"id": "w48"
+},
+{
+"text": "anos,",
+"start": 22.67,
+"end": 23.2,
+"id": "w49"
+},
+{
+"text": "três",
+"start": 23.24,
+"end": 23.56,
+"id": "w50"
+},
+{
+"text": "anos",
+"start": 23.65,
+"end": 23.93,
+"id": "w51"
+},
+{
+"text": "de",
+"start": 23.93,
+"end": 24.1,
+"id": "w52"
+},
+{
+"text": "café",
+"start": 24.13,
+"end": 24.37,
+"id": "w53"
+},
+{
+"text": "ruim,",
+"start": 24.56,
+"end": 25.08,
+"id": "w54"
+},
+{
+"text": "de",
+"start": 25.08,
+"end": 25.32,
+"id": "w55"
+},
+{
+"text": "piada",
+"start": 25.32,
+"end": 25.96,
+"id": "w56"
+},
+{
+"text": "repetida,",
+"start": 25.96,
+"end": 27,
+"id": "w57"
+},
+{
+"text": "de",
+"start": 27,
+"end": 27.18,
+"id": "w58"
+},
+{
+"text": "sexta-feira",
+"start": 27.18,
+"end": 28.04,
+"id": "w59"
+},
+{
+"text": "contando",
+"start": 28.04,
+"end": 28.67,
+"id": "w60"
+},
+{
+"text": "os",
+"start": 28.68,
+"end": 28.84,
+"id": "w61"
+},
+{
+"text": "minutos",
+"start": 28.84,
+"end": 29.27,
+"id": "w62"
+},
+{
+"text": "para",
+"start": 29.64,
+"end": 29.73,
+"id": "w63"
+},
+{
+"text": "ir",
+"start": 29.73,
+"end": 29.89,
+"id": "w64"
+},
+{
+"text": "embora,",
+"start": 29.89,
+"end": 30.6,
+"id": "w65"
+},
+{
+"text": "ele",
+"start": 30.6,
+"end": 30.77,
+"id": "w66"
+},
+{
+"text": "sabe",
+"start": 30.96,
+"end": 31.24,
+"id": "w67"
+},
+{
+"text": "o",
+"start": 31.33,
+"end": 31.34,
+"id": "w68"
+},
+{
+"text": "seu",
+"start": 31.34,
+"end": 31.62,
+"id": "w69"
+},
+{
+"text": "nome,",
+"start": 31.62,
+"end": 32.2,
+"id": "w70"
+},
+{
+"text": "sabe",
+"start": 32.2,
+"end": 32.75,
+"id": "w71"
+},
+{
+"text": "a",
+"start": 32.86,
+"end": 32.94,
+"id": "w72"
+},
+{
+"text": "sua",
+"start": 32.94,
+"end": 33.4,
+"id": "w73"
+},
+{
+"text": "função,",
+"start": 33.4,
+"end": 34,
+"id": "w74"
+},
+{
+"text": "sabe",
+"start": 34.18,
+"end": 34.44,
+"id": "w75"
+},
+{
+"text": "até",
+"start": 34.44,
+"end": 34.77,
+"id": "w76"
+},
+{
+"text": "o",
+"start": 34.77,
+"end": 34.87,
+"id": "w77"
+},
+{
+"text": "que",
+"start": 34.88,
+"end": 35.21,
+"id": "w78"
+},
+{
+"text": "você",
+"start": 35.21,
+"end": 35.65,
+"id": "w79"
+},
+{
+"text": "fez",
+"start": 35.65,
+"end": 35.97,
+"id": "w80"
+},
+{
+"text": "ontem,",
+"start": 35.97,
+"end": 36.79,
+"id": "w81"
+},
+{
+"text": "mas",
+"start": 36.85,
+"end": 36.95,
+"id": "w82"
+},
+{
+"text": "quando",
+"start": 37.05,
+"end": 37.39,
+"id": "w83"
+},
+{
+"text": "você",
+"start": 37.5,
+"end": 37.78,
+"id": "w84"
+},
+{
+"text": "fez",
+"start": 37.96,
+"end": 38.03,
+"id": "w85"
+},
+{
+"text": "a",
+"start": 38.03,
+"end": 38.08,
+"id": "w86"
+},
+{
+"text": "piada",
+"start": 38.11,
+"end": 38.48,
+"id": "w87"
+},
+{
+"text": "que",
+"start": 38.48,
+"end": 38.71,
+"id": "w88"
+},
+{
+"text": "vocês",
+"start": 38.71,
+"end": 39.02,
+"id": "w89"
+},
+{
+"text": "sempre",
+"start": 39.17,
+"end": 39.47,
+"id": "w90"
+},
+{
+"text": "fazem,",
+"start": 39.59,
+"end": 40,
+"id": "w91"
+},
+{
+"text": "ele",
+"start": 40.18,
+"end": 40.39,
+"id": "w92"
+},
+{
+"text": "só",
+"start": 40.39,
+"end": 40.65,
+"id": "w93"
+},
+{
+"text": "sorriu,",
+"start": 40.65,
+"end": 41.69,
+"id": "w94"
+},
+{
+"text": "um",
+"start": 41.69,
+"end": 41.94,
+"id": "w95"
+},
+{
+"text": "sorriso",
+"start": 41.94,
+"end": 42.86,
+"id": "w96"
+},
+{
+"text": "perfeito",
+"start": 42.86,
+"end": 43.76,
+"id": "w97"
+},
+{
+"text": "demais,",
+"start": 43.96,
+"end": 45,
+"id": "w98"
+},
+{
+"text": "ele",
+"start": 45,
+"end": 45.28,
+"id": "w99"
+},
+{
+"text": "conhece",
+"start": 45.28,
+"end": 45.94,
+"id": "w100"
+},
+{
+"text": "os",
+"start": 45.94,
+"end": 46.13,
+"id": "w101"
+},
+{
+"text": "seus",
+"start": 46.13,
+"end": 46.51,
+"id": "w102"
+},
+{
+"text": "dados,",
+"start": 46.51,
+"end": 47.17,
+"id": "w103"
+},
+{
+"text": "mas",
+"start": 47.35,
+"end": 47.43,
+"id": "w104"
+},
+{
+"text": "não",
+"start": 47.43,
+"end": 47.59,
+"id": "w105"
+},
+{
+"text": "lembra",
+"start": 47.72,
+"end": 48.19,
+"id": "w106"
+},
+{
+"text": "de",
+"start": 48.24,
+"end": 48.38,
+"id": "w107"
+},
+{
+"text": "você.",
+"start": 48.38,
+"end": 48.99,
+"id": "w108"
+},
+{
+"text": "Lucas,",
+"start": 49.18,
+"end": 49.75,
+"id": "w109"
+},
+{
+"text": "você",
+"start": 49.75,
+"end": 50.17,
+"id": "w110"
+},
+{
+"text": "não",
+"start": 50.17,
+"end": 50.48,
+"id": "w111"
+},
+{
+"text": "vai",
+"start": 50.53,
+"end": 50.81,
+"id": "w112"
+},
+{
+"text": "nem",
+"start": 50.81,
+"end": 51.12,
+"id": "w113"
+},
+{
+"text": "me",
+"start": 51.12,
+"end": 51.28,
+"id": "w114"
+},
+{
+"text": "cumprimentar?",
+"start": 51.45,
+"end": 53,
+"id": "w115"
+},
+{
+"text": "Desculpa,",
+"start": 53.17,
+"end": 54.06,
+"id": "w116"
+},
+{
+"text": "a",
+"start": 54.06,
+"end": 54.09,
+"id": "w117"
+},
+{
+"text": "gente",
+"start": 54.16,
+"end": 54.69,
+"id": "w118"
+},
+{
+"text": "se",
+"start": 54.69,
+"end": 54.9,
+"id": "w119"
+},
+{
+"text": "conhece?",
+"start": 54.9,
+"end": 55.96,
+"id": "w120"
+},
+{
+"text": "Três",
+"start": 56.17,
+"end": 56.3,
+"id": "w121"
+},
+{
+"text": "anos",
+"start": 56.37,
+"end": 56.68,
+"id": "w122"
+},
+{
+"text": "trabalhando",
+"start": 56.68,
+"end": 57.63,
+"id": "w123"
+},
+{
+"text": "juntos,",
+"start": 57.63,
+"end": 58.28,
+"id": "w124"
+},
+{
+"text": "centenas",
+"start": 58.64,
+"end": 58.96,
+"id": "w125"
+},
+{
+"text": "de",
+"start": 59.05,
+"end": 59.17,
+"id": "w126"
+},
+{
+"text": "conversas.",
+"start": 59.17,
+"end": 60,
+"id": "w127"
+},
+{
+"text": "E naquele",
+"start": 60.09,
+"end": 60.76,
+"id": "w128"
+},
+{
+"text": "momento,",
+"start": 60.76,
+"end": 61.63,
+"id": "w129"
+},
+{
+"text": "Lucas",
+"start": 61.63,
+"end": 62.1,
+"id": "w130"
+},
+{
+"text": "olhava",
+"start": 62.1,
+"end": 62.68,
+"id": "w131"
+},
+{
+"text": "para",
+"start": 62.68,
+"end": 63.06,
+"id": "w132"
+},
+{
+"text": "você",
+"start": 63.06,
+"end": 63.39,
+"id": "w133"
+},
+{
+"text": "como",
+"start": 63.5,
+"end": 63.78,
+"id": "w134"
+},
+{
+"text": "se",
+"start": 63.96,
+"end": 64.01,
+"id": "w135"
+},
+{
+"text": "você",
+"start": 64.01,
+"end": 64.39,
+"id": "w136"
+},
+{
+"text": "fosse",
+"start": 64.39,
+"end": 64.87,
+"id": "w137"
+},
+{
+"text": "um",
+"start": 64.87,
+"end": 65.03,
+"id": "w138"
+},
+{
+"text": "completo",
+"start": 65.17,
+"end": 65.76,
+"id": "w139"
+},
+{
+"text": "estranho.",
+"start": 65.86,
+"end": 66.62,
+"id": "w140"
+},
+{
+"text": "Você",
+"start": 67.18,
+"end": 67.3,
+"id": "w141"
+},
+{
+"text": "riu",
+"start": 67.37,
+"end": 67.6,
+"id": "w142"
+},
+{
+"text": "achando",
+"start": 67.64,
+"end": 68.26,
+"id": "w143"
+},
+{
+"text": "que",
+"start": 68.26,
+"end": 68.48,
+"id": "w144"
+},
+{
+"text": "era",
+"start": 68.53,
+"end": 68.8,
+"id": "w145"
+},
+{
+"text": "brincadeira,",
+"start": 68.8,
+"end": 69.95,
+"id": "w146"
+},
+{
+"text": "ele",
+"start": 70.05,
+"end": 70.33,
+"id": "w147"
+},
+{
+"text": "não",
+"start": 70.33,
+"end": 70.66,
+"id": "w148"
+},
+{
+"text": "riu",
+"start": 70.66,
+"end": 70.99,
+"id": "w149"
+},
+{
+"text": "de",
+"start": 70.99,
+"end": 71.21,
+"id": "w150"
+},
+{
+"text": "volta,",
+"start": 71.21,
+"end": 72,
+"id": "w151"
+},
+{
+"text": "ele",
+"start": 72,
+"end": 72.25,
+"id": "w152"
+},
+{
+"text": "só",
+"start": 72.25,
+"end": 72.41,
+"id": "w153"
+},
+{
+"text": "esperou",
+"start": 72.41,
+"end": 72.97,
+"id": "w154"
+},
+{
+"text": "você",
+"start": 72.99,
+"end": 73.31,
+"id": "w155"
+},
+{
+"text": "terminar,",
+"start": 73.31,
+"end": 74,
+"id": "w156"
+},
+{
+"text": "como",
+"start": 74.18,
+"end": 74.37,
+"id": "w157"
+},
+{
+"text": "quem",
+"start": 74.37,
+"end": 74.74,
+"id": "w158"
+},
+{
+"text": "espera",
+"start": 74.74,
+"end": 75.29,
+"id": "w159"
+},
+{
+"text": "um",
+"start": 75.3,
+"end": 75.47,
+"id": "w160"
+},
+{
+"text": "vídeo",
+"start": 75.47,
+"end": 75.94,
+"id": "w161"
+},
+{
+"text": "carregar,",
+"start": 75.94,
+"end": 76.87,
+"id": "w162"
+},
+{
+"text": "depois",
+"start": 76.88,
+"end": 77.39,
+"id": "w163"
+},
+{
+"text": "voltou",
+"start": 77.5,
+"end": 77.99,
+"id": "w164"
+},
+{
+"text": "a",
+"start": 77.99,
+"end": 78.08,
+"id": "w165"
+},
+{
+"text": "digitar,",
+"start": 78.08,
+"end": 79,
+"id": "w166"
+},
+{
+"text": "no",
+"start": 79,
+"end": 79.03,
+"id": "w167"
+},
+{
+"text": "mesmo",
+"start": 79.17,
+"end": 79.47,
+"id": "w168"
+},
+{
+"text": "ritmo,",
+"start": 79.59,
+"end": 80,
+"id": "w169"
+},
+{
+"text": "sem",
+"start": 80,
+"end": 80.37,
+"id": "w170"
+},
+{
+"text": "errar",
+"start": 80.37,
+"end": 80.62,
+"id": "w171"
+},
+{
+"text": "uma",
+"start": 80.62,
+"end": 81.35,
+"id": "w172"
+},
+{
+"text": "tecla.",
+"start": 81.35,
+"end": 82,
+"id": "w173"
+},
+{
+"text": "Você",
+"start": 82.18,
+"end": 82.3,
+"id": "w174"
+},
+{
+"text": "olhou",
+"start": 82.36,
+"end": 82.81,
+"id": "w175"
+},
+{
+"text": "para",
+"start": 82.81,
+"end": 83.17,
+"id": "w176"
+},
+{
+"text": "o",
+"start": 83.17,
+"end": 83.26,
+"id": "w177"
+},
+{
+"text": "relógio,",
+"start": 83.26,
+"end": 84.07,
+"id": "w178"
+},
+{
+"text": "dez",
+"start": 84.07,
+"end": 84.28,
+"id": "w179"
+},
+{
+"text": "minutos,",
+"start": 84.64,
+"end": 85.15,
+"id": "w180"
+},
+{
+"text": "ele",
+"start": 85.15,
+"end": 85.39,
+"id": "w181"
+},
+{
+"text": "não",
+"start": 85.5,
+"end": 85.69,
+"id": "w182"
+},
+{
+"text": "tinha",
+"start": 85.69,
+"end": 86.14,
+"id": "w183"
+},
+{
+"text": "piscado",
+"start": 86.14,
+"end": 86.76,
+"id": "w184"
+},
+{
+"text": "nenhuma",
+"start": 86.76,
+"end": 87.4,
+"id": "w185"
+},
+{
+"text": "vez.",
+"start": 87.4,
+"end": 88,
+"id": "w186"
+},
+{
+"text": "Você",
+"start": 88.18,
+"end": 88.48,
+"id": "w187"
+},
+{
+"text": "começou",
+"start": 88.48,
+"end": 89.3,
+"id": "w188"
+},
+{
+"text": "a",
+"start": 89.3,
+"end": 89.43,
+"id": "w189"
+},
+{
+"text": "contar,",
+"start": 89.43,
+"end": 90.28,
+"id": "w190"
+},
+{
+"text": "um",
+"start": 90.28,
+"end": 90.64,
+"id": "w191"
+},
+{
+"text": "minuto,",
+"start": 90.64,
+"end": 91.55,
+"id": "w192"
+},
+{
+"text": "dois,",
+"start": 91.55,
+"end": 92.23,
+"id": "w193"
+},
+{
+"text": "cinco,",
+"start": 92.33,
+"end": 93.03,
+"id": "w194"
+},
+{
+"text": "nada.",
+"start": 93.17,
+"end": 94,
+"id": "w195"
+},
+{
+"text": "Os",
+"start": 94,
+"end": 94.18,
+"id": "w196"
+},
+{
+"text": "olhos",
+"start": 94.18,
+"end": 94.6,
+"id": "w197"
+},
+{
+"text": "dele",
+"start": 94.64,
+"end": 94.93,
+"id": "w198"
+},
+{
+"text": "estavam",
+"start": 94.96,
+"end": 95.57,
+"id": "w199"
+},
+{
+"text": "abertos,",
+"start": 95.57,
+"end": 96.3,
+"id": "w200"
+},
+{
+"text": "fixos",
+"start": 96.61,
+"end": 96.78,
+"id": "w201"
+},
+{
+"text": "na",
+"start": 96.78,
+"end": 96.94,
+"id": "w202"
+},
+{
+"text": "tela,",
+"start": 96.95,
+"end": 97.39,
+"id": "w203"
+},
+{
+"text": "brilhando",
+"start": 97.5,
+"end": 98.24,
+"id": "w204"
+},
+{
+"text": "com",
+"start": 98.33,
+"end": 98.51,
+"id": "w205"
+},
+{
+"text": "a",
+"start": 98.51,
+"end": 98.59,
+"id": "w206"
+},
+{
+"text": "luz",
+"start": 98.59,
+"end": 98.85,
+"id": "w207"
+},
+{
+"text": "do",
+"start": 98.85,
+"end": 99.02,
+"id": "w208"
+},
+{
+"text": "monitor.",
+"start": 99.02,
+"end": 100,
+"id": "w209"
+},
+{
+"text": "Gente",
+"start": 100.18,
+"end": 100.55,
+"id": "w210"
+},
+{
+"text": "de",
+"start": 100.55,
+"end": 100.77,
+"id": "w211"
+},
+{
+"text": "verdade,",
+"start": 100.77,
+"end": 101.76,
+"id": "w212"
+},
+{
+"text": "pisca,",
+"start": 101.76,
+"end": 102.32,
+"id": "w213"
+},
+{
+"text": "gente",
+"start": 102.64,
+"end": 103.08,
+"id": "w214"
+},
+{
+"text": "de",
+"start": 103.08,
+"end": 103.29,
+"id": "w215"
+},
+{
+"text": "verdade",
+"start": 103.29,
+"end": 104.07,
+"id": "w216"
+},
+{
+"text": "desvia",
+"start": 104.07,
+"end": 104.73,
+"id": "w217"
+},
+{
+"text": "o",
+"start": 104.73,
+"end": 104.84,
+"id": "w218"
+},
+{
+"text": "olhar,",
+"start": 104.84,
+"end": 105.59,
+"id": "w219"
+},
+{
+"text": "gente",
+"start": 105.61,
+"end": 106.15,
+"id": "w220"
+},
+{
+"text": "de",
+"start": 106.17,
+"end": 106.38,
+"id": "w221"
+},
+{
+"text": "verdade",
+"start": 106.38,
+"end": 106.61,
+"id": "w222"
+},
+{
+"text": "cansa,",
+"start": 107.35,
+"end": 108,
+"id": "w223"
+},
+{
+"text": "ele",
+"start": 108,
+"end": 108.33,
+"id": "w224"
+},
+{
+"text": "não.",
+"start": 108.33,
+"end": 108.99,
+"id": "w225"
+},
+{
+"text": "Na",
+"start": 108.99,
+"end": 109.18,
+"id": "w226"
+},
+{
+"text": "hora",
+"start": 109.18,
+"end": 109.54,
+"id": "w227"
+},
+{
+"text": "do",
+"start": 109.54,
+"end": 109.72,
+"id": "w228"
+},
+{
+"text": "almoço,",
+"start": 109.72,
+"end": 110.44,
+"id": "w229"
+},
+{
+"text": "todo",
+"start": 110.44,
+"end": 110.8,
+"id": "w230"
+},
+{
+"text": "mundo",
+"start": 110.8,
+"end": 111.25,
+"id": "w231"
+},
+{
+"text": "desceu,",
+"start": 111.25,
+"end": 111.95,
+"id": "w232"
+},
+{
+"text": "ele",
+"start": 112.05,
+"end": 112.24,
+"id": "w233"
+},
+{
+"text": "ficou.",
+"start": 112.24,
+"end": 113,
+"id": "w234"
+},
+{
+"text": "Você",
+"start": 113.18,
+"end": 113.4,
+"id": "w235"
+},
+{
+"text": "perguntou",
+"start": 113.4,
+"end": 114.28,
+"id": "w236"
+},
+{
+"text": "se",
+"start": 114.28,
+"end": 114.48,
+"id": "w237"
+},
+{
+"text": "ele",
+"start": 114.48,
+"end": 114.78,
+"id": "w238"
+},
+{
+"text": "não",
+"start": 114.78,
+"end": 115.07,
+"id": "w239"
+},
+{
+"text": "ia",
+"start": 115.07,
+"end": 115.27,
+"id": "w240"
+},
+{
+"text": "comer,",
+"start": 115.64,
+"end": 115.95,
+"id": "w241"
+},
+{
+"text": "ele",
+"start": 116.05,
+"end": 116.32,
+"id": "w242"
+},
+{
+"text": "respondeu",
+"start": 116.32,
+"end": 117.23,
+"id": "w243"
+},
+{
+"text": "que",
+"start": 117.33,
+"end": 117.59,
+"id": "w244"
+},
+{
+"text": "já",
+"start": 117.59,
+"end": 117.8,
+"id": "w245"
+},
+{
+"text": "tinha",
+"start": 117.8,
+"end": 118.33,
+"id": "w246"
+},
+{
+"text": "comido,",
+"start": 118.33,
+"end": 119,
+"id": "w247"
+},
+{
+"text": "mas",
+"start": 119.17,
+"end": 119.3,
+"id": "w248"
+},
+{
+"text": "o",
+"start": 119.36,
+"end": 119.4,
+"id": "w249"
+},
+{
+"text": "café",
+"start": 119.4,
+"end": 119.8,
+"id": "w250"
+},
+{
+"text": "dele",
+"start": 119.8,
+"end": 120.2,
+"id": "w251"
+},
+{
+"text": "estava",
+"start": 120.2,
+"end": 120.79,
+"id": "w252"
+},
+{
+"text": "na",
+"start": 120.79,
+"end": 120.99,
+"id": "w253"
+},
+{
+"text": "mesa",
+"start": 120.99,
+"end": 121.28,
+"id": "w254"
+},
+{
+"text": "desde",
+"start": 121.64,
+"end": 121.89,
+"id": "w255"
+},
+{
+"text": "manhã,",
+"start": 121.89,
+"end": 122.57,
+"id": "w256"
+},
+{
+"text": "cheio,",
+"start": 122.57,
+"end": 123.23,
+"id": "w257"
+},
+{
+"text": "frio,",
+"start": 123.33,
+"end": 123.83,
+"id": "w258"
+},
+{
+"text": "intocado.",
+"start": 123.83,
+"end": 125,
+"id": "w259"
+},
+{
+"text": "O",
+"start": 125,
+"end": 125.18,
+"id": "w260"
+},
+{
+"text": "celular",
+"start": 125.18,
+"end": 125.77,
+"id": "w261"
+},
+{
+"text": "dele",
+"start": 125.77,
+"end": 126.08,
+"id": "w262"
+},
+{
+"text": "tocou",
+"start": 126.16,
+"end": 126.64,
+"id": "w263"
+},
+{
+"text": "três",
+"start": 126.64,
+"end": 127.03,
+"id": "w264"
+},
+{
+"text": "vezes,",
+"start": 127.03,
+"end": 127.71,
+"id": "w265"
+},
+{
+"text": "três",
+"start": 127.71,
+"end": 128.1,
+"id": "w266"
+},
+{
+"text": "vezes,",
+"start": 128.1,
+"end": 128.77,
+"id": "w267"
+},
+{
+"text": "e",
+"start": 128.77,
+"end": 128.78,
+"id": "w268"
+},
+{
+"text": "ele",
+"start": 128.96,
+"end": 129.16,
+"id": "w269"
+},
+{
+"text": "não",
+"start": 129.16,
+"end": 129.45,
+"id": "w270"
+},
+{
+"text": "olhou",
+"start": 129.45,
+"end": 129.93,
+"id": "w271"
+},
+{
+"text": "nenhuma.",
+"start": 129.93,
+"end": 131,
+"id": "w272"
+},
+{
+"text": "Quem",
+"start": 131.18,
+"end": 131.45,
+"id": "w273"
+},
+{
+"text": "volta",
+"start": 131.45,
+"end": 132.02,
+"id": "w274"
+},
+{
+"text": "de",
+"start": 132.02,
+"end": 132.24,
+"id": "w275"
+},
+{
+"text": "férias",
+"start": 132.24,
+"end": 132.91,
+"id": "w276"
+},
+{
+"text": "não",
+"start": 132.91,
+"end": 133.25,
+"id": "w277"
+},
+{
+"text": "olha",
+"start": 133.25,
+"end": 133.7,
+"id": "w278"
+},
+{
+"text": "o",
+"start": 133.7,
+"end": 133.79,
+"id": "w279"
+},
+{
+"text": "celular?",
+"start": 133.85,
+"end": 135,
+"id": "w280"
+},
+{
+"text": "Quem",
+"start": 135.17,
+"end": 135.3,
+"id": "w281"
+},
+{
+"text": "volta",
+"start": 135.37,
+"end": 135.72,
+"id": "w282"
+},
+{
+"text": "de",
+"start": 135.72,
+"end": 135.87,
+"id": "w283"
+},
+{
+"text": "férias",
+"start": 135.88,
+"end": 136.34,
+"id": "w284"
+},
+{
+"text": "não",
+"start": 136.34,
+"end": 136.58,
+"id": "w285"
+},
+{
+"text": "mostra",
+"start": 136.58,
+"end": 137.05,
+"id": "w286"
+},
+{
+"text": "foto,",
+"start": 137.05,
+"end": 137.52,
+"id": "w287"
+},
+{
+"text": "não",
+"start": 137.64,
+"end": 137.76,
+"id": "w288"
+},
+{
+"text": "conta",
+"start": 137.76,
+"end": 138.16,
+"id": "w289"
+},
+{
+"text": "história,",
+"start": 138.16,
+"end": 139,
+"id": "w290"
+},
+{
+"text": "não",
+"start": 139,
+"end": 139.23,
+"id": "w291"
+},
+{
+"text": "reclama",
+"start": 139.33,
+"end": 140.02,
+"id": "w292"
+},
+{
+"text": "do",
+"start": 140.17,
+"end": 140.32,
+"id": "w293"
+},
+{
+"text": "voo?",
+"start": 140.32,
+"end": 141,
+"id": "w294"
+},
+{
+"text": "Ele",
+"start": 141.17,
+"end": 141.26,
+"id": "w295"
+},
+{
+"text": "não",
+"start": 141.26,
+"end": 141.52,
+"id": "w296"
+},
+{
+"text": "contou",
+"start": 141.52,
+"end": 142.04,
+"id": "w297"
+},
+{
+"text": "nada,",
+"start": 142.04,
+"end": 142.56,
+"id": "w298"
+},
+{
+"text": "porque",
+"start": 142.56,
+"end": 143.07,
+"id": "w299"
+},
+{
+"text": "talvez",
+"start": 143.08,
+"end": 143.27,
+"id": "w300"
+},
+{
+"text": "ele",
+"start": 143.64,
+"end": 143.87,
+"id": "w301"
+},
+{
+"text": "não",
+"start": 143.88,
+"end": 144.14,
+"id": "w302"
+},
+{
+"text": "tenha",
+"start": 144.14,
+"end": 144.58,
+"id": "w303"
+},
+{
+"text": "ido",
+"start": 144.58,
+"end": 144.78,
+"id": "w304"
+},
+{
+"text": "a",
+"start": 144.78,
+"end": 144.96,
+"id": "w305"
+},
+{
+"text": "lugar",
+"start": 144.96,
+"end": 145.36,
+"id": "w306"
+},
+{
+"text": "nenhum,",
+"start": 145.36,
+"end": 146.19,
+"id": "w307"
+},
+{
+"text": "ou",
+"start": 146.19,
+"end": 146.38,
+"id": "w308"
+},
+{
+"text": "talvez",
+"start": 146.38,
+"end": 146.95,
+"id": "w309"
+},
+{
+"text": "ele",
+"start": 146.96,
+"end": 147.25,
+"id": "w310"
+},
+{
+"text": "não",
+"start": 147.25,
+"end": 147.54,
+"id": "w311"
+},
+{
+"text": "tenha",
+"start": 147.54,
+"end": 147.62,
+"id": "w312"
+},
+{
+"text": "voltado.",
+"start": 148.34,
+"end": 149,
+"id": "w313"
+},
+{
+"text": "E aí,",
+"start": 149.08,
+"end": 149.39,
+"id": "w314"
+},
+{
+"text": "como",
+"start": 149.39,
+"end": 149.71,
+"id": "w315"
+},
+{
+"text": "foram",
+"start": 149.71,
+"end": 150.09,
+"id": "w316"
+},
+{
+"text": "as",
+"start": 150.16,
+"end": 150.26,
+"id": "w317"
+},
+{
+"text": "férias?",
+"start": 150.26,
+"end": 151,
+"id": "w318"
+},
+{
+"text": "Foi",
+"start": 151,
+"end": 151.14,
+"id": "w319"
+},
+{
+"text": "para",
+"start": 151.14,
+"end": 151.28,
+"id": "w320"
+},
+{
+"text": "a",
+"start": 151.28,
+"end": 151.51,
+"id": "w321"
+},
+{
+"text": "praia",
+"start": 151.51,
+"end": 151.6,
+"id": "w322"
+},
+{
+"text": "mesmo?",
+"start": 151.64,
+"end": 151.95,
+"id": "w323"
+},
+{
+"text": "Foram",
+"start": 152.17,
+"end": 152.43,
+"id": "w324"
+},
+{
+"text": "boas,",
+"start": 152.43,
+"end": 152.93,
+"id": "w325"
+},
+{
+"text": "obrigado",
+"start": 152.93,
+"end": 153.64,
+"id": "w326"
+},
+{
+"text": "por",
+"start": 153.64,
+"end": 153.9,
+"id": "w327"
+},
+{
+"text": "perguntar.",
+"start": 153.9,
+"end": 154.95,
+"id": "w328"
+},
+{
+"text": "Foram",
+"start": 155.17,
+"end": 155.51,
+"id": "w329"
+},
+{
+"text": "boas,",
+"start": 155.51,
+"end": 156.09,
+"id": "w330"
+},
+{
+"text": "só",
+"start": 156.16,
+"end": 156.31,
+"id": "w331"
+},
+{
+"text": "isso,",
+"start": 156.31,
+"end": 156.91,
+"id": "w332"
+},
+{
+"text": "sem",
+"start": 156.91,
+"end": 157.23,
+"id": "w333"
+},
+{
+"text": "detalhe,",
+"start": 157.23,
+"end": 158.15,
+"id": "w334"
+},
+{
+"text": "sem",
+"start": 158.15,
+"end": 158.39,
+"id": "w335"
+},
+{
+"text": "nome",
+"start": 158.5,
+"end": 158.77,
+"id": "w336"
+},
+{
+"text": "de",
+"start": 158.96,
+"end": 159.07,
+"id": "w337"
+},
+{
+"text": "cidade,",
+"start": 159.07,
+"end": 159.89,
+"id": "w338"
+},
+{
+"text": "sem",
+"start": 159.89,
+"end": 160.2,
+"id": "w339"
+},
+{
+"text": "reclamação",
+"start": 160.2,
+"end": 161.23,
+"id": "w340"
+},
+{
+"text": "do",
+"start": 161.23,
+"end": 161.41,
+"id": "w341"
+},
+{
+"text": "hotel,",
+"start": 161.47,
+"end": 162.15,
+"id": "w342"
+},
+{
+"text": "uma",
+"start": 162.35,
+"end": 162.46,
+"id": "w343"
+},
+{
+"text": "resposta",
+"start": 162.46,
+"end": 163.29,
+"id": "w344"
+},
+{
+"text": "de",
+"start": 163.29,
+"end": 163.49,
+"id": "w345"
+},
+{
+"text": "formulário.",
+"start": 163.49,
+"end": 165,
+"id": "w346"
+},
+{
+"text": "Você",
+"start": 165.18,
+"end": 165.44,
+"id": "w347"
+},
+{
+"text": "sentiu",
+"start": 165.44,
+"end": 166.09,
+"id": "w348"
+},
+{
+"text": "um",
+"start": 166.16,
+"end": 166.32,
+"id": "w349"
+},
+{
+"text": "frio",
+"start": 166.32,
+"end": 166.76,
+"id": "w350"
+},
+{
+"text": "na",
+"start": 166.76,
+"end": 166.97,
+"id": "w351"
+},
+{
+"text": "barriga,",
+"start": 166.97,
+"end": 167.95,
+"id": "w352"
+},
+{
+"text": "não",
+"start": 168.05,
+"end": 168.29,
+"id": "w353"
+},
+{
+"text": "era",
+"start": 168.29,
+"end": 168.63,
+"id": "w354"
+},
+{
+"text": "medo",
+"start": 168.63,
+"end": 169.07,
+"id": "w355"
+},
+{
+"text": "ainda.",
+"start": 169.07,
+"end": 170,
+"id": "w356"
+},
+{
+"text": "Era",
+"start": 170.17,
+"end": 170.22,
+"id": "w357"
+},
+{
+"text": "aquela",
+"start": 170.22,
+"end": 170.66,
+"id": "w358"
+},
+{
+"text": "sensação",
+"start": 170.66,
+"end": 171.25,
+"id": "w359"
+},
+{
+"text": "de",
+"start": 171.25,
+"end": 171.4,
+"id": "w360"
+},
+{
+"text": "quando",
+"start": 171.4,
+"end": 171.84,
+"id": "w361"
+},
+{
+"text": "você",
+"start": 171.84,
+"end": 172.12,
+"id": "w362"
+},
+{
+"text": "entra",
+"start": 172.12,
+"end": 172.31,
+"id": "w363"
+},
+{
+"text": "em",
+"start": 172.64,
+"end": 172.66,
+"id": "w364"
+},
+{
+"text": "casa",
+"start": 172.66,
+"end": 172.96,
+"id": "w365"
+},
+{
+"text": "e",
+"start": 173.05,
+"end": 173.08,
+"id": "w366"
+},
+{
+"text": "sabe",
+"start": 173.08,
+"end": 173.39,
+"id": "w367"
+},
+{
+"text": "que",
+"start": 173.5,
+"end": 173.67,
+"id": "w368"
+},
+{
+"text": "alguém",
+"start": 173.67,
+"end": 174.18,
+"id": "w369"
+},
+{
+"text": "mexeu",
+"start": 174.18,
+"end": 174.6,
+"id": "w370"
+},
+{
+"text": "nas",
+"start": 174.6,
+"end": 174.85,
+"id": "w371"
+},
+{
+"text": "suas",
+"start": 174.85,
+"end": 175.19,
+"id": "w372"
+},
+{
+"text": "coisas.",
+"start": 175.19,
+"end": 176,
+"id": "w373"
+},
+{
+"text": "Tudo",
+"start": 176.18,
+"end": 176.53,
+"id": "w374"
+},
+{
+"text": "no",
+"start": 176.53,
+"end": 176.79,
+"id": "w375"
+},
+{
+"text": "lugar,",
+"start": 176.79,
+"end": 177.71,
+"id": "w376"
+},
+{
+"text": "mas",
+"start": 177.71,
+"end": 178.1,
+"id": "w377"
+},
+{
+"text": "nada",
+"start": 178.1,
+"end": 178.27,
+"id": "w378"
+},
+{
+"text": "no",
+"start": 178.64,
+"end": 178.9,
+"id": "w379"
+},
+{
+"text": "lugar.",
+"start": 178.9,
+"end": 180,
+"id": "w380"
+},
+{
+"text": "À",
+"start": 180,
+"end": 180.18,
+"id": "w381"
+},
+{
+"text": "tarde,",
+"start": 180.18,
+"end": 180.85,
+"id": "w382"
+},
+{
+"text": "a",
+"start": 180.85,
+"end": 180.93,
+"id": "w383"
+},
+{
+"text": "impressora",
+"start": 180.95,
+"end": 182.03,
+"id": "w384"
+},
+{
+"text": "fez",
+"start": 182.03,
+"end": 182.28,
+"id": "w385"
+},
+{
+"text": "barulho",
+"start": 182.64,
+"end": 183.09,
+"id": "w386"
+},
+{
+"text": "e",
+"start": 183.09,
+"end": 183.19,
+"id": "w387"
+},
+{
+"text": "todo",
+"start": 183.19,
+"end": 183.62,
+"id": "w388"
+},
+{
+"text": "mundo",
+"start": 183.62,
+"end": 184.16,
+"id": "w389"
+},
+{
+"text": "olhou,",
+"start": 184.16,
+"end": 185,
+"id": "w390"
+},
+{
+"text": "todo",
+"start": 185,
+"end": 185.36,
+"id": "w391"
+},
+{
+"text": "mundo,",
+"start": 185.36,
+"end": 185.99,
+"id": "w392"
+},
+{
+"text": "menos",
+"start": 185.99,
+"end": 186.41,
+"id": "w393"
+},
+{
+"text": "ele.",
+"start": 186.47,
+"end": 187,
+"id": "w394"
+},
+{
+"text": "A",
+"start": 187,
+"end": 187.18,
+"id": "w395"
+},
+{
+"text": "chefe",
+"start": 187.18,
+"end": 187.54,
+"id": "w396"
+},
+{
+"text": "chamou",
+"start": 187.54,
+"end": 188.08,
+"id": "w397"
+},
+{
+"text": "o",
+"start": 188.08,
+"end": 188.17,
+"id": "w398"
+},
+{
+"text": "nome",
+"start": 188.17,
+"end": 188.48,
+"id": "w399"
+},
+{
+"text": "dele",
+"start": 188.52,
+"end": 188.89,
+"id": "w400"
+},
+{
+"text": "duas",
+"start": 188.89,
+"end": 189.25,
+"id": "w401"
+},
+{
+"text": "vezes.",
+"start": 189.25,
+"end": 189.95,
+"id": "w402"
+},
+{
+"text": "Na",
+"start": 189.95,
+"end": 190.18,
+"id": "w403"
+},
+{
+"text": "segunda,",
+"start": 190.18,
+"end": 190.86,
+"id": "w404"
+},
+{
+"text": "ele",
+"start": 190.86,
+"end": 191.09,
+"id": "w405"
+},
+{
+"text": "respondeu,",
+"start": 191.16,
+"end": 192,
+"id": "w406"
+},
+{
+"text": "mas",
+"start": 192,
+"end": 192.27,
+"id": "w407"
+},
+{
+"text": "demorou",
+"start": 192.62,
+"end": 192.95,
+"id": "w408"
+},
+{
+"text": "um",
+"start": 193.05,
+"end": 193.25,
+"id": "w409"
+},
+{
+"text": "segundo",
+"start": 193.25,
+"end": 193.98,
+"id": "w410"
+},
+{
+"text": "a",
+"start": 193.98,
+"end": 194.08,
+"id": "w411"
+},
+{
+"text": "mais",
+"start": 194.08,
+"end": 194.5,
+"id": "w412"
+},
+{
+"text": "do",
+"start": 194.5,
+"end": 194.71,
+"id": "w413"
+},
+{
+"text": "que",
+"start": 194.71,
+"end": 195.02,
+"id": "w414"
+},
+{
+"text": "deveria,",
+"start": 195.02,
+"end": 196,
+"id": "w415"
+},
+{
+"text": "como",
+"start": 196,
+"end": 196.41,
+"id": "w416"
+},
+{
+"text": "se",
+"start": 196.47,
+"end": 196.61,
+"id": "w417"
+},
+{
+"text": "estivesse",
+"start": 197.08,
+"end": 197.79,
+"id": "w418"
+},
+{
+"text": "traduzindo,",
+"start": 197.79,
+"end": 199,
+"id": "w419"
+},
+{
+"text": "como",
+"start": 199.17,
+"end": 199.3,
+"id": "w420"
+},
+{
+"text": "se",
+"start": 199.36,
+"end": 199.51,
+"id": "w421"
+},
+{
+"text": "o",
+"start": 199.51,
+"end": 199.59,
+"id": "w422"
+},
+{
+"text": "nome",
+"start": 199.59,
+"end": 199.92,
+"id": "w423"
+},
+{
+"text": "não",
+"start": 199.92,
+"end": 200.18,
+"id": "w424"
+},
+{
+"text": "fosse",
+"start": 200.18,
+"end": 200.61,
+"id": "w425"
+},
+{
+"text": "dele",
+"start": 200.61,
+"end": 200.94,
+"id": "w426"
+},
+{
+"text": "e",
+"start": 200.95,
+"end": 201.03,
+"id": "w427"
+},
+{
+"text": "ele",
+"start": 201.03,
+"end": 201.27,
+"id": "w428"
+},
+{
+"text": "precisasse",
+"start": 201.64,
+"end": 202.13,
+"id": "w429"
+},
+{
+"text": "lembrar",
+"start": 202.13,
+"end": 202.72,
+"id": "w430"
+},
+{
+"text": "de",
+"start": 202.72,
+"end": 202.77,
+"id": "w431"
+},
+{
+"text": "responder.",
+"start": 202.96,
+"end": 204,
+"id": "w432"
+},
+{
+"text": "Você",
+"start": 204.18,
+"end": 204.3,
+"id": "w433"
+},
+{
+"text": "decidiu",
+"start": 204.36,
+"end": 205,
+"id": "w434"
+},
+{
+"text": "testar,",
+"start": 205,
+"end": 205.71,
+"id": "w435"
+},
+{
+"text": "uma",
+"start": 205.72,
+"end": 205.99,
+"id": "w436"
+},
+{
+"text": "pergunta",
+"start": 205.99,
+"end": 206.72,
+"id": "w437"
+},
+{
+"text": "simples",
+"start": 206.72,
+"end": 207.36,
+"id": "w438"
+},
+{
+"text": "que",
+"start": 207.36,
+"end": 207.63,
+"id": "w439"
+},
+{
+"text": "só",
+"start": 207.63,
+"end": 207.77,
+"id": "w440"
+},
+{
+"text": "o",
+"start": 207.77,
+"end": 207.96,
+"id": "w441"
+},
+{
+"text": "Lucas",
+"start": 207.96,
+"end": 208.36,
+"id": "w442"
+},
+{
+"text": "de",
+"start": 208.36,
+"end": 208.54,
+"id": "w443"
+},
+{
+"text": "verdade",
+"start": 208.54,
+"end": 209.18,
+"id": "w444"
+},
+{
+"text": "saberia",
+"start": 209.18,
+"end": 209.75,
+"id": "w445"
+},
+{
+"text": "responder.",
+"start": 209.86,
+"end": 211,
+"id": "w446"
+},
+{
+"text": "No",
+"start": 211,
+"end": 211.18,
+"id": "w447"
+},
+{
+"text": "ano",
+"start": 211.18,
+"end": 211.4,
+"id": "w448"
+},
+{
+"text": "passado,",
+"start": 211.4,
+"end": 212.09,
+"id": "w449"
+},
+{
+"text": "vocês",
+"start": 212.16,
+"end": 212.48,
+"id": "w450"
+},
+{
+"text": "ficaram",
+"start": 212.52,
+"end": 213.09,
+"id": "w451"
+},
+{
+"text": "presos",
+"start": 213.09,
+"end": 213.57,
+"id": "w452"
+},
+{
+"text": "no",
+"start": 213.64,
+"end": 213.73,
+"id": "w453"
+},
+{
+"text": "elevador",
+"start": 213.73,
+"end": 214.37,
+"id": "w454"
+},
+{
+"text": "por",
+"start": 214.37,
+"end": 214.61,
+"id": "w455"
+},
+{
+"text": "40",
+"start": 214.61,
+"end": 215.08,
+"id": "w456"
+},
+{
+"text": "minutos.",
+"start": 215.12,
+"end": 216,
+"id": "w457"
+},
+{
+"text": "Ele",
+"start": 216.17,
+"end": 216.24,
+"id": "w458"
+},
+{
+"text": "teve",
+"start": 216.24,
+"end": 216.56,
+"id": "w459"
+},
+{
+"text": "pânico,",
+"start": 216.56,
+"end": 217.2,
+"id": "w460"
+},
+{
+"text": "você",
+"start": 217.2,
+"end": 217.48,
+"id": "w461"
+},
+{
+"text": "fez",
+"start": 217.53,
+"end": 217.76,
+"id": "w462"
+},
+{
+"text": "ele",
+"start": 217.76,
+"end": 218,
+"id": "w463"
+},
+{
+"text": "rir",
+"start": 218,
+"end": 218.24,
+"id": "w464"
+},
+{
+"text": "contando",
+"start": 218.24,
+"end": 218.88,
+"id": "w465"
+},
+{
+"text": "a",
+"start": 218.88,
+"end": 218.96,
+"id": "w466"
+},
+{
+"text": "história",
+"start": 219.05,
+"end": 219.61,
+"id": "w467"
+},
+{
+"text": "do",
+"start": 219.61,
+"end": 219.77,
+"id": "w468"
+},
+{
+"text": "seu",
+"start": 219.77,
+"end": 220.01,
+"id": "w469"
+},
+{
+"text": "cachorro.",
+"start": 220.01,
+"end": 221,
+"id": "w470"
+},
+{
+"text": "Ninguém",
+"start": 221.13,
+"end": 221.91,
+"id": "w471"
+},
+{
+"text": "mais",
+"start": 221.91,
+"end": 222.43,
+"id": "w472"
+},
+{
+"text": "sabe",
+"start": 222.43,
+"end": 222.94,
+"id": "w473"
+},
+{
+"text": "disso.",
+"start": 222.94,
+"end": 223.96,
+"id": "w474"
+},
+{
+"text": "Ninguém.",
+"start": 224.05,
+"end": 225,
+"id": "w475"
+},
+{
+"text": "Lucas,",
+"start": 225.17,
+"end": 225.44,
+"id": "w476"
+},
+{
+"text": "lembra",
+"start": 225.44,
+"end": 225.82,
+"id": "w477"
+},
+{
+"text": "do",
+"start": 225.82,
+"end": 225.93,
+"id": "w478"
+},
+{
+"text": "dia",
+"start": 225.93,
+"end": 226.09,
+"id": "w479"
+},
+{
+"text": "do",
+"start": 226.16,
+"end": 226.25,
+"id": "w480"
+},
+{
+"text": "elevador?",
+"start": 226.25,
+"end": 227,
+"id": "w481"
+},
+{
+"text": "40",
+"start": 227,
+"end": 227.28,
+"id": "w482"
+},
+{
+"text": "minutos",
+"start": 227.64,
+"end": 228.17,
+"id": "w483"
+},
+{
+"text": "presos.",
+"start": 228.17,
+"end": 229,
+"id": "w484"
+},
+{
+"text": "Você",
+"start": 229,
+"end": 229.4,
+"id": "w485"
+},
+{
+"text": "quase",
+"start": 229.4,
+"end": 229.89,
+"id": "w486"
+},
+{
+"text": "desmaiou.",
+"start": 229.89,
+"end": 231,
+"id": "w487"
+},
+{
+"text": "Lembro,",
+"start": 231.18,
+"end": 232.04,
+"id": "w488"
+},
+{
+"text": "foi",
+"start": 232.04,
+"end": 232.43,
+"id": "w489"
+},
+{
+"text": "engraçado.",
+"start": 232.43,
+"end": 233.96,
+"id": "w490"
+},
+{
+"text": "Ele",
+"start": 234.17,
+"end": 234.24,
+"id": "w491"
+},
+{
+"text": "lembrou",
+"start": 234.24,
+"end": 234.8,
+"id": "w492"
+},
+{
+"text": "do",
+"start": 234.8,
+"end": 234.93,
+"id": "w493"
+},
+{
+"text": "fato,",
+"start": 234.96,
+"end": 235.44,
+"id": "w494"
+},
+{
+"text": "mas",
+"start": 235.44,
+"end": 235.67,
+"id": "w495"
+},
+{
+"text": "não",
+"start": 235.68,
+"end": 235.91,
+"id": "w496"
+},
+{
+"text": "lembrou",
+"start": 235.91,
+"end": 236.32,
+"id": "w497"
+},
+{
+"text": "do",
+"start": 236.32,
+"end": 236.64,
+"id": "w498"
+},
+{
+"text": "medo,",
+"start": 236.64,
+"end": 237.12,
+"id": "w499"
+},
+{
+"text": "não",
+"start": 237.12,
+"end": 237.36,
+"id": "w500"
+},
+{
+"text": "lembrou",
+"start": 237.36,
+"end": 237.77,
+"id": "w501"
+},
+{
+"text": "do",
+"start": 237.96,
+"end": 238.08,
+"id": "w502"
+},
+{
+"text": "cachorro,",
+"start": 238.08,
+"end": 239,
+"id": "w503"
+},
+{
+"text": "não",
+"start": 239.17,
+"end": 239.29,
+"id": "w504"
+},
+{
+"text": "lembrou",
+"start": 239.29,
+"end": 239.93,
+"id": "w505"
+},
+{
+"text": "de",
+"start": 239.96,
+"end": 240.09,
+"id": "w506"
+},
+{
+"text": "você",
+"start": 240.16,
+"end": 240.48,
+"id": "w507"
+},
+{
+"text": "segurando",
+"start": 240.52,
+"end": 241.28,
+"id": "w508"
+},
+{
+"text": "o",
+"start": 241.28,
+"end": 241.57,
+"id": "w509"
+},
+{
+"text": "ombro",
+"start": 241.57,
+"end": 241.94,
+"id": "w510"
+},
+{
+"text": "dele",
+"start": 241.95,
+"end": 242.33,
+"id": "w511"
+},
+{
+"text": "dizendo",
+"start": 242.33,
+"end": 243,
+"id": "w512"
+},
+{
+"text": "que",
+"start": 243,
+"end": 243.23,
+"id": "w513"
+},
+{
+"text": "ia",
+"start": 243.33,
+"end": 243.48,
+"id": "w514"
+},
+{
+"text": "ficar",
+"start": 243.48,
+"end": 243.96,
+"id": "w515"
+},
+{
+"text": "tudo",
+"start": 243.96,
+"end": 244.34,
+"id": "w516"
+},
+{
+"text": "bem.",
+"start": 244.34,
+"end": 245,
+"id": "w517"
+},
+{
+"text": "Ele",
+"start": 245.17,
+"end": 245.3,
+"id": "w518"
+},
+{
+"text": "tem",
+"start": 245.37,
+"end": 245.6,
+"id": "w519"
+},
+{
+"text": "os",
+"start": 245.64,
+"end": 245.82,
+"id": "w520"
+},
+{
+"text": "dados,",
+"start": 245.82,
+"end": 246.48,
+"id": "w521"
+},
+{
+"text": "não",
+"start": 246.53,
+"end": 246.84,
+"id": "w522"
+},
+{
+"text": "tem",
+"start": 246.84,
+"end": 247.15,
+"id": "w523"
+},
+{
+"text": "a",
+"start": 247.15,
+"end": 247.25,
+"id": "w524"
+},
+{
+"text": "memória",
+"start": 247.25,
+"end": 247.96,
+"id": "w525"
+},
+{
+"text": "e",
+"start": 248.05,
+"end": 248.11,
+"id": "w526"
+},
+{
+"text": "foi",
+"start": 248.11,
+"end": 248.39,
+"id": "w527"
+},
+{
+"text": "aí",
+"start": 248.5,
+"end": 248.68,
+"id": "w528"
+},
+{
+"text": "que",
+"start": 248.68,
+"end": 249.02,
+"id": "w529"
+},
+{
+"text": "o",
+"start": 249.02,
+"end": 249.13,
+"id": "w530"
+},
+{
+"text": "seu",
+"start": 249.13,
+"end": 249.47,
+"id": "w531"
+},
+{
+"text": "celular",
+"start": 249.47,
+"end": 250.27,
+"id": "w532"
+},
+{
+"text": "vibrou.",
+"start": 250.27,
+"end": 251,
+"id": "w533"
+},
+{
+"text": "Uma",
+"start": 251.17,
+"end": 251.3,
+"id": "w534"
+},
+{
+"text": "mensagem",
+"start": 251.37,
+"end": 252.09,
+"id": "w535"
+},
+{
+"text": "do",
+"start": 252.16,
+"end": 252.36,
+"id": "w536"
+},
+{
+"text": "número",
+"start": 252.36,
+"end": 252.99,
+"id": "w537"
+},
+{
+"text": "dele,",
+"start": 252.99,
+"end": 253.62,
+"id": "w538"
+},
+{
+"text": "só",
+"start": 253.64,
+"end": 253.8,
+"id": "w539"
+},
+{
+"text": "uma",
+"start": 253.85,
+"end": 254.14,
+"id": "w540"
+},
+{
+"text": "frase.",
+"start": 254.14,
+"end": 255,
+"id": "w541"
+},
+{
+"text": "Eu",
+"start": 255.17,
+"end": 255.21,
+"id": "w542"
+},
+{
+"text": "não",
+"start": 255.21,
+"end": 255.53,
+"id": "w543"
+},
+{
+"text": "voltei",
+"start": 255.53,
+"end": 256.17,
+"id": "w544"
+},
+{
+"text": "das",
+"start": 256.17,
+"end": 256.48,
+"id": "w545"
+},
+{
+"text": "férias.",
+"start": 256.53,
+"end": 257.3,
+"id": "w546"
+},
+{
+"text": "Você",
+"start": 257.64,
+"end": 257.87,
+"id": "w547"
+},
+{
+"text": "levantou",
+"start": 257.87,
+"end": 258.73,
+"id": "w548"
+},
+{
+"text": "os",
+"start": 258.73,
+"end": 258.77,
+"id": "w549"
+},
+{
+"text": "olhos",
+"start": 258.96,
+"end": 259.48,
+"id": "w550"
+},
+{
+"text": "lentamente.",
+"start": 259.48,
+"end": 261,
+"id": "w551"
+},
+{
+"text": "Lucas",
+"start": 261.18,
+"end": 261.53,
+"id": "w552"
+},
+{
+"text": "tinha",
+"start": 261.53,
+"end": 262.06,
+"id": "w553"
+},
+{
+"text": "parado",
+"start": 262.06,
+"end": 262.7,
+"id": "w554"
+},
+{
+"text": "de",
+"start": 262.7,
+"end": 262.91,
+"id": "w555"
+},
+{
+"text": "digitar.",
+"start": 262.91,
+"end": 263.96,
+"id": "w556"
+},
+{
+"text": "Pela",
+"start": 264.05,
+"end": 264.29,
+"id": "w557"
+},
+{
+"text": "primeira",
+"start": 264.29,
+"end": 264.77,
+"id": "w558"
+},
+{
+"text": "vez",
+"start": 264.96,
+"end": 265.09,
+"id": "w559"
+},
+{
+"text": "no",
+"start": 265.11,
+"end": 265.23,
+"id": "w560"
+},
+{
+"text": "dia",
+"start": 265.33,
+"end": 265.46,
+"id": "w561"
+},
+{
+"text": "inteiro,",
+"start": 265.46,
+"end": 266,
+"id": "w562"
+},
+{
+"text": "ele",
+"start": 266.17,
+"end": 266.26,
+"id": "w563"
+},
+{
+"text": "estava",
+"start": 266.26,
+"end": 266.78,
+"id": "w564"
+},
+{
+"text": "olhando",
+"start": 266.78,
+"end": 267.37,
+"id": "w565"
+},
+{
+"text": "diretamente",
+"start": 267.38,
+"end": 268.26,
+"id": "w566"
+},
+{
+"text": "para",
+"start": 268.64,
+"end": 268.67,
+"id": "w567"
+},
+{
+"text": "você,",
+"start": 268.67,
+"end": 269.18,
+"id": "w568"
+},
+{
+"text": "sem",
+"start": 269.18,
+"end": 269.39,
+"id": "w569"
+},
+{
+"text": "piscar.",
+"start": 269.5,
+"end": 270,
+"id": "w570"
+},
+{
+"text": "E ele",
+"start": 270.15,
+"end": 270.6,
+"id": "w571"
+},
+{
+"text": "sorriu,",
+"start": 270.6,
+"end": 271.8,
+"id": "w572"
+},
+{
+"text": "o",
+"start": 271.8,
+"end": 271.94,
+"id": "w573"
+},
+{
+"text": "mesmo",
+"start": 271.95,
+"end": 272.7,
+"id": "w574"
+},
+{
+"text": "sorriso",
+"start": 272.7,
+"end": 273.75,
+"id": "w575"
+},
+{
+"text": "perfeito,",
+"start": 273.75,
+"end": 275.03,
+"id": "w576"
+},
+{
+"text": "como",
+"start": 275.17,
+"end": 275.37,
+"id": "w577"
+},
+{
+"text": "se",
+"start": 275.37,
+"end": 275.47,
+"id": "w578"
+},
+{
+"text": "soubesse",
+"start": 275.59,
+"end": 276,
+"id": "w579"
+},
+{
+"text": "exatamente",
+"start": 276,
+"end": 276.61,
+"id": "w580"
+},
+{
+"text": "o",
+"start": 277,
+"end": 277.09,
+"id": "w581"
+},
+{
+"text": "que",
+"start": 277.34,
+"end": 277.36,
+"id": "w582"
+},
+{
+"text": "você",
+"start": 277.36,
+"end": 277.59,
+"id": "w583"
+},
+{
+"text": "acabou",
+"start": 277.72,
+"end": 278.26,
+"id": "w584"
+},
+{
+"text": "de",
+"start": 278.26,
+"end": 278.44,
+"id": "w585"
+},
+{
+"text": "ler.",
+"start": 278.44,
+"end": 278.99,
+"id": "w586"
+},
+{
+"text": "Às",
+"start": 279.07,
+"end": 279.14,
+"id": "w587"
+},
+{
+"text": "11",
+"start": 279.18,
+"end": 279.6,
+"id": "w588"
+},
+{
+"text": "da",
+"start": 279.6,
+"end": 279.75,
+"id": "w589"
+},
+{
+"text": "manhã,",
+"start": 279.75,
+"end": 280.28,
+"id": "w590"
+},
+{
+"text": "Mariana,",
+"start": 280.28,
+"end": 280.96,
+"id": "w591"
+},
+{
+"text": "a",
+"start": 280.96,
+"end": 281.03,
+"id": "w592"
+},
+{
+"text": "chefe",
+"start": 281.03,
+"end": 281.31,
+"id": "w593"
+},
+{
+"text": "de",
+"start": 281.31,
+"end": 281.64,
+"id": "w594"
+},
+{
+"text": "vocês,",
+"start": 281.64,
+"end": 282.09,
+"id": "w595"
+},
+{
+"text": "passou",
+"start": 282.09,
+"end": 282.55,
+"id": "w596"
+},
+{
+"text": "pela",
+"start": 282.55,
+"end": 282.78,
+"id": "w597"
+},
+{
+"text": "mesa",
+"start": 282.96,
+"end": 283.15,
+"id": "w598"
+},
+{
+"text": "dele",
+"start": 283.15,
+"end": 283.45,
+"id": "w599"
+},
+{
+"text": "com",
+"start": 283.45,
+"end": 283.68,
+"id": "w600"
+},
+{
+"text": "uma",
+"start": 283.68,
+"end": 283.91,
+"id": "w601"
+},
+{
+"text": "pasta",
+"start": 283.91,
+"end": 284.29,
+"id": "w602"
+},
+{
+"text": "na",
+"start": 284.29,
+"end": 284.43,
+"id": "w603"
+},
+{
+"text": "mão.",
+"start": 284.44,
+"end": 285,
+"id": "w604"
+},
+{
+"text": "Ela",
+"start": 285.17,
+"end": 285.3,
+"id": "w605"
+},
+{
+"text": "sorriu,",
+"start": 285.37,
+"end": 286.09,
+"id": "w606"
+},
+{
+"text": "perguntou",
+"start": 286.16,
+"end": 287.03,
+"id": "w607"
+},
+{
+"text": "das",
+"start": 287.03,
+"end": 287.28,
+"id": "w608"
+},
+{
+"text": "férias",
+"start": 287.45,
+"end": 287.95,
+"id": "w609"
+},
+{
+"text": "e",
+"start": 288.05,
+"end": 288.08,
+"id": "w610"
+},
+{
+"text": "ele",
+"start": 288.08,
+"end": 288.32,
+"id": "w611"
+},
+{
+"text": "respondeu",
+"start": 288.32,
+"end": 289.07,
+"id": "w612"
+},
+{
+"text": "tudo",
+"start": 289.07,
+"end": 289.4,
+"id": "w613"
+},
+{
+"text": "certo,",
+"start": 289.4,
+"end": 290,
+"id": "w614"
+},
+{
+"text": "na",
+"start": 290,
+"end": 290.03,
+"id": "w615"
+},
+{
+"text": "ordem",
+"start": 290.17,
+"end": 290.47,
+"id": "w616"
+},
+{
+"text": "certa,",
+"start": 290.59,
+"end": 291,
+"id": "w617"
+},
+{
+"text": "com",
+"start": 291,
+"end": 291.31,
+"id": "w618"
+},
+{
+"text": "as",
+"start": 291.31,
+"end": 291.52,
+"id": "w619"
+},
+{
+"text": "palavras",
+"start": 291.52,
+"end": 292.36,
+"id": "w620"
+},
+{
+"text": "certas.",
+"start": 292.36,
+"end": 293,
+"id": "w621"
+},
+{
+"text": "Mas",
+"start": 293.17,
+"end": 293.27,
+"id": "w622"
+},
+{
+"text": "você",
+"start": 293.27,
+"end": 293.6,
+"id": "w623"
+},
+{
+"text": "percebeu",
+"start": 293.64,
+"end": 294.37,
+"id": "w624"
+},
+{
+"text": "uma",
+"start": 294.37,
+"end": 294.64,
+"id": "w625"
+},
+{
+"text": "coisa",
+"start": 294.64,
+"end": 295.09,
+"id": "w626"
+},
+{
+"text": "que",
+"start": 295.1,
+"end": 295.28,
+"id": "w627"
+},
+{
+"text": "ela",
+"start": 295.28,
+"end": 295.64,
+"id": "w628"
+},
+{
+"text": "não",
+"start": 295.64,
+"end": 295.91,
+"id": "w629"
+},
+{
+"text": "percebeu.",
+"start": 295.91,
+"end": 297,
+"id": "w630"
+},
+{
+"text": "Ele",
+"start": 297.17,
+"end": 297.25,
+"id": "w631"
+},
+{
+"text": "chamou",
+"start": 297.25,
+"end": 297.76,
+"id": "w632"
+},
+{
+"text": "Mariana",
+"start": 297.76,
+"end": 298.35,
+"id": "w633"
+},
+{
+"text": "pelo",
+"start": 298.35,
+"end": 298.69,
+"id": "w634"
+},
+{
+"text": "nome",
+"start": 298.69,
+"end": 299.03,
+"id": "w635"
+},
+{
+"text": "completo.",
+"start": 299.03,
+"end": 299.95,
+"id": "w636"
+},
+{
+"text": "Ninguém",
+"start": 300.08,
+"end": 300.55,
+"id": "w637"
+},
+{
+"text": "no",
+"start": 300.55,
+"end": 300.71,
+"id": "w638"
+},
+{
+"text": "escritório",
+"start": 300.71,
+"end": 301.48,
+"id": "w639"
+},
+{
+"text": "chama",
+"start": 301.48,
+"end": 301.89,
+"id": "w640"
+},
+{
+"text": "Mariana",
+"start": 301.89,
+"end": 302.3,
+"id": "w641"
+},
+{
+"text": "pelo",
+"start": 302.64,
+"end": 302.76,
+"id": "w642"
+},
+{
+"text": "nome",
+"start": 302.76,
+"end": 303.08,
+"id": "w643"
+},
+{
+"text": "completo.",
+"start": 303.08,
+"end": 304,
+"id": "w644"
+},
+{
+"text": "Nem",
+"start": 304.17,
+"end": 304.3,
+"id": "w645"
+},
+{
+"text": "o",
+"start": 304.36,
+"end": 304.4,
+"id": "w646"
+},
+{
+"text": "diretor.",
+"start": 304.4,
+"end": 305.4,
+"id": "w647"
+},
+{
+"text": "Ela",
+"start": 305.4,
+"end": 305.7,
+"id": "w648"
+},
+{
+"text": "riu,",
+"start": 305.7,
+"end": 306.2,
+"id": "w649"
+},
+{
+"text": "achando",
+"start": 306.2,
+"end": 306.9,
+"id": "w650"
+},
+{
+"text": "que",
+"start": 306.9,
+"end": 307.2,
+"id": "w651"
+},
+{
+"text": "era",
+"start": 307.2,
+"end": 307.39,
+"id": "w652"
+},
+{
+"text": "brincadeira",
+"start": 307.5,
+"end": 308.6,
+"id": "w653"
+},
+{
+"text": "e",
+"start": 308.6,
+"end": 308.7,
+"id": "w654"
+},
+{
+"text": "foi",
+"start": 308.7,
+"end": 309,
+"id": "w655"
+},
+{
+"text": "embora.",
+"start": 309,
+"end": 310,
+"id": "w656"
+},
+{
+"text": "Ele",
+"start": 310.17,
+"end": 310.25,
+"id": "w657"
+},
+{
+"text": "continuou",
+"start": 310.25,
+"end": 311.02,
+"id": "w658"
+},
+{
+"text": "olhando",
+"start": 311.02,
+"end": 311.62,
+"id": "w659"
+},
+{
+"text": "para",
+"start": 311.62,
+"end": 311.96,
+"id": "w660"
+},
+{
+"text": "ela",
+"start": 311.96,
+"end": 312.21,
+"id": "w661"
+},
+{
+"text": "por",
+"start": 312.21,
+"end": 312.31,
+"id": "w662"
+},
+{
+"text": "dois",
+"start": 312.64,
+"end": 312.79,
+"id": "w663"
+},
+{
+"text": "segundos",
+"start": 312.85,
+"end": 313.39,
+"id": "w664"
+},
+{
+"text": "a",
+"start": 313.5,
+"end": 313.56,
+"id": "w665"
+},
+{
+"text": "mais",
+"start": 313.56,
+"end": 313.77,
+"id": "w666"
+},
+{
+"text": "do",
+"start": 313.96,
+"end": 314.07,
+"id": "w667"
+},
+{
+"text": "que",
+"start": 314.07,
+"end": 314.23,
+"id": "w668"
+},
+{
+"text": "deveria,",
+"start": 314.33,
+"end": 315,
+"id": "w669"
+},
+{
+"text": "como",
+"start": 315.17,
+"end": 315.3,
+"id": "w670"
+},
+{
+"text": "se",
+"start": 315.37,
+"end": 315.48,
+"id": "w671"
+},
+{
+"text": "estivesse",
+"start": 315.48,
+"end": 316.2,
+"id": "w672"
+},
+{
+"text": "guardando",
+"start": 316.2,
+"end": 316.91,
+"id": "w673"
+},
+{
+"text": "o",
+"start": 316.91,
+"end": 317,
+"id": "w674"
+},
+{
+"text": "rosto",
+"start": 317,
+"end": 317.28,
+"id": "w675"
+},
+{
+"text": "dela",
+"start": 317.64,
+"end": 317.72,
+"id": "w676"
+},
+{
+"text": "em",
+"start": 317.72,
+"end": 317.87,
+"id": "w677"
+},
+{
+"text": "algum",
+"start": 317.88,
+"end": 318.28,
+"id": "w678"
+},
+{
+"text": "lugar.",
+"start": 318.28,
+"end": 319,
+"id": "w679"
+},
+{
+"text": "Lucas,",
+"start": 319.18,
+"end": 319.72,
+"id": "w680"
+},
+{
+"text": "preciso",
+"start": 319.72,
+"end": 320.44,
+"id": "w681"
+},
+{
+"text": "daquele",
+"start": 320.44,
+"end": 321.15,
+"id": "w682"
+},
+{
+"text": "relatório",
+"start": 321.15,
+"end": 322.08,
+"id": "w683"
+},
+{
+"text": "até",
+"start": 322.08,
+"end": 322.39,
+"id": "w684"
+},
+{
+"text": "as",
+"start": 322.39,
+"end": 322.59,
+"id": "w685"
+},
+{
+"text": "quatro,",
+"start": 322.59,
+"end": 323.41,
+"id": "w686"
+},
+{
+"text": "tá?",
+"start": 323.41,
+"end": 324,
+"id": "w687"
+},
+{
+"text": "Claro,",
+"start": 324.18,
+"end": 324.56,
+"id": "w688"
+},
+{
+"text": "Mariana.",
+"start": 324.56,
+"end": 325.36,
+"id": "w689"
+},
+{
+"text": "Já",
+"start": 325.36,
+"end": 325.48,
+"id": "w690"
+},
+{
+"text": "está",
+"start": 325.53,
+"end": 325.84,
+"id": "w691"
+},
+{
+"text": "quase",
+"start": 325.84,
+"end": 326.24,
+"id": "w692"
+},
+{
+"text": "pronto.",
+"start": 326.24,
+"end": 326.95,
+"id": "w693"
+},
+{
+"text": "O",
+"start": 326.95,
+"end": 327.18,
+"id": "w694"
+},
+{
+"text": "relatório",
+"start": 327.18,
+"end": 327.93,
+"id": "w695"
+},
+{
+"text": "ficou",
+"start": 327.96,
+"end": 328.46,
+"id": "w696"
+},
+{
+"text": "pronto",
+"start": 328.46,
+"end": 329.05,
+"id": "w697"
+},
+{
+"text": "às",
+"start": 329.05,
+"end": 329.24,
+"id": "w698"
+},
+{
+"text": "11",
+"start": 329.24,
+"end": 329.8,
+"id": "w699"
+},
+{
+"text": "e",
+"start": 329.85,
+"end": 329.91,
+"id": "w700"
+},
+{
+"text": "20,",
+"start": 329.92,
+"end": 330.7,
+"id": "w701"
+},
+{
+"text": "um",
+"start": 330.7,
+"end": 330.77,
+"id": "w702"
+},
+{
+"text": "trabalho",
+"start": 330.96,
+"end": 331.67,
+"id": "w703"
+},
+{
+"text": "que",
+"start": 331.67,
+"end": 331.96,
+"id": "w704"
+},
+{
+"text": "levava",
+"start": 331.96,
+"end": 332.47,
+"id": "w705"
+},
+{
+"text": "o",
+"start": 332.59,
+"end": 332.63,
+"id": "w706"
+},
+{
+"text": "dia",
+"start": 332.63,
+"end": 332.91,
+"id": "w707"
+},
+{
+"text": "inteiro.",
+"start": 332.92,
+"end": 333.62,
+"id": "w708"
+},
+{
+"text": "Sem",
+"start": 334.17,
+"end": 334.26,
+"id": "w709"
+},
+{
+"text": "erro,",
+"start": 334.26,
+"end": 334.78,
+"id": "w710"
+},
+{
+"text": "sem",
+"start": 334.78,
+"end": 335.04,
+"id": "w711"
+},
+{
+"text": "revisão,",
+"start": 335.04,
+"end": 335.81,
+"id": "w712"
+},
+{
+"text": "com",
+"start": 335.81,
+"end": 336.07,
+"id": "w713"
+},
+{
+"text": "gráficos",
+"start": 336.07,
+"end": 336.78,
+"id": "w714"
+},
+{
+"text": "que",
+"start": 336.78,
+"end": 336.95,
+"id": "w715"
+},
+{
+"text": "ele",
+"start": 337.05,
+"end": 337.29,
+"id": "w716"
+},
+{
+"text": "nunca",
+"start": 337.29,
+"end": 337.74,
+"id": "w717"
+},
+{
+"text": "soube",
+"start": 337.74,
+"end": 338.16,
+"id": "w718"
+},
+{
+"text": "fazer.",
+"start": 338.17,
+"end": 339,
+"id": "w719"
+},
+{
+"text": "Bia,",
+"start": 339.1,
+"end": 339.5,
+"id": "w720"
+},
+{
+"text": "a",
+"start": 339.5,
+"end": 339.6,
+"id": "w721"
+},
+{
+"text": "colega",
+"start": 339.6,
+"end": 340.21,
+"id": "w722"
+},
+{
+"text": "da",
+"start": 340.21,
+"end": 340.41,
+"id": "w723"
+},
+{
+"text": "mesa",
+"start": 340.41,
+"end": 340.81,
+"id": "w724"
+},
+{
+"text": "ao",
+"start": 340.81,
+"end": 341.02,
+"id": "w725"
+},
+{
+"text": "lado,",
+"start": 341.02,
+"end": 341.63,
+"id": "w726"
+},
+{
+"text": "olhou",
+"start": 341.64,
+"end": 342.13,
+"id": "w727"
+},
+{
+"text": "para",
+"start": 342.13,
+"end": 342.54,
+"id": "w728"
+},
+{
+"text": "você",
+"start": 342.54,
+"end": 343,
+"id": "w729"
+},
+{
+"text": "e",
+"start": 343,
+"end": 343.06,
+"id": "w730"
+},
+{
+"text": "fez",
+"start": 343.06,
+"end": 343.23,
+"id": "w731"
+},
+{
+"text": "uma",
+"start": 343.33,
+"end": 343.46,
+"id": "w732"
+},
+{
+"text": "careta,",
+"start": 343.46,
+"end": 344,
+"id": "w733"
+},
+{
+"text": "como",
+"start": 344,
+"end": 344.36,
+"id": "w734"
+},
+{
+"text": "quem",
+"start": 344.36,
+"end": 344.72,
+"id": "w735"
+},
+{
+"text": "diz.",
+"start": 344.72,
+"end": 345,
+"id": "w736"
+},
+{
+"text": "O",
+"start": 345,
+"end": 345.18,
+"id": "w737"
+},
+{
+"text": "que",
+"start": 345.18,
+"end": 345.56,
+"id": "w738"
+},
+{
+"text": "deu",
+"start": 345.56,
+"end": 345.98,
+"id": "w739"
+},
+{
+"text": "nele?",
+"start": 345.98,
+"end": 347,
+"id": "w740"
+},
+{
+"text": "Você",
+"start": 347,
+"end": 347.22,
+"id": "w741"
+},
+{
+"text": "deu",
+"start": 347.22,
+"end": 347.3,
+"id": "w742"
+},
+{
+"text": "de",
+"start": 347.3,
+"end": 347.6,
+"id": "w743"
+},
+{
+"text": "ombros.",
+"start": 347.6,
+"end": 347.95,
+"id": "w744"
+},
+{
+"text": "Mas",
+"start": 348.17,
+"end": 348.26,
+"id": "w745"
+},
+{
+"text": "por",
+"start": 348.26,
+"end": 348.52,
+"id": "w746"
+},
+{
+"text": "dentro,",
+"start": 348.52,
+"end": 349.22,
+"id": "w747"
+},
+{
+"text": "você",
+"start": 349.22,
+"end": 349.57,
+"id": "w748"
+},
+{
+"text": "já",
+"start": 349.57,
+"end": 349.74,
+"id": "w749"
+},
+{
+"text": "estava",
+"start": 349.74,
+"end": 350.25,
+"id": "w750"
+},
+{
+"text": "contando",
+"start": 350.27,
+"end": 350.96,
+"id": "w751"
+},
+{
+"text": "os",
+"start": 351.05,
+"end": 351.14,
+"id": "w752"
+},
+{
+"text": "sinais.",
+"start": 351.14,
+"end": 352,
+"id": "w753"
+},
+{
+"text": "Não",
+"start": 352.17,
+"end": 352.3,
+"id": "w754"
+},
+{
+"text": "pisca,",
+"start": 352.36,
+"end": 353,
+"id": "w755"
+},
+{
+"text": "não",
+"start": 353,
+"end": 353.29,
+"id": "w756"
+},
+{
+"text": "come,",
+"start": 353.3,
+"end": 353.9,
+"id": "w757"
+},
+{
+"text": "não",
+"start": 353.9,
+"end": 354.2,
+"id": "w758"
+},
+{
+"text": "olha",
+"start": 354.2,
+"end": 354.27,
+"id": "w759"
+},
+{
+"text": "o",
+"start": 354.64,
+"end": 354.7,
+"id": "w760"
+},
+{
+"text": "celular,",
+"start": 354.7,
+"end": 355.61,
+"id": "w761"
+},
+{
+"text": "trabalha",
+"start": 355.61,
+"end": 356.42,
+"id": "w762"
+},
+{
+"text": "rápido",
+"start": 356.42,
+"end": 357,
+"id": "w763"
+},
+{
+"text": "demais.",
+"start": 357.03,
+"end": 358,
+"id": "w764"
+},
+{
+"text": "Sabe",
+"start": 358.12,
+"end": 358.49,
+"id": "w765"
+},
+{
+"text": "tudo",
+"start": 358.49,
+"end": 358.99,
+"id": "w766"
+},
+{
+"text": "menos",
+"start": 358.99,
+"end": 359.61,
+"id": "w767"
+},
+{
+"text": "quem",
+"start": 359.61,
+"end": 360.1,
+"id": "w768"
+},
+{
+"text": "você",
+"start": 360.1,
+"end": 360.27,
+"id": "w769"
+},
+{
+"text": "é",
+"start": 360.64,
+"end": 360.73,
+"id": "w770"
+},
+{
+"text": "para",
+"start": 360.73,
+"end": 361.23,
+"id": "w771"
+},
+{
+"text": "ele.",
+"start": 361.23,
+"end": 362,
+"id": "w772"
+},
+{
+"text": "Na",
+"start": 362,
+"end": 362.18,
+"id": "w773"
+},
+{
+"text": "hora",
+"start": 362.18,
+"end": 362.55,
+"id": "w774"
+},
+{
+"text": "do",
+"start": 362.55,
+"end": 362.73,
+"id": "w775"
+},
+{
+"text": "almoço,",
+"start": 362.73,
+"end": 363.45,
+"id": "w776"
+},
+{
+"text": "você",
+"start": 363.45,
+"end": 363.81,
+"id": "w777"
+},
+{
+"text": "desceu",
+"start": 363.81,
+"end": 364.28,
+"id": "w778"
+},
+{
+"text": "sozinho",
+"start": 364.54,
+"end": 364.96,
+"id": "w779"
+},
+{
+"text": "e",
+"start": 365.05,
+"end": 365.09,
+"id": "w780"
+},
+{
+"text": "ligou",
+"start": 365.09,
+"end": 365.54,
+"id": "w781"
+},
+{
+"text": "para",
+"start": 365.54,
+"end": 365.77,
+"id": "w782"
+},
+{
+"text": "o",
+"start": 365.96,
+"end": 366,
+"id": "w783"
+},
+{
+"text": "número",
+"start": 366,
+"end": 366.55,
+"id": "w784"
+},
+{
+"text": "dele,",
+"start": 366.55,
+"end": 367.03,
+"id": "w785"
+},
+{
+"text": "só",
+"start": 367.17,
+"end": 367.28,
+"id": "w786"
+},
+{
+"text": "para",
+"start": 367.28,
+"end": 367.46,
+"id": "w787"
+},
+{
+"text": "ver",
+"start": 367.59,
+"end": 367.75,
+"id": "w788"
+},
+{
+"text": "o",
+"start": 367.75,
+"end": 367.86,
+"id": "w789"
+},
+{
+"text": "que",
+"start": 367.86,
+"end": 368.08,
+"id": "w790"
+},
+{
+"text": "acontecia.",
+"start": 368.08,
+"end": 369,
+"id": "w791"
+},
+{
+"text": "O",
+"start": 369,
+"end": 369.18,
+"id": "w792"
+},
+{
+"text": "celular",
+"start": 369.18,
+"end": 369.82,
+"id": "w793"
+},
+{
+"text": "dele",
+"start": 369.82,
+"end": 370.23,
+"id": "w794"
+},
+{
+"text": "tocou",
+"start": 370.23,
+"end": 370.74,
+"id": "w795"
+},
+{
+"text": "na",
+"start": 370.74,
+"end": 370.94,
+"id": "w796"
+},
+{
+"text": "mesa",
+"start": 370.94,
+"end": 371.27,
+"id": "w797"
+},
+{
+"text": "vazia",
+"start": 371.64,
+"end": 371.86,
+"id": "w798"
+},
+{
+"text": "três",
+"start": 371.86,
+"end": 372.27,
+"id": "w799"
+},
+{
+"text": "vezes",
+"start": 372.27,
+"end": 372.77,
+"id": "w800"
+},
+{
+"text": "e",
+"start": 372.77,
+"end": 372.78,
+"id": "w801"
+},
+{
+"text": "caiu",
+"start": 372.96,
+"end": 373.23,
+"id": "w802"
+},
+{
+"text": "na",
+"start": 373.33,
+"end": 373.49,
+"id": "w803"
+},
+{
+"text": "caixa",
+"start": 373.49,
+"end": 373.99,
+"id": "w804"
+},
+{
+"text": "postal.",
+"start": 373.99,
+"end": 375,
+"id": "w805"
+},
+{
+"text": "A",
+"start": 375,
+"end": 375.18,
+"id": "w806"
+},
+{
+"text": "voz",
+"start": 375.18,
+"end": 375.4,
+"id": "w807"
+},
+{
+"text": "da",
+"start": 375.4,
+"end": 375.6,
+"id": "w808"
+},
+{
+"text": "caixa",
+"start": 375.6,
+"end": 376.08,
+"id": "w809"
+},
+{
+"text": "postal",
+"start": 376.16,
+"end": 376.71,
+"id": "w810"
+},
+{
+"text": "era",
+"start": 376.71,
+"end": 377,
+"id": "w811"
+},
+{
+"text": "dele,",
+"start": 377,
+"end": 377.62,
+"id": "w812"
+},
+{
+"text": "a",
+"start": 377.64,
+"end": 377.72,
+"id": "w813"
+},
+{
+"text": "de",
+"start": 377.72,
+"end": 377.91,
+"id": "w814"
+},
+{
+"text": "verdade,",
+"start": 377.92,
+"end": 378.77,
+"id": "w815"
+},
+{
+"text": "gravada",
+"start": 378.96,
+"end": 379.54,
+"id": "w816"
+},
+{
+"text": "há",
+"start": 379.54,
+"end": 379.73,
+"id": "w817"
+},
+{
+"text": "anos,",
+"start": 379.73,
+"end": 380.35,
+"id": "w818"
+},
+{
+"text": "rindo",
+"start": 380.35,
+"end": 380.75,
+"id": "w819"
+},
+{
+"text": "no",
+"start": 380.86,
+"end": 381.05,
+"id": "w820"
+},
+{
+"text": "final",
+"start": 381.05,
+"end": 381.56,
+"id": "w821"
+},
+{
+"text": "da",
+"start": 381.56,
+"end": 381.61,
+"id": "w822"
+},
+{
+"text": "mensagem.",
+"start": 382.17,
+"end": 383,
+"id": "w823"
+},
+{
+"text": "Aquela",
+"start": 383.17,
+"end": 383.66,
+"id": "w824"
+},
+{
+"text": "risada",
+"start": 383.66,
+"end": 384.32,
+"id": "w825"
+},
+{
+"text": "você",
+"start": 384.32,
+"end": 384.76,
+"id": "w826"
+},
+{
+"text": "conhecia.",
+"start": 384.76,
+"end": 385.96,
+"id": "w827"
+},
+{
+"text": "O",
+"start": 385.96,
+"end": 386.18,
+"id": "w828"
+},
+{
+"text": "homem",
+"start": 386.18,
+"end": 386.59,
+"id": "w829"
+},
+{
+"text": "sentado",
+"start": 386.59,
+"end": 387.28,
+"id": "w830"
+},
+{
+"text": "na",
+"start": 387.28,
+"end": 387.48,
+"id": "w831"
+},
+{
+"text": "sua",
+"start": 387.48,
+"end": 387.78,
+"id": "w832"
+},
+{
+"text": "frente",
+"start": 387.78,
+"end": 388.26,
+"id": "w833"
+},
+{
+"text": "não",
+"start": 388.64,
+"end": 388.67,
+"id": "w834"
+},
+{
+"text": "tinha",
+"start": 388.67,
+"end": 389.16,
+"id": "w835"
+},
+{
+"text": "rido",
+"start": 389.16,
+"end": 389.55,
+"id": "w836"
+},
+{
+"text": "nenhuma",
+"start": 389.55,
+"end": 390.23,
+"id": "w837"
+},
+{
+"text": "vez",
+"start": 390.33,
+"end": 390.54,
+"id": "w838"
+},
+{
+"text": "o",
+"start": 390.54,
+"end": 390.64,
+"id": "w839"
+},
+{
+"text": "dia",
+"start": 390.64,
+"end": 390.94,
+"id": "w840"
+},
+{
+"text": "inteiro.",
+"start": 390.94,
+"end": 392,
+"id": "w841"
+},
+{
+"text": "Bia,",
+"start": 392.08,
+"end": 392.4,
+"id": "w842"
+},
+{
+"text": "você",
+"start": 392.4,
+"end": 392.74,
+"id": "w843"
+},
+{
+"text": "notou",
+"start": 392.74,
+"end": 393.09,
+"id": "w844"
+},
+{
+"text": "alguma",
+"start": 393.16,
+"end": 393.66,
+"id": "w845"
+},
+{
+"text": "coisa",
+"start": 393.66,
+"end": 394.07,
+"id": "w846"
+},
+{
+"text": "estranha",
+"start": 394.07,
+"end": 394.75,
+"id": "w847"
+},
+{
+"text": "no",
+"start": 394.75,
+"end": 394.91,
+"id": "w848"
+},
+{
+"text": "Lucas",
+"start": 394.92,
+"end": 395.33,
+"id": "w849"
+},
+{
+"text": "hoje?",
+"start": 395.33,
+"end": 396,
+"id": "w850"
+},
+{
+"text": "Bia",
+"start": 396.11,
+"end": 396.3,
+"id": "w851"
+},
+{
+"text": "pensou",
+"start": 396.36,
+"end": 397.04,
+"id": "w852"
+},
+{
+"text": "um",
+"start": 397.04,
+"end": 397.27,
+"id": "w853"
+},
+{
+"text": "pouco,",
+"start": 397.27,
+"end": 398.08,
+"id": "w854"
+},
+{
+"text": "mexendo",
+"start": 398.08,
+"end": 398.89,
+"id": "w855"
+},
+{
+"text": "no",
+"start": 398.89,
+"end": 399.12,
+"id": "w856"
+},
+{
+"text": "café.",
+"start": 399.12,
+"end": 400,
+"id": "w857"
+},
+{
+"text": "Diz",
+"start": 400.09,
+"end": 400.28,
+"id": "w858"
+},
+{
+"text": "que",
+"start": 400.28,
+"end": 400.57,
+"id": "w859"
+},
+{
+"text": "ele",
+"start": 400.57,
+"end": 400.86,
+"id": "w860"
+},
+{
+"text": "parecia",
+"start": 400.86,
+"end": 401.48,
+"id": "w861"
+},
+{
+"text": "descansado",
+"start": 401.52,
+"end": 402.31,
+"id": "w862"
+},
+{
+"text": "demais,",
+"start": 402.64,
+"end": 403.29,
+"id": "w863"
+},
+{
+"text": "que",
+"start": 403.29,
+"end": 403.58,
+"id": "w864"
+},
+{
+"text": "férias",
+"start": 403.58,
+"end": 404.15,
+"id": "w865"
+},
+{
+"text": "boas",
+"start": 404.15,
+"end": 404.53,
+"id": "w866"
+},
+{
+"text": "fazem",
+"start": 404.53,
+"end": 405,
+"id": "w867"
+},
+{
+"text": "isso",
+"start": 405.01,
+"end": 405.41,
+"id": "w868"
+},
+{
+"text": "com",
+"start": 405.41,
+"end": 405.7,
+"id": "w869"
+},
+{
+"text": "as",
+"start": 405.7,
+"end": 405.89,
+"id": "w870"
+},
+{
+"text": "pessoas.",
+"start": 405.89,
+"end": 406.62,
+"id": "w871"
+},
+{
+"text": "Você",
+"start": 407.18,
+"end": 407.42,
+"id": "w872"
+},
+{
+"text": "quase",
+"start": 407.42,
+"end": 407.93,
+"id": "w873"
+},
+{
+"text": "acreditou,",
+"start": 407.95,
+"end": 409.11,
+"id": "w874"
+},
+{
+"text": "quase.",
+"start": 409.11,
+"end": 409.96,
+"id": "w875"
+},
+{
+"text": "Até",
+"start": 410.17,
+"end": 410.3,
+"id": "w876"
+},
+{
+"text": "voltar",
+"start": 410.36,
+"end": 410.92,
+"id": "w877"
+},
+{
+"text": "para",
+"start": 410.92,
+"end": 411.34,
+"id": "w878"
+},
+{
+"text": "a",
+"start": 411.34,
+"end": 411.44,
+"id": "w879"
+},
+{
+"text": "mesa",
+"start": 411.44,
+"end": 411.85,
+"id": "w880"
+},
+{
+"text": "e",
+"start": 411.85,
+"end": 411.94,
+"id": "w881"
+},
+{
+"text": "encontrar",
+"start": 411.95,
+"end": 412.88,
+"id": "w882"
+},
+{
+"text": "o",
+"start": 412.88,
+"end": 412.96,
+"id": "w883"
+},
+{
+"text": "seu",
+"start": 413.05,
+"end": 413.29,
+"id": "w884"
+},
+{
+"text": "computador",
+"start": 413.29,
+"end": 414.23,
+"id": "w885"
+},
+{
+"text": "ligado",
+"start": 414.33,
+"end": 415,
+"id": "w886"
+},
+{
+"text": "com",
+"start": 415,
+"end": 415.3,
+"id": "w887"
+},
+{
+"text": "um",
+"start": 415.3,
+"end": 415.47,
+"id": "w888"
+},
+{
+"text": "documento",
+"start": 415.59,
+"end": 416.38,
+"id": "w889"
+},
+{
+"text": "aberto",
+"start": 416.38,
+"end": 416.62,
+"id": "w890"
+},
+{
+"text": "que",
+"start": 416.62,
+"end": 417.35,
+"id": "w891"
+},
+{
+"text": "você",
+"start": 417.35,
+"end": 417.58,
+"id": "w892"
+},
+{
+"text": "não",
+"start": 417.58,
+"end": 417.82,
+"id": "w893"
+},
+{
+"text": "tinha",
+"start": 417.83,
+"end": 418.19,
+"id": "w894"
+},
+{
+"text": "aberto.",
+"start": 418.24,
+"end": 418.99,
+"id": "w895"
+},
+{
+"text": "Era",
+"start": 419.17,
+"end": 419.3,
+"id": "w896"
+},
+{
+"text": "a",
+"start": 419.36,
+"end": 419.4,
+"id": "w897"
+},
+{
+"text": "sua",
+"start": 419.4,
+"end": 419.7,
+"id": "w898"
+},
+{
+"text": "ficha",
+"start": 419.7,
+"end": 420.21,
+"id": "w899"
+},
+{
+"text": "na",
+"start": 420.21,
+"end": 420.41,
+"id": "w900"
+},
+{
+"text": "empresa,",
+"start": 420.41,
+"end": 421.28,
+"id": "w901"
+},
+{
+"text": "nome,",
+"start": 421.64,
+"end": 421.93,
+"id": "w902"
+},
+{
+"text": "endereço,",
+"start": 421.94,
+"end": 422.77,
+"id": "w903"
+},
+{
+"text": "telefone,",
+"start": 422.96,
+"end": 423.95,
+"id": "w904"
+},
+{
+"text": "contato",
+"start": 423.95,
+"end": 424.66,
+"id": "w905"
+},
+{
+"text": "de",
+"start": 424.66,
+"end": 424.75,
+"id": "w906"
+},
+{
+"text": "emergência.",
+"start": 424.86,
+"end": 426,
+"id": "w907"
+},
+{
+"text": "E no",
+"start": 426.1,
+"end": 426.3,
+"id": "w908"
+},
+{
+"text": "canto",
+"start": 426.37,
+"end": 426.83,
+"id": "w909"
+},
+{
+"text": "da",
+"start": 426.83,
+"end": 427.04,
+"id": "w910"
+},
+{
+"text": "tela,",
+"start": 427.04,
+"end": 427.67,
+"id": "w911"
+},
+{
+"text": "o",
+"start": 427.67,
+"end": 427.76,
+"id": "w912"
+},
+{
+"text": "cursor",
+"start": 427.76,
+"end": 428.26,
+"id": "w913"
+},
+{
+"text": "se",
+"start": 428.26,
+"end": 428.64,
+"id": "w914"
+},
+{
+"text": "mexendo",
+"start": 428.64,
+"end": 429.33,
+"id": "w915"
+},
+{
+"text": "sozinho",
+"start": 429.33,
+"end": 430.07,
+"id": "w916"
+},
+{
+"text": "por",
+"start": 430.07,
+"end": 430.38,
+"id": "w917"
+},
+{
+"text": "um",
+"start": 430.38,
+"end": 430.59,
+"id": "w918"
+},
+{
+"text": "segundo",
+"start": 430.59,
+"end": 431.32,
+"id": "w919"
+},
+{
+"text": "antes",
+"start": 431.33,
+"end": 431.75,
+"id": "w920"
+},
+{
+"text": "de",
+"start": 431.86,
+"end": 432.07,
+"id": "w921"
+},
+{
+"text": "parar.",
+"start": 432.07,
+"end": 432.62,
+"id": "w922"
+},
+{
+"text": "Você",
+"start": 433.18,
+"end": 433.41,
+"id": "w923"
+},
+{
+"text": "olhou",
+"start": 433.41,
+"end": 433.92,
+"id": "w924"
+},
+{
+"text": "para",
+"start": 433.92,
+"end": 434.33,
+"id": "w925"
+},
+{
+"text": "o",
+"start": 434.33,
+"end": 434.43,
+"id": "w926"
+},
+{
+"text": "Lucas,",
+"start": 434.43,
+"end": 435.15,
+"id": "w927"
+},
+{
+"text": "ele",
+"start": 435.15,
+"end": 435.3,
+"id": "w928"
+},
+{
+"text": "estava",
+"start": 435.64,
+"end": 436.08,
+"id": "w929"
+},
+{
+"text": "digitando,",
+"start": 436.08,
+"end": 437.21,
+"id": "w930"
+},
+{
+"text": "calmo,",
+"start": 437.21,
+"end": 438,
+"id": "w931"
+},
+{
+"text": "como",
+"start": 438,
+"end": 438.26,
+"id": "w932"
+},
+{
+"text": "se",
+"start": 438.26,
+"end": 438.39,
+"id": "w933"
+},
+{
+"text": "nada",
+"start": 438.39,
+"end": 438.65,
+"id": "w934"
+},
+{
+"text": "tivesse",
+"start": 438.65,
+"end": 439.1,
+"id": "w935"
+},
+{
+"text": "acontecido.",
+"start": 439.1,
+"end": 440,
+"id": "w936"
+},
+{
+"text": "Como",
+"start": 440.18,
+"end": 440.3,
+"id": "w937"
+},
+{
+"text": "se",
+"start": 440.36,
+"end": 440.54,
+"id": "w938"
+},
+{
+"text": "não",
+"start": 440.54,
+"end": 440.81,
+"id": "w939"
+},
+{
+"text": "tivesse",
+"start": 440.81,
+"end": 441.44,
+"id": "w940"
+},
+{
+"text": "acabado",
+"start": 441.44,
+"end": 442.07,
+"id": "w941"
+},
+{
+"text": "de",
+"start": 442.07,
+"end": 442.25,
+"id": "w942"
+},
+{
+"text": "ler",
+"start": 442.25,
+"end": 442.32,
+"id": "w943"
+},
+{
+"text": "tudo",
+"start": 442.64,
+"end": 442.88,
+"id": "w944"
+},
+{
+"text": "sobre",
+"start": 442.88,
+"end": 443.33,
+"id": "w945"
+},
+{
+"text": "você.",
+"start": 443.33,
+"end": 444,
+"id": "w946"
+},
+{
+"text": "Você",
+"start": 444.18,
+"end": 444.3,
+"id": "w947"
+},
+{
+"text": "não",
+"start": 444.37,
+"end": 444.6,
+"id": "w948"
+},
+{
+"text": "disse",
+"start": 444.64,
+"end": 445.08,
+"id": "w949"
+},
+{
+"text": "nada,",
+"start": 445.08,
+"end": 445.62,
+"id": "w950"
+},
+{
+"text": "ele",
+"start": 445.62,
+"end": 445.89,
+"id": "w951"
+},
+{
+"text": "também",
+"start": 445.89,
+"end": 446.27,
+"id": "w952"
+},
+{
+"text": "não.",
+"start": 446.64,
+"end": 446.95,
+"id": "w953"
+},
+{
+"text": "O",
+"start": 446.95,
+"end": 447.18,
+"id": "w954"
+},
+{
+"text": "escritório",
+"start": 447.18,
+"end": 447.93,
+"id": "w955"
+},
+{
+"text": "inteiro",
+"start": 447.96,
+"end": 448.58,
+"id": "w956"
+},
+{
+"text": "continuava",
+"start": 448.58,
+"end": 449.31,
+"id": "w957"
+},
+{
+"text": "trabalhando,",
+"start": 449.64,
+"end": 450.6,
+"id": "w958"
+},
+{
+"text": "teclados,",
+"start": 450.6,
+"end": 451.47,
+"id": "w959"
+},
+{
+"text": "telefones,",
+"start": 451.47,
+"end": 452.43,
+"id": "w960"
+},
+{
+"text": "gente",
+"start": 452.43,
+"end": 452.87,
+"id": "w961"
+},
+{
+"text": "rindo",
+"start": 452.87,
+"end": 453.31,
+"id": "w962"
+},
+{
+"text": "na",
+"start": 453.31,
+"end": 453.41,
+"id": "w963"
+},
+{
+"text": "copa.",
+"start": 453.49,
+"end": 454,
+"id": "w964"
+},
+{
+"text": "Como",
+"start": 454.18,
+"end": 454.3,
+"id": "w965"
+},
+{
+"text": "se",
+"start": 454.36,
+"end": 454.54,
+"id": "w966"
+},
+{
+"text": "nada",
+"start": 454.54,
+"end": 454.9,
+"id": "w967"
+},
+{
+"text": "estivesse",
+"start": 454.9,
+"end": 455.71,
+"id": "w968"
+},
+{
+"text": "acontecendo.",
+"start": 455.71,
+"end": 456.95,
+"id": "w969"
+},
+{
+"text": "Só",
+"start": 456.95,
+"end": 457.18,
+"id": "w970"
+},
+{
+"text": "vocês",
+"start": 457.18,
+"end": 457.6,
+"id": "w971"
+},
+{
+"text": "dois,",
+"start": 457.64,
+"end": 458.17,
+"id": "w972"
+},
+{
+"text": "parados,",
+"start": 458.17,
+"end": 458.97,
+"id": "w973"
+},
+{
+"text": "um",
+"start": 458.97,
+"end": 459.16,
+"id": "w974"
+},
+{
+"text": "olhando",
+"start": 459.16,
+"end": 459.79,
+"id": "w975"
+},
+{
+"text": "para",
+"start": 459.79,
+"end": 460.15,
+"id": "w976"
+},
+{
+"text": "o",
+"start": 460.15,
+"end": 460.24,
+"id": "w977"
+},
+{
+"text": "outro.",
+"start": 460.24,
+"end": 461,
+"id": "w978"
+},
+{
+"text": "Aí",
+"start": 461.17,
+"end": 461.2,
+"id": "w979"
+},
+{
+"text": "ele",
+"start": 461.2,
+"end": 461.5,
+"id": "w980"
+},
+{
+"text": "falou,",
+"start": 461.5,
+"end": 462.19,
+"id": "w981"
+},
+{
+"text": "baixinho,",
+"start": 462.19,
+"end": 463.17,
+"id": "w982"
+},
+{
+"text": "para",
+"start": 463.17,
+"end": 463.28,
+"id": "w983"
+},
+{
+"text": "só",
+"start": 463.64,
+"end": 463.77,
+"id": "w984"
+},
+{
+"text": "você",
+"start": 463.77,
+"end": 464.17,
+"id": "w985"
+},
+{
+"text": "ouvir.",
+"start": 464.17,
+"end": 465,
+"id": "w986"
+},
+{
+"text": "Você",
+"start": 465.18,
+"end": 465.38,
+"id": "w987"
+},
+{
+"text": "recebeu",
+"start": 465.38,
+"end": 466.04,
+"id": "w988"
+},
+{
+"text": "a",
+"start": 466.04,
+"end": 466.09,
+"id": "w989"
+},
+{
+"text": "mensagem,",
+"start": 466.16,
+"end": 467.08,
+"id": "w990"
+},
+{
+"text": "não",
+"start": 467.08,
+"end": 467.28,
+"id": "w991"
+},
+{
+"text": "foi?",
+"start": 467.64,
+"end": 467.96,
+"id": "w992"
+},
+{
+"text": "O",
+"start": 467.96,
+"end": 468.17,
+"id": "w993"
+},
+{
+"text": "seu",
+"start": 468.17,
+"end": 468.3,
+"id": "w994"
+},
+{
+"text": "coração",
+"start": 468.36,
+"end": 468.91,
+"id": "w995"
+},
+{
+"text": "disparou,",
+"start": 468.91,
+"end": 469.71,
+"id": "w996"
+},
+{
+"text": "como",
+"start": 469.72,
+"end": 470.05,
+"id": "w997"
+},
+{
+"text": "ele",
+"start": 470.05,
+"end": 470.28,
+"id": "w998"
+},
+{
+"text": "sabia?",
+"start": 470.64,
+"end": 470.95,
+"id": "w999"
+},
+{
+"text": "A",
+"start": 470.95,
+"end": 471.18,
+"id": "w1000"
+},
+{
+"text": "mensagem",
+"start": 471.18,
+"end": 471.76,
+"id": "w1001"
+},
+{
+"text": "era",
+"start": 471.76,
+"end": 472.02,
+"id": "w1002"
+},
+{
+"text": "do",
+"start": 472.02,
+"end": 472.19,
+"id": "w1003"
+},
+{
+"text": "número",
+"start": 472.19,
+"end": 472.71,
+"id": "w1004"
+},
+{
+"text": "dele,",
+"start": 472.71,
+"end": 473.22,
+"id": "w1005"
+},
+{
+"text": "mas",
+"start": 473.22,
+"end": 473.31,
+"id": "w1006"
+},
+{
+"text": "ele",
+"start": 473.64,
+"end": 473.74,
+"id": "w1007"
+},
+{
+"text": "não",
+"start": 473.74,
+"end": 473.95,
+"id": "w1008"
+},
+{
+"text": "tinha",
+"start": 474.05,
+"end": 474.39,
+"id": "w1009"
+},
+{
+"text": "tocado",
+"start": 474.5,
+"end": 474.77,
+"id": "w1010"
+},
+{
+"text": "no",
+"start": 474.96,
+"end": 475.1,
+"id": "w1011"
+},
+{
+"text": "celular",
+"start": 475.12,
+"end": 475.71,
+"id": "w1012"
+},
+{
+"text": "o",
+"start": 475.71,
+"end": 475.79,
+"id": "w1013"
+},
+{
+"text": "dia",
+"start": 475.79,
+"end": 476.03,
+"id": "w1014"
+},
+{
+"text": "inteiro.",
+"start": 476.17,
+"end": 477,
+"id": "w1015"
+},
+{
+"text": "Você",
+"start": 477.18,
+"end": 477.37,
+"id": "w1016"
+},
+{
+"text": "olhou",
+"start": 477.37,
+"end": 477.83,
+"id": "w1017"
+},
+{
+"text": "para",
+"start": 477.83,
+"end": 478.2,
+"id": "w1018"
+},
+{
+"text": "a",
+"start": 478.2,
+"end": 478.28,
+"id": "w1019"
+},
+{
+"text": "mesa",
+"start": 478.29,
+"end": 478.66,
+"id": "w1020"
+},
+{
+"text": "dele,",
+"start": 478.66,
+"end": 479.21,
+"id": "w1021"
+},
+{
+"text": "o",
+"start": 479.21,
+"end": 479.28,
+"id": "w1022"
+},
+{
+"text": "celular",
+"start": 479.64,
+"end": 479.95,
+"id": "w1023"
+},
+{
+"text": "estava",
+"start": 479.95,
+"end": 480.39,
+"id": "w1024"
+},
+{
+"text": "lá,",
+"start": 480.5,
+"end": 480.77,
+"id": "w1025"
+},
+{
+"text": "apagado,",
+"start": 480.96,
+"end": 481.69,
+"id": "w1026"
+},
+{
+"text": "do",
+"start": 481.69,
+"end": 481.87,
+"id": "w1027"
+},
+{
+"text": "mesmo",
+"start": 481.87,
+"end": 482.34,
+"id": "w1028"
+},
+{
+"text": "jeito",
+"start": 482.34,
+"end": 482.75,
+"id": "w1029"
+},
+{
+"text": "que",
+"start": 482.86,
+"end": 483.09,
+"id": "w1030"
+},
+{
+"text": "ele",
+"start": 483.09,
+"end": 483.37,
+"id": "w1031"
+},
+{
+"text": "deixou",
+"start": 483.37,
+"end": 483.92,
+"id": "w1032"
+},
+{
+"text": "de",
+"start": 483.92,
+"end": 484.1,
+"id": "w1033"
+},
+{
+"text": "manhã.",
+"start": 484.35,
+"end": 485,
+"id": "w1034"
+},
+{
+"text": "Então",
+"start": 485.18,
+"end": 485.37,
+"id": "w1035"
+},
+{
+"text": "quem",
+"start": 485.37,
+"end": 485.66,
+"id": "w1036"
+},
+{
+"text": "mandou",
+"start": 485.66,
+"end": 486.09,
+"id": "w1037"
+},
+{
+"text": "a",
+"start": 486.09,
+"end": 486.16,
+"id": "w1038"
+},
+{
+"text": "mensagem?",
+"start": 486.16,
+"end": 487,
+"id": "w1039"
+},
+{
+"text": "E se",
+"start": 487.1,
+"end": 487.3,
+"id": "w1040"
+},
+{
+"text": "quem",
+"start": 487.37,
+"end": 487.73,
+"id": "w1041"
+},
+{
+"text": "mandou",
+"start": 487.73,
+"end": 488.36,
+"id": "w1042"
+},
+{
+"text": "foi",
+"start": 488.36,
+"end": 488.67,
+"id": "w1043"
+},
+{
+"text": "o",
+"start": 488.67,
+"end": 488.76,
+"id": "w1044"
+},
+{
+"text": "Lucas",
+"start": 488.76,
+"end": 489.25,
+"id": "w1045"
+},
+{
+"text": "de",
+"start": 489.25,
+"end": 489.32,
+"id": "w1046"
+},
+{
+"text": "verdade,",
+"start": 489.64,
+"end": 490.39,
+"id": "w1047"
+},
+{
+"text": "onde",
+"start": 490.5,
+"end": 490.77,
+"id": "w1048"
+},
+{
+"text": "ele",
+"start": 490.96,
+"end": 491.19,
+"id": "w1049"
+},
+{
+"text": "está?",
+"start": 491.19,
+"end": 492,
+"id": "w1050"
+},
+{
+"text": "Preso",
+"start": 492.18,
+"end": 492.43,
+"id": "w1051"
+},
+{
+"text": "em",
+"start": 492.43,
+"end": 492.6,
+"id": "w1052"
+},
+{
+"text": "algum",
+"start": 492.6,
+"end": 493.04,
+"id": "w1053"
+},
+{
+"text": "lugar,",
+"start": 493.04,
+"end": 493.65,
+"id": "w1054"
+},
+{
+"text": "vendo",
+"start": 493.65,
+"end": 494.07,
+"id": "w1055"
+},
+{
+"text": "tudo",
+"start": 494.07,
+"end": 494.3,
+"id": "w1056"
+},
+{
+"text": "sem",
+"start": 494.64,
+"end": 494.7,
+"id": "w1057"
+},
+{
+"text": "poder",
+"start": 494.7,
+"end": 495.14,
+"id": "w1058"
+},
+{
+"text": "voltar?",
+"start": 495.14,
+"end": 496,
+"id": "w1059"
+},
+{
+"text": "Ou",
+"start": 496.17,
+"end": 496.2,
+"id": "w1060"
+},
+{
+"text": "a",
+"start": 496.2,
+"end": 496.3,
+"id": "w1061"
+},
+{
+"text": "mensagem",
+"start": 496.37,
+"end": 497.08,
+"id": "w1062"
+},
+{
+"text": "foi",
+"start": 497.08,
+"end": 497.39,
+"id": "w1063"
+},
+{
+"text": "uma",
+"start": 497.39,
+"end": 497.69,
+"id": "w1064"
+},
+{
+"text": "armadilha",
+"start": 497.69,
+"end": 498.56,
+"id": "w1065"
+},
+{
+"text": "para",
+"start": 498.64,
+"end": 498.96,
+"id": "w1066"
+},
+{
+"text": "ver",
+"start": 499.05,
+"end": 499.26,
+"id": "w1067"
+},
+{
+"text": "como",
+"start": 499.26,
+"end": 499.66,
+"id": "w1068"
+},
+{
+"text": "você",
+"start": 499.66,
+"end": 500.06,
+"id": "w1069"
+},
+{
+"text": "reagia?",
+"start": 500.06,
+"end": 501,
+"id": "w1070"
+},
+{
+"text": "Você",
+"start": 501.17,
+"end": 501.3,
+"id": "w1071"
+},
+{
+"text": "precisava",
+"start": 501.36,
+"end": 502.07,
+"id": "w1072"
+},
+{
+"text": "sair",
+"start": 502.07,
+"end": 502.4,
+"id": "w1073"
+},
+{
+"text": "dali.",
+"start": 502.4,
+"end": 503,
+"id": "w1074"
+},
+{
+"text": "Inventou",
+"start": 503.14,
+"end": 503.57,
+"id": "w1075"
+},
+{
+"text": "uma",
+"start": 503.57,
+"end": 503.79,
+"id": "w1076"
+},
+{
+"text": "desculpa,",
+"start": 503.79,
+"end": 504.48,
+"id": "w1077"
+},
+{
+"text": "pegou",
+"start": 504.53,
+"end": 504.87,
+"id": "w1078"
+},
+{
+"text": "a",
+"start": 504.87,
+"end": 504.94,
+"id": "w1079"
+},
+{
+"text": "mochila",
+"start": 504.94,
+"end": 505.31,
+"id": "w1080"
+},
+{
+"text": "e",
+"start": 505.31,
+"end": 505.64,
+"id": "w1081"
+},
+{
+"text": "foi",
+"start": 505.64,
+"end": 505.73,
+"id": "w1082"
+},
+{
+"text": "para",
+"start": 505.73,
+"end": 505.95,
+"id": "w1083"
+},
+{
+"text": "o",
+"start": 506.05,
+"end": 506.09,
+"id": "w1084"
+},
+{
+"text": "banheiro.",
+"start": 506.09,
+"end": 507,
+"id": "w1085"
+},
+{
+"text": "Trancou",
+"start": 507.17,
+"end": 507.91,
+"id": "w1086"
+},
+{
+"text": "a",
+"start": 507.91,
+"end": 508.04,
+"id": "w1087"
+},
+{
+"text": "porta,",
+"start": 508.04,
+"end": 508.94,
+"id": "w1088"
+},
+{
+"text": "respirou",
+"start": 508.94,
+"end": 509.95,
+"id": "w1089"
+},
+{
+"text": "e",
+"start": 510.05,
+"end": 510.07,
+"id": "w1090"
+},
+{
+"text": "mandou",
+"start": 510.07,
+"end": 510.39,
+"id": "w1091"
+},
+{
+"text": "uma",
+"start": 510.5,
+"end": 510.67,
+"id": "w1092"
+},
+{
+"text": "mensagem",
+"start": 510.67,
+"end": 511.21,
+"id": "w1093"
+},
+{
+"text": "de",
+"start": 511.21,
+"end": 511.34,
+"id": "w1094"
+},
+{
+"text": "volta",
+"start": 511.34,
+"end": 511.68,
+"id": "w1095"
+},
+{
+"text": "para",
+"start": 511.68,
+"end": 511.95,
+"id": "w1096"
+},
+{
+"text": "o",
+"start": 511.95,
+"end": 512.02,
+"id": "w1097"
+},
+{
+"text": "número",
+"start": 512.02,
+"end": 512.43,
+"id": "w1098"
+},
+{
+"text": "dele.",
+"start": 512.43,
+"end": 513,
+"id": "w1099"
+},
+{
+"text": "Quem",
+"start": 513.18,
+"end": 513.66,
+"id": "w1100"
+},
+{
+"text": "é",
+"start": 513.66,
+"end": 513.82,
+"id": "w1101"
+},
+{
+"text": "você?",
+"start": 513.82,
+"end": 515,
+"id": "w1102"
+},
+{
+"text": "A",
+"start": 515,
+"end": 515.18,
+"id": "w1103"
+},
+{
+"text": "resposta",
+"start": 515.18,
+"end": 515.89,
+"id": "w1104"
+},
+{
+"text": "veio",
+"start": 515.89,
+"end": 516.28,
+"id": "w1105"
+},
+{
+"text": "em",
+"start": 516.29,
+"end": 516.48,
+"id": "w1106"
+},
+{
+"text": "três",
+"start": 516.48,
+"end": 516.89,
+"id": "w1107"
+},
+{
+"text": "segundos.",
+"start": 516.89,
+"end": 517.95,
+"id": "w1108"
+},
+{
+"text": "Eu",
+"start": 517.95,
+"end": 518.18,
+"id": "w1109"
+},
+{
+"text": "sou",
+"start": 518.18,
+"end": 518.45,
+"id": "w1110"
+},
+{
+"text": "o",
+"start": 518.45,
+"end": 518.54,
+"id": "w1111"
+},
+{
+"text": "Lucas,",
+"start": 518.54,
+"end": 519.18,
+"id": "w1112"
+},
+{
+"text": "o",
+"start": 519.18,
+"end": 519.27,
+"id": "w1113"
+},
+{
+"text": "que",
+"start": 519.27,
+"end": 519.48,
+"id": "w1114"
+},
+{
+"text": "está",
+"start": 519.53,
+"end": 519.91,
+"id": "w1115"
+},
+{
+"text": "aí",
+"start": 519.91,
+"end": 520.09,
+"id": "w1116"
+},
+{
+"text": "do",
+"start": 520.09,
+"end": 520.26,
+"id": "w1117"
+},
+{
+"text": "seu",
+"start": 520.26,
+"end": 520.31,
+"id": "w1118"
+},
+{
+"text": "lado",
+"start": 520.64,
+"end": 520.91,
+"id": "w1119"
+},
+{
+"text": "não",
+"start": 520.91,
+"end": 521.18,
+"id": "w1120"
+},
+{
+"text": "sou",
+"start": 521.18,
+"end": 521.39,
+"id": "w1121"
+},
+{
+"text": "eu.",
+"start": 521.5,
+"end": 522,
+"id": "w1122"
+},
+{
+"text": "E ele",
+"start": 522.13,
+"end": 522.53,
+"id": "w1123"
+},
+{
+"text": "sabe",
+"start": 522.53,
+"end": 523.07,
+"id": "w1124"
+},
+{
+"text": "que",
+"start": 523.07,
+"end": 523.47,
+"id": "w1125"
+},
+{
+"text": "você",
+"start": 523.47,
+"end": 524,
+"id": "w1126"
+},
+{
+"text": "sabe.",
+"start": 524,
+"end": 524.96,
+"id": "w1127"
+},
+{
+"text": "Você",
+"start": 525.17,
+"end": 525.29,
+"id": "w1128"
+},
+{
+"text": "ouviu",
+"start": 525.29,
+"end": 525.6,
+"id": "w1129"
+},
+{
+"text": "passos",
+"start": 525.64,
+"end": 526.07,
+"id": "w1130"
+},
+{
+"text": "no",
+"start": 526.07,
+"end": 526.21,
+"id": "w1131"
+},
+{
+"text": "corredor,",
+"start": 526.21,
+"end": 527,
+"id": "w1132"
+},
+{
+"text": "pararam",
+"start": 527,
+"end": 527.28,
+"id": "w1133"
+},
+{
+"text": "na",
+"start": 527.64,
+"end": 527.74,
+"id": "w1134"
+},
+{
+"text": "porta",
+"start": 527.74,
+"end": 528.15,
+"id": "w1135"
+},
+{
+"text": "do",
+"start": 528.15,
+"end": 528.29,
+"id": "w1136"
+},
+{
+"text": "banheiro,",
+"start": 528.3,
+"end": 529.23,
+"id": "w1137"
+},
+{
+"text": "três",
+"start": 529.33,
+"end": 529.81,
+"id": "w1138"
+},
+{
+"text": "batidas,",
+"start": 529.81,
+"end": 531.02,
+"id": "w1139"
+},
+{
+"text": "devagar.",
+"start": 531.02,
+"end": 532,
+"id": "w1140"
+},
+{
+"text": "E a",
+"start": 532.1,
+"end": 532.2,
+"id": "w1141"
+},
+{
+"text": "voz",
+"start": 532.2,
+"end": 532.51,
+"id": "w1142"
+},
+{
+"text": "dele,",
+"start": 532.51,
+"end": 533.09,
+"id": "w1143"
+},
+{
+"text": "do",
+"start": 533.16,
+"end": 533.35,
+"id": "w1144"
+},
+{
+"text": "outro",
+"start": 533.35,
+"end": 533.86,
+"id": "w1145"
+},
+{
+"text": "lado,",
+"start": 533.86,
+"end": 534.32,
+"id": "w1146"
+},
+{
+"text": "calma",
+"start": 534.64,
+"end": 534.95,
+"id": "w1147"
+},
+{
+"text": "demais.",
+"start": 535.05,
+"end": 536,
+"id": "w1148"
+},
+{
+"text": "Você",
+"start": 536.18,
+"end": 536.57,
+"id": "w1149"
+},
+{
+"text": "está",
+"start": 536.57,
+"end": 537.08,
+"id": "w1150"
+},
+{
+"text": "bem?",
+"start": 537.16,
+"end": 538,
+"id": "w1151"
+},
+{
+"text": "Quer",
+"start": 538.17,
+"end": 538.3,
+"id": "w1152"
+},
+{
+"text": "que",
+"start": 538.37,
+"end": 538.6,
+"id": "w1153"
+},
+{
+"text": "eu",
+"start": 538.6,
+"end": 538.77,
+"id": "w1154"
+},
+{
+"text": "chame",
+"start": 538.77,
+"end": 539.2,
+"id": "w1155"
+},
+{
+"text": "alguém?",
+"start": 539.2,
+"end": 540,
+"id": "w1156"
+},
+{
+"text": "Você",
+"start": 540.17,
+"end": 540.21,
+"id": "w1157"
+},
+{
+"text": "não",
+"start": 540.21,
+"end": 540.3,
+"id": "w1158"
+},
+{
+"text": "respondeu.",
+"start": 540.37,
+"end": 541,
+"id": "w1159"
+},
+{
+"text": "O",
+"start": 541,
+"end": 541.18,
+"id": "w1160"
+},
+{
+"text": "celular",
+"start": 541.18,
+"end": 541.68,
+"id": "w1161"
+},
+{
+"text": "vibrou",
+"start": 541.68,
+"end": 542.19,
+"id": "w1162"
+},
+{
+"text": "de",
+"start": 542.19,
+"end": 542.36,
+"id": "w1163"
+},
+{
+"text": "novo.",
+"start": 542.36,
+"end": 543,
+"id": "w1164"
+},
+{
+"text": "Outra",
+"start": 543.17,
+"end": 543.51,
+"id": "w1165"
+},
+{
+"text": "mensagem,",
+"start": 543.51,
+"end": 544.48,
+"id": "w1166"
+},
+{
+"text": "não",
+"start": 544.53,
+"end": 544.84,
+"id": "w1167"
+},
+{
+"text": "responde.",
+"start": 544.84,
+"end": 545.96,
+"id": "w1168"
+},
+{
+"text": "Ele",
+"start": 546.17,
+"end": 546.3,
+"id": "w1169"
+},
+{
+"text": "está",
+"start": 546.37,
+"end": 546.77,
+"id": "w1170"
+},
+{
+"text": "aprendendo",
+"start": 546.77,
+"end": 547.86,
+"id": "w1171"
+},
+{
+"text": "a",
+"start": 547.86,
+"end": 547.97,
+"id": "w1172"
+},
+{
+"text": "sua",
+"start": 547.97,
+"end": 548.27,
+"id": "w1173"
+},
+{
+"text": "voz.",
+"start": 548.64,
+"end": 548.96,
+"id": "w1174"
+},
+{
+"text": "Você",
+"start": 549.18,
+"end": 549.3,
+"id": "w1175"
+},
+{
+"text": "olhou",
+"start": 549.36,
+"end": 549.81,
+"id": "w1176"
+},
+{
+"text": "para",
+"start": 549.81,
+"end": 550.17,
+"id": "w1177"
+},
+{
+"text": "o",
+"start": 550.17,
+"end": 550.26,
+"id": "w1178"
+},
+{
+"text": "espelho,",
+"start": 550.26,
+"end": 551.07,
+"id": "w1179"
+},
+{
+"text": "o",
+"start": 551.07,
+"end": 551.16,
+"id": "w1180"
+},
+{
+"text": "seu",
+"start": 551.16,
+"end": 551.3,
+"id": "w1181"
+},
+{
+"text": "rosto",
+"start": 551.52,
+"end": 551.88,
+"id": "w1182"
+},
+{
+"text": "estava",
+"start": 551.88,
+"end": 552.39,
+"id": "w1183"
+},
+{
+"text": "branco",
+"start": 552.5,
+"end": 553,
+"id": "w1184"
+},
+{
+"text": "e",
+"start": 553,
+"end": 553.08,
+"id": "w1185"
+},
+{
+"text": "aí",
+"start": 553.12,
+"end": 553.23,
+"id": "w1186"
+},
+{
+"text": "você",
+"start": 553.33,
+"end": 553.73,
+"id": "w1187"
+},
+{
+"text": "entendeu",
+"start": 553.73,
+"end": 554.47,
+"id": "w1188"
+},
+{
+"text": "a",
+"start": 554.59,
+"end": 554.68,
+"id": "w1189"
+},
+{
+"text": "pior",
+"start": 554.68,
+"end": 555.1,
+"id": "w1190"
+},
+{
+"text": "parte.",
+"start": 555.1,
+"end": 556,
+"id": "w1191"
+},
+{
+"text": "Se",
+"start": 556.17,
+"end": 556.21,
+"id": "w1192"
+},
+{
+"text": "ele",
+"start": 556.21,
+"end": 556.53,
+"id": "w1193"
+},
+{
+"text": "está",
+"start": 556.53,
+"end": 556.93,
+"id": "w1194"
+},
+{
+"text": "aprendendo",
+"start": 556.96,
+"end": 558.03,
+"id": "w1195"
+},
+{
+"text": "a",
+"start": 558.03,
+"end": 558.15,
+"id": "w1196"
+},
+{
+"text": "sua",
+"start": 558.15,
+"end": 558.3,
+"id": "w1197"
+},
+{
+"text": "voz,",
+"start": 558.64,
+"end": 558.95,
+"id": "w1198"
+},
+{
+"text": "é",
+"start": 559.05,
+"end": 559.11,
+"id": "w1199"
+},
+{
+"text": "porque",
+"start": 559.11,
+"end": 559.75,
+"id": "w1200"
+},
+{
+"text": "o",
+"start": 559.75,
+"end": 559.78,
+"id": "w1201"
+},
+{
+"text": "próximo",
+"start": 559.96,
+"end": 560.63,
+"id": "w1202"
+},
+{
+"text": "da",
+"start": 560.63,
+"end": 560.83,
+"id": "w1203"
+},
+{
+"text": "lista",
+"start": 560.83,
+"end": 561.38,
+"id": "w1204"
+},
+{
+"text": "pode",
+"start": 561.38,
+"end": 561.75,
+"id": "w1205"
+},
+{
+"text": "ser",
+"start": 561.86,
+"end": 562.13,
+"id": "w1206"
+},
+{
+"text": "você.",
+"start": 562.13,
+"end": 562.62,
+"id": "w1207"
+},
+{
+"text": "Os",
+"start": 563.17,
+"end": 563.23,
+"id": "w1208"
+},
+{
+"text": "passos",
+"start": 563.23,
+"end": 563.92,
+"id": "w1209"
+},
+{
+"text": "se",
+"start": 563.92,
+"end": 564.09,
+"id": "w1210"
+},
+{
+"text": "afastaram,",
+"start": 564.16,
+"end": 565.3,
+"id": "w1211"
+},
+{
+"text": "você",
+"start": 565.64,
+"end": 565.87,
+"id": "w1212"
+},
+{
+"text": "esperou",
+"start": 565.87,
+"end": 566.67,
+"id": "w1213"
+},
+{
+"text": "cinco",
+"start": 566.67,
+"end": 567.23,
+"id": "w1214"
+},
+{
+"text": "minutos,",
+"start": 567.33,
+"end": 568.27,
+"id": "w1215"
+},
+{
+"text": "dez.",
+"start": 568.27,
+"end": 569,
+"id": "w1216"
+},
+{
+"text": "Quando",
+"start": 569.18,
+"end": 569.42,
+"id": "w1217"
+},
+{
+"text": "saiu,",
+"start": 569.42,
+"end": 569.84,
+"id": "w1218"
+},
+{
+"text": "o",
+"start": 569.84,
+"end": 569.91,
+"id": "w1219"
+},
+{
+"text": "escritório",
+"start": 569.91,
+"end": 570.61,
+"id": "w1220"
+},
+{
+"text": "estava",
+"start": 570.61,
+"end": 571.03,
+"id": "w1221"
+},
+{
+"text": "quase",
+"start": 571.03,
+"end": 571.28,
+"id": "w1222"
+},
+{
+"text": "vazio.",
+"start": 571.59,
+"end": 571.95,
+"id": "w1223"
+},
+{
+"text": "A",
+"start": 571.95,
+"end": 572.18,
+"id": "w1224"
+},
+{
+"text": "mesa",
+"start": 572.18,
+"end": 572.55,
+"id": "w1225"
+},
+{
+"text": "dele",
+"start": 572.55,
+"end": 572.99,
+"id": "w1226"
+},
+{
+"text": "estava",
+"start": 572.99,
+"end": 573.65,
+"id": "w1227"
+},
+{
+"text": "arrumada,",
+"start": 573.65,
+"end": 574.75,
+"id": "w1228"
+},
+{
+"text": "o",
+"start": 574.75,
+"end": 574.86,
+"id": "w1229"
+},
+{
+"text": "café",
+"start": 574.86,
+"end": 575.3,
+"id": "w1230"
+},
+{
+"text": "continuava",
+"start": 575.3,
+"end": 576.4,
+"id": "w1231"
+},
+{
+"text": "lá,",
+"start": 576.4,
+"end": 576.83,
+"id": "w1232"
+},
+{
+"text": "cheio",
+"start": 576.83,
+"end": 577.39,
+"id": "w1233"
+},
+{
+"text": "e",
+"start": 577.39,
+"end": 577.47,
+"id": "w1234"
+},
+{
+"text": "frio.",
+"start": 577.59,
+"end": 578,
+"id": "w1235"
+},
+{
+"text": "E em",
+"start": 578.1,
+"end": 578.3,
+"id": "w1236"
+},
+{
+"text": "cima",
+"start": 578.37,
+"end": 578.74,
+"id": "w1237"
+},
+{
+"text": "da",
+"start": 578.74,
+"end": 578.93,
+"id": "w1238"
+},
+{
+"text": "sua",
+"start": 578.95,
+"end": 579.27,
+"id": "w1239"
+},
+{
+"text": "mesa",
+"start": 579.27,
+"end": 579.7,
+"id": "w1240"
+},
+{
+"text": "tinha",
+"start": 579.7,
+"end": 580.24,
+"id": "w1241"
+},
+{
+"text": "um",
+"start": 580.24,
+"end": 580.31,
+"id": "w1242"
+},
+{
+"text": "bilhete",
+"start": 580.64,
+"end": 581.19,
+"id": "w1243"
+},
+{
+"text": "com",
+"start": 581.19,
+"end": 581.39,
+"id": "w1244"
+},
+{
+"text": "a",
+"start": 581.53,
+"end": 581.61,
+"id": "w1245"
+},
+{
+"text": "letra",
+"start": 581.61,
+"end": 582.14,
+"id": "w1246"
+},
+{
+"text": "dele.",
+"start": 582.14,
+"end": 583,
+"id": "w1247"
+},
+{
+"text": "A",
+"start": 583,
+"end": 583.18,
+"id": "w1248"
+},
+{
+"text": "letra",
+"start": 583.18,
+"end": 583.57,
+"id": "w1249"
+},
+{
+"text": "de",
+"start": 583.57,
+"end": 583.76,
+"id": "w1250"
+},
+{
+"text": "verdade,",
+"start": 583.76,
+"end": 584.63,
+"id": "w1251"
+},
+{
+"text": "torta",
+"start": 584.63,
+"end": 585.11,
+"id": "w1252"
+},
+{
+"text": "do",
+"start": 585.11,
+"end": 585.28,
+"id": "w1253"
+},
+{
+"text": "jeito",
+"start": 585.64,
+"end": 585.79,
+"id": "w1254"
+},
+{
+"text": "que",
+"start": 585.79,
+"end": 586.08,
+"id": "w1255"
+},
+{
+"text": "ele",
+"start": 586.08,
+"end": 586.37,
+"id": "w1256"
+},
+{
+"text": "sempre",
+"start": 586.37,
+"end": 586.77,
+"id": "w1257"
+},
+{
+"text": "escreveu,",
+"start": 586.96,
+"end": 588,
+"id": "w1258"
+},
+{
+"text": "só",
+"start": 588,
+"end": 588.26,
+"id": "w1259"
+},
+{
+"text": "dizia",
+"start": 588.26,
+"end": 588.91,
+"id": "w1260"
+},
+{
+"text": "uma",
+"start": 588.92,
+"end": 589.32,
+"id": "w1261"
+},
+{
+"text": "coisa.",
+"start": 589.32,
+"end": 590,
+"id": "w1262"
+},
+{
+"text": "Amanhã",
+"start": 590.18,
+"end": 590.6,
+"id": "w1263"
+},
+{
+"text": "eu",
+"start": 590.64,
+"end": 590.85,
+"id": "w1264"
+},
+{
+"text": "volto,",
+"start": 590.85,
+"end": 591.59,
+"id": "w1265"
+},
+{
+"text": "não",
+"start": 591.59,
+"end": 591.91,
+"id": "w1266"
+},
+{
+"text": "deixa",
+"start": 591.91,
+"end": 592.28,
+"id": "w1267"
+},
+{
+"text": "ele",
+"start": 592.64,
+"end": 592.77,
+"id": "w1268"
+},
+{
+"text": "sentar",
+"start": 592.77,
+"end": 593.39,
+"id": "w1269"
+},
+{
+"text": "na",
+"start": 593.5,
+"end": 593.62,
+"id": "w1270"
+},
+{
+"text": "minha",
+"start": 593.62,
+"end": 594.16,
+"id": "w1271"
+},
+{
+"text": "mesa.",
+"start": 594.16,
+"end": 595,
+"id": "w1272"
+},
+{
+"text": "No",
+"start": 595,
+"end": 595.18,
+"id": "w1273"
+},
+{
+"text": "fim",
+"start": 595.18,
+"end": 595.43,
+"id": "w1274"
+},
+{
+"text": "do",
+"start": 595.43,
+"end": 595.6,
+"id": "w1275"
+},
+{
+"text": "expediente,",
+"start": 595.6,
+"end": 596.63,
+"id": "w1276"
+},
+{
+"text": "você",
+"start": 596.63,
+"end": 596.97,
+"id": "w1277"
+},
+{
+"text": "esperou",
+"start": 596.97,
+"end": 597.57,
+"id": "w1278"
+},
+{
+"text": "todo",
+"start": 597.64,
+"end": 597.91,
+"id": "w1279"
+},
+{
+"text": "mundo",
+"start": 597.91,
+"end": 598.33,
+"id": "w1280"
+},
+{
+"text": "sair.",
+"start": 598.33,
+"end": 599,
+"id": "w1281"
+},
+{
+"text": "Ficou",
+"start": 599.11,
+"end": 599.55,
+"id": "w1282"
+},
+{
+"text": "só",
+"start": 599.55,
+"end": 599.77,
+"id": "w1283"
+},
+{
+"text": "você,",
+"start": 599.77,
+"end": 600.44,
+"id": "w1284"
+},
+{
+"text": "ele",
+"start": 600.44,
+"end": 600.78,
+"id": "w1285"
+},
+{
+"text": "e",
+"start": 600.78,
+"end": 600.89,
+"id": "w1286"
+},
+{
+"text": "o",
+"start": 600.89,
+"end": 601,
+"id": "w1287"
+},
+{
+"text": "barulho",
+"start": 601,
+"end": 601.78,
+"id": "w1288"
+},
+{
+"text": "do",
+"start": 601.78,
+"end": 601.95,
+"id": "w1289"
+},
+{
+"text": "ar",
+"start": 602.05,
+"end": 602.22,
+"id": "w1290"
+},
+{
+"text": "condicionado.",
+"start": 602.22,
+"end": 604,
+"id": "w1291"
+},
+{
+"text": "Você",
+"start": 604.17,
+"end": 604.3,
+"id": "w1292"
+},
+{
+"text": "fingiu",
+"start": 604.37,
+"end": 604.82,
+"id": "w1293"
+},
+{
+"text": "que",
+"start": 604.82,
+"end": 605.07,
+"id": "w1294"
+},
+{
+"text": "estava",
+"start": 605.07,
+"end": 605.56,
+"id": "w1295"
+},
+{
+"text": "terminando",
+"start": 605.56,
+"end": 606.28,
+"id": "w1296"
+},
+{
+"text": "o",
+"start": 606.28,
+"end": 606.54,
+"id": "w1297"
+},
+{
+"text": "e-mail,",
+"start": 606.54,
+"end": 607.18,
+"id": "w1298"
+},
+{
+"text": "mas",
+"start": 607.18,
+"end": 607.39,
+"id": "w1299"
+},
+{
+"text": "estava",
+"start": 607.5,
+"end": 607.99,
+"id": "w1300"
+},
+{
+"text": "observando",
+"start": 607.99,
+"end": 608.89,
+"id": "w1301"
+},
+{
+"text": "o",
+"start": 608.89,
+"end": 608.98,
+"id": "w1302"
+},
+{
+"text": "reflexo",
+"start": 608.98,
+"end": 609.59,
+"id": "w1303"
+},
+{
+"text": "dele",
+"start": 609.6,
+"end": 610,
+"id": "w1304"
+},
+{
+"text": "no",
+"start": 610,
+"end": 610.15,
+"id": "w1305"
+},
+{
+"text": "vidro",
+"start": 610.17,
+"end": 610.55,
+"id": "w1306"
+},
+{
+"text": "da",
+"start": 610.55,
+"end": 610.61,
+"id": "w1307"
+},
+{
+"text": "sala",
+"start": 610.61,
+"end": 610.98,
+"id": "w1308"
+},
+{
+"text": "de",
+"start": 610.98,
+"end": 611.35,
+"id": "w1309"
+},
+{
+"text": "reunião.",
+"start": 611.35,
+"end": 612,
+"id": "w1310"
+},
+{
+"text": "No",
+"start": 612,
+"end": 612.18,
+"id": "w1311"
+},
+{
+"text": "reflexo,",
+"start": 612.18,
+"end": 612.87,
+"id": "w1312"
+},
+{
+"text": "ele",
+"start": 612.88,
+"end": 613.09,
+"id": "w1313"
+},
+{
+"text": "estava",
+"start": 613.16,
+"end": 613.6,
+"id": "w1314"
+},
+{
+"text": "olhando",
+"start": 613.6,
+"end": 614.16,
+"id": "w1315"
+},
+{
+"text": "para",
+"start": 614.16,
+"end": 614.31,
+"id": "w1316"
+},
+{
+"text": "você,",
+"start": 614.64,
+"end": 614.95,
+"id": "w1317"
+},
+{
+"text": "não",
+"start": 615.05,
+"end": 615.39,
+"id": "w1318"
+},
+{
+"text": "para",
+"start": 615.5,
+"end": 615.77,
+"id": "w1319"
+},
+{
+"text": "a",
+"start": 615.96,
+"end": 616.07,
+"id": "w1320"
+},
+{
+"text": "tela,",
+"start": 616.07,
+"end": 616.87,
+"id": "w1321"
+},
+{
+"text": "para",
+"start": 616.87,
+"end": 617.42,
+"id": "w1322"
+},
+{
+"text": "você.",
+"start": 617.42,
+"end": 618,
+"id": "w1323"
+},
+{
+"text": "E quando",
+"start": 618.08,
+"end": 618.55,
+"id": "w1324"
+},
+{
+"text": "você",
+"start": 618.55,
+"end": 618.86,
+"id": "w1325"
+},
+{
+"text": "virou",
+"start": 618.86,
+"end": 619.26,
+"id": "w1326"
+},
+{
+"text": "a",
+"start": 619.26,
+"end": 619.34,
+"id": "w1327"
+},
+{
+"text": "cabeça,",
+"start": 619.34,
+"end": 620,
+"id": "w1328"
+},
+{
+"text": "ele",
+"start": 620,
+"end": 620.26,
+"id": "w1329"
+},
+{
+"text": "já",
+"start": 620.26,
+"end": 620.31,
+"id": "w1330"
+},
+{
+"text": "estava",
+"start": 620.64,
+"end": 620.96,
+"id": "w1331"
+},
+{
+"text": "olhando",
+"start": 621.05,
+"end": 621.62,
+"id": "w1332"
+},
+{
+"text": "para",
+"start": 621.62,
+"end": 621.98,
+"id": "w1333"
+},
+{
+"text": "a",
+"start": 621.98,
+"end": 622.07,
+"id": "w1334"
+},
+{
+"text": "tela",
+"start": 622.07,
+"end": 622.43,
+"id": "w1335"
+},
+{
+"text": "de",
+"start": 622.43,
+"end": 622.61,
+"id": "w1336"
+},
+{
+"text": "novo,",
+"start": 622.61,
+"end": 623.03,
+"id": "w1337"
+},
+{
+"text": "rápido",
+"start": 623.17,
+"end": 623.47,
+"id": "w1338"
+},
+{
+"text": "demais",
+"start": 623.59,
+"end": 623.88,
+"id": "w1339"
+},
+{
+"text": "para",
+"start": 623.88,
+"end": 624.13,
+"id": "w1340"
+},
+{
+"text": "ser",
+"start": 624.13,
+"end": 624.32,
+"id": "w1341"
+},
+{
+"text": "natural.",
+"start": 624.32,
+"end": 625,
+"id": "w1342"
+},
+{
+"text": "Você",
+"start": 625.18,
+"end": 625.41,
+"id": "w1343"
+},
+{
+"text": "pegou",
+"start": 625.41,
+"end": 625.92,
+"id": "w1344"
+},
+{
+"text": "a",
+"start": 625.92,
+"end": 626.02,
+"id": "w1345"
+},
+{
+"text": "mochila",
+"start": 626.02,
+"end": 626.71,
+"id": "w1346"
+},
+{
+"text": "e",
+"start": 626.72,
+"end": 626.81,
+"id": "w1347"
+},
+{
+"text": "foi",
+"start": 626.81,
+"end": 627.12,
+"id": "w1348"
+},
+{
+"text": "para",
+"start": 627.12,
+"end": 627.3,
+"id": "w1349"
+},
+{
+"text": "o",
+"start": 627.3,
+"end": 627.64,
+"id": "w1350"
+},
+{
+"text": "elevador,",
+"start": 627.64,
+"end": 628.66,
+"id": "w1351"
+},
+{
+"text": "apertou",
+"start": 628.66,
+"end": 629.37,
+"id": "w1352"
+},
+{
+"text": "o",
+"start": 629.37,
+"end": 629.47,
+"id": "w1353"
+},
+{
+"text": "botão",
+"start": 629.47,
+"end": 629.98,
+"id": "w1354"
+},
+{
+"text": "três",
+"start": 629.98,
+"end": 630.39,
+"id": "w1355"
+},
+{
+"text": "vezes,",
+"start": 630.39,
+"end": 631,
+"id": "w1356"
+},
+{
+"text": "como",
+"start": 631.17,
+"end": 631.3,
+"id": "w1357"
+},
+{
+"text": "se",
+"start": 631.37,
+"end": 631.45,
+"id": "w1358"
+},
+{
+"text": "isso",
+"start": 631.45,
+"end": 631.75,
+"id": "w1359"
+},
+{
+"text": "fizesse",
+"start": 631.75,
+"end": 632.26,
+"id": "w1360"
+},
+{
+"text": "ele",
+"start": 632.27,
+"end": 632.48,
+"id": "w1361"
+},
+{
+"text": "chegar",
+"start": 632.5,
+"end": 632.96,
+"id": "w1362"
+},
+{
+"text": "mais",
+"start": 632.96,
+"end": 633.26,
+"id": "w1363"
+},
+{
+"text": "rápido.",
+"start": 633.26,
+"end": 633.95,
+"id": "w1364"
+},
+{
+"text": "A",
+"start": 633.95,
+"end": 634.18,
+"id": "w1365"
+},
+{
+"text": "porta",
+"start": 634.18,
+"end": 634.76,
+"id": "w1366"
+},
+{
+"text": "abriu",
+"start": 634.76,
+"end": 635.37,
+"id": "w1367"
+},
+{
+"text": "e",
+"start": 635.38,
+"end": 635.48,
+"id": "w1368"
+},
+{
+"text": "ele",
+"start": 635.52,
+"end": 635.87,
+"id": "w1369"
+},
+{
+"text": "estava",
+"start": 635.87,
+"end": 636.65,
+"id": "w1370"
+},
+{
+"text": "lá",
+"start": 636.65,
+"end": 636.9,
+"id": "w1371"
+},
+{
+"text": "dentro,",
+"start": 636.9,
+"end": 638,
+"id": "w1372"
+},
+{
+"text": "parado",
+"start": 638,
+"end": 638.49,
+"id": "w1373"
+},
+{
+"text": "no",
+"start": 638.49,
+"end": 638.65,
+"id": "w1374"
+},
+{
+"text": "canto,",
+"start": 638.65,
+"end": 639.22,
+"id": "w1375"
+},
+{
+"text": "segurando",
+"start": 639.22,
+"end": 639.95,
+"id": "w1376"
+},
+{
+"text": "a",
+"start": 639.96,
+"end": 640.04,
+"id": "w1377"
+},
+{
+"text": "mochila",
+"start": 640.04,
+"end": 640.6,
+"id": "w1378"
+},
+{
+"text": "dele,",
+"start": 640.6,
+"end": 641,
+"id": "w1379"
+},
+{
+"text": "sorrindo",
+"start": 641.17,
+"end": 641.76,
+"id": "w1380"
+},
+{
+"text": "daquele",
+"start": 641.76,
+"end": 642.43,
+"id": "w1381"
+},
+{
+"text": "jeito",
+"start": 642.43,
+"end": 642.9,
+"id": "w1382"
+},
+{
+"text": "perfeito.",
+"start": 642.9,
+"end": 643.95,
+"id": "w1383"
+},
+{
+"text": "Você",
+"start": 644.18,
+"end": 644.3,
+"id": "w1384"
+},
+{
+"text": "não",
+"start": 644.37,
+"end": 644.6,
+"id": "w1385"
+},
+{
+"text": "tinha",
+"start": 644.64,
+"end": 645.08,
+"id": "w1386"
+},
+{
+"text": "ouvido",
+"start": 645.08,
+"end": 645.62,
+"id": "w1387"
+},
+{
+"text": "ele",
+"start": 645.62,
+"end": 645.89,
+"id": "w1388"
+},
+{
+"text": "sair",
+"start": 645.89,
+"end": 646.25,
+"id": "w1389"
+},
+{
+"text": "da",
+"start": 646.25,
+"end": 646.31,
+"id": "w1390"
+},
+{
+"text": "mesa,",
+"start": 646.64,
+"end": 646.95,
+"id": "w1391"
+},
+{
+"text": "não",
+"start": 647.05,
+"end": 647.2,
+"id": "w1392"
+},
+{
+"text": "tinha",
+"start": 647.2,
+"end": 647.54,
+"id": "w1393"
+},
+{
+"text": "ouvido",
+"start": 647.54,
+"end": 647.77,
+"id": "w1394"
+},
+{
+"text": "o",
+"start": 647.96,
+"end": 648,
+"id": "w1395"
+},
+{
+"text": "passo",
+"start": 648,
+"end": 648.34,
+"id": "w1396"
+},
+{
+"text": "nenhum.",
+"start": 648.34,
+"end": 649,
+"id": "w1397"
+},
+{
+"text": "Vai",
+"start": 649.17,
+"end": 649.3,
+"id": "w1398"
+},
+{
+"text": "descer",
+"start": 649.37,
+"end": 649.99,
+"id": "w1399"
+},
+{
+"text": "também?",
+"start": 649.99,
+"end": 651,
+"id": "w1400"
+},
+{
+"text": "Vou,",
+"start": 651.17,
+"end": 651.3,
+"id": "w1401"
+},
+{
+"text": "quer",
+"start": 651.37,
+"end": 651.65,
+"id": "w1402"
+},
+{
+"text": "dizer,",
+"start": 651.65,
+"end": 652.09,
+"id": "w1403"
+},
+{
+"text": "vou",
+"start": 652.16,
+"end": 652.37,
+"id": "w1404"
+},
+{
+"text": "esperar",
+"start": 652.37,
+"end": 652.89,
+"id": "w1405"
+},
+{
+"text": "o",
+"start": 652.89,
+"end": 652.96,
+"id": "w1406"
+},
+{
+"text": "próximo,",
+"start": 652.96,
+"end": 653.61,
+"id": "w1407"
+},
+{
+"text": "esqueci",
+"start": 653.64,
+"end": 654.12,
+"id": "w1408"
+},
+{
+"text": "uma",
+"start": 654.12,
+"end": 654.33,
+"id": "w1409"
+},
+{
+"text": "coisa.",
+"start": 654.33,
+"end": 655,
+"id": "w1410"
+},
+{
+"text": "A",
+"start": 655,
+"end": 655.18,
+"id": "w1411"
+},
+{
+"text": "porta",
+"start": 655.18,
+"end": 655.56,
+"id": "w1412"
+},
+{
+"text": "fechou",
+"start": 655.56,
+"end": 656.09,
+"id": "w1413"
+},
+{
+"text": "devagar,",
+"start": 656.16,
+"end": 657,
+"id": "w1414"
+},
+{
+"text": "ele",
+"start": 657,
+"end": 657.26,
+"id": "w1415"
+},
+{
+"text": "continuou",
+"start": 657.64,
+"end": 658.08,
+"id": "w1416"
+},
+{
+"text": "olhando",
+"start": 658.08,
+"end": 658.71,
+"id": "w1417"
+},
+{
+"text": "para",
+"start": 658.71,
+"end": 659.07,
+"id": "w1418"
+},
+{
+"text": "você",
+"start": 659.07,
+"end": 659.43,
+"id": "w1419"
+},
+{
+"text": "até",
+"start": 659.43,
+"end": 659.7,
+"id": "w1420"
+},
+{
+"text": "a",
+"start": 659.7,
+"end": 659.79,
+"id": "w1421"
+},
+{
+"text": "fresta",
+"start": 659.79,
+"end": 660.33,
+"id": "w1422"
+},
+{
+"text": "sumir,",
+"start": 660.33,
+"end": 661,
+"id": "w1423"
+},
+{
+"text": "sem",
+"start": 661,
+"end": 661.5,
+"id": "w1424"
+},
+{
+"text": "piscar.",
+"start": 661.5,
+"end": 663,
+"id": "w1425"
+},
+{
+"text": "Você",
+"start": 663.18,
+"end": 663.37,
+"id": "w1426"
+},
+{
+"text": "desceu",
+"start": 663.37,
+"end": 663.91,
+"id": "w1427"
+},
+{
+"text": "de",
+"start": 663.91,
+"end": 664.09,
+"id": "w1428"
+},
+{
+"text": "escada,",
+"start": 664.09,
+"end": 664.81,
+"id": "w1429"
+},
+{
+"text": "correndo,",
+"start": 664.81,
+"end": 665.72,
+"id": "w1430"
+},
+{
+"text": "dois",
+"start": 665.72,
+"end": 666.09,
+"id": "w1431"
+},
+{
+"text": "andares,",
+"start": 666.09,
+"end": 667,
+"id": "w1432"
+},
+{
+"text": "três,",
+"start": 667,
+"end": 668,
+"id": "w1433"
+},
+{
+"text": "com",
+"start": 668,
+"end": 668.19,
+"id": "w1434"
+},
+{
+"text": "o",
+"start": 668.19,
+"end": 668.25,
+"id": "w1435"
+},
+{
+"text": "coração",
+"start": 668.25,
+"end": 668.7,
+"id": "w1436"
+},
+{
+"text": "batendo",
+"start": 668.7,
+"end": 669.14,
+"id": "w1437"
+},
+{
+"text": "na",
+"start": 669.14,
+"end": 669.26,
+"id": "w1438"
+},
+{
+"text": "garganta.",
+"start": 669.26,
+"end": 670,
+"id": "w1439"
+},
+{
+"text": "No",
+"start": 670,
+"end": 670.18,
+"id": "w1440"
+},
+{
+"text": "estacionamento,",
+"start": 670.18,
+"end": 671.57,
+"id": "w1441"
+},
+{
+"text": "o",
+"start": 671.57,
+"end": 671.66,
+"id": "w1442"
+},
+{
+"text": "carro",
+"start": 671.66,
+"end": 672.09,
+"id": "w1443"
+},
+{
+"text": "dele",
+"start": 672.1,
+"end": 672.3,
+"id": "w1444"
+},
+{
+"text": "estava",
+"start": 672.64,
+"end": 672.96,
+"id": "w1445"
+},
+{
+"text": "lá,",
+"start": 673.05,
+"end": 673.31,
+"id": "w1446"
+},
+{
+"text": "no",
+"start": 673.31,
+"end": 673.39,
+"id": "w1447"
+},
+{
+"text": "lugar",
+"start": 673.5,
+"end": 673.77,
+"id": "w1448"
+},
+{
+"text": "de",
+"start": 673.96,
+"end": 674.09,
+"id": "w1449"
+},
+{
+"text": "sempre.",
+"start": 674.12,
+"end": 675,
+"id": "w1450"
+},
+{
+"text": "Mas",
+"start": 675.17,
+"end": 675.25,
+"id": "w1451"
+},
+{
+"text": "tinha",
+"start": 675.25,
+"end": 675.66,
+"id": "w1452"
+},
+{
+"text": "poeira",
+"start": 675.66,
+"end": 676.09,
+"id": "w1453"
+},
+{
+"text": "no",
+"start": 676.16,
+"end": 676.29,
+"id": "w1454"
+},
+{
+"text": "parabrisa,",
+"start": 676.3,
+"end": 677.19,
+"id": "w1455"
+},
+{
+"text": "como",
+"start": 677.19,
+"end": 677.31,
+"id": "w1456"
+},
+{
+"text": "se",
+"start": 677.64,
+"end": 677.68,
+"id": "w1457"
+},
+{
+"text": "ninguém",
+"start": 677.68,
+"end": 678.26,
+"id": "w1458"
+},
+{
+"text": "dirigisse",
+"start": 678.26,
+"end": 679,
+"id": "w1459"
+},
+{
+"text": "aquele",
+"start": 679,
+"end": 679.49,
+"id": "w1460"
+},
+{
+"text": "carro",
+"start": 679.49,
+"end": 679.89,
+"id": "w1461"
+},
+{
+"text": "há",
+"start": 679.89,
+"end": 680.03,
+"id": "w1462"
+},
+{
+"text": "semanas.",
+"start": 680.17,
+"end": 681,
+"id": "w1463"
+},
+{
+"text": "E no",
+"start": 681.1,
+"end": 681.3,
+"id": "w1464"
+},
+{
+"text": "banco",
+"start": 681.36,
+"end": 681.83,
+"id": "w1465"
+},
+{
+"text": "de",
+"start": 681.83,
+"end": 682.04,
+"id": "w1466"
+},
+{
+"text": "trás,",
+"start": 682.04,
+"end": 682.67,
+"id": "w1467"
+},
+{
+"text": "através",
+"start": 682.67,
+"end": 683.25,
+"id": "w1468"
+},
+{
+"text": "do",
+"start": 683.25,
+"end": 683.64,
+"id": "w1469"
+},
+{
+"text": "vidro",
+"start": 683.64,
+"end": 684.13,
+"id": "w1470"
+},
+{
+"text": "escuro,",
+"start": 684.13,
+"end": 685,
+"id": "w1471"
+},
+{
+"text": "você",
+"start": 685,
+"end": 685.23,
+"id": "w1472"
+},
+{
+"text": "viu",
+"start": 685.34,
+"end": 685.58,
+"id": "w1473"
+},
+{
+"text": "uma",
+"start": 685.58,
+"end": 685.83,
+"id": "w1474"
+},
+{
+"text": "mala",
+"start": 685.83,
+"end": 686.03,
+"id": "w1475"
+},
+{
+"text": "de",
+"start": 686.17,
+"end": 686.32,
+"id": "w1476"
+},
+{
+"text": "viagem,",
+"start": 686.32,
+"end": 687,
+"id": "w1477"
+},
+{
+"text": "ainda",
+"start": 687,
+"end": 687.5,
+"id": "w1478"
+},
+{
+"text": "com",
+"start": 687.5,
+"end": 687.61,
+"id": "w1479"
+},
+{
+"text": "etiqueta",
+"start": 688.3,
+"end": 688.59,
+"id": "w1480"
+},
+{
+"text": "do",
+"start": 688.59,
+"end": 688.79,
+"id": "w1481"
+},
+{
+"text": "aeroporto.",
+"start": 688.79,
+"end": 689.99,
+"id": "w1482"
+},
+{
+"text": "Se",
+"start": 689.99,
+"end": 690.18,
+"id": "w1483"
+},
+{
+"text": "ele",
+"start": 690.18,
+"end": 690.45,
+"id": "w1484"
+},
+{
+"text": "voltou",
+"start": 690.45,
+"end": 691,
+"id": "w1485"
+},
+{
+"text": "de",
+"start": 691,
+"end": 691.18,
+"id": "w1486"
+},
+{
+"text": "férias",
+"start": 691.18,
+"end": 691.71,
+"id": "w1487"
+},
+{
+"text": "hoje,",
+"start": 691.72,
+"end": 692.26,
+"id": "w1488"
+},
+{
+"text": "por",
+"start": 692.26,
+"end": 692.31,
+"id": "w1489"
+},
+{
+"text": "que",
+"start": 692.64,
+"end": 692.8,
+"id": "w1490"
+},
+{
+"text": "a",
+"start": 692.85,
+"end": 692.9,
+"id": "w1491"
+},
+{
+"text": "mala",
+"start": 692.9,
+"end": 693.27,
+"id": "w1492"
+},
+{
+"text": "continua",
+"start": 693.27,
+"end": 694,
+"id": "w1493"
+},
+{
+"text": "no",
+"start": 694,
+"end": 694.18,
+"id": "w1494"
+},
+{
+"text": "carro?",
+"start": 694.18,
+"end": 695,
+"id": "w1495"
+},
+{
+"text": "E se",
+"start": 695.1,
+"end": 695.3,
+"id": "w1496"
+},
+{
+"text": "ele",
+"start": 695.36,
+"end": 695.6,
+"id": "w1497"
+},
+{
+"text": "não",
+"start": 695.6,
+"end": 695.9,
+"id": "w1498"
+},
+{
+"text": "voltou",
+"start": 695.9,
+"end": 696.48,
+"id": "w1499"
+},
+{
+"text": "de",
+"start": 696.48,
+"end": 696.67,
+"id": "w1500"
+},
+{
+"text": "férias,",
+"start": 696.68,
+"end": 697.31,
+"id": "w1501"
+},
+{
+"text": "de",
+"start": 697.64,
+"end": 697.65,
+"id": "w1502"
+},
+{
+"text": "onde",
+"start": 697.65,
+"end": 697.95,
+"id": "w1503"
+},
+{
+"text": "ele",
+"start": 698.05,
+"end": 698.33,
+"id": "w1504"
+},
+{
+"text": "veio",
+"start": 698.33,
+"end": 698.73,
+"id": "w1505"
+},
+{
+"text": "esta",
+"start": 698.73,
+"end": 699.11,
+"id": "w1506"
+},
+{
+"text": "manhã?",
+"start": 699.12,
+"end": 700,
+"id": "w1507"
+},
+{
+"text": "Você",
+"start": 700.18,
+"end": 700.3,
+"id": "w1508"
+},
+{
+"text": "tirou",
+"start": 700.37,
+"end": 700.78,
+"id": "w1509"
+},
+{
+"text": "uma",
+"start": 700.78,
+"end": 701.04,
+"id": "w1510"
+},
+{
+"text": "foto",
+"start": 701.04,
+"end": 701.39,
+"id": "w1511"
+},
+{
+"text": "da",
+"start": 701.39,
+"end": 701.56,
+"id": "w1512"
+},
+{
+"text": "etiqueta",
+"start": 701.56,
+"end": 702.25,
+"id": "w1513"
+},
+{
+"text": "com",
+"start": 702.25,
+"end": 702.32,
+"id": "w1514"
+},
+{
+"text": "o",
+"start": 702.32,
+"end": 702.64,
+"id": "w1515"
+},
+{
+"text": "celular,",
+"start": 702.64,
+"end": 703.37,
+"id": "w1516"
+},
+{
+"text": "com",
+"start": 703.37,
+"end": 703.63,
+"id": "w1517"
+},
+{
+"text": "a",
+"start": 703.63,
+"end": 703.71,
+"id": "w1518"
+},
+{
+"text": "mão",
+"start": 703.71,
+"end": 703.97,
+"id": "w1519"
+},
+{
+"text": "tremendo.",
+"start": 703.97,
+"end": 705,
+"id": "w1520"
+},
+{
+"text": "A",
+"start": 705,
+"end": 705.18,
+"id": "w1521"
+},
+{
+"text": "data",
+"start": 705.18,
+"end": 705.65,
+"id": "w1522"
+},
+{
+"text": "da",
+"start": 705.65,
+"end": 705.91,
+"id": "w1523"
+},
+{
+"text": "etiqueta",
+"start": 705.91,
+"end": 706.94,
+"id": "w1524"
+},
+{
+"text": "era",
+"start": 706.94,
+"end": 707.27,
+"id": "w1525"
+},
+{
+"text": "de",
+"start": 707.27,
+"end": 707.64,
+"id": "w1526"
+},
+{
+"text": "18",
+"start": 707.64,
+"end": 708.38,
+"id": "w1527"
+},
+{
+"text": "dias",
+"start": 708.38,
+"end": 708.77,
+"id": "w1528"
+},
+{
+"text": "atrás.",
+"start": 708.96,
+"end": 710,
+"id": "w1529"
+},
+{
+"text": "O",
+"start": 710,
+"end": 710.18,
+"id": "w1530"
+},
+{
+"text": "voo",
+"start": 710.18,
+"end": 710.49,
+"id": "w1531"
+},
+{
+"text": "de",
+"start": 710.49,
+"end": 710.74,
+"id": "w1532"
+},
+{
+"text": "volta",
+"start": 710.74,
+"end": 711.36,
+"id": "w1533"
+},
+{
+"text": "dele",
+"start": 711.36,
+"end": 711.85,
+"id": "w1534"
+},
+{
+"text": "foi",
+"start": 711.85,
+"end": 712.22,
+"id": "w1535"
+},
+{
+"text": "há",
+"start": 712.22,
+"end": 712.31,
+"id": "w1536"
+},
+{
+"text": "18",
+"start": 712.64,
+"end": 713.21,
+"id": "w1537"
+},
+{
+"text": "dias,",
+"start": 713.21,
+"end": 714,
+"id": "w1538"
+},
+{
+"text": "mas",
+"start": 714,
+"end": 714.23,
+"id": "w1539"
+},
+{
+"text": "ele",
+"start": 714.33,
+"end": 714.52,
+"id": "w1540"
+},
+{
+"text": "só",
+"start": 714.52,
+"end": 714.69,
+"id": "w1541"
+},
+{
+"text": "apareceu",
+"start": 714.69,
+"end": 715.38,
+"id": "w1542"
+},
+{
+"text": "hoje.",
+"start": 715.38,
+"end": 716,
+"id": "w1543"
+},
+{
+"text": "Onde",
+"start": 716.12,
+"end": 716.49,
+"id": "w1544"
+},
+{
+"text": "ele",
+"start": 716.49,
+"end": 716.86,
+"id": "w1545"
+},
+{
+"text": "esteve",
+"start": 716.86,
+"end": 717.6,
+"id": "w1546"
+},
+{
+"text": "por",
+"start": 717.6,
+"end": 717.97,
+"id": "w1547"
+},
+{
+"text": "18",
+"start": 717.97,
+"end": 718.71,
+"id": "w1548"
+},
+{
+"text": "dias",
+"start": 718.71,
+"end": 719.21,
+"id": "w1549"
+},
+{
+"text": "e",
+"start": 719.21,
+"end": 719.32,
+"id": "w1550"
+},
+{
+"text": "quem",
+"start": 719.32,
+"end": 719.77,
+"id": "w1551"
+},
+{
+"text": "ou",
+"start": 719.96,
+"end": 720.08,
+"id": "w1552"
+},
+{
+"text": "o",
+"start": 720.08,
+"end": 720.2,
+"id": "w1553"
+},
+{
+"text": "que",
+"start": 720.2,
+"end": 720.57,
+"id": "w1554"
+},
+{
+"text": "estava",
+"start": 720.57,
+"end": 721.29,
+"id": "w1555"
+},
+{
+"text": "esperando",
+"start": 721.32,
+"end": 722.41,
+"id": "w1556"
+},
+{
+"text": "o",
+"start": 722.47,
+"end": 722.55,
+"id": "w1557"
+},
+{
+"text": "momento",
+"start": 722.55,
+"end": 723.42,
+"id": "w1558"
+},
+{
+"text": "certo",
+"start": 723.42,
+"end": 724.04,
+"id": "w1559"
+},
+{
+"text": "para",
+"start": 724.04,
+"end": 724.54,
+"id": "w1560"
+},
+{
+"text": "sentar",
+"start": 724.54,
+"end": 725.28,
+"id": "w1561"
+},
+{
+"text": "na",
+"start": 725.28,
+"end": 725.52,
+"id": "w1562"
+},
+{
+"text": "mesa",
+"start": 725.64,
+"end": 726.03,
+"id": "w1563"
+},
+{
+"text": "dele?",
+"start": 726.03,
+"end": 726.75,
+"id": "w1564"
+},
+{
+"text": "Você",
+"start": 727.17,
+"end": 727.3,
+"id": "w1565"
+},
+{
+"text": "pegou",
+"start": 727.37,
+"end": 727.76,
+"id": "w1566"
+},
+{
+"text": "o",
+"start": 727.76,
+"end": 727.84,
+"id": "w1567"
+},
+{
+"text": "bilhete",
+"start": 727.84,
+"end": 728.42,
+"id": "w1568"
+},
+{
+"text": "com",
+"start": 728.42,
+"end": 728.67,
+"id": "w1569"
+},
+{
+"text": "a",
+"start": 728.67,
+"end": 728.75,
+"id": "w1570"
+},
+{
+"text": "mão",
+"start": 728.75,
+"end": 729,
+"id": "w1571"
+},
+{
+"text": "tremendo.",
+"start": 729,
+"end": 729.95,
+"id": "w1572"
+},
+{
+"text": "Amanhã",
+"start": 730.18,
+"end": 730.7,
+"id": "w1573"
+},
+{
+"text": "ele",
+"start": 730.7,
+"end": 731.05,
+"id": "w1574"
+},
+{
+"text": "volta.",
+"start": 731.05,
+"end": 732,
+"id": "w1575"
+},
+{
+"text": "Quem",
+"start": 732.17,
+"end": 732.3,
+"id": "w1576"
+},
+{
+"text": "volta?",
+"start": 732.37,
+"end": 733,
+"id": "w1577"
+},
+{
+"text": "O",
+"start": 733,
+"end": 733.18,
+"id": "w1578"
+},
+{
+"text": "Lucas",
+"start": 733.18,
+"end": 733.57,
+"id": "w1579"
+},
+{
+"text": "de",
+"start": 733.57,
+"end": 733.76,
+"id": "w1580"
+},
+{
+"text": "verdade",
+"start": 733.76,
+"end": 734.44,
+"id": "w1581"
+},
+{
+"text": "para",
+"start": 734.44,
+"end": 734.83,
+"id": "w1582"
+},
+{
+"text": "recuperar",
+"start": 734.83,
+"end": 735.7,
+"id": "w1583"
+},
+{
+"text": "o",
+"start": 735.7,
+"end": 735.79,
+"id": "w1584"
+},
+{
+"text": "lugar",
+"start": 735.79,
+"end": 736.27,
+"id": "w1585"
+},
+{
+"text": "dele?",
+"start": 736.27,
+"end": 737,
+"id": "w1586"
+},
+{
+"text": "Ou",
+"start": 737.17,
+"end": 737.23,
+"id": "w1587"
+},
+{
+"text": "o",
+"start": 737.23,
+"end": 737.3,
+"id": "w1588"
+},
+{
+"text": "outro",
+"start": 737.36,
+"end": 737.92,
+"id": "w1589"
+},
+{
+"text": "para",
+"start": 737.92,
+"end": 738.39,
+"id": "w1590"
+},
+{
+"text": "terminar",
+"start": 738.39,
+"end": 739.25,
+"id": "w1591"
+},
+{
+"text": "o",
+"start": 739.25,
+"end": 739.64,
+"id": "w1592"
+},
+{
+"text": "que",
+"start": 739.64,
+"end": 739.79,
+"id": "w1593"
+},
+{
+"text": "começou?",
+"start": 739.79,
+"end": 741,
+"id": "w1594"
+},
+{
+"text": "Você",
+"start": 741.18,
+"end": 741.4,
+"id": "w1595"
+},
+{
+"text": "olhou",
+"start": 741.4,
+"end": 741.88,
+"id": "w1596"
+},
+{
+"text": "para",
+"start": 741.88,
+"end": 742.28,
+"id": "w1597"
+},
+{
+"text": "a",
+"start": 742.29,
+"end": 742.37,
+"id": "w1598"
+},
+{
+"text": "cadeira",
+"start": 742.38,
+"end": 743.07,
+"id": "w1599"
+},
+{
+"text": "vazia",
+"start": 743.07,
+"end": 743.57,
+"id": "w1600"
+},
+{
+"text": "dele.",
+"start": 743.64,
+"end": 744,
+"id": "w1601"
+},
+{
+"text": "E pela",
+"start": 744.1,
+"end": 744.5,
+"id": "w1602"
+},
+{
+"text": "primeira",
+"start": 744.5,
+"end": 745.28,
+"id": "w1603"
+},
+{
+"text": "vez",
+"start": 745.29,
+"end": 745.59,
+"id": "w1604"
+},
+{
+"text": "você",
+"start": 745.59,
+"end": 745.99,
+"id": "w1605"
+},
+{
+"text": "teve",
+"start": 745.99,
+"end": 746.28,
+"id": "w1606"
+},
+{
+"text": "medo",
+"start": 746.64,
+"end": 746.79,
+"id": "w1607"
+},
+{
+"text": "de",
+"start": 746.79,
+"end": 746.95,
+"id": "w1608"
+},
+{
+"text": "ir",
+"start": 747.05,
+"end": 747.19,
+"id": "w1609"
+},
+{
+"text": "trabalhar",
+"start": 747.19,
+"end": 748.08,
+"id": "w1610"
+},
+{
+"text": "amanhã.",
+"start": 748.08,
+"end": 749,
+"id": "w1611"
+},
+{
+"text": "Agora",
+"start": 749.18,
+"end": 749.52,
+"id": "w1612"
+},
+{
+"text": "você",
+"start": 749.52,
+"end": 749.92,
+"id": "w1613"
+},
+{
+"text": "escolhe.",
+"start": 749.93,
+"end": 751,
+"id": "w1614"
+},
+{
+"text": "Opção",
+"start": 751.17,
+"end": 751.82,
+"id": "w1615"
+},
+{
+"text": "A.",
+"start": 751.82,
+"end": 752,
+"id": "w1616"
+},
+{
+"text": "Amanhã",
+"start": 752.18,
+"end": 752.52,
+"id": "w1617"
+},
+{
+"text": "você",
+"start": 752.52,
+"end": 752.86,
+"id": "w1618"
+},
+{
+"text": "vai",
+"start": 752.86,
+"end": 753.09,
+"id": "w1619"
+},
+{
+"text": "trabalhar",
+"start": 753.16,
+"end": 753.92,
+"id": "w1620"
+},
+{
+"text": "e",
+"start": 753.92,
+"end": 754,
+"id": "w1621"
+},
+{
+"text": "enfrenta",
+"start": 754.01,
+"end": 754.71,
+"id": "w1622"
+},
+{
+"text": "ele",
+"start": 754.71,
+"end": 754.96,
+"id": "w1623"
+},
+{
+"text": "na",
+"start": 755.05,
+"end": 755.14,
+"id": "w1624"
+},
+{
+"text": "frente",
+"start": 755.14,
+"end": 755.67,
+"id": "w1625"
+},
+{
+"text": "de",
+"start": 755.67,
+"end": 755.77,
+"id": "w1626"
+},
+{
+"text": "todo",
+"start": 755.96,
+"end": 756.19,
+"id": "w1627"
+},
+{
+"text": "mundo.",
+"start": 756.19,
+"end": 757,
+"id": "w1628"
+},
+{
+"text": "Opção",
+"start": 757.18,
+"end": 758.08,
+"id": "w1629"
+},
+{
+"text": "B.",
+"start": 758.16,
+"end": 759,
+"id": "w1630"
+},
+{
+"text": "Amanhã",
+"start": 759.18,
+"end": 759.6,
+"id": "w1631"
+},
+{
+"text": "você",
+"start": 759.64,
+"end": 760.07,
+"id": "w1632"
+},
+{
+"text": "falta,",
+"start": 760.07,
+"end": 760.81,
+"id": "w1633"
+},
+{
+"text": "segue",
+"start": 760.81,
+"end": 761.26,
+"id": "w1634"
+},
+{
+"text": "ele",
+"start": 761.64,
+"end": 761.68,
+"id": "w1635"
+},
+{
+"text": "até",
+"start": 761.68,
+"end": 761.95,
+"id": "w1636"
+},
+{
+"text": "a",
+"start": 762.05,
+"end": 762.1,
+"id": "w1637"
+},
+{
+"text": "casa",
+"start": 762.1,
+"end": 762.39,
+"id": "w1638"
+},
+{
+"text": "dele",
+"start": 762.53,
+"end": 763,
+"id": "w1639"
+},
+{
+"text": "e",
+"start": 763,
+"end": 763.08,
+"id": "w1640"
+},
+{
+"text": "descobre",
+"start": 763.12,
+"end": 764.01,
+"id": "w1641"
+},
+{
+"text": "onde",
+"start": 764.01,
+"end": 764.46,
+"id": "w1642"
+},
+{
+"text": "o",
+"start": 764.46,
+"end": 764.59,
+"id": "w1643"
+},
+{
+"text": "Lucas",
+"start": 764.59,
+"end": 765.14,
+"id": "w1644"
+},
+{
+"text": "de",
+"start": 765.14,
+"end": 765.36,
+"id": "w1645"
+},
+{
+"text": "verdade",
+"start": 765.36,
+"end": 765.61,
+"id": "w1646"
+},
+{
+"text": "está.",
+"start": 766.35,
+"end": 767,
+"id": "w1647"
+},
+{
+"text": "Comenta",
+"start": 767.17,
+"end": 767.77,
+"id": "w1648"
+},
+{
+"text": "A",
+"start": 767.77,
+"end": 767.87,
+"id": "w1649"
+},
+{
+"text": "ou",
+"start": 767.88,
+"end": 768.09,
+"id": "w1650"
+},
+{
+"text": "B,",
+"start": 768.16,
+"end": 768.43,
+"id": "w1651"
+},
+{
+"text": "porque",
+"start": 768.43,
+"end": 769.07,
+"id": "w1652"
+},
+{
+"text": "a",
+"start": 769.08,
+"end": 769.2,
+"id": "w1653"
+},
+{
+"text": "maioria",
+"start": 769.2,
+"end": 769.96,
+"id": "w1654"
+},
+{
+"text": "decide",
+"start": 770.05,
+"end": 770.63,
+"id": "w1655"
+},
+{
+"text": "o",
+"start": 770.63,
+"end": 770.74,
+"id": "w1656"
+},
+{
+"text": "capítulo",
+"start": 770.74,
+"end": 771.62,
+"id": "w1657"
+},
+{
+"text": "2.",
+"start": 771.62,
+"end": 772,
+"id": "w1658"
+},
+{
+"text": "E lembra",
+"start": 772.1,
+"end": 772.69,
+"id": "w1659"
+},
+{
+"text": "de",
+"start": 772.69,
+"end": 772.88,
+"id": "w1660"
+},
+{
+"text": "uma",
+"start": 772.88,
+"end": 773.19,
+"id": "w1661"
+},
+{
+"text": "coisa.",
+"start": 773.19,
+"end": 774,
+"id": "w1662"
+},
+{
+"text": "Se",
+"start": 774,
+"end": 774.18,
+"id": "w1663"
+},
+{
+"text": "amanhã",
+"start": 774.18,
+"end": 774.68,
+"id": "w1664"
+},
+{
+"text": "o",
+"start": 774.68,
+"end": 774.76,
+"id": "w1665"
+},
+{
+"text": "seu",
+"start": 774.76,
+"end": 775.01,
+"id": "w1666"
+},
+{
+"text": "colega",
+"start": 775.01,
+"end": 775.48,
+"id": "w1667"
+},
+{
+"text": "voltar",
+"start": 775.52,
+"end": 776.03,
+"id": "w1668"
+},
+{
+"text": "diferente,",
+"start": 776.03,
+"end": 776.95,
+"id": "w1669"
+},
+{
+"text": "não",
+"start": 777.05,
+"end": 777.39,
+"id": "w1670"
+},
+{
+"text": "pisca",
+"start": 777.5,
+"end": 778.23,
+"id": "w1671"
+},
+{
+"text": "de",
+"start": 778.33,
+"end": 778.66,
+"id": "w1672"
+},
+{
+"text": "volta.",
+"start": 778.66,
+"end": 780,
+"id": "w1673"
+}
+]

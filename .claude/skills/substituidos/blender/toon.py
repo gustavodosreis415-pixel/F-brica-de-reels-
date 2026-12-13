@@ -36,6 +36,8 @@ def configurar_render(scene, largura=1920, altura=1080, fps=24, borrador=False):
     ee = scene.eevee
     if hasattr(ee, "taa_render_samples"):
         ee.taa_render_samples = 16 if borrador else 64  # antialiasing (preferência: máxima nitidez)
+    if hasattr(ee, "shadow_pool_size"):
+        ee.shadow_pool_size = "1024"
     for attr in ("use_soft_shadows", "use_gtao"):
         if hasattr(ee, attr):
             setattr(ee, attr, True)

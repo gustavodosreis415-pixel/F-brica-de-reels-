@@ -1,0 +1,3524 @@
+{
+ "episodio": 1,
+ "titulo": "Substituídos — Capítulo 1",
+ "duracao_audio": 779.155,
+ "fps": 24,
+ "planos": [
+  {
+   "id": "P001",
+   "inicio": 0.0,
+   "fim": 7.37,
+   "duracao": 7.37,
+   "audio": "Seu colega voltou das férias hoje, mesmo rosto, mesma voz, mesma roupa de sempre,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas sentado à mesa em frente ao protagonista, olhos fixos no monitor; luz fria do monitor no rosto. Ele NÃO pisca.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "neutro, imóvel"
+   },
+   "enquadramento": "close-up frontal (POV do protagonista por cima do monitor)",
+   "camera": "dolly-in muito lento",
+   "objetos": [
+    "monitor",
+    "teclado",
+    "café cheio na mesa"
+   ],
+   "transicao": "início",
+   "sincronizacao": [
+    "sem piscar o plano todo",
+    "boca fechada (narração)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P002",
+   "inicio": 7.37,
+   "fim": 13.98,
+   "duracao": 6.61,
+   "audio": "mas há dez minutos ele está sentado na sua frente e ainda não piscou nenhuma vez.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Plano geral das duas mesas frente a frente: protagonista olha disfarçadamente por cima do monitor; Lucas digita.",
+   "emocao": {
+    "PROTAGONISTA": "desconfiado",
+    "LUCAS_SUBSTITUTO": "neutro"
+   },
+   "enquadramento": "plano médio lateral (perfil dos dois)",
+   "camera": "câmera fixa",
+   "objetos": [
+    "mesas frente a frente",
+    "monitores",
+    "relógio de parede"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Lucas digita em ritmo constante",
+    "Lucas não pisca"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P003",
+   "inicio": 13.98,
+   "fim": 20.78,
+   "duracao": 6.8,
+   "audio": "Você tenta não olhar, tenta trabalhar, mas tem alguma coisa errada e você sabe.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista tenta trabalhar: olha a própria tela, depois os olhos voltam para Lucas.",
+   "emocao": {
+    "PROTAGONISTA": "inquieto"
+   },
+   "enquadramento": "plano médio do protagonista (sobre o ombro de Lucas)",
+   "camera": "pan curto da tela para o rosto",
+   "objetos": [
+    "monitor do protagonista"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "olhar volta para Lucas em 'alguma coisa errada' (17.8)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P004",
+   "inicio": 20.78,
+   "fim": 27,
+   "duracao": 6.22,
+   "audio": "Vocês trabalham juntos há três anos, três anos de café ruim, de piada repetida,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_ORIGINAL"
+   ],
+   "acao": "Memória dos 3 anos (tom quente): os dois rindo com café ruim, Lucas fazendo careta para o café.",
+   "emocao": {
+    "PROTAGONISTA": "alegre",
+    "LUCAS_ORIGINAL": "alegre"
+   },
+   "enquadramento": "plano médio",
+   "camera": "travelling lateral suave",
+   "objetos": [
+    "canecas de café",
+    "copa"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Lucas ORIGINAL: expressivo, pisca normalmente"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P005",
+   "inicio": 27,
+   "fim": 30.6,
+   "duracao": 3.6,
+   "audio": "de sexta-feira contando os minutos para ir embora,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_ORIGINAL"
+   ],
+   "acao": "Memória: sexta-feira, os dois olham o relógio de parede, mochilas prontas.",
+   "emocao": {
+    "PROTAGONISTA": "ansioso-feliz",
+    "LUCAS_ORIGINAL": "impaciente-feliz"
+   },
+   "enquadramento": "plano geral",
+   "camera": "tilt do relógio para os dois",
+   "objetos": [
+    "relógio de parede 17:58",
+    "mochilas"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "relógio visível em 'contando os minutos' (28.0)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P006",
+   "inicio": 30.6,
+   "fim": 36.85,
+   "duracao": 6.25,
+   "audio": "ele sabe o seu nome, sabe a sua função, sabe até o que você fez ontem,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Presente: Lucas (substituto) sabe tudo: aparece na tela dele a ficha de função/escala; ele digita sem olhar o teclado.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "neutro"
+   },
+   "enquadramento": "close-up das mãos no teclado e tela",
+   "camera": "dolly lateral lento",
+   "objetos": [
+    "teclado",
+    "monitor"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "mãos com 5 dedos, sem atravessar o teclado"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P007",
+   "inicio": 36.85,
+   "fim": 45,
+   "duracao": 8.15,
+   "audio": "mas quando você fez a piada que vocês sempre fazem, ele só sorriu, um sorriso perfeito demais,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista faz a piada de sempre (gesto de 'arma de dedo'); Lucas responde só com um sorriso perfeito, simétrico, que dura demais.",
+   "emocao": {
+    "PROTAGONISTA": "brincalhão→confuso",
+    "LUCAS_SUBSTITUTO": "sorriso perfeito"
+   },
+   "enquadramento": "plano e contraplano rápido → close-up de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sorriso abre em 'sorriu' (40.6) e congela até 44.0",
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P008",
+   "inicio": 45,
+   "fim": 49.18,
+   "duracao": 4.18,
+   "audio": "ele conhece os seus dados, mas não lembra de você.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Close-up extremo dos olhos de Lucas refletindo a tela.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "vazio"
+   },
+   "enquadramento": "close-up extremo dos olhos",
+   "camera": "dolly-in quase imperceptível",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P009",
+   "inicio": 49.18,
+   "fim": 53.17,
+   "duracao": 3.99,
+   "audio": "Lucas, você não vai nem me cumprimentar?",
+   "falante": "PROTAGONISTA",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista, sorrindo, cobra o cumprimento ('Lucas, você não vai nem me cumprimentar?').",
+   "emocao": {
+    "PROTAGONISTA": "amigável"
+   },
+   "enquadramento": "plano médio do protagonista sobre o ombro de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync do PROTAGONISTA 49.2–52.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "PROTAGONISTA",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P010",
+   "inicio": 53.17,
+   "fim": 56.17,
+   "duracao": 3.0,
+   "audio": "Desculpa, a gente se conhece?",
+   "falante": "LUCAS_SUBSTITUTO",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Contraplano: Lucas responde educado e vazio ('Desculpa, a gente se conhece?'), cabeça inclina 4 quadros atrasada.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "educado, vazio"
+   },
+   "enquadramento": "plano médio de Lucas sobre o ombro do protagonista",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync de LUCAS 53.2–55.9",
+    "reação com atraso"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "LUCAS_SUBSTITUTO",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P011",
+   "inicio": 56.17,
+   "fim": 60.09,
+   "duracao": 3.92,
+   "audio": "Três anos trabalhando juntos, centenas de conversas.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Reação do protagonista: sorriso desmancha.",
+   "emocao": {
+    "PROTAGONISTA": "confuso→chocado"
+   },
+   "enquadramento": "close-up do protagonista",
+   "camera": "dolly-in lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sorriso some em 'centenas' (58.6)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P012",
+   "inicio": 60.09,
+   "fim": 67.18,
+   "duracao": 7.09,
+   "audio": "E naquele momento, Lucas olhava para você como se você fosse um completo estranho.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas olha para o protagonista como para um estranho: olhar educado, sem reconhecimento.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "estranho educado",
+    "PROTAGONISTA": "chocado"
+   },
+   "enquadramento": "plano sobre o ombro do protagonista",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P013",
+   "inicio": 67.18,
+   "fim": 76.88,
+   "duracao": 9.7,
+   "audio": "Você riu achando que era brincadeira, ele não riu de volta, ele só esperou você terminar, como quem espera um vídeo carregar,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista solta uma risada nervosa; Lucas não ri, só espera, imóvel.",
+   "emocao": {
+    "PROTAGONISTA": "riso nervoso",
+    "LUCAS_SUBSTITUTO": "imóvel"
+   },
+   "enquadramento": "plano médio lateral dos dois",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Lucas parado como 'vídeo carregando' 72.4–76.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P014",
+   "inicio": 76.88,
+   "fim": 82.18,
+   "duracao": 5.3,
+   "audio": "depois voltou a digitar, no mesmo ritmo, sem errar uma tecla.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas volta a digitar no mesmo ritmo exato.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "neutro"
+   },
+   "enquadramento": "close-up das mãos",
+   "camera": "câmera fixa",
+   "objetos": [
+    "teclado"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "dedos alternando em ritmo constante",
+    "sem errar tecla"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P015",
+   "inicio": 82.18,
+   "fim": 88.18,
+   "duracao": 6.0,
+   "audio": "Você olhou para o relógio, dez minutos, ele não tinha piscado nenhuma vez.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista olha o relógio de pulso/parede: 10 minutos.",
+   "emocao": {
+    "PROTAGONISTA": "tenso"
+   },
+   "enquadramento": "inserto do relógio de parede",
+   "camera": "tilt curto",
+   "objetos": [
+    "relógio de parede"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "ponteiro avança"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P016",
+   "inicio": 88.18,
+   "fim": 94,
+   "duracao": 5.82,
+   "audio": "Você começou a contar, um minuto, dois, cinco, nada.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista conta mentalmente (dedos batendo na mesa: 1, 2, 5); Lucas ao fundo, olhos abertos.",
+   "emocao": {
+    "PROTAGONISTA": "tenso"
+   },
+   "enquadramento": "plano sobre o ombro do protagonista, foco em Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "dedo bate em 'um' 90.3, 'dois' 91.5, 'cinco' 92.3"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P017",
+   "inicio": 94,
+   "fim": 100.18,
+   "duracao": 6.18,
+   "audio": "Os olhos dele estavam abertos, fixos na tela, brilhando com a luz do monitor.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Close nos olhos de Lucas: brilho azul do monitor refletido; pupila fixa.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "vazio"
+   },
+   "enquadramento": "close-up extremo",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P018",
+   "inicio": 100.18,
+   "fim": 108.99,
+   "duracao": 8.81,
+   "audio": "Gente de verdade, pisca, gente de verdade desvia o olhar, gente de verdade cansa, ele não.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [],
+   "acao": "O escritório ao redor: colegas piscam, desviam o olhar, se espreguiçam (contraste).",
+   "emocao": {},
+   "enquadramento": "plano geral do escritório",
+   "camera": "travelling lento",
+   "objetos": [
+    "colegas anônimos"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "figurantes piscando de forma variada (não sincronizada)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P019",
+   "inicio": 108.99,
+   "fim": 113.18,
+   "duracao": 4.19,
+   "audio": "Na hora do almoço, todo mundo desceu, ele ficou.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Hora do almoço: colegas pegam bolsas e saem em direção ao elevador; Lucas continua sentado.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "imóvel"
+   },
+   "enquadramento": "plano geral",
+   "camera": "câmera fixa",
+   "objetos": [
+    "bolsas",
+    "porta do corredor"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "figurantes andando sem deslizar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P020",
+   "inicio": 113.18,
+   "fim": 119.17,
+   "duracao": 5.99,
+   "audio": "Você perguntou se ele não ia comer, ele respondeu que já tinha comido,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista, já de pé com a mochila, pergunta se ele não vai comer; Lucas responde sem tirar os olhos da tela.",
+   "emocao": {
+    "PROTAGONISTA": "cauteloso",
+    "LUCAS_SUBSTITUTO": "neutro"
+   },
+   "enquadramento": "plano médio",
+   "camera": "câmera fixa",
+   "objetos": [
+    "mochila no ombro direito do protagonista"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Lucas só fala (sem som próprio): boca parada, narração"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P021",
+   "inicio": 119.17,
+   "fim": 125,
+   "duracao": 5.83,
+   "audio": "mas o café dele estava na mesa desde manhã, cheio, frio, intocado.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Inserto: o café de Lucas cheio, frio, intocado, sem vapor.",
+   "emocao": {},
+   "enquadramento": "inserto close da caneca",
+   "camera": "dolly-in lento",
+   "objetos": [
+    "caneca cheia"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "café sem vapor"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P022",
+   "inicio": 125,
+   "fim": 131.18,
+   "duracao": 6.18,
+   "audio": "O celular dele tocou três vezes, três vezes, e ele não olhou nenhuma.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Celular de Lucas vibra/toca na mesa 3 vezes; ele não olha.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "imóvel"
+   },
+   "enquadramento": "plano com celular em primeiro plano, Lucas ao fundo",
+   "camera": "câmera fixa",
+   "objetos": [
+    "celular de Lucas na mesa"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "toques/vibrações em 126.2, 127.7, 128.8",
+    "celular não se move de lugar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P023",
+   "inicio": 131.18,
+   "fim": 141.17,
+   "duracao": 9.99,
+   "audio": "Quem volta de férias não olha o celular? Quem volta de férias não mostra foto, não conta história, não reclama do voo?",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista observa, perguntas na cabeça.",
+   "emocao": {
+    "PROTAGONISTA": "desconfiado"
+   },
+   "enquadramento": "close-up do protagonista",
+   "camera": "pan leve",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P024",
+   "inicio": 141.17,
+   "fim": 149.08,
+   "duracao": 7.91,
+   "audio": "Ele não contou nada, porque talvez ele não tenha ido a lugar nenhum, ou talvez ele não tenha voltado.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas de perfil, luz da janela recortando; nenhum objeto pessoal de viagem na mesa.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "neutro"
+   },
+   "enquadramento": "plano médio de perfil",
+   "camera": "dolly-out lento (revela a mesa vazia de lembranças)",
+   "objetos": [
+    "mesa sem foto de viagem"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P025",
+   "inicio": 149.08,
+   "fim": 152.17,
+   "duracao": 3.09,
+   "audio": "E aí, como foram as férias? Foi para a praia mesmo?",
+   "falante": "PROTAGONISTA",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista pergunta das férias e da praia.",
+   "emocao": {
+    "PROTAGONISTA": "forçando naturalidade"
+   },
+   "enquadramento": "plano sobre o ombro de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync do PROTAGONISTA 149.1–151.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "PROTAGONISTA",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P026",
+   "inicio": 152.17,
+   "fim": 155.17,
+   "duracao": 3.0,
+   "audio": "Foram boas, obrigado por perguntar.",
+   "falante": "LUCAS_SUBSTITUTO",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas: 'Foram boas, obrigado por perguntar.' Sorriso de atendimento.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "sorriso educado"
+   },
+   "enquadramento": "plano médio de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync de LUCAS 152.2–154.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "LUCAS_SUBSTITUTO",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P027",
+   "inicio": 155.17,
+   "fim": 165.18,
+   "duracao": 10.01,
+   "audio": "Foram boas, só isso, sem detalhe, sem nome de cidade, sem reclamação do hotel, uma resposta de formulário.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista processa a resposta de formulário.",
+   "emocao": {
+    "PROTAGONISTA": "desconfiado"
+   },
+   "enquadramento": "close-up do protagonista",
+   "camera": "dolly-in lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P028",
+   "inicio": 165.18,
+   "fim": 170.17,
+   "duracao": 4.99,
+   "audio": "Você sentiu um frio na barriga, não era medo ainda.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Frio na barriga: protagonista se encosta na cadeira, mão no estômago.",
+   "emocao": {
+    "PROTAGONISTA": "apreensivo"
+   },
+   "enquadramento": "plano médio",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P029",
+   "inicio": 170.17,
+   "fim": 180,
+   "duracao": 9.83,
+   "audio": "Era aquela sensação de quando você entra em casa e sabe que alguém mexeu nas suas coisas. Tudo no lugar, mas nada no lugar.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Olhar do protagonista percorre a própria mesa: tudo no lugar, mas a caneta mudou de lado.",
+   "emocao": {
+    "PROTAGONISTA": "apreensivo"
+   },
+   "enquadramento": "plano detalhe da mesa do protagonista",
+   "camera": "travelling lento sobre a mesa",
+   "objetos": [
+    "caneta",
+    "porta-retrato"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "objetos parados no lugar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P030",
+   "inicio": 180,
+   "fim": 187,
+   "duracao": 7,
+   "audio": "À tarde, a impressora fez barulho e todo mundo olhou, todo mundo, menos ele.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "A impressora faz barulho; todos olham para ela, menos Lucas.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "imóvel"
+   },
+   "enquadramento": "plano geral com impressora ao fundo",
+   "camera": "câmera fixa",
+   "objetos": [
+    "impressora"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "cabeças dos figurantes viram em 'barulho' (182.6)",
+    "Lucas não vira"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P031",
+   "inicio": 187,
+   "fim": 196,
+   "duracao": 9,
+   "audio": "A chefe chamou o nome dele duas vezes. Na segunda, ele respondeu, mas demorou um segundo a mais do que deveria,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "MARIANA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Mariana, da porta da sala dela, chama Lucas duas vezes; na segunda, ele responde atrasado.",
+   "emocao": {
+    "MARIANA": "séria",
+    "LUCAS_SUBSTITUTO": "atraso"
+   },
+   "enquadramento": "plano médio de Mariana → contraplano de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Mariana chama em 188.2 e 189.9 (gesto, sem fala gravada)",
+    "Lucas vira só em 192.6"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P032",
+   "inicio": 196,
+   "fim": 204.18,
+   "duracao": 8.18,
+   "audio": "como se estivesse traduzindo, como se o nome não fosse dele e ele precisasse lembrar de responder.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Close de Lucas: a cabeça vira um segundo tarde, como quem traduz.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "processando"
+   },
+   "enquadramento": "close-up",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "rotação de cabeça lenta, sem tremer"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P033",
+   "inicio": 204.18,
+   "fim": 211,
+   "duracao": 6.82,
+   "audio": "Você decidiu testar, uma pergunta simples que só o Lucas de verdade saberia responder.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista decide testar: aproxima a cadeira.",
+   "emocao": {
+    "PROTAGONISTA": "determinado"
+   },
+   "enquadramento": "plano médio",
+   "camera": "dolly-in",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P034",
+   "inicio": 211,
+   "fim": 216.17,
+   "duracao": 5.17,
+   "audio": "No ano passado, vocês ficaram presos no elevador por 40 minutos.",
+   "falante": "narrador",
+   "ambiente": "elevador",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_ORIGINAL"
+   ],
+   "acao": "FLASHBACK (ano passado, luz amarelada): elevador parado, luz de emergência; Lucas original sentado no chão em pânico.",
+   "emocao": {
+    "LUCAS_ORIGINAL": "pânico",
+    "PROTAGONISTA": "preocupado"
+   },
+   "enquadramento": "plano geral do interior do elevador",
+   "camera": "câmera fixa",
+   "objetos": [
+    "painel do elevador",
+    "luz de emergência"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Lucas original respira rápido"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P035",
+   "inicio": 216.17,
+   "fim": 221.13,
+   "duracao": 4.96,
+   "audio": "Ele teve pânico, você fez ele rir contando a história do seu cachorro.",
+   "falante": "narrador",
+   "ambiente": "elevador",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_ORIGINAL"
+   ],
+   "acao": "Protagonista conta a história do cachorro; Lucas ri, aliviado.",
+   "emocao": {
+    "PROTAGONISTA": "acolhedor",
+    "LUCAS_ORIGINAL": "riso"
+   },
+   "enquadramento": "plano médio dos dois sentados",
+   "camera": "travelling lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Lucas ri em 'rir' (218.0)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P036",
+   "inicio": 221.13,
+   "fim": 225.17,
+   "duracao": 4.04,
+   "audio": "Ninguém mais sabe disso. Ninguém.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Volta ao presente: close do protagonista.",
+   "emocao": {
+    "PROTAGONISTA": "determinado"
+   },
+   "enquadramento": "close-up",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P037",
+   "inicio": 225.17,
+   "fim": 231.18,
+   "duracao": 6.01,
+   "audio": "Lucas, lembra do dia do elevador? 40 minutos presos. Você quase desmaiou.",
+   "falante": "PROTAGONISTA",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista pergunta do elevador.",
+   "emocao": {
+    "PROTAGONISTA": "testando"
+   },
+   "enquadramento": "plano sobre o ombro de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync do PROTAGONISTA 225.2–230.8"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "PROTAGONISTA",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P038",
+   "inicio": 231.18,
+   "fim": 234.17,
+   "duracao": 2.99,
+   "audio": "Lembro, foi engraçado.",
+   "falante": "LUCAS_SUBSTITUTO",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas: 'Lembro, foi engraçado.' Sorriso correto, olhos frios.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "sorriso perfeito"
+   },
+   "enquadramento": "close-up de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync de LUCAS 231.2–233.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "LUCAS_SUBSTITUTO",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P039",
+   "inicio": 234.17,
+   "fim": 240.16,
+   "duracao": 5.99,
+   "audio": "Ele lembrou do fato, mas não lembrou do medo, não lembrou do cachorro, não lembrou de",
+   "falante": "narrador",
+   "ambiente": "elevador",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_ORIGINAL"
+   ],
+   "acao": "Flash curto: a mão do protagonista no ombro do Lucas original, dizendo que vai ficar tudo bem.",
+   "emocao": {
+    "PROTAGONISTA": "acolhedor",
+    "LUCAS_ORIGINAL": "medo"
+   },
+   "enquadramento": "close da mão no ombro",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "mão apoiada no ombro (contato)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P040",
+   "inicio": 240.16,
+   "fim": 248.11,
+   "duracao": 7.95,
+   "audio": "você segurando o ombro dele dizendo que ia ficar tudo bem. Ele tem os dados, não tem a memória e",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Presente: protagonista percebe — dados sem memória.",
+   "emocao": {
+    "PROTAGONISTA": "medo crescente"
+   },
+   "enquadramento": "close-up",
+   "camera": "dolly-in lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P041",
+   "inicio": 248.11,
+   "fim": 251.17,
+   "duracao": 3.06,
+   "audio": "foi aí que o seu celular vibrou.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "O celular do protagonista vibra na mesa.",
+   "emocao": {
+    "PROTAGONISTA": "susto"
+   },
+   "enquadramento": "inserto do celular vibrando",
+   "camera": "câmera fixa",
+   "objetos": [
+    "celular do protagonista"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "vibração em 'vibrou' (250.3)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P042",
+   "inicio": 251.17,
+   "fim": 257.64,
+   "duracao": 6.47,
+   "audio": "Uma mensagem do número dele, só uma frase. Eu não voltei das férias.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Tela do celular: mensagem do número do Lucas — 'Eu não voltei das férias.'",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "inserto da tela do celular (mão do protagonista)",
+   "camera": "dolly-in lento",
+   "objetos": [
+    "celular na mão direita"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "texto da mensagem aparece em 255.2"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P043",
+   "inicio": 257.64,
+   "fim": 261.18,
+   "duracao": 3.54,
+   "audio": "Você levantou os olhos lentamente.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista levanta os olhos lentamente.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "close-up do protagonista",
+   "camera": "tilt para cima",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "olhos sobem em 'lentamente' (259.5)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P044",
+   "inicio": 261.18,
+   "fim": 270.15,
+   "duracao": 8.97,
+   "audio": "Lucas tinha parado de digitar. Pela primeira vez no dia inteiro, ele estava olhando diretamente para você, sem piscar.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas parou de digitar e olha diretamente para a câmera (o 'você'), sem piscar.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "olhar fixo"
+   },
+   "enquadramento": "close-up frontal POV",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "mãos param em 'parado' (262.1)",
+    "cabeça gira para a câmera",
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P045",
+   "inicio": 270.15,
+   "fim": 279.07,
+   "duracao": 8.92,
+   "audio": "E ele sorriu, o mesmo sorriso perfeito, como se soubesse exatamente o que você acabou de ler.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Ele sorri o mesmo sorriso perfeito.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "sorriso perfeito"
+   },
+   "enquadramento": "close-up extremo",
+   "camera": "dolly-in lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sorriso abre em 'sorriu' (270.6)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P046",
+   "inicio": 279.07,
+   "fim": 285.17,
+   "duracao": 6.1,
+   "audio": "Às 11 da manhã, Mariana, a chefe de vocês, passou pela mesa dele com uma pasta na mão.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "MARIANA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Mariana atravessa o escritório com uma pasta e para na mesa de Lucas.",
+   "emocao": {
+    "MARIANA": "profissional"
+   },
+   "enquadramento": "plano geral acompanhando Mariana",
+   "camera": "travelling lateral",
+   "objetos": [
+    "pasta na mão esquerda de Mariana"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "passos sem deslizar",
+    "pasta não troca de mão"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P047",
+   "inicio": 285.17,
+   "fim": 293.17,
+   "duracao": 8.0,
+   "audio": "Ela sorriu, perguntou das férias e ele respondeu tudo certo, na ordem certa, com as palavras certas.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "MARIANA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Mariana sorri e pergunta das férias; Lucas responde em ordem perfeita.",
+   "emocao": {
+    "MARIANA": "simpática",
+    "LUCAS_SUBSTITUTO": "correto"
+   },
+   "enquadramento": "plano médio dos dois",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "narração: sem lip-sync de Lucas"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P048",
+   "inicio": 293.17,
+   "fim": 297.17,
+   "duracao": 4.0,
+   "audio": "Mas você percebeu uma coisa que ela não percebeu.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista observa da sua mesa.",
+   "emocao": {
+    "PROTAGONISTA": "atento"
+   },
+   "enquadramento": "close-up",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P049",
+   "inicio": 297.17,
+   "fim": 305.4,
+   "duracao": 8.23,
+   "audio": "Ele chamou Mariana pelo nome completo. Ninguém no escritório chama Mariana pelo nome completo. Nem o diretor.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "MARIANA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas chama Mariana pelo nome completo; ela estranha um instante.",
+   "emocao": {
+    "MARIANA": "surpresa leve",
+    "LUCAS_SUBSTITUTO": "neutro"
+   },
+   "enquadramento": "plano médio de Mariana",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P050",
+   "inicio": 305.4,
+   "fim": 315.17,
+   "duracao": 9.77,
+   "audio": "Ela riu, achando que era brincadeira e foi embora. Ele continuou olhando para ela por dois segundos a mais do que deveria,",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "MARIANA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Mariana ri e vai embora; Lucas a acompanha com o olhar dois segundos a mais.",
+   "emocao": {
+    "MARIANA": "riso",
+    "LUCAS_SUBSTITUTO": "observando"
+   },
+   "enquadramento": "plano sobre o ombro de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "cabeça de Lucas acompanha Mariana até 314.3"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P051",
+   "inicio": 315.17,
+   "fim": 319.18,
+   "duracao": 4.01,
+   "audio": "como se estivesse guardando o rosto dela em algum lugar.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Close de Lucas 'guardando o rosto' dela.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "estudando"
+   },
+   "enquadramento": "close-up de perfil",
+   "camera": "dolly-in lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P052",
+   "inicio": 319.18,
+   "fim": 324.18,
+   "duracao": 5.0,
+   "audio": "Lucas, preciso daquele relatório até as quatro, tá?",
+   "falante": "MARIANA",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "MARIANA"
+   ],
+   "acao": "Mariana, já à porta da sala dela: 'Lucas, preciso daquele relatório até as quatro, tá?'",
+   "emocao": {
+    "MARIANA": "profissional"
+   },
+   "enquadramento": "plano médio de Mariana",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync de MARIANA 319.2–323.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "MARIANA",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P053",
+   "inicio": 324.18,
+   "fim": 326.95,
+   "duracao": 2.77,
+   "audio": "Claro, Mariana. Já está quase pronto.",
+   "falante": "LUCAS_SUBSTITUTO",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas: 'Claro, Mariana. Já está quase pronto.'",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "correto"
+   },
+   "enquadramento": "plano médio de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync de LUCAS 324.2–326.8"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "LUCAS_SUBSTITUTO",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P054",
+   "inicio": 326.95,
+   "fim": 339.1,
+   "duracao": 12.15,
+   "audio": "O relatório ficou pronto às 11 e 20, um trabalho que levava o dia inteiro. Sem erro, sem revisão, com gráficos que ele nunca soube fazer.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Tela de Lucas: relatório completo com gráficos; relógio da tela 11:20.",
+   "emocao": {},
+   "enquadramento": "inserto do monitor",
+   "camera": "travelling sobre a tela",
+   "objetos": [
+    "monitor com gráficos"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "relógio 11:20 visível"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P055",
+   "inicio": 339.1,
+   "fim": 348.17,
+   "duracao": 9.07,
+   "audio": "Bia, a colega da mesa ao lado, olhou para você e fez uma careta, como quem diz. O que deu nele? Você deu de ombros.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "BIA",
+    "PROTAGONISTA"
+   ],
+   "acao": "Bia, na mesa ao lado do protagonista, olha para ele e faz careta: 'o que deu nele?'.",
+   "emocao": {
+    "BIA": "careta",
+    "PROTAGONISTA": "dá de ombros"
+   },
+   "enquadramento": "plano médio dos dois",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "careta em 343.5",
+    "ombros sobem em 'ombros' (347.6)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P056",
+   "inicio": 348.17,
+   "fim": 358.12,
+   "duracao": 9.95,
+   "audio": "Mas por dentro, você já estava contando os sinais. Não pisca, não come, não olha o celular, trabalha rápido demais.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista conta os sinais nos dedos, discretamente sob a mesa.",
+   "emocao": {
+    "PROTAGONISTA": "tenso"
+   },
+   "enquadramento": "close das mãos sob a mesa → rosto",
+   "camera": "tilt para cima",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "dedo por item: pisca 352.2, come 353.0, celular 353.9, rápido 355.6"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P057",
+   "inicio": 358.12,
+   "fim": 362,
+   "duracao": 3.88,
+   "audio": "Sabe tudo menos quem você é para ele.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas ao fundo, desfocado, imóvel.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "imóvel"
+   },
+   "enquadramento": "plano médio",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P058",
+   "inicio": 362,
+   "fim": 369,
+   "duracao": 7,
+   "audio": "Na hora do almoço, você desceu sozinho e ligou para o número dele, só para ver o que acontecia.",
+   "falante": "narrador",
+   "ambiente": "saguao",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Térreo do prédio: protagonista sozinho liga para o número de Lucas.",
+   "emocao": {
+    "PROTAGONISTA": "decidido"
+   },
+   "enquadramento": "plano médio",
+   "camera": "câmera fixa",
+   "objetos": [
+    "celular na mão direita"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "celular encostado no ouvido"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P059",
+   "inicio": 369,
+   "fim": 375,
+   "duracao": 6,
+   "audio": "O celular dele tocou na mesa vazia três vezes e caiu na caixa postal.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [],
+   "acao": "Escritório vazio: o celular de Lucas toca na mesa vazia, três vezes.",
+   "emocao": {},
+   "enquadramento": "plano geral da mesa vazia",
+   "camera": "dolly-in lento",
+   "objetos": [
+    "celular de Lucas na mesa"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "três toques: 369.2, 371.9, 372.3"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P060",
+   "inicio": 375,
+   "fim": 385.96,
+   "duracao": 10.96,
+   "audio": "A voz da caixa postal era dele, a de verdade, gravada há anos, rindo no final da mensagem. Aquela risada você conhecia.",
+   "falante": "narrador",
+   "ambiente": "saguao",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista ouve a caixa postal com a voz verdadeira do Lucas, rindo.",
+   "emocao": {
+    "PROTAGONISTA": "comovido→assustado"
+   },
+   "enquadramento": "close-up",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P061",
+   "inicio": 385.96,
+   "fim": 392.08,
+   "duracao": 6.12,
+   "audio": "O homem sentado na sua frente não tinha rido nenhuma vez o dia inteiro.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Imagem de Lucas substituto sem expressão, contraste com o riso lembrado.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "vazio"
+   },
+   "enquadramento": "close-up",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P062",
+   "inicio": 392.08,
+   "fim": 396.11,
+   "duracao": 4.03,
+   "audio": "Bia, você notou alguma coisa estranha no Lucas hoje?",
+   "falante": "PROTAGONISTA",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "BIA"
+   ],
+   "acao": "Na copa, protagonista pergunta a Bia se ela notou algo.",
+   "emocao": {
+    "PROTAGONISTA": "cauteloso"
+   },
+   "enquadramento": "plano médio dos dois na copa",
+   "camera": "câmera fixa",
+   "objetos": [
+    "copa",
+    "cafeteira"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync do PROTAGONISTA 392.1–395.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "PROTAGONISTA",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P063",
+   "inicio": 396.11,
+   "fim": 407.18,
+   "duracao": 11.07,
+   "audio": "Bia pensou um pouco, mexendo no café. Diz que ele parecia descansado demais, que férias boas fazem isso com as pessoas.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "BIA",
+    "PROTAGONISTA"
+   ],
+   "acao": "Bia pensa mexendo o café e responde (narrado).",
+   "emocao": {
+    "BIA": "despreocupada"
+   },
+   "enquadramento": "plano médio de Bia",
+   "camera": "câmera fixa",
+   "objetos": [
+    "caneca e colher de Bia"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "colher gira dentro da caneca"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P064",
+   "inicio": 407.18,
+   "fim": 410.17,
+   "duracao": 2.99,
+   "audio": "Você quase acreditou, quase.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista quase acredita.",
+   "emocao": {
+    "PROTAGONISTA": "aliviado-duvidoso"
+   },
+   "enquadramento": "close-up",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P065",
+   "inicio": 410.17,
+   "fim": 419.17,
+   "duracao": 9.0,
+   "audio": "Até voltar para a mesa e encontrar o seu computador ligado com um documento aberto que você não tinha aberto.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista volta à mesa: computador ligado com documento aberto.",
+   "emocao": {
+    "PROTAGONISTA": "surpreso"
+   },
+   "enquadramento": "plano sobre o ombro do protagonista",
+   "camera": "dolly-in",
+   "objetos": [
+    "monitor do protagonista"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P066",
+   "inicio": 419.17,
+   "fim": 426.1,
+   "duracao": 6.93,
+   "audio": "Era a sua ficha na empresa, nome, endereço, telefone, contato de emergência.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Tela: a ficha dele na empresa (nome, endereço, telefone, contato de emergência).",
+   "emocao": {},
+   "enquadramento": "inserto do monitor",
+   "camera": "tilt lento pela tela",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "campos aparecem em ordem: 421.6, 421.9, 423.0, 423.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P067",
+   "inicio": 426.1,
+   "fim": 433.18,
+   "duracao": 7.08,
+   "audio": "E no canto da tela, o cursor se mexendo sozinho por um segundo antes de parar.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [],
+   "acao": "O cursor se mexe sozinho um segundo e para.",
+   "emocao": {},
+   "enquadramento": "inserto extremo do cursor",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "cursor mexe 428.6–431.3"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P068",
+   "inicio": 433.18,
+   "fim": 444.18,
+   "duracao": 11.0,
+   "audio": "Você olhou para o Lucas, ele estava digitando, calmo, como se nada tivesse acontecido. Como se não tivesse acabado de ler tudo sobre você.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista olha para Lucas, que digita calmo.",
+   "emocao": {
+    "PROTAGONISTA": "medo",
+    "LUCAS_SUBSTITUTO": "calmo"
+   },
+   "enquadramento": "plano sobre o ombro do protagonista",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P069",
+   "inicio": 444.18,
+   "fim": 446.95,
+   "duracao": 2.77,
+   "audio": "Você não disse nada, ele também não.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Os dois em silêncio.",
+   "emocao": {
+    "PROTAGONISTA": "medo",
+    "LUCAS_SUBSTITUTO": "imóvel"
+   },
+   "enquadramento": "plano lateral dos dois",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P070",
+   "inicio": 446.95,
+   "fim": 456.95,
+   "duracao": 10.0,
+   "audio": "O escritório inteiro continuava trabalhando, teclados, telefones, gente rindo na copa. Como se nada estivesse acontecendo.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [],
+   "acao": "O escritório ao redor continua: teclados, telefones, gente rindo na copa.",
+   "emocao": {},
+   "enquadramento": "plano geral",
+   "camera": "travelling lento",
+   "objetos": [
+    "figurantes"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "figurantes com ações variadas"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P071",
+   "inicio": 456.95,
+   "fim": 461.17,
+   "duracao": 4.22,
+   "audio": "Só vocês dois, parados, um olhando para o outro.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Os dois parados, um olhando para o outro.",
+   "emocao": {
+    "PROTAGONISTA": "medo",
+    "LUCAS_SUBSTITUTO": "fixo"
+   },
+   "enquadramento": "plano lateral simétrico",
+   "camera": "dolly-in muito lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sem piscar (Lucas)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P072",
+   "inicio": 461.17,
+   "fim": 467.96,
+   "duracao": 6.79,
+   "audio": "Aí ele falou, baixinho, para só você ouvir. Você recebeu a mensagem, não foi?",
+   "falante": "LUCAS_SUBSTITUTO",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas inclina-se e fala baixinho: 'Você recebeu a mensagem, não foi?'",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "calmo ameaçador"
+   },
+   "enquadramento": "close-up de Lucas",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync de LUCAS 465.2–467.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "LUCAS_SUBSTITUTO",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P073",
+   "inicio": 467.96,
+   "fim": 477.18,
+   "duracao": 9.22,
+   "audio": "O seu coração disparou, como ele sabia? A mensagem era do número dele, mas ele não tinha tocado no celular o dia inteiro.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "O coração dispara: protagonista congela.",
+   "emocao": {
+    "PROTAGONISTA": "pânico contido"
+   },
+   "enquadramento": "close-up extremo",
+   "camera": "dolly-in",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P074",
+   "inicio": 477.18,
+   "fim": 485.18,
+   "duracao": 8.0,
+   "audio": "Você olhou para a mesa dele, o celular estava lá, apagado, do mesmo jeito que ele deixou de manhã.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "O celular de Lucas apagado na mesa, onde ficou de manhã.",
+   "emocao": {},
+   "enquadramento": "inserto do celular",
+   "camera": "câmera fixa",
+   "objetos": [
+    "celular de Lucas (mesma posição)"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "continuidade: mesma posição do plano 125.0"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P075",
+   "inicio": 485.18,
+   "fim": 492.18,
+   "duracao": 7.0,
+   "audio": "Então quem mandou a mensagem? E se quem mandou foi o Lucas de verdade, onde ele está?",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista pensa: quem mandou? onde está o verdadeiro?",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "close-up",
+   "camera": "pan lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P076",
+   "inicio": 492.18,
+   "fim": 501.17,
+   "duracao": 8.99,
+   "audio": "Preso em algum lugar, vendo tudo sem poder voltar? Ou a mensagem foi uma armadilha para ver como você reagia?",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista relê a mensagem 'Eu não voltei das férias' no celular, escondido sob a mesa.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "inserto do celular sob a mesa",
+   "camera": "câmera fixa",
+   "objetos": [
+    "celular na mão direita"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P077",
+   "inicio": 501.17,
+   "fim": 507.17,
+   "duracao": 6.0,
+   "audio": "Você precisava sair dali. Inventou uma desculpa, pegou a mochila e foi para o banheiro.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista pega a mochila e sai em direção ao corredor.",
+   "emocao": {
+    "PROTAGONISTA": "fuga controlada"
+   },
+   "enquadramento": "plano médio",
+   "camera": "câmera acompanha",
+   "objetos": [
+    "mochila no ombro direito"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "pega a mochila em 'pegou' (504.5)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P078",
+   "inicio": 507.17,
+   "fim": 513.18,
+   "duracao": 6.01,
+   "audio": "Trancou a porta, respirou e mandou uma mensagem de volta para o número dele.",
+   "falante": "narrador",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "No banheiro, protagonista tranca a porta e digita no celular.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "plano médio",
+   "camera": "câmera fixa",
+   "objetos": [
+    "trinco da porta",
+    "celular"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "trinco gira em 'Trancou' (507.2)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P079",
+   "inicio": 513.18,
+   "fim": 522.13,
+   "duracao": 8.95,
+   "audio": "Quem é você? A resposta veio em três segundos. Eu sou o Lucas, o que está aí do seu lado não sou eu.",
+   "falante": "narrador",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Tela do celular: 'Quem é você?' enviado; resposta em 3 segundos.",
+   "emocao": {},
+   "enquadramento": "inserto da tela",
+   "camera": "câmera fixa",
+   "objetos": [
+    "celular"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "resposta aparece em 518.0"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P080",
+   "inicio": 522.13,
+   "fim": 525.17,
+   "duracao": 3.04,
+   "audio": "E ele sabe que você sabe.",
+   "falante": "narrador",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista lê, aterrorizado.",
+   "emocao": {
+    "PROTAGONISTA": "terror"
+   },
+   "enquadramento": "close-up",
+   "camera": "dolly-in",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P081",
+   "inicio": 525.17,
+   "fim": 532.1,
+   "duracao": 6.93,
+   "audio": "Você ouviu passos no corredor, pararam na porta do banheiro, três batidas, devagar.",
+   "falante": "narrador",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Sombra de pés sob a porta: passos param; três batidas lentas.",
+   "emocao": {
+    "PROTAGONISTA": "terror"
+   },
+   "enquadramento": "plano da porta (fresta embaixo)",
+   "camera": "câmera fixa",
+   "objetos": [
+    "porta do banheiro"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "batidas em 529.3, 529.8, 531.0"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P082",
+   "inicio": 532.1,
+   "fim": 540.17,
+   "duracao": 8.07,
+   "audio": "E a voz dele, do outro lado, calma demais. Você está bem? Quer que eu chame alguém?",
+   "falante": "LUCAS_SUBSTITUTO",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Voz de Lucas do outro lado (fora de quadro): 'Você está bem? Quer que eu chame alguém?'",
+   "emocao": {
+    "PROTAGONISTA": "terror"
+   },
+   "enquadramento": "close-up do protagonista encostado na porta",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Lucas fora de quadro: sem lip-sync"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P083",
+   "inicio": 540.17,
+   "fim": 549.18,
+   "duracao": 9.01,
+   "audio": "Você não respondeu. O celular vibrou de novo. Outra mensagem, não responde. Ele está aprendendo a sua voz.",
+   "falante": "narrador",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Celular vibra: 'Não responde. Ele está aprendendo a sua voz.'",
+   "emocao": {
+    "PROTAGONISTA": "terror"
+   },
+   "enquadramento": "inserto da tela",
+   "camera": "câmera fixa",
+   "objetos": [
+    "celular"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "vibração em 541.7"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P084",
+   "inicio": 549.18,
+   "fim": 556.17,
+   "duracao": 6.99,
+   "audio": "Você olhou para o espelho, o seu rosto estava branco e aí você entendeu a pior parte.",
+   "falante": "narrador",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista olha no espelho: rosto pálido.",
+   "emocao": {
+    "PROTAGONISTA": "terror"
+   },
+   "enquadramento": "plano do reflexo no espelho",
+   "camera": "dolly-in lento",
+   "objetos": [
+    "espelho",
+    "pia"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "reflexo coerente com a posição"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P085",
+   "inicio": 556.17,
+   "fim": 563.17,
+   "duracao": 7.0,
+   "audio": "Se ele está aprendendo a sua voz, é porque o próximo da lista pode ser você.",
+   "falante": "narrador",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Close do reflexo: o próximo da lista pode ser você.",
+   "emocao": {
+    "PROTAGONISTA": "terror"
+   },
+   "enquadramento": "close-up do reflexo",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P086",
+   "inicio": 563.17,
+   "fim": 569.18,
+   "duracao": 6.01,
+   "audio": "Os passos se afastaram, você esperou cinco minutos, dez.",
+   "falante": "narrador",
+   "ambiente": "banheiro",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Sombra some da fresta; protagonista espera.",
+   "emocao": {
+    "PROTAGONISTA": "alerta"
+   },
+   "enquadramento": "plano da porta",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P087",
+   "inicio": 569.18,
+   "fim": 578.1,
+   "duracao": 8.92,
+   "audio": "Quando saiu, o escritório estava quase vazio. A mesa dele estava arrumada, o café continuava lá, cheio e frio.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Escritório quase vazio; mesa de Lucas arrumada, café ainda lá.",
+   "emocao": {
+    "PROTAGONISTA": "alerta"
+   },
+   "enquadramento": "plano geral",
+   "camera": "travelling lento",
+   "objetos": [
+    "café cheio na mesa de Lucas"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "café na mesma posição"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P088",
+   "inicio": 578.1,
+   "fim": 590.18,
+   "duracao": 12.08,
+   "audio": "E em cima da sua mesa tinha um bilhete com a letra dele. A letra de verdade, torta do jeito que ele sempre escreveu, só dizia uma coisa.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Bilhete sobre a mesa do protagonista, letra torta.",
+   "emocao": {},
+   "enquadramento": "inserto do bilhete",
+   "camera": "dolly-in",
+   "objetos": [
+    "bilhete"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P089",
+   "inicio": 590.18,
+   "fim": 595,
+   "duracao": 4.82,
+   "audio": "Amanhã eu volto, não deixa ele sentar na minha mesa.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Texto do bilhete: 'Amanhã eu volto. Não deixa ele sentar na minha mesa.'",
+   "emocao": {},
+   "enquadramento": "inserto do bilhete na mão do protagonista",
+   "camera": "câmera fixa",
+   "objetos": [
+    "bilhete na mão direita"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "mão treme levemente"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P090",
+   "inicio": 595,
+   "fim": 604.17,
+   "duracao": 9.17,
+   "audio": "No fim do expediente, você esperou todo mundo sair. Ficou só você, ele e o barulho do ar condicionado.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Fim do expediente, luz de fim de tarde/noite; só os dois e o ar-condicionado.",
+   "emocao": {
+    "PROTAGONISTA": "tenso",
+    "LUCAS_SUBSTITUTO": "imóvel"
+   },
+   "enquadramento": "plano geral",
+   "camera": "câmera fixa",
+   "objetos": [
+    "ar-condicionado"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P091",
+   "inicio": 604.17,
+   "fim": 612,
+   "duracao": 7.83,
+   "audio": "Você fingiu que estava terminando o e-mail, mas estava observando o reflexo dele no vidro da sala de reunião.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista finge escrever e-mail, olhando o reflexo no vidro da sala de reunião.",
+   "emocao": {
+    "PROTAGONISTA": "fingindo calma"
+   },
+   "enquadramento": "plano sobre o ombro do protagonista com vidro ao fundo",
+   "camera": "câmera fixa",
+   "objetos": [
+    "vidro da sala de reunião"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P092",
+   "inicio": 612,
+   "fim": 618.08,
+   "duracao": 6.08,
+   "audio": "No reflexo, ele estava olhando para você, não para a tela, para você.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "No reflexo, Lucas olha fixo para ele.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "olhar fixo"
+   },
+   "enquadramento": "plano do reflexo no vidro",
+   "camera": "dolly-in lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P093",
+   "inicio": 618.08,
+   "fim": 625.18,
+   "duracao": 7.1,
+   "audio": "E quando você virou a cabeça, ele já estava olhando para a tela de novo, rápido demais para ser natural.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Protagonista vira a cabeça: Lucas já está olhando para a tela, rápido demais.",
+   "emocao": {
+    "PROTAGONISTA": "susto",
+    "LUCAS_SUBSTITUTO": "neutro"
+   },
+   "enquadramento": "chicote de câmera do reflexo para Lucas",
+   "camera": "pan rápido",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "Lucas já na posição final ao fim do pan (sem teletransporte visível)"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P094",
+   "inicio": 625.18,
+   "fim": 633.95,
+   "duracao": 8.77,
+   "audio": "Você pegou a mochila e foi para o elevador, apertou o botão três vezes, como se isso fizesse ele chegar mais rápido.",
+   "falante": "narrador",
+   "ambiente": "corredor",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista no corredor aperta o botão do elevador três vezes.",
+   "emocao": {
+    "PROTAGONISTA": "pressa"
+   },
+   "enquadramento": "plano médio no hall do elevador",
+   "camera": "câmera fixa",
+   "objetos": [
+    "botão do elevador"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "toques em 'apertou' 628.7, 630.0, 630.4"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P095",
+   "inicio": 633.95,
+   "fim": 644.18,
+   "duracao": 10.23,
+   "audio": "A porta abriu e ele estava lá dentro, parado no canto, segurando a mochila dele, sorrindo daquele jeito perfeito.",
+   "falante": "narrador",
+   "ambiente": "corredor",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Porta abre: Lucas lá dentro, no canto, segurando a mochila, sorrindo perfeito.",
+   "emocao": {
+    "PROTAGONISTA": "choque",
+    "LUCAS_SUBSTITUTO": "sorriso perfeito"
+   },
+   "enquadramento": "plano do interior do elevador (POV do protagonista)",
+   "camera": "dolly-in lento",
+   "objetos": [
+    "mochila de Lucas na mão direita"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "portas deslizam abrindo em 634.8"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P096",
+   "inicio": 644.18,
+   "fim": 649.17,
+   "duracao": 4.99,
+   "audio": "Você não tinha ouvido ele sair da mesa, não tinha ouvido o passo nenhum.",
+   "falante": "narrador",
+   "ambiente": "corredor",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista recua meio passo.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "close-up",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P097",
+   "inicio": 649.17,
+   "fim": 651.17,
+   "duracao": 2.0,
+   "audio": "Vai descer também?",
+   "falante": "LUCAS_SUBSTITUTO",
+   "ambiente": "corredor",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Lucas: 'Vai descer também?'",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "sorriso"
+   },
+   "enquadramento": "plano médio de Lucas no elevador",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync de LUCAS 649.2–650.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "LUCAS_SUBSTITUTO",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P098",
+   "inicio": 651.17,
+   "fim": 655,
+   "duracao": 3.83,
+   "audio": "Vou, quer dizer, vou esperar o próximo, esqueci uma coisa.",
+   "falante": "PROTAGONISTA",
+   "ambiente": "corredor",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista: 'Vou, quer dizer, vou esperar o próximo, esqueci uma coisa.'",
+   "emocao": {
+    "PROTAGONISTA": "gaguejando"
+   },
+   "enquadramento": "plano médio do protagonista",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "lip-sync do PROTAGONISTA 651.2–654.9"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": "PROTAGONISTA",
+   "incertezas": [
+    "falante identificado pelo contexto (uma única voz lê os diálogos)"
+   ]
+  },
+  {
+   "id": "P099",
+   "inicio": 655,
+   "fim": 663.18,
+   "duracao": 8.18,
+   "audio": "A porta fechou devagar, ele continuou olhando para você até a fresta sumir, sem piscar.",
+   "falante": "narrador",
+   "ambiente": "corredor",
+   "personagens": [
+    "PROTAGONISTA",
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Portas fecham devagar; Lucas olha até a fresta sumir, sem piscar.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "olhar fixo"
+   },
+   "enquadramento": "plano frontal das portas",
+   "camera": "câmera fixa",
+   "objetos": [
+    "portas do elevador"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "portas fecham 655.6–660.3",
+    "sem piscar"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P100",
+   "inicio": 663.18,
+   "fim": 670,
+   "duracao": 6.82,
+   "audio": "Você desceu de escada, correndo, dois andares, três, com o coração batendo na garganta.",
+   "falante": "narrador",
+   "ambiente": "escada",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista desce a escada correndo, andar após andar.",
+   "emocao": {
+    "PROTAGONISTA": "pânico"
+   },
+   "enquadramento": "plano de cima do vão da escada",
+   "camera": "câmera acompanha descendo",
+   "objetos": [
+    "corrimão",
+    "placas de andar"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "pés tocam cada degrau",
+    "mão no corrimão"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P101",
+   "inicio": 670,
+   "fim": 675.17,
+   "duracao": 5.17,
+   "audio": "No estacionamento, o carro dele estava lá, no lugar de sempre.",
+   "falante": "narrador",
+   "ambiente": "estacionamento",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Estacionamento: o carro de Lucas na vaga de sempre.",
+   "emocao": {
+    "PROTAGONISTA": "ofegante"
+   },
+   "enquadramento": "plano geral",
+   "camera": "câmera fixa",
+   "objetos": [
+    "carro de Lucas"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "pneus no chão"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P102",
+   "inicio": 675.17,
+   "fim": 681.1,
+   "duracao": 5.93,
+   "audio": "Mas tinha poeira no parabrisa, como se ninguém dirigisse aquele carro há semanas.",
+   "falante": "narrador",
+   "ambiente": "estacionamento",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Poeira no para-brisa.",
+   "emocao": {},
+   "enquadramento": "inserto do para-brisa",
+   "camera": "dolly lateral",
+   "objetos": [
+    "poeira"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P103",
+   "inicio": 681.1,
+   "fim": 689.99,
+   "duracao": 8.89,
+   "audio": "E no banco de trás, através do vidro escuro, você viu uma mala de viagem, ainda com etiqueta do aeroporto.",
+   "falante": "narrador",
+   "ambiente": "estacionamento",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Pelo vidro escuro, a mala de viagem no banco de trás com etiqueta do aeroporto.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "plano através do vidro",
+   "camera": "dolly-in lento",
+   "objetos": [
+    "mala",
+    "etiqueta"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P104",
+   "inicio": 689.99,
+   "fim": 700.18,
+   "duracao": 10.19,
+   "audio": "Se ele voltou de férias hoje, por que a mala continua no carro? E se ele não voltou de férias, de onde ele veio esta manhã?",
+   "falante": "narrador",
+   "ambiente": "estacionamento",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista recua, pensando.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "plano médio",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P105",
+   "inicio": 700.18,
+   "fim": 705,
+   "duracao": 4.82,
+   "audio": "Você tirou uma foto da etiqueta com o celular, com a mão tremendo.",
+   "falante": "narrador",
+   "ambiente": "estacionamento",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Foto da etiqueta com o celular, mão tremendo.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "inserto da tela do celular com a etiqueta",
+   "camera": "câmera fixa",
+   "objetos": [
+    "celular na mão direita"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "tremor leve contínuo"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P106",
+   "inicio": 705,
+   "fim": 716.12,
+   "duracao": 11.12,
+   "audio": "A data da etiqueta era de 18 dias atrás. O voo de volta dele foi há 18 dias, mas ele só apareceu hoje.",
+   "falante": "narrador",
+   "ambiente": "estacionamento",
+   "personagens": [],
+   "acao": "Close da etiqueta: data de 18 dias atrás.",
+   "emocao": {},
+   "enquadramento": "inserto extremo da etiqueta",
+   "camera": "dolly-in",
+   "objetos": [
+    "etiqueta"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P107",
+   "inicio": 716.12,
+   "fim": 727.17,
+   "duracao": 11.05,
+   "audio": "Onde ele esteve por 18 dias e quem ou o que estava esperando o momento certo para sentar na mesa dele?",
+   "falante": "narrador",
+   "ambiente": "estacionamento",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista sozinho no estacionamento vazio, luzes frias.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "plano geral alto",
+   "camera": "dolly-out lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P108",
+   "inicio": 727.17,
+   "fim": 733,
+   "duracao": 5.83,
+   "audio": "Você pegou o bilhete com a mão tremendo. Amanhã ele volta. Quem volta?",
+   "falante": "narrador",
+   "ambiente": "estacionamento",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista tira o bilhete do bolso, mão tremendo.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "close das mãos com o bilhete",
+   "camera": "câmera fixa",
+   "objetos": [
+    "bilhete"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P109",
+   "inicio": 733,
+   "fim": 741.18,
+   "duracao": 8.18,
+   "audio": "O Lucas de verdade para recuperar o lugar dele? Ou o outro para terminar o que começou?",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [],
+   "acao": "Escritório à noite, vazio; a cadeira de Lucas.",
+   "emocao": {},
+   "enquadramento": "plano geral escuro",
+   "camera": "dolly-in lento",
+   "objetos": [
+    "cadeira de Lucas"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P110",
+   "inicio": 741.18,
+   "fim": 749.18,
+   "duracao": 8.0,
+   "audio": "Você olhou para a cadeira vazia dele. E pela primeira vez você teve medo de ir trabalhar amanhã.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "PROTAGONISTA"
+   ],
+   "acao": "Protagonista olha a cadeira vazia; medo de voltar amanhã.",
+   "emocao": {
+    "PROTAGONISTA": "medo"
+   },
+   "enquadramento": "close-up",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P111",
+   "inicio": 749.18,
+   "fim": 757.18,
+   "duracao": 8.0,
+   "audio": "Agora você escolhe. Opção A. Amanhã você vai trabalhar e enfrenta ele na frente de todo mundo.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [],
+   "acao": "Cartela A sobre o escritório escurecido (enfrentar ele na frente de todo mundo).",
+   "emocao": {},
+   "enquadramento": "plano geral do escritório escurecido com cartela A",
+   "camera": "câmera fixa",
+   "objetos": [
+    "cartela A"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "A aparece em 751.2"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P112",
+   "inicio": 757.18,
+   "fim": 767.17,
+   "duracao": 9.99,
+   "audio": "Opção B. Amanhã você falta, segue ele até a casa dele e descobre onde o Lucas de verdade está.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [],
+   "acao": "Cartela B sobre a porta de saída do escritório à noite.",
+   "emocao": {},
+   "enquadramento": "plano geral da porta de saída com cartela B",
+   "camera": "dolly-in lento",
+   "objetos": [
+    "cartela B"
+   ],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "B aparece em 757.2"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P113",
+   "inicio": 767.17,
+   "fim": 772.1,
+   "duracao": 4.93,
+   "audio": "Comenta A ou B, porque a maioria decide o capítulo 2.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [],
+   "acao": "Cartela 'Comenta A ou B'.",
+   "emocao": {},
+   "enquadramento": "plano com cartela",
+   "camera": "câmera fixa",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  },
+  {
+   "id": "P114",
+   "inicio": 772.1,
+   "fim": 779.155,
+   "duracao": 7.05,
+   "audio": "E lembra de uma coisa. Se amanhã o seu colega voltar diferente, não pisca de volta.",
+   "falante": "narrador",
+   "ambiente": "escritorio_principal",
+   "personagens": [
+    "LUCAS_SUBSTITUTO"
+   ],
+   "acao": "Último plano: Lucas na mesa, olha para a câmera, sem piscar. Corte para preto no fim do áudio.",
+   "emocao": {
+    "LUCAS_SUBSTITUTO": "olhar fixo"
+   },
+   "enquadramento": "close-up frontal (rima com o 1º plano)",
+   "camera": "dolly-in lento",
+   "objetos": [],
+   "transicao": "corte seco",
+   "sincronizacao": [
+    "sem piscar",
+    "fim exato em 779.155"
+   ],
+   "verificacoes_fisicas": [
+    "pés no chão",
+    "nada flutuando",
+    "sem atravessar móveis"
+   ],
+   "lipsync": null,
+   "incertezas": []
+  }
+ ]
+}
