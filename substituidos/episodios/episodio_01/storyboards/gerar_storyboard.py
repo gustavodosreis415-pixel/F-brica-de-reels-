@@ -35,14 +35,14 @@ N = "narrador"
 # (âncora_t, palavra, ambiente, personagens, falante, ação, emoção, enquadramento, câmera, objetos, sincronização)
 PLANOS = [
     # ---------------- S01 · manhã: o colega que não pisca
-    (0.2, "Seu", "escritorio_principal", [L], N,
+    (0.2, "Seu", "escritorio_principal", [L, P], N,
      "Lucas sentado à mesa em frente ao protagonista, olhos fixos no monitor; luz fria do monitor no rosto. Ele NÃO pisca.",
-     {L: "neutro, imóvel"}, "close-up frontal (POV do protagonista por cima do monitor)", "dolly-in muito lento",
-     ["monitor", "teclado", "café cheio na mesa"], ["sem piscar o plano todo", "boca fechada (narração)"]),
+     {L: "neutro, imóvel", P: "observando, leve desconfiança em 'mesmo rosto'"}, "plano médio de Lucas sobre o ombro do protagonista", "dolly-in muito lento com leve câmera na mão",
+     ["monitor", "teclado", "café cheio na mesa"], ["Lucas sem piscar o plano todo", "boca fechada (narração)", "protagonista examina o rosto em 'mesmo rosto' (3.1)", "protagonista desvia para a própria tela no fim (7.0)"]),
     (7.4, "mas", "escritorio_principal", [P, L], N,
      "Plano geral das duas mesas frente a frente: protagonista olha disfarçadamente por cima do monitor; Lucas digita.",
-     {P: "desconfiado", L: "neutro"}, "plano médio lateral (perfil dos dois)", "câmera fixa",
-     ["mesas frente a frente", "monitores", "relógio de parede"], ["Lucas digita em ritmo constante", "Lucas não pisca"]),
+     {P: "desconfiado → espanto contido", L: "neutro"}, "plano médio lateral (perfil dos dois)", "push-in muito lento com leve câmera na mão",
+     ["mesas frente a frente", "monitores", "relógio de parede"], ["Lucas digita em ritmo constante", "Lucas não pisca", "protagonista digita até 8.6 e volta a olhar em 'ele está sentado' (8.66)", "testa franzida em 'na sua frente' (10.5)", "olhos se abrem em 'ainda não piscou' (11.3–12.5)", "desvia o olhar no fim (13.2)"]),
     (14.0, "Você", "escritorio_principal", [P], N,
      "Protagonista tenta trabalhar: olha a própria tela, depois os olhos voltam para Lucas.",
      {P: "inquieto"}, "plano médio do protagonista (sobre o ombro de Lucas)", "pan curto da tela para o rosto",

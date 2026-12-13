@@ -4,8 +4,8 @@
 
 | # | início | fim | ambiente | personagens | falante | ação | enquadramento / câmera |
 |---|---|---|---|---|---|---|---|
-| P001 | 0.00 | 7.37 | escritorio_principal | LUCAS_SUBSTITUTO | narrador | Lucas sentado à mesa em frente ao protagonista, olhos fixos no monitor; luz fria do monitor no rosto. Ele NÃO pisca. | close-up frontal (POV do protagonista por cima do monitor) · dolly-in muito lento |
-| P002 | 7.37 | 13.98 | escritorio_principal | PROTAGONISTA, LUCAS_SUBSTITUTO | narrador | Plano geral das duas mesas frente a frente: protagonista olha disfarçadamente por cima do monitor; Lucas digita. | plano médio lateral (perfil dos dois) · câmera fixa |
+| P001 | 0.00 | 7.37 | escritorio_principal | LUCAS_SUBSTITUTO, PROTAGONISTA | narrador | Lucas sentado à mesa em frente ao protagonista, olhos fixos no monitor; luz fria do monitor no rosto. Ele NÃO pisca. | plano médio de Lucas sobre o ombro do protagonista · dolly-in muito lento com leve câmera na mão |
+| P002 | 7.37 | 13.98 | escritorio_principal | PROTAGONISTA, LUCAS_SUBSTITUTO | narrador | Plano geral das duas mesas frente a frente: protagonista olha disfarçadamente por cima do monitor; Lucas digita. | plano médio lateral (perfil dos dois) · push-in muito lento com leve câmera na mão |
 | P003 | 13.98 | 20.78 | escritorio_principal | PROTAGONISTA | narrador | Protagonista tenta trabalhar: olha a própria tela, depois os olhos voltam para Lucas. | plano médio do protagonista (sobre o ombro de Lucas) · pan curto da tela para o rosto |
 | P004 | 20.78 | 27.00 | escritorio_principal | PROTAGONISTA, LUCAS_ORIGINAL | narrador | Memória dos 3 anos (tom quente): os dois rindo com café ruim, Lucas fazendo careta para o café. | plano médio · travelling lateral suave |
 | P005 | 27.00 | 30.60 | escritorio_principal | PROTAGONISTA, LUCAS_ORIGINAL | narrador | Memória: sexta-feira, os dois olham o relógio de parede, mochilas prontas. | plano geral · tilt do relógio para os dois |
