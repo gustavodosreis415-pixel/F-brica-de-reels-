@@ -90,6 +90,12 @@ for cam, p in ((c1, p1), (c2, p2)):
     m = sc.timeline_markers.new(p["id"], frame=EP.f(p["inicio"]))
     m.camera = cam
 sc.camera = c1
+if "--cam" in args:   # câmera de inspeção: --cam x,y,z,tx,ty,tz[,lente]
+    v = [float(x) for x in args[args.index("--cam") + 1].split(",")]
+    sc.timeline_markers.clear()
+    cd = nova_cam("cam_debug")
+    camera_dolly(cd, EP, tuple(v[0:3]), tuple(v[0:3]), tuple(v[3:6]), lens=(v[6] if len(v) > 6 else 35,) * 2)
+    sc.camera = cd
 
 sc.frame_start = EP.f(DE)
 sc.frame_end = EP.f(ATE) - 1

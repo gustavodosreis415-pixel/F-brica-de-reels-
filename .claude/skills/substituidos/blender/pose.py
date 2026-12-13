@@ -113,19 +113,67 @@ def sentar(rig, assento_xyz, frente=(0, -1, 0), altura_assento=0.47, pes_afastad
     return rig
 
 
+def apontar_osso(rig, osso, alvo_mundo):
+    """Gira o osso (FK) para que sua ponta aponte para alvo_mundo, com a menor rotação possível."""
+    import bpy
+    pb = rig.pose.bones[osso]
+    pb.rotation_mode = "QUATERNION"
+    inv = rig.matrix_world.inverted()
+    alvo = inv @ Vector(alvo_mundo)
+    m = pb.matrix.copy()
+    cab = m.translation.copy()
+    y = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+    d = (alvo - cab).normalized()
+    r = y.rotation_difference(d).to_matrix()
+    nova = (r @ m.to_3x3()).to_4x4()
+    nova.translation = cab
+    pb.matrix = nova
+    bpy.context.view_layer.update()
+
+
+def braco_2ossos(rig, s, pulso_mundo, polo_mundo):
+    """IK analítico de 2 segmentos (braço inteiro → antebraço inteiro). Os ossos de torção
+    (upperarm02, lowerarm02) ficam retos, então a dobra acontece só no cotovelo, no plano do polo."""
+    import bpy
+    for n in ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02"):
+        pb = rig.pose.bones[f"{n}.{s}"]
+        for c in list(pb.constraints):
+            if c.type == "IK":
+                pb.constraints.remove(c)
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = (1, 0, 0, 0)
+    bpy.context.view_layer.update()
+    mw = rig.matrix_world
+    b = lambda n: rig.pose.bones[f"{n}.{s}"].bone
+    ombro = mw @ rig.pose.bones[f"upperarm01.{s}"].head
+    cot0 = mw @ b("lowerarm01").head_local
+    pul0 = mw @ b("lowerarm02").tail_local
+    la, lb = (cot0 - mw @ b("upperarm01").head_local).length, (pul0 - cot0).length
+    W = Vector(pulso_mundo)
+    d = W - ombro
+    dist = min(d.length, (la + lb) * 0.995)
+    u = d.normalized()
+    W = ombro + u * dist
+    x = (la * la - lb * lb + dist * dist) / (2 * dist)          # distância ao longo do eixo ombro→pulso
+    h = math.sqrt(max(la * la - x * x, 0.0))
+    pv = Vector(polo_mundo) - ombro
+    perp = (pv - u * pv.dot(u)).normalized()
+    cot = ombro + u * x + perp * h
+    apontar_osso(rig, f"upperarm01.{s}", cot)
+    apontar_osso(rig, f"lowerarm01.{s}", W)
+    return cot, W
+
+
 def maos_no_teclado(rig, teclado_xyz, frente=(0, -1, 0), afastamento=0.15):
-    """Antebraços até o teclado (IK no fim do antebraço) e mãos inclinadas para as teclas."""
-    from mathutils import Vector
+    """Postura de digitação: braço caído junto ao corpo, cotovelo para baixo e para trás,
+    antebraço quase horizontal sobre a mesa, mãos com a palma para baixo no teclado."""
     f = Vector(frente).normalized()
     lado = Vector((-f.y, f.x, 0))
     for s, sinal in (("L", 1), ("R", -1)):
-        pulso = Vector(teclado_xyz) + lado * sinal * afastamento - f * 0.03 + Vector((0, 0, 0.045))
-        ombro = rig.matrix_world @ rig.pose.bones[f"upperarm01.{s}"].bone.head_local
-        # polo atrás e abaixo do ombro: cotovelo cai junto ao corpo (sem "asa")
-        cot = ombro - f * 0.35 + lado * sinal * 0.10 + Vector((0, 0, -0.55))
-        alvo_ik(rig, f"lowerarm02.{s}", 4, f"{rig.name}_mao_{s}", pulso, cot, math.radians(0))
-        # palmas para baixo: procura o giro do punho (em torno do antebraço) que deixa a linha dos
-        # nós dos dedos horizontal com o polegar para dentro; depois dobra a mão de leve para as teclas
+        pulso = Vector(teclado_xyz) + lado * sinal * afastamento - f * 0.04 + Vector((0, 0, 0.04))
+        ombro = rig.matrix_world @ rig.pose.bones[f"upperarm01.{s}"].head
+        polo = ombro - f * 0.25 + lado * sinal * 0.12 + Vector((0, 0, -0.6))
+        braco_2ossos(rig, s, pulso, polo)
         _palma_para_baixo(rig, s, lado * sinal)
         for d in range(2, 6):
             for j in (1, 2, 3):
