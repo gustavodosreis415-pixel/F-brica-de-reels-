@@ -58,7 +58,7 @@ function globeMat() {
 const GLL = (lon, lat, r = 10) => { const phi = (lon + 180) / 360 * Math.PI * 2, th = (90 - lat) / 180 * Math.PI; return V(-Math.cos(phi) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(phi) * Math.sin(th) * r); };
 
 // ======================= piezas de este reel
-import { pickup } from './modelos.js';
+import { truck50, pickup50, jeep50 } from './vehiculos.js';
 const tex = (w, h, f) => canvasTex(w, h, f);
 // árbol del cerrado: tronco torcido y copa rala
 const CER_LEAF = [0x6f8f3a, 0x88a04a, 0x5d7d34, 0x9aa95a].map(c => toon(c));
@@ -138,6 +138,50 @@ function congress(parent, o = {}) {
       bridge.visible = kt > 0.66; bowl.scale.setScalar(Math.max(0.001, easeOut(kb))); dome.scale.setScalar(Math.max(0.001, easeOut(clamp((k - 0.55) / 0.4, 0, 1))));
       plat.scale.y = Math.max(0.05, clamp(k * 4, 0, 1));
       scaff.visible = !!opts.scaff; if (opts.scaff) scaff.children.forEach((c) => { c.visible = c.position.y < 7.5 + kt * 100 + 4; });
+    },
+  };
+}
+// Congreso Nacional más fiel (Niemeyer): plataforma horizontal larga con rampa al techo,
+// cuenco de la Cámara (izq., boca arriba) y cúpula del Senado (der.), y detrás dos torres
+// gemelas de 28 pisos, angostas, separadas, unidas por un bloque-puente a media altura ("H"),
+// que salen del espejo de agua. Fachadas anchas de vidrio en franjas; laterales ciegos blancos.
+const TOWER_TEX2 = tex(128, 512, (c, w, h) => { c.fillStyle = '#eeebe3'; c.fillRect(0, 0, w, h); const n = 28; for (let i = 0; i < n; i++) { const y = i * h / n; c.fillStyle = '#4c7a80'; c.fillRect(3, y + 4, w - 6, h / n - 7); c.fillStyle = 'rgba(160,200,200,0.55)'; for (let k = 0; k < 8; k++) if ((i * 5 + k * 3) % 7 === 0) c.fillRect(3 + k * (w - 6) / 8, y + 4, (w - 6) / 8 - 1, h / n - 7); c.fillStyle = 'rgba(30,50,55,0.6)'; for (let k = 1; k < 8; k++) c.fillRect(3 + k * (w - 6) / 8, y + 4, 1, h / n - 7); } });
+function congressReal(parent, o = {}) {
+  const g = new THREE.Group(); parent.add(g);
+  const PL = 200, PD = 60, PH = 8;
+  const plat = add(g, new THREE.BoxGeometry(PL, PH, PD), WHITE, [0, PH / 2, 0]);
+  add(g, new THREE.BoxGeometry(PL + 1, 1.0, PD + 1), WHITE2, [0, PH + 0.3, 0]);
+  // franja de vidrio retranqueada bajo la losa (fachada de la plataforma)
+  add(g, new THREE.BoxGeometry(PL - 6, PH * 0.55, 0.3), toon(0x3f6a70), [0, PH * 0.45, PD / 2 + 0.05]);
+  // rampa frontal que sube al techo
+  const rL = 46, ang = Math.atan2(PH, rL);
+  add(g, new THREE.BoxGeometry(14, 1.0, Math.hypot(rL, PH)), WHITE2, [0, PH / 2, PD / 2 + rL / 2], [ang, 0, 0]);
+  // torres gemelas con puente (H), detrás de la plataforma
+  const TZ = -PD / 2 - 14, TW = 20, TD = 10, TH = 108, GAP = 7;
+  const tg = new THREE.Group(); tg.position.set(0, 0, TZ); g.add(tg);
+  const towerM = toon(0xffffff, { map: TOWER_TEX2 });
+  const towers = [-(GAP + TW) / 2, (GAP + TW) / 2].map((x) => { const t = new THREE.Group(); t.position.set(x, 0, 0); tg.add(t); add(t, new THREE.BoxGeometry(TW, TH, TD), [WHITE, WHITE, WHITE2, WHITE, towerM, towerM], [0, TH / 2, 0]); add(t, new THREE.BoxGeometry(TW + 0.6, 1.2, TD + 0.6), WHITE2, [0, TH + 0.6, 0]); return t; });
+  const bridge = add(tg, new THREE.BoxGeometry(GAP + 0.4, 11, TD - 1.5), [WHITE, WHITE, WHITE2, WHITE, towerM, towerM], [0, TH * 0.56, 0]);
+  if (o.pool) add(g, new THREE.PlaneGeometry(PL * 0.7, 46), toon(0x6fa9c9, { noLine: true }), [0, 0.12, TZ - 2], [-Math.PI / 2, 0, 0]).castShadow = false;
+  // Cámara: cuenco boca arriba sobre un pie corto (más grande); Senado: cúpula achatada
+  const bowl = new THREE.Group(); bowl.position.set(-48, PH + 0.8, 4); g.add(bowl);
+  add(bowl, new THREE.CylinderGeometry(9, 11, 3, 28), WHITE2, [0, 1.5, 0]);
+  add(bowl, new THREE.SphereGeometry(34, 48, 16, 0, Math.PI * 2, Math.PI * 0.66, Math.PI * 0.34), toon(0xf6f3ec, { side: THREE.DoubleSide }), [0, 34 + 2.5, 0], [0, 0, 0], [1, 0.62, 1]);
+  const dome = new THREE.Group(); dome.position.set(48, PH + 0.8, 4); g.add(dome);
+  add(dome, new THREE.SphereGeometry(19, 40, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), toon(0xf6f3ec), [0, 0, 0], [0, 0, 0], [1, 0.62, 1]);
+  // andamios en las caras anchas (solo en obra)
+  const scaff = new THREE.Group(); tg.add(scaff); const sM = toon(0x6b5a44);
+  for (const x of [-(GAP + TW) / 2, (GAP + TW) / 2]) {
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 15; j++) { if ((i + j) % 2) continue; add(scaff, new THREE.BoxGeometry(0.25, 7, 0.25), sM, [x - TW / 2 + 1 + i * (TW - 2) / 6, 3.5 + j * 7, TD / 2 + 1.2]); }
+    for (let j = 1; j < 16; j++) add(scaff, new THREE.BoxGeometry(TW + 1, 0.3, 1.4), toon(0x8a6a44), [x, j * 7, TD / 2 + 1.4]);
+  }
+  return {
+    g, towers, bridge, bowl, dome, scaff, top: TH, tz: TZ, set(k, opts = {}) {
+      const kt = clamp(k / 0.7, 0, 1), kb = clamp((k - 0.45) / 0.4, 0, 1);
+      towers.forEach(t => { t.scale.y = Math.max(0.001, kt); });
+      bridge.visible = kt * TH > TH * 0.56 + 6; bowl.scale.setScalar(Math.max(0.001, easeOut(kb))); dome.scale.setScalar(Math.max(0.001, easeOut(clamp((k - 0.55) / 0.4, 0, 1))));
+      plat.scale.y = Math.max(0.05, clamp(k * 4, 0, 1));
+      scaff.visible = !!opts.scaff; if (opts.scaff) scaff.children.forEach((c) => { c.visible = c.position.y < kt * TH + 4; });
     },
   };
 }
@@ -292,10 +336,18 @@ export function escenas(ctx) {
     // camino de tierra con camiones y caminantes (llegada)
     const road = new THREE.Group(); scene.add(road);
     add(road, new THREE.PlaneGeometry(9, 500), toon(0xc8693a, { noLine: true }), [60, 0.05, -150], [-Math.PI / 2, 0, 0]).castShadow = false;
-    const trucks = [0xd94f3d, 0x3f7fc9, 0xe8b04a].map((c, i) => { const p = pickup(c); p.root.scale.setScalar(1.15); p.root.rotation.y = -Math.PI / 2; road.add(p.root);
-      const riders = []; for (let k = 0; k < 4; k++) { const w = worker(i * 4 + k, { hat: k % 2 ? 'straw' : 'hard' }); w.root.position.set(-1.4 - (k % 2) * 0.7, 1.75, (k < 2 ? -0.45 : 0.45)); w.root.rotation.y = k < 2 ? Math.PI / 2 : -Math.PI / 2; p.root.add(w.root); applyPose(w, mkPose({ lsz: 0.4, rsz: 0.4, lez: 0.9, rez: 0.9, hp: -0.1 })); legs(w, 1.4, -1.4); riders.push(w); }
-      return { p, riders, z0: -12 - i * 15 }; });
-    const truckDust = trucks.map((tr, i) => dustCloud(tr.p.root, 8, R, () => V(-3.5, 0, 0), { size: 3.5, opacity: 0.55, speed: 0.6, rise: 1.2, drift: -3 }));
+    // vehículos de época (1956–60): camión con carrocería de madera lleno de obreros, pickup y jeep
+    const riderPose = (w, k) => { const wave = k % 4 === 1; applyPose(w, mkPose({ lsz: wave ? 2.7 : 0.55, rsz: k % 3 === 0 ? 1.0 : 0.5, lsx: wave ? -0.3 : 0, lez: wave ? 0.3 : 0.8, rez: 0.9, hp: k % 2 ? 0.05 : -0.05, mouth: wave ? 0.3 : 0 })); legs(w, 0, -0.1); };
+    const mkTruck = (v, z0, nr, seat) => { v.root.rotation.y = -Math.PI / 2; road.add(v.root); const riders = [];
+      for (let k = 0; k < nr; k++) { const w = worker(Math.abs(z0) + k + 3, { hat: ['hard', 'straw', 'hard', 'none'][k % 4] }); v.root.add(w.root);
+        if (seat === 'stand') { const [bx0, bx1] = v.bed; w.root.position.set(bx0 + 0.45 + (k % 4) * (bx1 - bx0 - 0.8) / 3, v.floor + 0.82, k < 4 ? 0.55 : -0.5); w.root.rotation.y = k < 4 ? -Math.PI / 2 + (k % 2 ? 0.5 : 0) : 0.2; riderPose(w, k); w.base = v.floor + 0.82; }
+        else if (seat === 'bed') { const [bx0] = v.bed; w.root.position.set(bx0 + 0.55 + k * 0.75, v.floor + 0.55, k % 2 ? 0.5 : -0.5); w.root.rotation.y = k % 2 ? -Math.PI / 2 : Math.PI / 2; applyPose(w, mkPose({ lsz: 0.4, rsz: 0.4, lez: 0.9, rez: 0.9, hp: -0.1 })); legs(w, 1.4, -1.4); w.base = v.floor + 0.55; }
+        else { w.root.position.set(0.0, 1.32, k ? 0.3 : -0.3); applyPose(w, mkPose({ lsz: 1.0, rsz: 1.0, lez: 0.6, rez: 0.6, hp: 0 })); legs(w, 1.45, -1.45); w.base = 1.32; }
+        riders.push(w); }
+      return { p: v, riders, z0 }; };
+    const trucks = [mkTruck(truck50(0xe9e2cc), -14, 8, 'stand'), mkTruck(jeep50(0x6b7a45), -27, 2, 'seat'), mkTruck(pickup50(0x5d7f9a), -38, 3, 'bed')];
+    trucks[0].p.root.scale.setScalar(1.05);
+    const truckDust = trucks.map((tr, i) => dustCloud(tr.p.root, 8, R, () => V(-tr.p.L / 2 - 0.3, 0, 0), { size: 3.5, opacity: 0.55, speed: 0.6, rise: 1.2, drift: -3 }));
     const walkers = Array.from({ length: 14 }, (_, i) => { const w = worker(i + 3, { hat: ['hard', 'straw', 'hard', null][i % 4] }); w.root.position.set(64.5 + (i % 3) * 1.1 + (R() - 0.5) * 0.5, 0.76, 10 - i * 2.6); w.root.rotation.y = -Math.PI / 2; road.add(w.root); if (i % 3 === 0) sack(w); return { w, ph: R() * 6, z0: w.root.position.z }; });
     const updRoadDust = dustCloud(road, 18, R, () => V(60 + (R() - 0.5) * 16, 0, 20 - R() * 80), { size: 7, opacity: 0.35, speed: 0.15, rise: 3, drift: 5 });
     const show = (o) => { scene.fog.far = o.far ?? 520; city.visible = !!o.city; planLines.visible = !!o.plan; stakeG.visible = ham.root.visible = !!o.stake; road.visible = !!o.road; };
@@ -346,7 +398,7 @@ export function escenas(ctx) {
     // 11) 26.32–29.52 "milhares de trabalhadores chegaram": camiones y gente por la tierra roja
     S.push({ t0: 26.32, render(t, lt) {
       show({ road: true }); dawnLight(); updMotes(t); updRoadDust(t);
-      trucks.forEach((tr, i) => { const z = tr.z0 + lt * 9; tr.p.root.position.set(59 + (i % 2) * 0.4, 0, z); tr.p.wheels?.forEach?.(w => w.rotation && (w.rotation.z = -lt * 6)); tr.riders.forEach((w, k) => { w.root.position.y = 1.75 + Math.abs(Math.sin(t * 9 + k)) * 0.03; }); truckDust[i](t); });
+      trucks.forEach((tr, i) => { const z = tr.z0 + lt * 9; tr.p.root.position.set(59 + (i % 2) * 0.4, Math.abs(Math.sin(t * 11 + i)) * 0.025, z); tr.p.body.rotation.x = Math.sin(t * 7 + i) * 0.012; tr.p.wheels.forEach(w => { w.rotation.z = -lt * 9 / 0.45; }); tr.riders.forEach((w, k) => { w.root.position.y = w.base + Math.abs(Math.sin(t * 9 + k)) * 0.03; }); truckDust[i](t); });
       walkers.forEach(({ w, ph, z0 }) => { w.root.position.z = z0 + lt * 1.2; walk(w, t * 6 + ph, 0.9, { hp: -0.1 }); });
       camPath([51, 3.5, 36], [52, 4.5, 31], [60, 1.5, -10], [61, 1.8, -12], ease(lt / 3.2));
       return scene; } });
@@ -524,8 +576,8 @@ export function escenas(ctx) {
     sky(scene, 0x8fc4ee, 0xfff3d6); scene.fog = new THREE.Fog(0xf3dcb4, 120, 700);
     const L = lights(scene, { pos: [60, 140, 80], target: [0, 0, 60], ext: 120, far: 400, int: 2.6, sun: 0xfff4dc, hemi: 1.3, skyC: 0xfff6e0, ground: 0xa0603a });
     redGround(scene, 1200, 0xb8582f, 0.25);
-    const cg = congress(scene); cg.set(0.55, { scaff: true });
-    const cranes = [crane(scene, -40, -40, 80), crane(scene, 45, -30, 70, 0xe8752a), crane(scene, 10, 40, 60)];
+    const cg = congressReal(scene); cg.set(0.55, { scaff: true });
+    const cranes = [crane(scene, -58, -66, 80), crane(scene, 52, -58, 70, 0xe8752a), crane(scene, 22, 40, 60)];
     for (let i = 0; i < 4; i++) for (const sx of [-1, 1]) ministry(scene, sx * 92, 120 + i * 62, 0.3 + R() * 0.5);
     for (let i = 0; i < 120; i++) { const a = R() * 6.283, r = 220 + R() * 300; cerTree(scene, Math.cos(a) * r, Math.sin(a) * r, 2 + R(), R); }
     const sun = sunSprite(scene, 160); sun.position.set(30, 260, -500);
@@ -605,7 +657,7 @@ export function escenas(ctx) {
     S.push({ t0: 38.08, render(t, lt) {
       work(t); updDust(t); plankAt(0);
       cg.set(lerp(0.5, 0.75, ease(lt / 1.52)), { scaff: true });
-      camPath([30, 2, 120], [22, 3, 105], [0, 60, -12], [0, 66, -12], ease(lt / 1.52));
+      camPath([14, 2, 120], [9, 3, 105], [0, 60, -44], [0, 66, -44], ease(lt / 1.52));
       return scene; } });
     // 17) 39.6–42.4 "seus construtores viviam uma realidade muito diferente": palacio vs barraco
     S.push({ t0: 39.6, render(t, lt) {
@@ -614,7 +666,7 @@ export function escenas(ctx) {
       camPath([-6, 1.6, 129], [-4.5, 2.0, 127], [6, 22, 0], [4, 26, 0], k);
       return scene; },
       overlay(t) {
-        labelAt('O PALÁCIO', V(0, 85, -12), 220, 140, sstep(40.0, 40.3, t), { color: '#FFD60A', size: 44 });
+        labelAt('O PALÁCIO', V(0, 92, -44), 220, 140, sstep(40.0, 40.3, t), { color: '#FFD60A', size: 44 });
         labelAt('A CASA DE QUEM CONSTRUIU', V(-2, 2.6, 116), -230, -330, sstep(40.6, 40.9, t), { color: '#ffb15c', size: 40 });
       },
     });
@@ -629,13 +681,15 @@ export function escenas(ctx) {
     add(scene, new THREE.PlaneGeometry(90, 700), toon(0x7fae4a, { noLine: true }), [0, 0.25, 380], [-Math.PI / 2, 0, 0]).castShadow = false;
     for (const sx of [-1, 1]) add(scene, new THREE.PlaneGeometry(24, 700), toon(0x55575c, { noLine: true }), [sx * 57, 0.27, 380], [-Math.PI / 2, 0, 0]).castShadow = false;
     add(scene, new THREE.PlaneGeometry(3000, 1400), toon(0x3d8fd0, { noLine: true }), [0, 0.15, -900], [-Math.PI / 2, 0, 0]).castShadow = false;
-    const cg = congress(scene); cg.set(1);
+    const cg = congressReal(scene, { pool: true }); cg.set(1);
     for (let i = 0; i < 7; i++) for (const sx of [-1, 1]) ministry(scene, sx * 92, 110 + i * 62, (i + (sx > 0 ? 1 : 0)) % 3 === 0 ? 0.55 : 1);
     const cranes = [crane(scene, 140, 260, 70), crane(scene, -150, 380, 60, 0xe8752a), crane(scene, 150, 500, 65)];
     // calle sin terminar al costado: tierra, charcos, esqueletos
     for (let i = 0; i < 5; i++) ministry(scene, 220 + (i % 2) * 40, 120 + i * 70, 0.25 + 0.15 * i);
     const puddles = Array.from({ length: 8 }, (_, i) => add(scene, new THREE.CircleGeometry(2 + R() * 3, 16), toon(0x6f8fa8, { noLine: true }), [175 + R() * 20, 0.08, 150 + i * 40], [-Math.PI / 2, 0, 0]));
-    const truck = pickup(0x6aa84f); truck.root.scale.setScalar(2.4); truck.root.rotation.y = -Math.PI / 2; scene.add(truck.root);
+    const truck = truck50(0x8a9a7a, { sideH: 0.82 }); truck.root.scale.setScalar(2.0); truck.root.rotation.y = Math.PI / 2; scene.add(truck.root);
+    { const [bx0, bx1] = truck.bed; for (let i = 0; i < 10; i++) add(truck.root, new THREE.CapsuleGeometry(0.2, 0.42, 4, 8), toon(0xd8c8a0), [bx0 + 0.5 + (i % 5) * 0.42, truck.floor + 0.28 + Math.floor(i / 5) * 0.3, -0.6 + (i % 2) * 0.35], [Math.PI / 2, 0, 0.1 * i]);
+      for (let k = 0; k < 3; k++) { const w = worker(k + 30, { hat: k === 1 ? 'straw' : 'hard' }); w.root.position.set(bx0 + 0.5 + k * 0.9, truck.floor + 0.82, 0.55); w.root.rotation.y = Math.PI; truck.root.add(w.root); applyPose(w, mkPose({ lsz: 0.5, rsz: 0.6, lez: 0.8, rez: 0.8 })); legs(w, 0, -0.1); } }
     // gente y banderas
     const updCrowd = crowd(scene, R, 260, [-44, 44, 180, 300], { face: -Math.PI / 2 });
     const nearP = Array.from({ length: 22 }, (_, i) => { const w = worker(i, { hat: i % 4 === 0 ? 'straw' : null, shirt: [0xe74c3c, 0x2e86de, 0xf1c40f, 0x27ae60, 0xf0ece0, 0xe67e22][i % 6], hair: [0x1e140c, 0x3a2a1a, 0x111111][i % 3] }); w.root.position.set(-28 + (i % 11) * 5.4 + R() * 1.5, 0.76, 328 + Math.floor(i / 11) * 7 + R() * 2); w.root.rotation.y = Math.PI / 2 + (R() - 0.5) * 0.6; scene.add(w.root); return { w, ph: R() * 6 }; });
@@ -660,7 +714,7 @@ export function escenas(ctx) {
     // 20) 47.12–50.0 "mas a cidade ainda não estava completamente pronta"
     S.push({ t0: 47.12, render(t, lt) {
       common(t, 0.6); fw(t, 0.6); updConf(t, false);
-      truck.root.visible = true; truck.root.position.set(184, 0, 360 - lt * 8);
+      truck.root.visible = true; truck.root.position.set(184, 0, 360 - lt * 8); truck.wheels.forEach(w => { w.rotation.z = -lt * 8 / 1.0; });
       camPath([150, 4, 420], [160, 8, 400], [200, 14, 250], [210, 22, 230], ease(lt / 2.88));
       return scene; },
       overlay(t) { labelAt('AINDA EM OBRAS', V(220, 30, 190), -150, 260, sstep(47.6, 47.9, t), { color: '#ffb15c', size: 42 }); },
