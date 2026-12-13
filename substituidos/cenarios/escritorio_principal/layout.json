@@ -21,7 +21,7 @@
     "impressora": [7.4, 9.55],
     "copa": {"de": [0.0, 9.3], "ate": [2.6, 10.0], "itens": ["bancada", "cafeteira", "garrafa térmica", "geladeira (x=2.9)"]},
     "sala_reuniao_vidro": {"de": [10.5, 6.5], "ate": [14.0, 10.0], "nota": "vidro frontal em y=6.5 — reflexo do plano P0xx (604 s)"},
-    "plantas": [[0.6, 0.6], [13.4, 0.6], [6.8, 5.6]],
+    "plantas": [[0.6, 0.6], [13.4, 1.8], [7.5, 7.0]],
     "luminarias_teto": "4 x 3, a partir de (2,2), passo 3.3 x 3.0"
   },
   "regras": "Depois de aprovado, nada muda de lugar sem explicação narrativa. O celular de Lucas fica na mesa dele (local x=+0.48) o dia todo."

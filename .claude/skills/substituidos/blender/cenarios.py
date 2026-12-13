@@ -271,7 +271,7 @@ def escritorio(layout=None, noite=False):
     c.caixa("porta_mariana", (5.6, 9.97, 1.05), (0.9, 0.05, 2.1), M["porta"], bevel=0.005)
     c.caixa("placa_mariana", (5.6, 9.94, 2.25), (0.3, 0.01, 0.08), M["plastico"], bevel=0)
     # plantas
-    for i, (x, y) in enumerate(((0.6, 0.6), (13.4, 0.6), (6.8, 5.6))):
+    for i, (x, y) in enumerate(((0.6, 0.6), (13.4, 1.8), (7.5, 7.0))):
         c.cilindro(f"vaso{i}", (x, y, 0.2), 0.18, 0.4, M["vaso"], raio2=0.22)
         c.cilindro(f"planta{i}", (x, y, 0.75), 0.32, 0.8, M["planta"], seg=7, raio2=0.05)
     return c
