@@ -17,7 +17,8 @@ const D2R = Math.PI / 180;
 // ---------- renderer ----------
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+const SS = +(new URLSearchParams(location.search).get('ss') || 1); // supersampling: 2 = dibuja a 2160x3840
+renderer.setPixelRatio(SS); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const effect = new OutlineEffect(renderer, { defaultThickness: 0.0036, defaultColor: [0.04, 0.05, 0.09] }); effect.autoClear = true;
@@ -659,7 +660,7 @@ window.setFrame = function (f) {
   labels(L, t);
   effect.render(scene, camera);
   const img = document.getElementById('shot');
-  img.src = canvas.toDataURL('image/jpeg', 0.96);
+  img.src = canvas.toDataURL('image/jpeg', SS > 1 ? 0.97 : 0.96);
   return img.decode().then(() => si);
 };
 window.ready = true;

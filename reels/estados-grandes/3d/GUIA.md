@@ -22,6 +22,10 @@ node render.mjs stills fotos 0.5,8,30,58     # 4 capturas para ver que todo anda
 bash render_paralelo.sh 4 mezcla_final.wav video.mp4   # video completo en 4 partes a la vez
 ```
 
+Para la máxima nitidez, anteponé `SS=2` (supersampling): cada cuadro se dibuja a 2160×3840 y se
+reduce a 1080×1920, y el MP4 sale con CRF 16 y preset slow (~8 Mbps). Tarda unas 2–3 veces más:
+`SS=2 bash render_paralelo.sh 4 mezcla_final.wav video.mp4`.
+
 Si Chrome no está en `/usr/bin/google-chrome`, indicá dónde: `CHROME=/ruta/al/chrome node render.mjs ...`.
 Si no ponés nada, Playwright usa su Chromium (`npx playwright install chromium` una vez).
 
