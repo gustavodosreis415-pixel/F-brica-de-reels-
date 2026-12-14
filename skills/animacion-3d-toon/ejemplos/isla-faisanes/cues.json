@@ -1,0 +1,170 @@
+{
+ "bpm": 104,
+ "key": "D",
+ "music_db": -15,
+ "sfx_db": -4,
+ "sections": [
+  {
+   "t": 0,
+   "mode": "intro"
+  },
+  {
+   "t": 2.4,
+   "mode": "drop"
+  },
+  {
+   "t": 4.24,
+   "mode": "groove"
+  },
+  {
+   "t": 18.16,
+   "mode": "tense"
+  },
+  {
+   "t": 22.88,
+   "mode": "drop"
+  },
+  {
+   "t": 24.6,
+   "mode": "groove"
+  },
+  {
+   "t": 33.6,
+   "mode": "tense"
+  },
+  {
+   "t": 38.4,
+   "mode": "groove"
+  },
+  {
+   "t": 48.16,
+   "mode": "drop"
+  },
+  {
+   "t": 49.3,
+   "mode": "groove"
+  },
+  {
+   "t": 58.4,
+   "mode": "outro"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "type": "impact"
+  },
+  {
+   "t": 1.15,
+   "type": "flip"
+  },
+  {
+   "t": 1.45,
+   "type": "sparkle",
+   "db": -4
+  },
+  {
+   "t": 4.3,
+   "type": "whoosh",
+   "db": -10
+  },
+  {
+   "t": 8.72,
+   "type": "boom",
+   "db": -3
+  },
+  {
+   "t": 10.9,
+   "type": "pop",
+   "db": -4
+  },
+  {
+   "t": 13.95,
+   "type": "ding",
+   "db": -5
+  },
+  {
+   "t": 15.5,
+   "type": "error",
+   "db": -6
+  },
+  {
+   "t": 18.2,
+   "type": "scratch",
+   "db": -3
+  },
+  {
+   "t": 21.2,
+   "type": "riser",
+   "db": -6
+  },
+  {
+   "t": 23.12,
+   "type": "impact"
+  },
+  {
+   "t": 27.6,
+   "type": "stamp",
+   "db": -3
+  },
+  {
+   "t": 28.56,
+   "type": "thud",
+   "db": -2
+  },
+  {
+   "t": 32.6,
+   "type": "riser",
+   "db": -8
+  },
+  {
+   "t": 35.2,
+   "type": "error",
+   "db": -7
+  },
+  {
+   "t": 36.1,
+   "type": "crack",
+   "db": -6
+  },
+  {
+   "t": 42.1,
+   "type": "pop",
+   "db": -4
+  },
+  {
+   "t": 44.95,
+   "type": "ding",
+   "db": -5
+  },
+  {
+   "t": 48.16,
+   "type": "boom",
+   "db": -3
+  },
+  {
+   "t": 52.16,
+   "type": "stamp",
+   "db": -3
+  },
+  {
+   "t": 53.6,
+   "type": "bigpop",
+   "db": -5
+  },
+  {
+   "t": 56.55,
+   "type": "flip"
+  },
+  {
+   "t": 57.8,
+   "type": "sparkle",
+   "db": -4
+  },
+  {
+   "t": 58.45,
+   "type": "whoosh",
+   "db": -10
+  }
+ ]
+}

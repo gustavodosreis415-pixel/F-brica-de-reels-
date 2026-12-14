@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+partes/
+fotos/
+web/data.js
+web/*.woff2
+*.mp4
+*.wav

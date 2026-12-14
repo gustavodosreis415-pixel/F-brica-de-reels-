@@ -1,0 +1,189 @@
+{
+ "bpm": 100,
+ "key": "A",
+ "music_db": -15,
+ "sfx_db": -4,
+ "sections": [
+  {
+   "t": 0,
+   "mode": "groove"
+  },
+  {
+   "t": 15.76,
+   "mode": "tense"
+  },
+  {
+   "t": 18.32,
+   "mode": "drop"
+  },
+  {
+   "t": 20.72,
+   "mode": "groove"
+  },
+  {
+   "t": 23.84,
+   "mode": "tense"
+  },
+  {
+   "t": 27.12,
+   "mode": "groove"
+  },
+  {
+   "t": 34.96,
+   "mode": "drop"
+  },
+  {
+   "t": 36.8,
+   "mode": "tense"
+  },
+  {
+   "t": 44.48,
+   "mode": "groove"
+  },
+  {
+   "t": 50.88,
+   "mode": "drop"
+  },
+  {
+   "t": 51.84,
+   "mode": "groove"
+  },
+  {
+   "t": 57.92,
+   "mode": "outro"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "type": "impact"
+  },
+  {
+   "t": 0.02,
+   "type": "boom",
+   "db": -4
+  },
+  {
+   "t": 2.4,
+   "type": "whoosh",
+   "db": -10
+  },
+  {
+   "t": 4.75,
+   "type": "pop",
+   "db": -4
+  },
+  {
+   "t": 7.84,
+   "type": "riser",
+   "dur": 1.4,
+   "db": -9
+  },
+  {
+   "t": 9.3,
+   "type": "thud",
+   "db": -2
+  },
+  {
+   "t": 9.6,
+   "type": "bigpop",
+   "db": -5
+  },
+  {
+   "t": 18.35,
+   "type": "crack",
+   "db": -2
+  },
+  {
+   "t": 18.7,
+   "type": "crack",
+   "db": -4
+  },
+  {
+   "t": 19.4,
+   "type": "glass",
+   "db": -3
+  },
+  {
+   "t": 19.6,
+   "type": "thud",
+   "db": -3
+  },
+  {
+   "t": 28.8,
+   "type": "tap",
+   "db": -6
+  },
+  {
+   "t": 29.7,
+   "type": "tap",
+   "db": -6
+  },
+  {
+   "t": 33.3,
+   "type": "sparkle",
+   "db": -6
+  },
+  {
+   "t": 34.96,
+   "type": "scratch",
+   "db": -2
+  },
+  {
+   "t": 37.65,
+   "type": "ding",
+   "db": -6
+  },
+  {
+   "t": 39.1,
+   "type": "error",
+   "db": -7
+  },
+  {
+   "t": 42.9,
+   "type": "bigpop",
+   "db": -4
+  },
+  {
+   "t": 45.45,
+   "type": "impact",
+   "db": -3
+  },
+  {
+   "t": 47.2,
+   "type": "riser",
+   "dur": 0.8,
+   "db": -10
+  },
+  {
+   "t": 50.88,
+   "type": "scratch",
+   "db": -4
+  },
+  {
+   "t": 56.9,
+   "type": "pop",
+   "db": -6
+  },
+  {
+   "t": 57.92,
+   "type": "boom",
+   "db": -3
+  },
+  {
+   "t": 58.6,
+   "type": "stamp",
+   "db": -3
+  },
+  {
+   "t": 59.28,
+   "type": "whoosh",
+   "db": -10
+  },
+  {
+   "t": 61.52,
+   "type": "sparkle",
+   "db": -6
+  }
+ ]
+}

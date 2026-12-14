@@ -1,0 +1,11 @@
+{
+  "name": "video-3d-toon",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "playwright": "^1.50.0",
+    "three": "0.187.0"
+  }
+}
