@@ -27,7 +27,8 @@ avisá antes de usarlo.
 | `references/tomas.md` | Cómo pasar de la narración a la lista de tomas, y lenguaje de cámara. |
 | `references/sonido.md` | Formato de `cues.json` y mezcla. |
 | `references/ejemplos.md` | Qué técnica está en cuál ejemplo, para copiarla. |
-| `references/estilo-levantado.jpg` | **Así tiene que verse**: territorios levantados en dorado con bandera (sin textos). `estilo-levantado-textos.jpg`: lo mismo con textos. Miralas antes de diseñar. |
+| `references/estilo-levantado-45.jpg` | **Así tiene que verse una región levantada**: losa dorada con paredes, sombra y bandera, vista a 45°. |
+| `references/estilo-levantado.jpg` | Cómo se ven en el video: territorios levantados en dorado con bandera (sin textos). `estilo-levantado-textos.jpg`: lo mismo con textos. Miralas antes de diseñar. |
 | `ejemplos/` | Código completo de 3 videos reales ya entregados. |
 
 ## Flujo de trabajo
@@ -83,7 +84,7 @@ avisá antes de usarlo.
 
 - **Mapas**: cuando la voz nombra un país, estado o región, esa región **se levanta** como losa dorada
   con paredes, sombra, rebote al subir y su bandera flameando encima (`Piece.setLift` + `liftAnim` del
-  ejemplo estados-grandes). Referencia visual: `references/estilo-levantado.jpg`.
+  ejemplo estados-grandes). Referencia visual: `references/estilo-levantado-45.jpg` (de cerca) y `references/estilo-levantado.jpg` (en el video).
 
 - **Primer segundo**: la imagen más fuerte y un título gancho en forma de pregunta
   ("¿ALASKA ES EL MÁS GRANDE?"). Nada de introducciones.

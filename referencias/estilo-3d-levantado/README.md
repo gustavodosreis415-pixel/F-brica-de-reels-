@@ -5,6 +5,9 @@ momento en que cada región está levantada. Así tienen que verse los próximos
 
 - `limpias/`: solo el 3D, sin textos. `con-textos/`: tal cual el video (gancho, tarjeta, subtítulos, etiquetas).
 - `hoja-limpias.jpg` y `hoja-con-textos.jpg`: las 15 en una sola imagen.
+- `45-grados/`: **solo el territorio levantado**, centrado y visto con la cámara inclinada a 45°,
+  sin textos. `recortes/` (1080×1350, casi todo es la losa dorada) y `vertical/` (1080×1920).
+  `hoja-recortes.jpg` tiene las 8 juntas. Son las mejores para mostrar el efecto de elevación.
 
 Qué tiene el estilo:
 - Globo 3D con países y estados en colores pastel, bordes oscuros gruesos (países) y finos
