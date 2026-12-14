@@ -1,9 +1,11 @@
-import json, math, random
+import json, math, random, sys, os
 import numpy as np
 from shapely.geometry import shape, Polygon, MultiPolygon, Point, LineString
 from shapely.ops import transform
 import mapbox_earcut as earcut
-G='/tmp/claude-0/s/624698229744/scratchpad/geo/'
+# uso: python3 prep.py <carpeta con los .geojson> <salida web/geo.js>
+G=os.path.join(sys.argv[1] if len(sys.argv)>1 else 'geo','')
+OUT=sys.argv[2] if len(sys.argv)>2 else 'web/geo.js'
 random.seed(4)
 PAL=['#e9dcae','#c8dea5','#a9d3bd','#f1c9a6','#d6c6e3','#f0d9cd','#bcd5ea','#e4e2b6','#cfe2c5','#e6c9b8']
 def parts(geom, tol, minarea):
@@ -107,4 +109,7 @@ out['props']={'amazonas':sample(STATE['BRA:Amazonas'],160,1),'krasno':sample(STA
  'qld':sample(STATE['AUS:Queensland'],50,4),'wa':sample(STATE['AUS:Western Australia'],60,5),'alaska':sample(max(STATE['USA:Alaska'].geoms,key=lambda p:p.area),50,6)}
 # areas (equal-area check)
 
-json.dump(out,open('/tmp/claude-0/s/624698229744/scratchpad/eg/web/geo.json','w'),separators=(',',':'))
+with open(OUT,'w') as fh:
+    fh.write('window.GEO=' if OUT.endswith('.js') else '')
+    json.dump(out,fh,separators=(',',':'))
+print('->',OUT,os.path.getsize(OUT)//1024,'KB')

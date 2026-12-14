@@ -5,7 +5,9 @@ Globo 3D (Three.js, `MeshToonMaterial` + `OutlineEffect`) con países y estados 
 ranking se levanta en dorado con su bandera; las comparaciones (Colombia, Venezuela, México) se mueven
 sobre la esfera con una rotación, así el tamaño se conserva (sin la deformación de un mapa plano).
 
-Regenerar (en carpeta de trabajo fuera del repo):
+**Explicación completa del código y cómo replicarlo: [`GUIA.md`](GUIA.md).** Atajo: `bash armar.sh` y `bash render_paralelo.sh 4`.
+
+Regenerar a mano:
 1. Bajar de `raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/`:
    `ne_10m_admin_1_states_provinces`, `ne_50m_admin_0_countries`, `ne_10m_populated_places_simple`,
    `ne_50m_lakes`, `ne_50m_rivers_lake_centerlines` (`.geojson`).

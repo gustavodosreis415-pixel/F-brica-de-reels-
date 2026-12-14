@@ -1,0 +1,10 @@
+node_modules/
+package-lock.json
+geo/
+partes/
+fotos/
+web/geo.js
+web/geo.json
+web/data.js
+web/*.woff2
+*.mp4
