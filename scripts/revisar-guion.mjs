@@ -23,7 +23,8 @@ const [cuerpo] = crudo.split(/^---FUENTES---\s*$/m);
 const tieneFuentes = /^---FUENTES---\s*$/m.test(crudo);
 
 // ---------- Parseo: marcas en su línea + texto con posición en palabras ----------
-const RE_MARCA = /^\s*\[([A-ZÁÉÍÓÚ_ ]+?)(?:\s+([\wÁÉÍÓÚáéíóúñ-]+))?\]\s*$/;
+// El argumento (número o nombre de bucle) va en minúsculas o cifras: así «OTRO LADO» queda entero.
+const RE_MARCA = /^\s*\[([A-ZÁÉÍÓÚ_ ]+?)(?:\s+([\da-záéíóúñ][\wáéíóúñ-]*))?\]\s*$/;
 const marcas = []; // { tipo, arg, pos (palabras antes) }
 const textoLineas = [];
 let palabras = 0;
