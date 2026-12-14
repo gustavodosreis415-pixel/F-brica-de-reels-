@@ -107,6 +107,9 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 - `plantilla/` — configuración base del proyecto HyperFrames.
 - `reglas/` — reglas/skill del usuario (léelas siempre).
 - `referencias/` — notas y fotogramas de los reels de referencia.
+- `.claude/skills/guion-pais-viral/` — guiones de país «un país por vez» (análisis del video de Egipto, plantilla con
+  marcas). Se revisan con `npm run revisar-guion -- <slug> [--corto] [--limpio]`.
+- `.claude/skills/a-mano/` — skill del usuario contra la estructura de texto de IA: se usa en todo guion.
 - `reels/<slug>/` — cada reel. Se suben a git `entrada/`, `palabras.json` y `escenas.json`;
   `imagenes/`, `video/` y el MP4 no (son pesados y se regeneran).
 - La documentación de HyperFrames está en `node_modules/hyperframes/dist/skills/` (sobre todo
