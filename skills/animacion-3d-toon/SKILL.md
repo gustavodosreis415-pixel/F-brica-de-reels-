@@ -27,6 +27,7 @@ avisá antes de usarlo.
 | `references/tomas.md` | Cómo pasar de la narración a la lista de tomas, y lenguaje de cámara. |
 | `references/sonido.md` | Formato de `cues.json` y mezcla. |
 | `references/ejemplos.md` | Qué técnica está en cuál ejemplo, para copiarla. |
+| `references/estilo-levantado.jpg` | **Así tiene que verse**: territorios levantados en dorado con bandera (sin textos). `estilo-levantado-textos.jpg`: lo mismo con textos. Miralas antes de diseñar. |
 | `ejemplos/` | Código completo de 3 videos reales ya entregados. |
 
 ## Flujo de trabajo
@@ -79,6 +80,10 @@ avisá antes de usarlo.
   un video de 60 s tarda unos 15–20 min con 4 partes a la vez.
 
 ## Reglas de estilo (del usuario, obligatorias)
+
+- **Mapas**: cuando la voz nombra un país, estado o región, esa región **se levanta** como losa dorada
+  con paredes, sombra, rebote al subir y su bandera flameando encima (`Piece.setLift` + `liftAnim` del
+  ejemplo estados-grandes). Referencia visual: `references/estilo-levantado.jpg`.
 
 - **Primer segundo**: la imagen más fuerte y un título gancho en forma de pregunta
   ("¿ALASKA ES EL MÁS GRANDE?"). Nada de introducciones.
