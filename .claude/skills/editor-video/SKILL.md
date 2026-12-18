@@ -12,6 +12,8 @@ El usuario trae dos cosas:
 
 Vos hacés las imágenes, las ponés en el tiempo justo del audio y entregás el video terminado.
 
+**Estilo**: antes de planear, leé `references/estilo-geografia.md`. En geografía el mapa animado es el protagonista (vuelo hacia el lugar, países que se pintan, rutas que se dibujan, comparación de tamaño real) y las ilustraciones 2.5D acompañan.
+
 Todo el montaje lo hace `scripts/editor.py` (Python + Pillow + ffmpeg). Copialo a la carpeta de trabajo y usalo; no escribas otro programa de montaje desde cero.
 
 ## Paso 0. Preparar
@@ -38,12 +40,14 @@ Formato completo en `references/formato.md`. Reglas:
 - `movimiento` con intención: `acercar` en tensión, `alejar` para revelar, `izquierda`/`derecha` para recorrer un mapa o un paisaje.
 - `texto` (rótulo grande arriba) solo para cifras, años o el golpe clave, en pocas palabras.
 - `dice`: el texto que dice la voz en esa escena (sirve para los subtítulos si no hay transcripción).
+- `mapa`: en vez de una imagen, un mapa animado que se dibuja cuadro por cuadro. Es lo que más se usa en este nicho.
+- `corte`: `j` o `l` en uno de cada tres o cuatro cortes, para que la imagen no cambie siempre justo con la palabra (ver cortes J y L en `references/estilo-geografia.md`).
 
 ## Paso 3. Hacer las imágenes
 
 Seguí `references/imagenes.md`. Resumen:
 
-- **Mapas** con `editor.py mapa` (baja datos de Natural Earth y resalta países y puntos).
+- **Mapas animados** directo en `escenas.json` con `"mapa"` (no hace falta imagen). Para un mapa fijo o para dibujar encima, `editor.py mapa` saca un PNG.
 - **Ilustraciones** escritas en SVG y pasadas a PNG con `editor.py svg`, o dibujadas con Pillow.
 - **Imágenes que mande el usuario**: usalas tal cual, tienen prioridad.
 - Tamaño: 1,5 veces el video (1620x2880 en vertical, 2880x1620 en horizontal), para que el zoom no pierda nitidez.

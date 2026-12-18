@@ -35,9 +35,9 @@ Primera imagen: ...
 ...
 
 ### Mapa de escenas
-| Tiempo | Voz | Imagen / mapa | Texto en pantalla |
-|--------|-----|---------------|-------------------|
-| 0-3 s  | ... | ...           | ...               |
+| Tiempo | Voz | Plano | Qué se ve | Texto en pantalla | Corte |
+|--------|-----|-------|-----------|-------------------|-------|
+| 0-3 s  | ... | vuelo | del mundo a la isla X | ... | directo |
 ```
 
 ## Sacar cortos de un video largo

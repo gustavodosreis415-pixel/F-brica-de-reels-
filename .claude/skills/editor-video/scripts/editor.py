@@ -155,8 +155,12 @@ def validar(proyecto, cfg, arreglar=True):
         if largo > lim:
             avisos.append(f"Escena {e.get('id', i + 1)} dura {largo:.1f} s (más de {lim} s con la misma imagen)")
         imgs = [e["imagen"]] if e.get("imagen") else [c["imagen"] for c in e.get("capas", [])]
-        if not imgs:
-            errores.append(f"Escena {e.get('id', i + 1)}: falta 'imagen' o 'capas'")
+        if not imgs and not e.get("mapa"):
+            errores.append(f"Escena {e.get('id', i + 1)}: falta 'imagen', 'capas' o 'mapa'")
+        if e.get("mapa") and not (e["mapa"].get("desde") or e["mapa"].get("hasta")):
+            errores.append(f"Escena {e.get('id', i + 1)}: el mapa necesita 'desde' y/o 'hasta'")
+        if e.get("corte") and e["corte"].lower() not in ("j", "l"):
+            errores.append(f"Escena {e.get('id', i + 1)}: 'corte' tiene que ser 'j' o 'l'")
         for im in imgs:
             if not os.path.exists(os.path.join(proyecto, im)):
                 errores.append(f"Escena {e.get('id', i + 1)}: no existe {im}")
@@ -448,7 +452,16 @@ def grilla(imagenes, etiquetas, cols, ancho_celda, salida, titulo=None):
 def cmd_hoja(a):
     cfg = cargar_proyecto(a.proyecto)
     ims, ets = [], []
+    W, H = lienzo(cfg)
     for e in cfg["escenas"]:
+        if e.get("mapa"):
+            import mapas
+            dur = e["fin"] - e["inicio"]
+            im = mapas.cuadro(e["mapa"], dur, dur, W // 2, H // 2,
+                              os.path.join(a.proyecto, cfg.get("datos", "datos")), buscar_fuente(a.proyecto), S=1)
+            ims.append(im)
+            ets.append(f"{e.get('id', len(ims))}  {e['inicio']:.1f}s mapa")
+            continue
         ruta = e.get("imagen") or e["capas"][0]["imagen"]
         im = Image.open(os.path.join(a.proyecto, ruta)).convert("RGBA")
         if e.get("capas"):
@@ -677,7 +690,11 @@ def render_escena(proyecto, cfg, e, idx, W, H, fps, f0, f1, rot, salida, crf, pr
     mov = e.get("movimiento") or MOVS[idx % 6]
     intensidad = e.get("intensidad", 1.0)
     capas = []
-    if e.get("imagen"):
+    mapa = e.get("mapa")
+    dir_datos = os.path.join(proyecto, cfg.get("datos", "datos"))
+    if mapa:
+        import mapas
+    elif e.get("imagen"):
         capas.append((preparar_capa(os.path.join(proyecto, e["imagen"]), W, H, solo_rgb=True), 1.0))
     else:
         for c in e["capas"]:
@@ -696,6 +713,12 @@ def render_escena(proyecto, cfg, e, idx, W, H, fps, f0, f1, rot, salida, crf, pr
         if golpe and k < 7:
             extra = 1 + 0.07 * (1 - suave(k / 7))
         cuadro = None
+        if mapa:
+            cuadro = mapas.cuadro(mapa, k / fps, n / fps, W, H, dir_datos, fnt_ruta)
+            if extra != 1.0:
+                bw, bh = W / extra, H / extra
+                cuadro = cuadro.resize((W, H), Image.BICUBIC,
+                                       box=((W - bw) / 2, (H - bh) / 2, (W + bw) / 2, (H + bh) / 2))
         for im, prof in capas:
             x0, y0, x1, y1 = caja_camara(im.width, im.height, W, H, mov, t, prof, intensidad)
             if extra != 1.0:
@@ -713,7 +736,7 @@ def render_escena(proyecto, cfg, e, idx, W, H, fps, f0, f1, rot, salida, crf, pr
                 cuadro = Image.alpha_composite(cuadro, fr)
         cuadro = cuadro.convert("RGB")
         t_abs = (f0 + k) / fps
-        dibujar_titulo(cuadro, e.get("texto"), t_abs - e["inicio"], fnt_ruta, W, H, color_titulo)
+        dibujar_titulo(cuadro, e.get("texto"), k / fps, fnt_ruta, W, H, color_titulo)
         rot.dibujar(cuadro, t_abs)
         proc.stdin.write(cuadro.tobytes())
     proc.stdin.close()
@@ -782,9 +805,19 @@ def cmd_render(a):
     inicio_reloj = time.time()
     tramos = []
     tareas = []
+    # cortes J y L: el cambio de imagen se corre respecto de la voz
+    esc = cfg["escenas"]
+    vis = [e["inicio"] for e in esc] + [esc[-1]["fin"]]
+    for i in range(1, len(esc)):
+        c = (esc[i].get("corte") or "").lower()
+        if c:
+            d = abs(float(esc[i].get("desfase", 0.3)))
+            vis[i] = esc[i]["inicio"] + (d if c == "j" else -d)
+    for i in range(1, len(esc)):
+        vis[i] = min(max(vis[i], vis[i - 1] + 0.5), vis[i + 1] - 0.5 if i + 1 < len(vis) - 1 else vis[i + 1] - 0.3)
     for i, e in enumerate(cfg["escenas"]):
-        f0 = round(e["inicio"] * fps)
-        f1 = round(e["fin"] * fps)
+        f0 = round(vis[i] * fps)
+        f1 = round(vis[i + 1] * fps)
         salida = os.path.join(carpeta, f"tramo_{i + 1:03d}.mp4")
         tramos.append(salida)
         imgs = [e.get("imagen")] + [c["imagen"] for c in e.get("capas", [])]

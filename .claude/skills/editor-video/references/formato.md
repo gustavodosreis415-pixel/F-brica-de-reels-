@@ -58,6 +58,9 @@
 | `color_texto` | color del rótulo de esa escena |
 | `golpe` | `false` para un corte sin zoom de golpe |
 | `dice` | lo que dice la voz en esa escena |
+| `mapa` | en lugar de imagen: mapa animado (ver abajo) |
+| `corte` | `j` (la imagen cambia después de que empieza la voz) o `l` (la imagen se adelanta a la voz) |
+| `desfase` | segundos del corte J o L (por defecto 0,3) |
 
 ## `palabras.json`
 
@@ -68,3 +71,37 @@ Lista de palabras con tiempo, la arma `transcribir` o `palabras`:
 ```
 
 Si existe, los subtítulos salen de acá. Si no, salen del `dice` de cada escena, repartido en su tiempo.
+
+## Escena con `mapa`
+
+Los tiempos (`desde`, `hasta`, `mover`) son segundos contados desde el inicio de la escena.
+
+```json
+{ "id": 1, "inicio": 0, "fin": 3, "dice": "Uma cidade no meio da Europa.",
+  "mapa": {
+    "desde": [-160, -60, 160, 75],
+    "hasta": [-6, 49.5, 12, 55],
+    "mover": [0, 2.2],
+    "escala": "auto",
+    "resaltar": [ { "pais": "NLD", "desde": 2.0 }, { "pais": "BEL", "desde": 2.2, "color": "#457B9D" } ],
+    "puntos": [ { "nombre": "Baarle", "lon": 4.93, "lat": 51.44, "desde": 2.4, "lado": "derecha" } ],
+    "rutas": [ { "puntos": [[-43.2, -22.9], [-60.0, -3.1]], "desde": 0.3, "hasta": 2.0, "punteada": false } ],
+    "superponer": [ { "pais": "Brazil", "a": [15, 48], "desde": 0.2, "duracion": 1.6 } ],
+    "etiquetas": [ { "texto": "OCEANO ATLÂNTICO", "lon": -30, "lat": 10, "desde": 0.5 } ],
+    "colores": { "mar": "#16324F", "tierra": "#E8DFC8", "resalte": "#E63946", "punto": "#FFD60A" }
+  } }
+```
+
+| Campo | Qué es |
+|-------|--------|
+| `desde`, `hasta` | cajas `[lon_min, lat_min, lon_max, lat_max]`. La cámara viaja de una a otra. Con una sola, queda quieta |
+| `mover` | `[inicio, fin]` del viaje de cámara; por defecto toda la escena |
+| `escala` | `auto` (elige detalle según el zoom), `110m`, `50m` o `10m` |
+| `resaltar` | países que se pintan (nombre en inglés o ISO3), con `desde`, `hasta`, `color` |
+| `puntos` | lugares con `nombre`, `lon`, `lat`, `desde`, `lado` (`derecha`/`izquierda`), `pulso` |
+| `rutas` | líneas que se dibujan de `desde` a `hasta`; `punteada`, `color`, `ancho`, `flecha` |
+| `superponer` | país arrastrado hasta `a: [lon, lat]` con su tamaño real |
+| `etiquetas` | textos fijos sobre el mapa |
+| `colores` | paleta del mapa |
+
+Los datos se bajan solos de Natural Earth a `datos/` la primera vez (hace falta internet). Si no hay, pedile al usuario los archivos `ne_110m/50m/10m_admin_0_countries.geojson` y guardalos como `datos/ne_<escala>_paises.geojson`.

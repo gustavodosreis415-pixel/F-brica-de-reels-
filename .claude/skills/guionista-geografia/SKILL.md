@@ -66,7 +66,7 @@ En este orden:
 1. **Tema y por qué es raro** (2 o 3 líneas).
 2. **Gancho elegido** y la lista de los otros ganchos que descartaste.
 3. **Guion** listo para narrar, solo el texto que dice la voz, sin acotaciones mezcladas.
-4. **Mapa de escenas**: tabla con tiempo aproximado, lo que dice la voz y lo que se ve (imagen, mapa, texto en pantalla).
+4. **Mapa de escenas**: tabla con tiempo aproximado, lo que dice la voz, el tipo de plano, lo que se ve y el texto en pantalla. Usá los tipos de plano de `references/planos.md`: son los mismos que entiende el editor de video.
 5. **Título, descripción y texto de miniatura** (ver `references/publicar.md`).
 6. **Fuentes** con link, y los datos dudosos marcados.
 

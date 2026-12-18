@@ -44,7 +44,7 @@ Pregunta central: ...
 ...
 
 ### Mapa de escenas por capítulo
-| Tiempo | Voz (resumen) | Imagen / mapa / archivo | Texto en pantalla |
+| Tiempo | Voz (resumen) | Plano | Qué se ve | Texto en pantalla | Corte |
 
 ### Cortos que salen de este video
 1. [momento] — gancho para el corto
