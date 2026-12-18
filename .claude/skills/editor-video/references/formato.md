@@ -109,21 +109,22 @@ Los tiempos (`desde`, `hasta`, `mover`) son segundos contados desde el inicio de
 
 | Campo | Qué es |
 |-------|--------|
-| `satelite` | `true` por defecto: foto satelital Sentinel-2 sin nubes (EOX, CC BY 4.0) y, si falla, NASA Blue Marble. `false` = mapa pintado con colores políticos |
+| `satelite` | `true` por defecto: foto satelital en color natural. El color sale de NASA Blue Marble (dominio público) y el detalle fino de Sentinel-2 cloudless 2016 (EOX, CC BY 4.0); el color propio de Sentinel-2 2016 sale amarillo dorado, por eso no se usa. `false` = mapa pintado con colores políticos |
 | `estilo` | `"3d"` (por defecto: cámara inclinada, bloques elevados) o `"plano"` (mapa plano viejo). También `estilo_mapa` en el nivel general |
 | `inclinacion` | cuánto se inclina la cámara (0 a 0,6; por defecto 0,35) |
 | `alto_resalte` | altura en píxeles del bloque resaltado (por defecto 22). Cada entrada de `resaltar` acepta `alto` y `subir` (`false` = sin animación de subida) |
 | `banderas` | `[{"bandera": "eg", "lon": 30, "lat": 26, "desde": 0.3, "alto": 300}]`: bandera en mástil con bola dorada. Código ISO de 2 letras en minúscula |
-| `relieve`, `fuerza_relieve` | sombreado del terreno con datos de elevación (AWS Terrain Tiles). `fuerza_relieve` por defecto 0,5 en satélite |
-| `gamma_satelite`, `saturacion`, `contraste` | ajuste de color de la foto satelital (1,3 / 0,72 / 1,1). Subí `saturacion` en zonas verdes si se ven grises |
+| `relieve`, `fuerza_relieve` | sombreado del terreno con datos de elevación (AWS Terrain Tiles). `fuerza_relieve` por defecto 0,35 en satélite |
+| `gamma_satelite`, `saturacion`, `contraste` | ajuste de color de la foto satelital (1,0 / 1,1 / 1,08). No los subas: el desierto se pone dorado |
 | `grilla` | meridianos y paralelos (apagada en satélite, prendida en el mapa pintado) |
 | `atmosfera` | brillo azul arriba, como el borde del globo (por defecto `true`) |
 | `tam_etiqueta` | tamaño del texto de las cápsulas (por defecto 44) |
+| colores de resalte | usá colores vivos y saturados (`#FFD60A`, `#FF3B3B`, `#1FD17A`, `#B44DFF`): el bloque lleva la textura del satélite pero con el color pleno. Nada de pasteles, se ven opacos sobre el satélite |
 | `color_pais` | `{"EGY": "#E76F51"}`: color de un país en el mapa pintado y de su bloque cuando se resalta |
 
 Si en Claude.ai la red no deja bajar las fotos satelitales o la elevación, el mapa sale igual (pintado o sin relieve) y el script avisa. Decíselo al usuario.
 
-**Crédito obligatorio** (va en la descripción del video): "Sentinel-2 cloudless – s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016)".
+**Crédito obligatorio** (va en la descripción del video): "Imagery: NASA Blue Marble; Sentinel-2 cloudless – s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016)".
 
 Los datos se bajan solos de Natural Earth a `datos/` la primera vez (hace falta internet). Si no hay, pedile al usuario los archivos `ne_110m/50m/10m_admin_0_countries.geojson` y guardalos como `datos/ne_<escala>_paises.geojson`.
 

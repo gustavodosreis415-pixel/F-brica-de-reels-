@@ -28,7 +28,7 @@ import mapas as M
 
 TERRENO_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 BANDERA_URL = "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/{c}.svg"
-# Satélite: Sentinel-2 cloudless de EOX (CC BY 4.0, versión 2016) y, si falla, NASA GIBS Blue Marble.
+# Satélite: color de NASA GIBS Blue Marble (dominio público) + textura de Sentinel-2 cloudless 2016 de EOX (CC BY 4.0).
 SATELITE_FUENTES = [
     ("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", "eox", 14),
     ("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/"
@@ -148,41 +148,69 @@ def _rango_tiles(bx0, by0, bx1, by1, z):
     return n, max(0, tx0), min(n - 1, tx1), max(0, ty0), min(n - 1, ty1)
 
 
-def satelite(dir_datos, bx0, by0, bx1, by1, ancho_px, alto_px, max_tiles=700):
-    """Foto satelital (RGB uint8, alto_px x ancho_px) de una caja Mercator, o None si no se pudo bajar."""
+def _capa_tiles(dir_datos, url, nombre, zmax, bbox, ancho_px, alto_px, max_tiles):
+    """Mosaico de tiles de una fuente recortado a la caja. Devuelve (imagen, ancho_nativo, alto_nativo, z)."""
+    bx0, by0, bx1, by1 = bbox
     k = ancho_px / (bx1 - bx0)
-    for url, nombre, zmax in SATELITE_FUENTES:
-        z = max(1, min(zmax, int(math.ceil(math.log2(max(1e-9, k * TAU / 256)) - 0.25))))
-        while z > 1:
-            n, tx0, tx1, ty0, ty1 = _rango_tiles(bx0, by0, bx1, by1, z)
-            if (tx1 - tx0 + 1) * (ty1 - ty0 + 1) <= max_tiles:
-                break
-            z -= 1
+    z = max(1, min(zmax, int(math.ceil(math.log2(max(1e-9, k * TAU / 256)) - 0.25))))
+    while z > 1:
         n, tx0, tx1, ty0, ty1 = _rango_tiles(bx0, by0, bx1, by1, z)
-        pedidos = [(x, y) for y in range(ty0, ty1 + 1) for x in range(tx0, tx1 + 1)]
+        if (tx1 - tx0 + 1) * (ty1 - ty0 + 1) <= max_tiles:
+            break
+        z -= 1
+    n, tx0, tx1, ty0, ty1 = _rango_tiles(bx0, by0, bx1, by1, z)
+    pedidos = [(x, y) for y in range(ty0, ty1 + 1) for x in range(tx0, tx1 + 1)]
 
-        def uno(pq, z=z, url=url, nombre=nombre):
-            x, y = pq
-            ruta = os.path.join(dir_datos, "satelite", nombre, str(z), str(x), f"{y}.jpg")
-            try:
-                bajar(url.format(z=z, x=x, y=y), ruta)
-                return Image.open(ruta).convert("RGB")
-            except Exception:
-                return None
-        with ThreadPoolExecutor(24) as ex:
-            res = list(ex.map(uno, pedidos))
-        if sum(r is None for r in res) > len(res) * 0.02:
-            print(f"AVISO: satélite {nombre} incompleto ({sum(r is None for r in res)}/{len(res)} faltan)")
-            continue
-        mos = Image.new("RGB", ((tx1 - tx0 + 1) * 256, (ty1 - ty0 + 1) * 256), (10, 30, 60))
-        for (x, y), r in zip(pedidos, res):
-            if r is not None:
-                mos.paste(r.resize((256, 256)), ((x - tx0) * 256, (y - ty0) * 256))
-        escala = 256 * n / TAU
-        box = ((bx0 + math.pi) * escala - tx0 * 256, (math.pi - by1) * escala - ty0 * 256,
-               (bx1 + math.pi) * escala - tx0 * 256, (math.pi - by0) * escala - ty0 * 256)
-        return mos.resize((ancho_px, alto_px), Image.BICUBIC, box=box)
-    return None
+    def uno(pq):
+        x, y = pq
+        ruta = os.path.join(dir_datos, "satelite", nombre, str(z), str(x), f"{y}.jpg")
+        try:
+            bajar(url.format(z=z, x=x, y=y), ruta)
+            return Image.open(ruta).convert("RGB")
+        except Exception:
+            return None
+    with ThreadPoolExecutor(24) as ex:
+        res = list(ex.map(uno, pedidos))
+    if sum(r is None for r in res) > len(res) * 0.02:
+        print(f"AVISO: satélite {nombre} incompleto ({sum(r is None for r in res)}/{len(res)} faltan)")
+        return None
+    mos = Image.new("RGB", ((tx1 - tx0 + 1) * 256, (ty1 - ty0 + 1) * 256), (10, 30, 60))
+    for (x, y), r in zip(pedidos, res):
+        if r is not None:
+            mos.paste(r.resize((256, 256)), ((x - tx0) * 256, (y - ty0) * 256))
+    escala = 256 * n / TAU
+    box = ((bx0 + math.pi) * escala - tx0 * 256, (math.pi - by1) * escala - ty0 * 256,
+           (bx1 + math.pi) * escala - tx0 * 256, (math.pi - by0) * escala - ty0 * 256)
+    wn, hn = max(4, int(box[2] - box[0])), max(4, int(box[3] - box[1]))
+    return mos.resize((ancho_px, alto_px), Image.BICUBIC, box=box), wn, hn, z
+
+
+def satelite(dir_datos, bx0, by0, bx1, by1, ancho_px, alto_px, max_tiles=700):
+    """Foto satelital (PIL RGB) de una caja Mercator, o None si no se pudo bajar.
+    Color natural de NASA Blue Marble (dominio público) + detalle fino de Sentinel-2 cloudless 2016
+    (su color propio sale demasiado amarillo, así que solo se usa su textura)."""
+    bbox = (bx0, by0, bx1, by1)
+    url_d, nom_d, zmax_d = SATELITE_FUENTES[0]
+    url_c, nom_c, zmax_c = SATELITE_FUENTES[1]
+    color = _capa_tiles(dir_datos, url_c, nom_c, zmax_c, bbox, ancho_px, alto_px, max_tiles)
+    detalle = _capa_tiles(dir_datos, url_d, nom_d, zmax_d, bbox, ancho_px, alto_px, max_tiles)
+    if color is None:
+        return detalle[0] if detalle else None
+    col, wn, hn, zc = color
+    if detalle is None or detalle[3] <= zc:
+        return col
+    det = detalle[0]
+    # textura = detalle / su propio promedio a la resolución de Blue Marble
+    baja = det.resize((wn, hn), Image.BOX).resize((ancho_px, alto_px), Image.BICUBIC)
+    out = np.empty((alto_px, ancho_px, 3), np.uint8)
+    for y0 in range(0, alto_px, 512):
+        y1 = min(alto_px, y0 + 512)
+        c = np.asarray(col.crop((0, y0, ancho_px, y1)), dtype=np.float32)
+        d = np.asarray(det.crop((0, y0, ancho_px, y1)), dtype=np.float32).mean(axis=2, keepdims=True)
+        b = np.asarray(baja.crop((0, y0, ancho_px, y1)), dtype=np.float32).mean(axis=2, keepdims=True)
+        r = np.clip((d + 6) / (b + 6), 0.45, 1.9)
+        out[y0:y1] = np.clip(c * r, 0, 255).astype(np.uint8)
+    return Image.fromarray(out)
 
 
 def sombreado(E, az=315, alt=42):
@@ -308,12 +336,12 @@ class Base:
         """Foto satelital con un poco más de contraste, relieve suave encima y fronteras finas."""
         from PIL import ImageEnhance
         BW, BH = self.BW, self.BH
-        gam = m.get("gamma_satelite", 1.3)   # baja los medios: el desierto no queda lavado
+        gam = m.get("gamma_satelite", 1.0)   # baja los medios: el desierto no queda lavado
         lut = [int(255 * (v / 255) ** gam + 0.5) for v in range(256)]
         sat = self.sat.point(lut * 3)
-        sat = ImageEnhance.Contrast(sat).enhance(m.get("contraste", 1.1))
-        sat = ImageEnhance.Color(sat).enhance(m.get("saturacion", 0.72))
-        fuerza = m.get("fuerza_relieve", 0.5)
+        sat = ImageEnhance.Contrast(sat).enhance(m.get("contraste", 1.08))
+        sat = ImageEnhance.Color(sat).enhance(m.get("saturacion", 1.1))
+        fuerza = m.get("fuerza_relieve", 0.35)
         out = np.empty((BH, BW, 3), np.uint8)
         sh = self.sombra_img
         tm = tierra
@@ -412,10 +440,11 @@ class Base:
             if not caja:
                 return None
             sub = self.sat_final.crop(caja)
-            col = Image.new("RGB", sub.size, hexrgb(color))
-            mezcla = Image.blend(sub, col, 0.55)
-            from PIL import ImageEnhance
-            mezcla = ImageEnhance.Brightness(mezcla).enhance(1.12)
+            lum = np.asarray(sub.convert("L"), dtype=np.float32)
+            lum = (lum - lum.mean()) / (lum.std() + 1e-6)      # solo la textura, sin el tono
+            c = np.array(hexrgb(color), np.float32)
+            rgb = c[None, None, :] * np.clip(0.92 + 0.13 * lum, 0.6, 1.25)[..., None]
+            mezcla = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
             im = Image.new("RGBA", (self.BW, self.BH), (0, 0, 0, 0))
             mks = mk.crop(caja)
             im.paste(mezcla.convert("RGBA"), caja[:2], mks)

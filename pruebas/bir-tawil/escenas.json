@@ -28,20 +28,20 @@
     "resaltar": [
      {
       "pais": "EGY",
-      "color": "#E76F51",
+      "color": "#FF3B3B",
       "desde": 0.42,
       "alto": 14
      },
      {
       "pais": "SDN",
-      "color": "#2A9D8F",
+      "color": "#1FD17A",
       "desde": 1.06,
       "alto": 14
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "texto": "O DESERTO QUE|NINGUÉM QUER",
@@ -88,8 +88,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "existe um pedaço de deserto"
@@ -141,8 +141,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "Ele se chama Bir Tawil e tem"
@@ -182,8 +182,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "texto": "2.060 KM²",
@@ -226,8 +226,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "É maior que a cidade de São Paulo."
@@ -272,8 +272,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "texto": "1899",
@@ -333,8 +333,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "texto": "PARALELO|22",
@@ -461,8 +461,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "texto": "1902",
@@ -490,7 +490,7 @@
     "resaltar": [
      {
       "pais": "BRT",
-      "color": "#2A9D8F",
+      "color": "#1FD17A",
       "desde": 1.6
      }
     ],
@@ -524,8 +524,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "Pela primeira linha, Bir Tawil é do Sudão."
@@ -545,7 +545,7 @@
     "resaltar": [
      {
       "pais": "BRT",
-      "color": "#E76F51",
+      "color": "#FF3B3B",
       "desde": 0.2
      }
     ],
@@ -669,8 +669,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "Pela segunda, é do Egito."
@@ -695,11 +695,11 @@
     "resaltar": [
      {
       "pais": "BRT",
-      "color": "#E76F51"
+      "color": "#FF3B3B"
      },
      {
       "pais": "Halayib Triangle",
-      "color": "#9B5DE5",
+      "color": "#B44DFF",
       "desde": 1.7
      }
     ],
@@ -812,8 +812,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "Só que a segunda linha também mudou outro pedaço."
@@ -842,11 +842,11 @@
     "resaltar": [
      {
       "pais": "BRT",
-      "color": "#E76F51"
+      "color": "#FF3B3B"
      },
      {
       "pais": "Halayib Triangle",
-      "color": "#9B5DE5"
+      "color": "#B44DFF"
      }
     ],
     "puntos": [
@@ -869,8 +869,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "texto": "20.580 KM²",
@@ -902,7 +902,7 @@
      },
      {
       "pais": "Halayib Triangle",
-      "color": "#E76F51"
+      "color": "#FF3B3B"
      }
     ],
     "puntos": [
@@ -917,8 +917,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "E quem aceitar Bir Tawil"
@@ -941,12 +941,12 @@
      },
      {
       "pais": "Halayib Triangle",
-      "color": "#E76F51",
+      "color": "#FF3B3B",
       "hasta": 1.3
      },
      {
       "pais": "Halayib Triangle",
-      "color": "#2A9D8F",
+      "color": "#1FD17A",
       "desde": 1.5
      }
     ],
@@ -1043,8 +1043,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "aceita a linha que entrega Hala'ib ao vizinho."
@@ -1121,8 +1121,8 @@
      }
     ],
     "color_pais": {
-     "EGY": "#E76F51",
-     "SDN": "#2A9D8F"
+     "EGY": "#FF3B3B",
+     "SDN": "#1FD17A"
     }
    },
    "dice": "Nenhum governo reconheceu. E até hoje,"
