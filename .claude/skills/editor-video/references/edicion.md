@@ -23,7 +23,7 @@
 
 - Solo para lo que tiene que quedar: cifras, años, nombres de lugar, el golpe del gancho.
 - Medio segundo como mínimo en pantalla.
-- Los textos nunca van dibujados dentro de la ilustración: los pone el montador para que se lean bien.
+- Los textos nunca van dibujados dentro de la foto: los pone el montador para que se lean bien.
 
 ## Sonido
 

@@ -2,46 +2,39 @@
 
 Una imagen por escena, que muestre exactamente lo que dice la voz en ese momento. Seguí la descripción del guionista; si algo no se puede dibujar bien, proponé otra imagen que cuente lo mismo.
 
+## El nivel de calidad
+
+Todo el video tiene que verse como un documental: **mapas satelitales y fotos realistas**. Nada de dibujos planos ni ilustraciones vectoriales, salvo que el usuario las pida.
+
+- **Mapas**: foto satelital real (Sentinel-2 sin nubes) con relieve, cámara inclinada y el lugar importante como bloque elevado con borde de color. Ver `formato.md` → "Escena con `mapa`".
+- **Todo lo demás**: fotos realistas (paisajes, objetos, personas anónimas), con la misma luz y paleta en todo el video.
+
 ## Antes de empezar: ficha de estilo
 
-Antes de la primera imagen, escribí una ficha corta y usala en todas:
+Antes de la primera foto, escribí una ficha corta y usala en todos los prompts (campo `estilo_fotos` de `escenas.json`, en inglés):
 
-- Paleta: 5 o 6 colores en hex (fondo, tierra, agua, acento, piel, sombras).
-- Estilo: ilustración editorial vectorial con profundidad (2.5D): fondo, plano medio y frente, degradados suaves, sombras, luz con dirección.
-- Personajes: cómo es cada uno (edad, ropa, colores) para repetirlo igual en cada escena.
-- Época y lugar, con lo que investigaste: ropa, barcos, autos, edificios, mapas de ese año.
+- Luz y color: por ejemplo "warm golden hour light, dusty desert tones, deep blue sky".
+- Personajes: edad, ropa y colores de cada uno, repetidos igual en cada prompt.
+- Época y lugar, con lo que investigaste: ropa, autos, barcos, edificios y mapas de ese año.
 
-Si es el primer video del usuario con esta skill, mostrale una o dos imágenes de prueba con la ficha antes de hacer todas.
+## Fotos realistas
 
-## Mapas (lo más importante en geografía)
+En cada escena que no es mapa, poné `"foto": {"prompt": "..."}`. El prompt va en inglés y es concreto: sujeto, acción, lugar, luz y encuadre (close-up, wide, aerial, low angle). Después:
 
 ```
-python3 editor.py mapa --caja=-75,-35,-34,6 --resaltar Brazil --puntos "Brasília:-47.88,-15.79" --tam 1620x2880 -o img/03.png
+python3 editor.py fotos <carpeta>
 ```
 
-- `--caja=lon_min,lat_min,lon_max,lat_max` (con `=` porque empieza con signo menos). El script la agranda para que tenga la proporción del video.
-- `--resaltar`: países en inglés o código ISO de 3 letras (BRA, ARG), separados por coma.
-- `--puntos`: lugares con nombre, longitud y latitud. Buscá las coordenadas, no las inventes.
-- `--escala 10m` para lugares chicos (islas, enclaves); `50m` para países; `110m` para el mundo entero.
-- La primera vez baja los datos de Natural Earth desde GitHub. Si no hay internet, pedile al usuario el archivo `ne_50m_admin_0_countries.geojson` y pasalo con `--datos`.
-- Para "acercarse" a un lugar: dos o tres mapas seguidos con cajas cada vez más chicas, y `movimiento: acercar`.
-- Para mostrar una ruta o una frontera, dibujá encima del PNG con Pillow (líneas, flechas, círculos).
-- Colores con `--mar`, `--tierra`, `--color-resalte`, `--color-punto` para que sigan la paleta.
+- Si hay generador (Cloudflare Workers AI con `--cuenta` o `CLOUDFLARE_ACCOUNT_ID`), las hace solo en `fotos/NN.jpg` y las conecta a cada escena. `--rehacer 3,7` vuelve a hacer esas.
+- Si no hay (por ejemplo en Claude.ai), escribe `prompts_fotos.md` con un prompt por escena y el nombre del archivo. Mandáselo al usuario: él las genera con la herramienta gratis que use (Gemini, ChatGPT, Leonardo, Bing Image Creator…) en vertical 9:16 y te las sube con esos nombres. Guardalas en `fotos/`.
+- El script ya agrega al prompt: fotorrealismo, sin texto ni logos, personas anónimas, cinco dedos.
+- Personas: adultos anónimos, mejor de espaldas, de lejos o solo las manos. Nunca personas reales ni famosas.
+- Si la escena habla de un objeto (una bandera, una regla, un mapa antiguo), primer plano del objeto con fondo desenfocado.
+- Revisá cada foto: manos con cinco dedos, nada de texto inventado, época correcta. Rehacé las que fallen.
 
-## Ilustraciones
+## Si no se puede hacer fotos
 
-Dos caminos:
-
-1. **SVG**: escribí el SVG con `viewBox="0 0 1080 1920"` (o `0 0 1920 1080`) y pasalo a PNG con `python3 editor.py svg img/05.svg`. Es el mejor camino para escenas con formas limpias, degradados y sombras.
-2. **Pillow**: para texturas, ruido, trazos o para dibujar encima de un mapa.
-
-Para que no parezcan dibujos pobres:
-
-- Siempre tres planos: fondo (cielo, mar, horizonte), medio (el lugar) y frente (un objeto o silueta cerca de cámara). Si los guardás como PNG separados con transparencia, usá `capas` y el movimiento se ve en 2.5D.
-- Degradados en cielo y agua, sombras proyectadas, una luz con dirección clara.
-- Detalle donde mira el espectador; fondo más simple.
-- Personas: adultos con anatomía real (cabeza, cuello, hombros, brazos y piernas proporcionados, cinco dedos), ropa con pliegues y colores. Nada de personajes tipo poroto o gota. Si una persona no sale bien, mostrala de espaldas, en silueta o de lejos.
-- Nada de logos, marcas ni caras de personas reales.
+Último recurso, y avisando al usuario: ilustraciones en SVG (`editor.py svg`) con tres planos en `capas` para que tengan paralaje. Nunca personajes tipo poroto o gota.
 
 ## Imágenes del usuario
 

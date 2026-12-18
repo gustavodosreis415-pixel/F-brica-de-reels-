@@ -9,6 +9,7 @@ Subcomandos:
   transcribir <audio> -o palabras.json   tiempos por palabra (faster-whisper, si se puede)
   palabras    <proyecto>                 reparte el texto de "dice" en el tiempo (sin transcriptor)
   mapa        ...                        dibuja un mapa PNG desde un GeoJSON de Natural Earth
+  fotos       <carpeta> [--cuenta ID]    fotos realistas para las escenas con "foto" (o prompts_fotos.md)
   svg         <a.svg> [b.svg ...]        convierte ilustraciones SVG a PNG
   hoja        <proyecto>                 hoja con todas las imagenes de escena numeradas
   render      <proyecto>                 renderiza por escena (reanudable) y arma el MP4 final
@@ -454,6 +455,73 @@ def grilla(imagenes, etiquetas, cols, ancho_celda, salida, titulo=None):
     print("hoja ->", salida)
 
 
+ESTILO_FOTO = (" Photorealistic documentary photograph, National Geographic style, natural light, high detail, "
+               "sharp focus, realistic textures, subtle film grain, vertical composition. No text, no letters, "
+               "no logos, no watermark. Anonymous people only, five fingers on each hand.")
+
+
+def cmd_fotos(a):
+    """Fotos realistas para las escenas con "foto": {"prompt": ...}. Usa Cloudflare Workers AI si hay
+    cuenta (--cuenta o CLOUDFLARE_ACCOUNT_ID; token en CLOUDFLARE_API_TOKEN o inyectado por el proxy).
+    Si no hay generador, escribe prompts_fotos.md para que el usuario las haga y las suba."""
+    import base64
+    cfg = cargar_proyecto(a.proyecto)
+    pend = []
+    for e in cfg["escenas"]:
+        f = e.get("foto")
+        if not f:
+            continue
+        ruta = e.get("imagen") or f"fotos/{e['id']:02d}.jpg"
+        e["imagen"] = ruta
+        if a.rehacer and e["id"] in a.rehacer or not os.path.exists(os.path.join(a.proyecto, ruta)):
+            pend.append((e, f["prompt"] + " " + cfg.get("estilo_fotos", "") + ESTILO_FOTO, ruta))
+    with open(os.path.join(a.proyecto, "escenas.json"), "w", encoding="utf-8") as fh:
+        json.dump(cfg, fh, ensure_ascii=False, indent=1)
+    if not pend:
+        print("Todas las fotos ya están.")
+        return
+    cuenta = a.cuenta or os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    hechas = 0
+    if cuenta:
+        import urllib.error, urllib.request, uuid
+        token = os.environ.get("CLOUDFLARE_API_TOKEN", "proxy-injected")
+        url = f"https://api.cloudflare.com/client/v4/accounts/{cuenta}/ai/run/{a.modelo}"
+        for e, prompt, ruta in pend:
+            frontera = uuid.uuid4().hex
+            partes = []
+            for k, v in (("prompt", prompt), ("width", "1088" if a.vertical else "1920"),
+                         ("height", "1920" if a.vertical else "1088")):
+                partes.append(f'--{frontera}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n')
+            cuerpo = ("".join(partes) + f"--{frontera}--\r\n").encode()
+            req = urllib.request.Request(url, data=cuerpo, method="POST", headers={
+                "Authorization": f"Bearer {token}", "Content-Type": f"multipart/form-data; boundary={frontera}"})
+            try:
+                for intento in range(4):
+                    try:
+                        with urllib.request.urlopen(req, timeout=240) as r:
+                            datos, tipo = r.read(), r.headers.get("content-type", "")
+                        break
+                    except urllib.error.HTTPError as he:
+                        if he.code not in (429, 500, 502, 503) or intento == 3:
+                            raise
+                        time.sleep(20 * (intento + 1))
+                img = datos if tipo.startswith("image/") else base64.b64decode(json.loads(datos)["result"]["image"])
+                os.makedirs(os.path.dirname(os.path.join(a.proyecto, ruta)), exist_ok=True)
+                open(os.path.join(a.proyecto, ruta), "wb").write(img)
+                hechas += 1
+                print(f"escena {e['id']}: {ruta}")
+            except Exception as ex:
+                print(f"escena {e['id']}: no se pudo generar ({ex})")
+    faltan = [(e, p, r) for e, p, r in pend if not os.path.exists(os.path.join(a.proyecto, r))]
+    if faltan:
+        sal = os.path.join(a.proyecto, "prompts_fotos.md")
+        with open(sal, "w", encoding="utf-8") as fh:
+            fh.write("# Fotos para generar\n\nGenerá cada una en formato vertical 9:16 y subila con el nombre indicado.\n\n")
+            for e, p, r in faltan:
+                fh.write(f"## Escena {e['id']} → `{os.path.basename(r)}`\n\nVoz: {e.get('dice', '')}\n\n```\n{p}\n```\n\n")
+        print(f"Faltan {len(faltan)} fotos: prompts en {sal}")
+
+
 def cmd_hoja(a):
     cfg = cargar_proyecto(a.proyecto)
     ims, ets = [], []
@@ -462,8 +530,16 @@ def cmd_hoja(a):
         if e.get("mapa"):
             import mapas
             dur = e["fin"] - e["inicio"]
-            im = mapas.cuadro(e["mapa"], dur, dur, W // 2, H // 2,
-                              os.path.join(a.proyecto, cfg.get("datos", "datos")), buscar_fuente(a.proyecto), S=1)
+            dd = os.path.join(a.proyecto, cfg.get("datos", "datos"))
+            if (e["mapa"].get("estilo") or cfg.get("estilo_mapa", "3d")) == "3d":
+                import mapas3d
+                im = mapas3d.EscenaMapa(e["mapa"], dur, W, H, cfg.get("fps", 30), dd,
+                                        buscar_fuente(a.proyecto)).cuadro(dur - 0.04)
+            else:
+                im = mapas.cuadro(e["mapa"], dur, dur, W // 2, H // 2, dd, buscar_fuente(a.proyecto), S=1)
+            if e.get("texto"):
+                dibujar_titulo(im, e["texto"], 1.0, fuente_titulo(a.proyecto, cfg), im.width, im.height,
+                               hex_rgb(e.get("color_texto", cfg.get("color_resalte", "#FFD60A"))))
             ims.append(im)
             ets.append(f"{e.get('id', len(ims))}  {e['inicio']:.1f}s mapa")
             continue
@@ -659,22 +735,48 @@ class Rotulador:
                 x += anchos[i] + esp
 
 
+def fuente_titulo(proyecto, cfg):
+    """Fuente gruesa y condensada para los rótulos (Anton, se baja sola; o fuente_titulo.ttf del proyecto)."""
+    for c in (cfg.get("fuente_titulo"), "fuente_titulo.ttf", "fuente_titulo.otf"):
+        if c and os.path.exists(os.path.join(proyecto, c)):
+            return os.path.join(proyecto, c)
+    try:
+        import mapas3d
+        r = mapas3d.fuente_titulo(os.path.join(proyecto, cfg.get("datos", "datos")))
+        if r:
+            return r
+    except Exception:
+        pass
+    return buscar_fuente(proyecto)
+
+
 def dibujar_titulo(img, texto, t_escena, fnt_ruta, W, H, color):
+    """Rótulo grande arriba. Con '|' se parte en líneas: la última va en color, las otras en blanco."""
     if not texto:
         return
     vertical = H > W
-    tam = 120 if vertical else 96
-    f = fuente(fnt_ruta, tam)
-    d = ImageDraw.Draw(img)
-    lineas = envolver(texto, f, W * 0.86, d)
+    tam = 150 if vertical else 110
+    k = 1.0
     if t_escena < 0.18:  # entra con golpe: más grande y se asienta
         k = 1 + (0.18 - t_escena) / 0.18 * 0.25
-        f = fuente(fnt_ruta, int(tam * k))
-    alto = int(f.size * 1.12)
-    y = int(H * (0.16 if vertical else 0.14))
-    for i, ln in enumerate(lineas):
-        d.text((W / 2, y + i * alto), ln, font=f, anchor="mm", fill=color,
-               stroke_width=max(6, f.size // 10), stroke_fill=(0, 0, 0))
+    partes = [p.strip() for p in texto.split("|")]
+    d = ImageDraw.Draw(img)
+    lineas = []
+    for i, p in enumerate(partes):
+        col = color if (i == len(partes) - 1) else (255, 255, 255)
+        t = tam if (len(partes) == 1 or i == len(partes) - 1) else int(tam * 0.8)
+        f = fuente(fnt_ruta, int(t * k))
+        for ln in envolver(p, f, W * 0.9, d):
+            lineas.append((ln, f, col))
+    y = int(H * (0.09 if vertical else 0.08))
+    for ln, f, col in lineas:
+        alto = int(f.size * 1.05)
+        cy = y + alto // 2
+        d.text((W / 2 + 7, cy + 9), ln, font=f, anchor="mm", fill=(0, 0, 0),
+               stroke_width=max(7, f.size // 12), stroke_fill=(0, 0, 0))
+        d.text((W / 2, cy), ln, font=f, anchor="mm", fill=col,
+               stroke_width=max(7, f.size // 12), stroke_fill=(10, 10, 10))
+        y += alto
 
 
 def firma(obj):
@@ -697,15 +799,19 @@ def render_escena(proyecto, cfg, e, idx, W, H, fps, f0, f1, rot, salida, crf, pr
     capas = []
     mapa = e.get("mapa")
     dir_datos = os.path.join(proyecto, cfg.get("datos", "datos"))
+    escena_3d = None
     if mapa:
         import mapas
+        if (mapa.get("estilo") or cfg.get("estilo_mapa", "3d")) == "3d":
+            import mapas3d
+            escena_3d = mapas3d.EscenaMapa(mapa, (f1 - f0) / fps, W, H, fps, dir_datos, buscar_fuente(proyecto))
     elif e.get("imagen"):
         capas.append((preparar_capa(os.path.join(proyecto, e["imagen"]), W, H, solo_rgb=True), 1.0))
     else:
         for c in e["capas"]:
             capas.append((preparar_capa(os.path.join(proyecto, c["imagen"]), W, H), c.get("profundidad", 1.0)))
     golpe = cfg.get("golpe_corte", True) and e.get("golpe", True)
-    fnt_ruta = buscar_fuente(proyecto)
+    fnt_ruta = fuente_titulo(proyecto, cfg)
     color_titulo = hex_rgb(e.get("color_texto", cfg.get("color_resalte", "#FFD60A")))
     n = f1 - f0
     proc = subprocess.Popen([ff(), "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo",
@@ -719,7 +825,10 @@ def render_escena(proyecto, cfg, e, idx, W, H, fps, f0, f1, rot, salida, crf, pr
             extra = 1 + 0.07 * (1 - suave(k / 7))
         cuadro = None
         if mapa:
-            cuadro = mapas.cuadro(mapa, k / fps, n / fps, W, H, dir_datos, fnt_ruta)
+            if escena_3d:
+                cuadro = escena_3d.cuadro(k / fps)
+            else:
+                cuadro = mapas.cuadro(mapa, k / fps, n / fps, W, H, dir_datos, buscar_fuente(proyecto))
             if extra != 1.0:
                 bw, bh = W / extra, H / extra
                 cuadro = cuadro.resize((W, H), Image.BICUBIC,
@@ -903,6 +1012,11 @@ def main():
     s = sp.add_parser("svg"); s.add_argument("archivos", nargs="+")
     s.add_argument("--tam", default="1620x2880", help="ancho x alto del PNG (1,5 veces el video)")
     s.set_defaults(f=cmd_svg)
+    s = sp.add_parser("fotos"); s.add_argument("proyecto"); s.add_argument("--cuenta")
+    s.add_argument("--modelo", default="@cf/black-forest-labs/flux-2-klein-9b")
+    s.add_argument("--horizontal", dest="vertical", action="store_false")
+    s.add_argument("--rehacer", type=lambda v: [int(x) for x in v.split(",") if x], default=[])
+    s.set_defaults(f=cmd_fotos)
     s = sp.add_parser("hoja"); s.add_argument("proyecto"); s.set_defaults(f=cmd_hoja)
     s = sp.add_parser("render"); s.add_argument("proyecto")
     s.add_argument("--solo", default="", help="ids de escenas a rehacer, ej. 3,7")

@@ -1,6 +1,6 @@
 ---
 name: editor-video
-description: "Editor de video narrado. Úsala cuando el usuario mande un audio (voz, con o sin música) y un guion con mapa de escenas (qué se ve y qué dice la voz en cada momento) y pida el video terminado: Shorts, Reels, TikTok verticales o videos largos de YouTube. Hace las imágenes (mapas, ilustraciones), las sincroniza con el audio, agrega movimiento de cámara, subtítulos palabra por palabra y rótulos, y entrega el MP4. Funciona en el chat de Claude con ejecución de código."
+description: "Editor de video narrado. Úsala cuando el usuario mande un audio (voz, con o sin música) y un guion con mapa de escenas (qué se ve y qué dice la voz en cada momento) y pida el video terminado: Shorts, Reels, TikTok verticales o videos largos de YouTube. Hace las imágenes (mapas satelitales y fotos realistas), las sincroniza con el audio, agrega movimiento de cámara, subtítulos palabra por palabra y rótulos, y entrega el MP4. Funciona en el chat de Claude con ejecución de código."
 ---
 
 # Editor de video
@@ -12,7 +12,7 @@ El usuario trae dos cosas:
 
 Vos hacés las imágenes, las ponés en el tiempo justo del audio y entregás el video terminado.
 
-**Estilo**: antes de planear, leé `references/estilo-geografia.md`. En geografía el mapa animado es el protagonista (vuelo hacia el lugar, países que se pintan, rutas que se dibujan, comparación de tamaño real) y las ilustraciones 2.5D acompañan.
+**Estilo**: antes de planear, leé `references/estilo-geografia.md`. En geografía el mapa animado es el protagonista (vuelo hacia el lugar, países que se pintan, rutas que se dibujan, comparación de tamaño real) y las fotos realistas acompañan. Todo con nivel de documental.
 
 Todo el montaje lo hace `scripts/editor.py` (Python + Pillow + ffmpeg). Copialo a la carpeta de trabajo y usalo; no escribas otro programa de montaje desde cero.
 
@@ -45,13 +45,12 @@ Formato completo en `references/formato.md`. Reglas:
 
 ## Paso 3. Hacer las imágenes
 
-Seguí `references/imagenes.md`. Resumen:
+Seguí `references/imagenes.md`. El nivel es de documental: **mapas satelitales y fotos realistas**.
 
-- **Mapas animados** directo en `escenas.json` con `"mapa"` (no hace falta imagen). Para un mapa fijo o para dibujar encima, `editor.py mapa` saca un PNG.
-- **Ilustraciones** escritas en SVG y pasadas a PNG con `editor.py svg`, o dibujadas con Pillow.
+- **Mapas animados** directo en `escenas.json` con `"mapa"`: foto satelital, relieve, cámara inclinada, bloque elevado, banderas y cápsulas. No hace falta imagen.
+- **Fotos realistas** para lo demás: `"foto": {"prompt": "..."}` en cada escena y `python3 editor.py fotos <carpeta>`. Si no hay generador, sale `prompts_fotos.md`: mandáselo al usuario y esperá las fotos.
 - **Imágenes que mande el usuario**: usalas tal cual, tienen prioridad.
-- Tamaño: 1,5 veces el video (1620x2880 en vertical, 2880x1620 en horizontal), para que el zoom no pierda nitidez.
-- Sin texto dentro de las imágenes, salvo nombres en los mapas. Los rótulos los pone el montador.
+- Sin texto dentro de las fotos. Los rótulos y nombres los pone el editor.
 - Época fiel: si la historia pasa en 1890, barcos, ropa, edificios y mapas de 1890.
 
 ## Paso 4. Mostrar antes de renderizar

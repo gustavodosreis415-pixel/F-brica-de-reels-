@@ -1,6 +1,6 @@
 # Tipos de plano (los mismos que usa el editor de video)
 
-En geografía el mapa explica y la ilustración acompaña. En el mapa de escenas, poné en la columna "Plano" uno de estos tipos y en "Qué se ve" el detalle (lugares, países, años).
+En geografía el mapa explica y la foto acompaña. En el mapa de escenas, poné en la columna "Plano" uno de estos tipos y en "Qué se ve" el detalle (lugares, países, años).
 
 | Plano | Para qué | Ejemplo de "Qué se ve" |
 |-------|----------|------------------------|
@@ -9,7 +9,7 @@ En geografía el mapa explica y la ilustración acompaña. En el mapa de escenas
 | `punto` | una ciudad, isla o lugar exacto | aparece el punto "Isla Bouvet" |
 | `ruta` | viajes, expediciones, ríos, fronteras que se trazan | ruta del barco de Oslo a la isla, punteada |
 | `tamaño` | comparar tamaños reales | Groenlandia arrastrada encima de África |
-| `ilustración` | el lugar o la escena contada, en 2.5D | el faro en la isla, de noche, 1890 |
+| `foto` | foto realista del lugar, un objeto o la escena contada (personas anónimas, de lejos o de espaldas) | el faro en la isla, de noche, 1890 |
 | `rótulo` | una cifra o un año que tiene que quedar | "4.261 METROS" sobre el fondo del mar |
 
 Reparto aproximado: en cortos, la mitad o un poco más de las escenas son de mapa (vuelo, pintar, punto, ruta, tamaño). Nunca tres planos iguales seguidos.

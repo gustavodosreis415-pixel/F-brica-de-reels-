@@ -1,6 +1,6 @@
 # Estilo de animación para geografía y misterios geográficos
 
-Cada nicho tiene su forma de animar. En geografía **el protagonista es el mapa**: el espectador quiere ver dónde queda, cuánto mide, por dónde pasa la línea. La ilustración acompaña, pero el mapa explica. Este es el estilo por defecto de la skill; si el usuario pide otro, manda el usuario.
+Cada nicho tiene su forma de animar. En geografía **el protagonista es el mapa**: el espectador quiere ver dónde queda, cuánto mide, por dónde pasa la línea. La foto realista acompaña, pero el mapa explica. Este es el estilo por defecto de la skill; si el usuario pide otro, manda el usuario.
 
 ## La regla general
 
@@ -11,10 +11,10 @@ Reparto aproximado de escenas:
 | Tipo | Cortos | Largos |
 |------|--------|--------|
 | Mapa animado | 50 a 60 % | 40 a 50 % |
-| Ilustración del lugar o de la escena (2.5D con capas) | 30 a 40 % | 35 a 45 % |
+| Foto realista del lugar o de la escena | 30 a 40 % | 35 a 45 % |
 | Rótulo, cifra o comparación gráfica | 10 % | 10 a 15 % |
 
-Nunca tres mapas iguales seguidos: alterná zoom, ruta, comparación e ilustración.
+Nunca tres mapas iguales seguidos: alterná zoom, ruta, comparación y foto.
 
 ## Las animaciones de mapa (todas las hace `"mapa"` en `escenas.json`)
 
@@ -25,17 +25,20 @@ Nunca tres mapas iguales seguidos: alterná zoom, ruta, comparación e ilustraci
 5. **Comparación de tamaño real** (`superponer`). Arrastrar un país encima de otro lugar conservando su tamaño de verdad. Es de lo que más retiene en geografía: usala cuando el guion habla de tamaños ("Groenlandia no es tan grande como parece").
 6. **Etiquetas** (`etiquetas`). Nombres de mares, países o regiones sobre el mapa, solo los necesarios.
 
-## Las ilustraciones
+## El look: satelital y realista
 
-- Estilo editorial vectorial con profundidad (2.5D): fondo, plano medio y frente en capas separadas (`capas`), así la cámara se mueve con paralaje.
-- Paleta fija por video, la misma del mapa: mar azul oscuro, tierra crema, un color de acento para lo importante (rojo o amarillo).
-- Lugares reales con su forma real (relieve, costa, edificios), y fieles a la época.
-- Personas solo cuando la historia las necesita: adultos con anatomía real, ropa de la época. Nunca personajes tipo poroto.
+- **Mapas con foto satelital** (Sentinel-2 sin nubes, color natural), relieve suave, cámara inclinada como si fuera un globo, luz de atmósfera arriba. Es el estilo de los canales grandes del nicho.
+- El lugar importante **sube como un bloque** con paredes, sombra y borde de color. Los demás países quedan con su color satelital y fronteras finas blancas.
+- **Banderas en mástil** clavadas en el país (`banderas`) cuando la voz nombra al país.
+- **Cápsulas oscuras** con punto blanco para ciudades y lugares (`puntos`).
+- **Títulos grandes** en Anton: primera línea blanca, última amarilla (`"texto": "MÁS GRANDE QUE|ARGENTINA"`).
+- **Fotos realistas** para todo lo que no es mapa (ver `imagenes.md`): paisajes, objetos de la época, personas anónimas de lejos o de espaldas.
+- Nada de colores chillones en el mapa: el color va solo en lo que importa (el bloque resaltado, la ruta, el título).
 
 ## Cámara y ritmo
 
 - Mapa: el movimiento lo hace el vuelo; no le sumes otro.
-- Ilustración: `acercar` cuando sube la tensión, `alejar` para revelar algo grande, `izquierda`/`derecha` para recorrer un paisaje o una costa.
+- Foto: `acercar` cuando sube la tensión, `alejar` para revelar algo grande, `izquierda`/`derecha` para recorrer un paisaje o una costa.
 - Corto: 1,5 a 3 s por escena. Largo: 3 a 8 s, y en los tramos de mapa se puede ir más lento si algo se está dibujando.
 - El momento del gancho y el giro llevan la animación más fuerte del video (el vuelo más largo, la comparación de tamaño).
 
@@ -67,7 +70,7 @@ El guionista marca en el mapa de escenas una columna "Plano" y otra "Corte". As�
 | `punto` | `mapa` con `puntos` |
 | `ruta` | `mapa` con `rutas` |
 | `tamaño` | `mapa` con `superponer` |
-| `ilustración` | `imagen` o `capas` |
+| `foto` | `"foto": {"prompt": ...}` (o `imagen` si la manda el usuario) |
 | `rótulo` | `texto` sobre la imagen o el mapa de esa escena |
 | Corte `J` / `L` | `"corte": "j"` / `"corte": "l"` |
 

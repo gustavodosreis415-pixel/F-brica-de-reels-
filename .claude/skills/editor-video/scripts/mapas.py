@@ -114,7 +114,7 @@ def cargar(dir_datos, escala):
             anillos_ll.append(rl)
             anillos_xy.append(rx)
         feats.append({"nombres": nombres, "ll": anillos_ll, "xy": anillos_xy, "bbox": (bx0, by0, bx1, by1),
-                      "extra": ft.get("_extra", False)})
+                      "extra": ft.get("_extra", False), "color_idx": props.get("MAPCOLOR7") or 1})
     _GEO[clave] = feats
     return feats
 

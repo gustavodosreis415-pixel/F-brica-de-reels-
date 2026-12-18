@@ -51,10 +51,11 @@
 | `id` | número de escena (para `--solo`) |
 | `inicio`, `fin` | segundos. Contiguas: el `inicio` de una es el `fin` de la anterior |
 | `imagen` | una imagen, o en su lugar `capas` |
+| `foto` | `{"prompt": "..."}`: foto realista que hace `editor.py fotos` (en inglés). Rellena `imagen` sola |
 | `capas` | varias imágenes PNG con transparencia, de fondo a frente. `profundidad` de 0 a 1: el fondo se mueve menos que el frente (efecto 2.5D) |
 | `movimiento` | `acercar`, `alejar`, `izquierda`, `derecha`, `subir`, `bajar`, `quieto` |
 | `intensidad` | fuerza del movimiento, 1.0 normal, 0.5 suave, 1.5 fuerte |
-| `texto` | rótulo grande arriba (cifras, años, golpe clave) |
+| `texto` | rótulo grande arriba (cifras, años, golpe clave). `\|` parte en líneas: la última va en color, las otras en blanco (`"MÁS GRANDE QUE\|ARGENTINA"`) |
 | `color_texto` | color del rótulo de esa escena |
 | `golpe` | `false` para un corte sin zoom de golpe |
 | `dice` | lo que dice la voz en esa escena |
@@ -103,6 +104,26 @@ Los tiempos (`desde`, `hasta`, `mover`) son segundos contados desde el inicio de
 | `superponer` | país arrastrado hasta `a: [lon, lat]` con su tamaño real |
 | `etiquetas` | textos fijos sobre el mapa |
 | `colores` | paleta del mapa |
+
+### Look del mapa (satelital 3D, el estilo por defecto)
+
+| Campo | Qué es |
+|-------|--------|
+| `satelite` | `true` por defecto: foto satelital Sentinel-2 sin nubes (EOX, CC BY 4.0) y, si falla, NASA Blue Marble. `false` = mapa pintado con colores políticos |
+| `estilo` | `"3d"` (por defecto: cámara inclinada, bloques elevados) o `"plano"` (mapa plano viejo). También `estilo_mapa` en el nivel general |
+| `inclinacion` | cuánto se inclina la cámara (0 a 0,6; por defecto 0,35) |
+| `alto_resalte` | altura en píxeles del bloque resaltado (por defecto 22). Cada entrada de `resaltar` acepta `alto` y `subir` (`false` = sin animación de subida) |
+| `banderas` | `[{"bandera": "eg", "lon": 30, "lat": 26, "desde": 0.3, "alto": 300}]`: bandera en mástil con bola dorada. Código ISO de 2 letras en minúscula |
+| `relieve`, `fuerza_relieve` | sombreado del terreno con datos de elevación (AWS Terrain Tiles). `fuerza_relieve` por defecto 0,5 en satélite |
+| `gamma_satelite`, `saturacion`, `contraste` | ajuste de color de la foto satelital (1,3 / 0,72 / 1,1). Subí `saturacion` en zonas verdes si se ven grises |
+| `grilla` | meridianos y paralelos (apagada en satélite, prendida en el mapa pintado) |
+| `atmosfera` | brillo azul arriba, como el borde del globo (por defecto `true`) |
+| `tam_etiqueta` | tamaño del texto de las cápsulas (por defecto 44) |
+| `color_pais` | `{"EGY": "#E76F51"}`: color de un país en el mapa pintado y de su bloque cuando se resalta |
+
+Si en Claude.ai la red no deja bajar las fotos satelitales o la elevación, el mapa sale igual (pintado o sin relieve) y el script avisa. Decíselo al usuario.
+
+**Crédito obligatorio** (va en la descripción del video): "Sentinel-2 cloudless – s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016)".
 
 Los datos se bajan solos de Natural Earth a `datos/` la primera vez (hace falta internet). Si no hay, pedile al usuario los archivos `ne_110m/50m/10m_admin_0_countries.geojson` y guardalos como `datos/ne_<escala>_paises.geojson`.
 
