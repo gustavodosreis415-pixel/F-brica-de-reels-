@@ -1,0 +1,1206 @@
+{
+ "nombre": "bir-tawil",
+ "formato": "vertical",
+ "audio": "voz.mp3",
+ "color_resalte": "#FFD60A",
+ "escenas": [
+  {
+   "id": 1,
+   "inicio": 0,
+   "fin": 1.74,
+   "mapa": {
+    "desde": [
+     -170,
+     -58,
+     170,
+     78
+    ],
+    "hasta": [
+     22,
+     10,
+     42,
+     32
+    ],
+    "mover": [
+     0,
+     1.5
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51",
+      "desde": 0.42
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F",
+      "desde": 1.06
+     }
+    ]
+   },
+   "dice": "Entre o Egito e o Sudão,"
+  },
+  {
+   "id": 2,
+   "inicio": 1.74,
+   "fin": 3.44,
+   "mapa": {
+    "desde": [
+     22,
+     10,
+     42,
+     32
+    ],
+    "hasta": [
+     29.5,
+     18.5,
+     38,
+     25.5
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#FFD60A",
+      "desde": 0.5
+     }
+    ]
+   },
+   "dice": "existe um pedaço de deserto"
+  },
+  {
+   "id": 3,
+   "inicio": 3.44,
+   "fin": 5.24,
+   "capas": [
+    {
+     "imagen": "img/A_fondo.png",
+     "profundidad": 0.35
+    },
+    {
+     "imagen": "img/A_frente.png",
+     "profundidad": 1
+    }
+   ],
+   "movimiento": "acercar",
+   "texto": "NENHUM PAÍS QUER",
+   "dice": "que nenhum país do mundo quer."
+  },
+  {
+   "id": 4,
+   "inicio": 5.24,
+   "fin": 7.06,
+   "mapa": {
+    "desde": [
+     29.5,
+     18.5,
+     38,
+     25.5
+    ],
+    "hasta": [
+     32.85,
+     20.4,
+     34.45,
+     23.3
+    ],
+    "mover": [
+     0,
+     1.2
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#FFD60A"
+     }
+    ],
+    "puntos": [
+     {
+      "nombre": "Bir Tawil",
+      "lon": 33.63,
+      "lat": 21.87,
+      "desde": 0.6,
+      "lado": "abajo",
+      "tam": 50
+     }
+    ]
+   },
+   "dice": "Ele se chama Bir Tawil e tem"
+  },
+  {
+   "id": 5,
+   "inicio": 7.06,
+   "fin": 9.82,
+   "mapa": {
+    "desde": [
+     32.85,
+     20.4,
+     34.45,
+     23.3
+    ],
+    "hasta": [
+     32.6,
+     20.2,
+     34.7,
+     23.5
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#FFD60A"
+     }
+    ],
+    "puntos": [
+     {
+      "nombre": "Bir Tawil",
+      "lon": 33.63,
+      "lat": 21.87,
+      "desde": 0,
+      "lado": "abajo",
+      "tam": 50,
+      "pulso": true
+     }
+    ]
+   },
+   "texto": "2.060 KM²",
+   "dice": "dois mil e sessenta quilômetros quadrados."
+  },
+  {
+   "id": 6,
+   "inicio": 9.82,
+   "fin": 12.2,
+   "mapa": {
+    "hasta": [
+     -47.7,
+     -24.6,
+     -45.5,
+     -22.5
+    ],
+    "puntos": [
+     {
+      "nombre": "São Paulo",
+      "lon": -46.63,
+      "lat": -23.55,
+      "desde": 0,
+      "lado": "abajo"
+     }
+    ],
+    "superponer": [
+     {
+      "pais": "BRT",
+      "origen": [
+       33.63,
+       21.86
+      ],
+      "a": [
+       -46.63,
+       -23.55
+      ],
+      "desde": 0.4,
+      "duracion": 1.1,
+      "color": "#FFD60A"
+     }
+    ]
+   },
+   "dice": "É maior que a cidade de São Paulo."
+  },
+  {
+   "id": 7,
+   "inicio": 12.2,
+   "fin": 14.52,
+   "imagen": "img/C.png",
+   "movimiento": "acercar",
+   "corte": "j",
+   "dice": "Tudo começou com duas linhas."
+  },
+  {
+   "id": 8,
+   "inicio": 14.52,
+   "fin": 16.96,
+   "mapa": {
+    "hasta": [
+     24,
+     16,
+     40,
+     28
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     }
+    ],
+    "rutas": [
+     {
+      "puntos": [
+       [
+        24.7,
+        22
+       ],
+       [
+        36.88,
+        22
+       ]
+      ],
+      "desde": 0.4,
+      "hasta": 2.0,
+      "color": "#FFFFFF",
+      "flecha": false
+     }
+    ]
+   },
+   "texto": "1899",
+   "dice": "Em 1899,"
+  },
+  {
+   "id": 9,
+   "inicio": 16.96,
+   "fin": 19.58,
+   "imagen": "img/D.png",
+   "movimiento": "izquierda",
+   "dice": "os britânicos dividiram a região com uma régua,"
+  },
+  {
+   "id": 10,
+   "inicio": 19.58,
+   "fin": 21.44,
+   "mapa": {
+    "desde": [
+     24,
+     16,
+     40,
+     28
+    ],
+    "hasta": [
+     30,
+     19.8,
+     37.5,
+     24.3
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     }
+    ],
+    "rutas": [
+     {
+      "puntos": [
+       [
+        24.7,
+        22
+       ],
+       [
+        36.88,
+        22
+       ]
+      ],
+      "desde": 0,
+      "hasta": 0.01,
+      "color": "#FFFFFF",
+      "flecha": false
+     }
+    ],
+    "etiquetas": [
+     {
+      "texto": "22° N",
+      "lon": 31.2,
+      "lat": 22.28,
+      "color": "#FFFFFF",
+      "tam": 48
+     }
+    ]
+   },
+   "texto": "PARALELO 22",
+   "dice": "no paralelo 22."
+  },
+  {
+   "id": 11,
+   "inicio": 21.44,
+   "fin": 23.44,
+   "mapa": {
+    "hasta": [
+     30,
+     19.8,
+     37.5,
+     24.3
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     }
+    ],
+    "rutas": [
+     {
+      "puntos": [
+       [
+        24.7,
+        22
+       ],
+       [
+        36.88,
+        22
+       ]
+      ],
+      "desde": 0,
+      "hasta": 0.01,
+      "color": "#FFFFFF",
+      "flecha": false
+     },
+     {
+      "puntos": [
+       [
+        31.0,
+        22.0
+       ],
+       [
+        33.18,
+        22.0
+       ],
+       [
+        33.3,
+        21.9
+       ],
+       [
+        33.44,
+        21.8
+       ],
+       [
+        33.56,
+        21.71
+       ],
+       [
+        33.72,
+        21.73
+       ],
+       [
+        33.87,
+        21.75
+       ],
+       [
+        34.0,
+        21.77
+       ],
+       [
+        34.08,
+        22.0
+       ],
+       [
+        34.15,
+        22.19
+       ],
+       [
+        34.32,
+        22.23
+       ],
+       [
+        34.5,
+        22.26
+       ],
+       [
+        34.68,
+        22.3
+       ],
+       [
+        34.78,
+        22.5
+       ],
+       [
+        34.86,
+        22.68
+       ],
+       [
+        34.94,
+        22.86
+       ],
+       [
+        35.21,
+        22.79
+       ],
+       [
+        35.35,
+        22.9
+       ],
+       [
+        35.49,
+        23.02
+       ],
+       [
+        35.62,
+        23.14
+       ]
+      ],
+      "desde": 0.5,
+      "hasta": 1.9,
+      "color": "#FFD60A",
+      "punteada": true,
+      "flecha": false,
+      "ancho": 7
+     }
+    ]
+   },
+   "texto": "1902",
+   "dice": "Três anos depois, desenharam outra fronteira,"
+  },
+  {
+   "id": 12,
+   "inicio": 23.44,
+   "fin": 25.86,
+   "capas": [
+    {
+     "imagen": "img/E_fondo.png",
+     "profundidad": 0.3
+    },
+    {
+     "imagen": "img/E_frente.png",
+     "profundidad": 1
+    }
+   ],
+   "movimiento": "derecha",
+   "dice": "seguindo as terras das tribos."
+  },
+  {
+   "id": 13,
+   "inicio": 25.86,
+   "fin": 28.8,
+   "mapa": {
+    "hasta": [
+     32.4,
+     20.3,
+     35.0,
+     23.6
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#2A9D8F",
+      "desde": 1.6
+     }
+    ],
+    "rutas": [
+     {
+      "puntos": [
+       [
+        24.7,
+        22
+       ],
+       [
+        36.88,
+        22
+       ]
+      ],
+      "desde": 0,
+      "hasta": 0.01,
+      "color": "#FFFFFF",
+      "flecha": false
+     }
+    ],
+    "puntos": [
+     {
+      "nombre": "Bir Tawil",
+      "lon": 33.63,
+      "lat": 21.87,
+      "desde": 0,
+      "lado": "abajo",
+      "tam": 50,
+      "pulso": false
+     }
+    ]
+   },
+   "dice": "Pela primeira linha, Bir Tawil é do Sudão."
+  },
+  {
+   "id": 14,
+   "inicio": 28.8,
+   "fin": 30.48,
+   "corte": "j",
+   "mapa": {
+    "hasta": [
+     32.4,
+     20.3,
+     35.0,
+     23.6
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#E76F51",
+      "desde": 0.2
+     }
+    ],
+    "rutas": [
+     {
+      "puntos": [
+       [
+        24.7,
+        22
+       ],
+       [
+        36.88,
+        22
+       ]
+      ],
+      "desde": 0,
+      "hasta": 0.01,
+      "color": "#FFFFFF",
+      "flecha": false
+     },
+     {
+      "puntos": [
+       [
+        31.0,
+        22.0
+       ],
+       [
+        33.18,
+        22.0
+       ],
+       [
+        33.3,
+        21.9
+       ],
+       [
+        33.44,
+        21.8
+       ],
+       [
+        33.56,
+        21.71
+       ],
+       [
+        33.72,
+        21.73
+       ],
+       [
+        33.87,
+        21.75
+       ],
+       [
+        34.0,
+        21.77
+       ],
+       [
+        34.08,
+        22.0
+       ],
+       [
+        34.15,
+        22.19
+       ],
+       [
+        34.32,
+        22.23
+       ],
+       [
+        34.5,
+        22.26
+       ],
+       [
+        34.68,
+        22.3
+       ],
+       [
+        34.78,
+        22.5
+       ],
+       [
+        34.86,
+        22.68
+       ],
+       [
+        34.94,
+        22.86
+       ],
+       [
+        35.21,
+        22.79
+       ],
+       [
+        35.35,
+        22.9
+       ],
+       [
+        35.49,
+        23.02
+       ],
+       [
+        35.62,
+        23.14
+       ]
+      ],
+      "desde": 0,
+      "hasta": 0.01,
+      "color": "#FFD60A",
+      "punteada": true,
+      "flecha": false,
+      "ancho": 7
+     }
+    ],
+    "puntos": [
+     {
+      "nombre": "Bir Tawil",
+      "lon": 33.63,
+      "lat": 21.87,
+      "desde": 0,
+      "lado": "abajo",
+      "tam": 50,
+      "pulso": false
+     }
+    ]
+   },
+   "dice": "Pela segunda, é do Egito."
+  },
+  {
+   "id": 15,
+   "inicio": 30.48,
+   "fin": 33.56,
+   "mapa": {
+    "desde": [
+     32.4,
+     20.3,
+     35.0,
+     23.6
+    ],
+    "hasta": [
+     32.5,
+     20.5,
+     38.0,
+     24.0
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "Halayib Triangle",
+      "color": "#9B5DE5",
+      "desde": 1.7
+     }
+    ],
+    "rutas": [
+     {
+      "puntos": [
+       [
+        24.7,
+        22
+       ],
+       [
+        36.88,
+        22
+       ]
+      ],
+      "desde": 0,
+      "hasta": 0.01,
+      "color": "#FFFFFF",
+      "flecha": false
+     },
+     {
+      "puntos": [
+       [
+        31.0,
+        22.0
+       ],
+       [
+        33.18,
+        22.0
+       ],
+       [
+        33.3,
+        21.9
+       ],
+       [
+        33.44,
+        21.8
+       ],
+       [
+        33.56,
+        21.71
+       ],
+       [
+        33.72,
+        21.73
+       ],
+       [
+        33.87,
+        21.75
+       ],
+       [
+        34.0,
+        21.77
+       ],
+       [
+        34.08,
+        22.0
+       ],
+       [
+        34.15,
+        22.19
+       ],
+       [
+        34.32,
+        22.23
+       ],
+       [
+        34.5,
+        22.26
+       ],
+       [
+        34.68,
+        22.3
+       ],
+       [
+        34.78,
+        22.5
+       ],
+       [
+        34.86,
+        22.68
+       ],
+       [
+        34.94,
+        22.86
+       ],
+       [
+        35.21,
+        22.79
+       ],
+       [
+        35.35,
+        22.9
+       ],
+       [
+        35.49,
+        23.02
+       ],
+       [
+        35.62,
+        23.14
+       ]
+      ],
+      "desde": 0,
+      "hasta": 0.01,
+      "color": "#FFD60A",
+      "punteada": true,
+      "flecha": false,
+      "ancho": 7
+     }
+    ]
+   },
+   "dice": "Só que a segunda linha também mudou outro pedaço."
+  },
+  {
+   "id": 16,
+   "inicio": 33.56,
+   "fin": 37.34,
+   "mapa": {
+    "desde": [
+     32.5,
+     20.5,
+     38.0,
+     24.0
+    ],
+    "hasta": [
+     34.0,
+     21.4,
+     37.4,
+     23.7
+    ],
+    "mover": [
+     0,
+     1.2
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "Halayib Triangle",
+      "color": "#9B5DE5"
+     }
+    ],
+    "puntos": [
+     {
+      "nombre": "Hala'ib",
+      "lon": 36.64,
+      "lat": 22.22,
+      "desde": 0.6,
+      "lado": "izquierda"
+     }
+    ],
+    "etiquetas": [
+     {
+      "texto": "MAR VERMELHO",
+      "lon": 36.25,
+      "lat": 23.45,
+      "color": "#CFE6F2",
+      "tam": 40,
+      "desde": 2.2
+     }
+    ]
+   },
+   "texto": "20.580 KM²",
+   "dice": "O triângulo de Hala'ib, dez vezes maior e com saída para o mar."
+  },
+  {
+   "id": 17,
+   "inicio": 37.34,
+   "fin": 39.42,
+   "imagen": "img/F.png",
+   "movimiento": "acercar",
+   "dice": "Os dois países querem Hala'ib."
+  },
+  {
+   "id": 18,
+   "inicio": 39.42,
+   "fin": 40.82,
+   "mapa": {
+    "hasta": [
+     31.8,
+     20.4,
+     37.4,
+     24.0
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#FFD60A"
+     },
+     {
+      "pais": "Halayib Triangle",
+      "color": "#E76F51"
+     }
+    ],
+    "puntos": [
+     {
+      "nombre": "Bir Tawil",
+      "lon": 33.63,
+      "lat": 21.87,
+      "desde": 0,
+      "lado": "abajo",
+      "tam": 50,
+      "pulso": true
+     }
+    ]
+   },
+   "dice": "E quem aceitar Bir Tawil"
+  },
+  {
+   "id": 19,
+   "inicio": 40.82,
+   "fin": 43.44,
+   "mapa": {
+    "hasta": [
+     31.8,
+     20.4,
+     37.4,
+     24.0
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51"
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F"
+     },
+     {
+      "pais": "BRT",
+      "color": "#FFD60A"
+     },
+     {
+      "pais": "Halayib Triangle",
+      "color": "#E76F51",
+      "hasta": 1.3
+     },
+     {
+      "pais": "Halayib Triangle",
+      "color": "#2A9D8F",
+      "desde": 1.5
+     }
+    ],
+    "rutas": [
+     {
+      "puntos": [
+       [
+        31.0,
+        22.0
+       ],
+       [
+        33.18,
+        22.0
+       ],
+       [
+        33.3,
+        21.9
+       ],
+       [
+        33.44,
+        21.8
+       ],
+       [
+        33.56,
+        21.71
+       ],
+       [
+        33.72,
+        21.73
+       ],
+       [
+        33.87,
+        21.75
+       ],
+       [
+        34.0,
+        21.77
+       ],
+       [
+        34.08,
+        22.0
+       ],
+       [
+        34.15,
+        22.19
+       ],
+       [
+        34.32,
+        22.23
+       ],
+       [
+        34.5,
+        22.26
+       ],
+       [
+        34.68,
+        22.3
+       ],
+       [
+        34.78,
+        22.5
+       ],
+       [
+        34.86,
+        22.68
+       ],
+       [
+        34.94,
+        22.86
+       ],
+       [
+        35.21,
+        22.79
+       ],
+       [
+        35.35,
+        22.9
+       ],
+       [
+        35.49,
+        23.02
+       ],
+       [
+        35.62,
+        23.14
+       ]
+      ],
+      "desde": 0,
+      "hasta": 1.3,
+      "color": "#FFD60A",
+      "punteada": true,
+      "flecha": false,
+      "ancho": 7
+     }
+    ]
+   },
+   "dice": "aceita a linha que entrega Hala'ib ao vizinho."
+  },
+  {
+   "id": 20,
+   "inicio": 43.44,
+   "fin": 46.08,
+   "capas": [
+    {
+     "imagen": "img/A_fondo.png",
+     "profundidad": 0.35
+    },
+    {
+     "imagen": "img/A_frente.png",
+     "profundidad": 1
+    }
+   ],
+   "movimiento": "alejar",
+   "dice": "Por isso ninguém reclama esse deserto."
+  },
+  {
+   "id": 21,
+   "inicio": 46.08,
+   "fin": 49.8,
+   "capas": [
+    {
+     "imagen": "img/G_fondo.png",
+     "profundidad": 0.3
+    },
+    {
+     "imagen": "img/G_frente.png",
+     "profundidad": 1
+    }
+   ],
+   "movimiento": "derecha",
+   "texto": "2014",
+   "dice": "Em 2014, um pai americano cruzou o deserto,"
+  },
+  {
+   "id": 22,
+   "inicio": 49.8,
+   "fin": 50.94,
+   "capas": [
+    {
+     "imagen": "img/H_fondo.png",
+     "profundidad": 0.3
+    },
+    {
+     "imagen": "img/H_frente.png",
+     "profundidad": 1
+    }
+   ],
+   "movimiento": "acercar",
+   "dice": "fincou uma bandeira"
+  },
+  {
+   "id": 23,
+   "inicio": 50.94,
+   "fin": 53.88,
+   "imagen": "img/I.png",
+   "movimiento": "acercar",
+   "dice": "e declarou que a filha de sete anos agora era princesa."
+  },
+  {
+   "id": 24,
+   "inicio": 53.88,
+   "fin": 56.84,
+   "mapa": {
+    "desde": [
+     32.85,
+     20.4,
+     34.45,
+     23.3
+    ],
+    "hasta": [
+     -170,
+     -58,
+     170,
+     78
+    ],
+    "mover": [
+     0.3,
+     2.9
+    ],
+    "resaltar": [
+     {
+      "pais": "EGY",
+      "color": "#E76F51",
+      "hasta": 2.0
+     },
+     {
+      "pais": "SDN",
+      "color": "#2A9D8F",
+      "hasta": 2.0
+     },
+     {
+      "pais": "BRT",
+      "color": "#FFD60A"
+     }
+    ],
+    "puntos": [
+     {
+      "nombre": "Bir Tawil",
+      "lon": 33.63,
+      "lat": 21.87,
+      "desde": 0,
+      "lado": "abajo",
+      "tam": 50,
+      "pulso": false
+     }
+    ]
+   },
+   "dice": "Nenhum governo reconheceu. E até hoje,"
+  }
+ ]
+}

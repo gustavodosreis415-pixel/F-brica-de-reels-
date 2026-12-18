@@ -97,11 +97,15 @@ Los tiempos (`desde`, `hasta`, `mover`) son segundos contados desde el inicio de
 | `desde`, `hasta` | cajas `[lon_min, lat_min, lon_max, lat_max]`. La cámara viaja de una a otra. Con una sola, queda quieta |
 | `mover` | `[inicio, fin]` del viaje de cámara; por defecto toda la escena |
 | `escala` | `auto` (elige detalle según el zoom), `110m`, `50m` o `10m` |
-| `resaltar` | países que se pintan (nombre en inglés o ISO3), con `desde`, `hasta`, `color` |
-| `puntos` | lugares con `nombre`, `lon`, `lat`, `desde`, `lado` (`derecha`/`izquierda`), `pulso` |
+| `resaltar` | países o zonas que se pintan (nombre en inglés o ISO3), con `desde`, `hasta`, `color`. Si dos entradas tocan la misma zona, manda la última |
+| `puntos` | lugares con `nombre`, `lon`, `lat`, `desde`, `lado` (`derecha`, `izquierda`, `arriba`, `abajo`), `pulso`. Si el nombre se corta en el borde, cambiá el `lado` |
 | `rutas` | líneas que se dibujan de `desde` a `hasta`; `punteada`, `color`, `ancho`, `flecha` |
 | `superponer` | país arrastrado hasta `a: [lon, lat]` con su tamaño real |
 | `etiquetas` | textos fijos sobre el mapa |
 | `colores` | paleta del mapa |
 
 Los datos se bajan solos de Natural Earth a `datos/` la primera vez (hace falta internet). Si no hay, pedile al usuario los archivos `ne_110m/50m/10m_admin_0_countries.geojson` y guardalos como `datos/ne_<escala>_paises.geojson`.
+
+### Zonas que no son países
+
+Territorios en disputa, regiones o provincias: guardá un GeoJSON en `datos/` con un nombre que empiece por `extra` (por ejemplo `datos/extra_disputadas.geojson`) y se dibuja encima de los países. Se nombran por su campo `NAME` en `resaltar` o `superponer`. Natural Earth tiene uno de zonas en disputa: `ne_10m_admin_0_disputed_areas.geojson`, en el mismo repositorio que los países.

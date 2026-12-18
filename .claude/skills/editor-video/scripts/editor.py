@@ -236,7 +236,12 @@ def cmd_transcribir(a):
         modelo = WhisperModel(a.modelo, device="cpu", compute_type="int8")
     except Exception as ex:
         sys.exit(f"No pude bajar el modelo ({ex}). Usá 'palabras' para repartir el texto del guion.")
-    segs, _ = modelo.transcribe(a.audio, language=a.idioma, word_timestamps=True, vad_filter=True)
+    # decodificar con ffmpeg (el lector interno 'av' falla en algunas instalaciones)
+    import numpy as np
+    crudo = subprocess.run([ff(), "-hide_banner", "-loglevel", "error", "-i", a.audio, "-ac", "1", "-ar", "16000",
+                            "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    muestras = np.frombuffer(crudo, dtype=np.float32)
+    segs, _ = modelo.transcribe(muestras, language=a.idioma, word_timestamps=True, vad_filter=True)
     palabras = []
     for s in segs:
         for w in s.words or []:

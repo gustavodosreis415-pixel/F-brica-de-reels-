@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_{e}_admin_0_countries.geojson"
-CAMPOS = ("NAME", "ADMIN", "NAME_LONG", "NAME_ES", "NAME_PT", "NAME_EN", "ISO_A3", "ADM0_A3", "SOVEREIGNT")
+CAMPOS = ("NAME", "ADMIN", "BRK_A3", "BRK_NAME", "NAME_LONG", "NAME_ES", "NAME_PT", "NAME_EN", "ISO_A3", "ADM0_A3", "SOVEREIGNT")
 
 PALETA = {
     "mar": "#16324F",
@@ -81,6 +81,14 @@ def cargar(dir_datos, escala):
             raise SystemExit(f"No pude bajar {url} ({ex}). Pedile al usuario ese archivo y guardalo como {ruta}")
     with open(ruta, encoding="utf-8") as f:
         gj = json.load(f)
+    # zonas extra (disputadas, regiones, provincias): cualquier datos/extra*.geojson se dibuja encima
+    import glob
+    for extra in sorted(glob.glob(os.path.join(dir_datos, "extra*.geojson"))):
+        with open(extra, encoding="utf-8") as f:
+            nuevas = json.load(f)["features"]
+        for ft in nuevas:
+            ft["_extra"] = True
+        gj["features"] = gj["features"] + nuevas
     feats = []
     for ft in gj["features"]:
         g = ft["geometry"]
@@ -105,7 +113,8 @@ def cargar(dir_datos, escala):
                 bx1, by1 = max(bx1, ext[:, 0].max()), max(by1, ext[:, 1].max())
             anillos_ll.append(rl)
             anillos_xy.append(rx)
-        feats.append({"nombres": nombres, "ll": anillos_ll, "xy": anillos_xy, "bbox": (bx0, by0, bx1, by1)})
+        feats.append({"nombres": nombres, "ll": anillos_ll, "xy": anillos_xy, "bbox": (bx0, by0, bx1, by1),
+                      "extra": ft.get("_extra", False)})
     _GEO[clave] = feats
     return feats
 
@@ -210,7 +219,7 @@ def cuadro(m, t_s, dur, W, H, dir_datos, fuente_ruta=None, S=2):
         return ((math.radians(lon) - x0) * k, (ytop - merc_y1(lat)) * k)
 
     # países resaltados: nombre -> (color, alfa)
-    res = {}
+    res = []  # (nombre, color, alfa); el último de la lista manda
     for r in m.get("resaltar", []):
         if isinstance(r, str):
             r = {"pais": r}
@@ -218,7 +227,7 @@ def cuadro(m, t_s, dur, W, H, dir_datos, fuente_ruta=None, S=2):
         if r.get("hasta") is not None:
             a *= 1 - suave((t_s - r["hasta"]) / r.get("fundido", 0.4))
         if a > 0:
-            res[r["pais"].strip().lower()] = (hexrgb(r.get("color", pal["resalte"])), a)
+            res.append((r["pais"].strip().lower(), hexrgb(r.get("color", pal["resalte"])), a))
 
     img = Image.new("RGB", (Ws, Hs), mar)
     d = ImageDraw.Draw(img)
@@ -239,9 +248,12 @@ def cuadro(m, t_s, dur, W, H, dir_datos, fuente_ruta=None, S=2):
     gros = max(1, int(m.get("grosor_borde", 1.4) * S))
     for f in lista:
         color = tierra
-        for n in f["nombres"]:
-            if n in res:
-                color = _mezcla(tierra, res[n][0], res[n][1])
+        for n, col_r, alfa in reversed(res):
+            if n in f["nombres"]:
+                # ignorar códigos compartidos: una zona extra con ADM0_A3 de un país no toma el color del país
+                if f["extra"] and len(n) == 3:
+                    continue
+                color = _mezcla(tierra, col_r, alfa)
                 break
         for poli in f["xy"]:
             ext = px(poli[0])
@@ -258,7 +270,7 @@ def cuadro(m, t_s, dur, W, H, dir_datos, fuente_ruta=None, S=2):
 
     # comparación de tamaño: un país se arrastra a otro lugar
     for c in m.get("superponer", []):
-        fp = buscar_pais(cargar(dir_datos, "50m"), c["pais"])
+        fp = buscar_pais(feats, c["pais"]) or buscar_pais(cargar(dir_datos, "10m"), c["pais"])
         if not fp:
             continue
         a = suave((t_s - c.get("desde", 0)) / 0.3)
@@ -339,7 +351,11 @@ def cuadro(m, t_s, dur, W, H, dir_datos, fuente_ruta=None, S=2):
             tam = int(p.get("tam", 54) * S * min(1.0, 0.6 + edad / 0.6))
             fnt = _fuente(fuente_ruta, tam)
             lado = p.get("lado", "derecha")
-            if lado == "izquierda":
+            if lado in ("arriba", "abajo"):
+                dy = -15 * S * 2.6 if lado == "arriba" else 15 * S * 2.6
+                dc.text((x, y + dy), p["nombre"], font=fnt, anchor="md" if lado == "arriba" else "ma",
+                        fill=hexrgb(pal["texto"]) + (255,), stroke_width=5 * S, stroke_fill=(15, 15, 15, 255))
+            elif lado == "izquierda":
                 dc.text((x - 15 * S * 2.4, y), p["nombre"], font=fnt, anchor="rm", fill=hexrgb(pal["texto"]) + (255,),
                         stroke_width=5 * S, stroke_fill=(15, 15, 15, 255))
             else:
