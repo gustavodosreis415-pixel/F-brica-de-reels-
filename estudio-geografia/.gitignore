@@ -5,3 +5,7 @@ jobs/**/*.png
 __pycache__/
 *.pyc
 *.blend1
+jobs/*/inputs/*.mp4
+jobs/**/node_modules/
+jobs/**/salida/
+jobs/**/*.wav

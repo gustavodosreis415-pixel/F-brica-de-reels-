@@ -1,0 +1,340 @@
+{
+ "job": "titicaca",
+ "mapa": {
+  "lago_lonlat": [
+   [
+    -70.041,
+    -15.735
+   ],
+   [
+    -69.973,
+    -15.704
+   ],
+   [
+    -69.945,
+    -15.567
+   ],
+   [
+    -69.841,
+    -15.703
+   ],
+   [
+    -69.756,
+    -15.722
+   ],
+   [
+    -69.951,
+    -15.395
+   ],
+   [
+    -69.808,
+    -15.343
+   ],
+   [
+    -69.721,
+    -15.24
+   ],
+   [
+    -69.644,
+    -15.345
+   ],
+   [
+    -69.439,
+    -15.496
+   ],
+   [
+    -69.37,
+    -15.476
+   ],
+   [
+    -69.27,
+    -15.669
+   ],
+   [
+    -69.157,
+    -15.675
+   ],
+   [
+    -69.018,
+    -15.814
+   ],
+   [
+    -69.02,
+    -15.923
+   ],
+   [
+    -68.787,
+    -15.954
+   ],
+   [
+    -68.772,
+    -15.995
+   ],
+   [
+    -68.911,
+    -16.067
+   ],
+   [
+    -68.849,
+    -16.182
+   ],
+   [
+    -68.837,
+    -16.22
+   ],
+   [
+    -68.783,
+    -16.185
+   ],
+   [
+    -68.577,
+    -16.253
+   ],
+   [
+    -68.582,
+    -16.326
+   ],
+   [
+    -68.692,
+    -16.312
+   ],
+   [
+    -68.764,
+    -16.416
+   ],
+   [
+    -68.957,
+    -16.443
+   ],
+   [
+    -68.867,
+    -16.471
+   ],
+   [
+    -68.863,
+    -16.601
+   ],
+   [
+    -68.96,
+    -16.584
+   ],
+   [
+    -69.096,
+    -16.495
+   ],
+   [
+    -69.031,
+    -16.342
+   ],
+   [
+    -69.082,
+    -16.265
+   ],
+   [
+    -69.0,
+    -16.273
+   ],
+   [
+    -68.95,
+    -16.209
+   ],
+   [
+    -68.883,
+    -16.265
+   ],
+   [
+    -68.846,
+    -16.245
+   ],
+   [
+    -68.925,
+    -16.183
+   ],
+   [
+    -69.016,
+    -16.112
+   ],
+   [
+    -69.082,
+    -16.108
+   ],
+   [
+    -69.082,
+    -16.121
+   ],
+   [
+    -69.137,
+    -16.252
+   ],
+   [
+    -69.267,
+    -16.286
+   ],
+   [
+    -69.383,
+    -16.183
+   ],
+   [
+    -69.486,
+    -16.212
+   ],
+   [
+    -69.435,
+    -16.012
+   ],
+   [
+    -69.685,
+    -15.969
+   ],
+   [
+    -69.743,
+    -15.914
+   ],
+   [
+    -69.822,
+    -15.785
+   ],
+   [
+    -69.877,
+    -15.861
+   ],
+   [
+    -69.798,
+    -15.912
+   ],
+   [
+    -69.883,
+    -15.927
+   ],
+   [
+    -70.028,
+    -15.841
+   ]
+  ],
+  "fuente": "Natural Earth 10m, dominio publico",
+  "esquematico": [
+   "frontera",
+   "Isla del Sol",
+   "Khoa"
+  ],
+  "khoa_aprox": [
+   -69.215,
+   -15.98
+  ]
+ },
+ "assets": [
+  {
+   "id": "bote_totora",
+   "tipo": "modelo original por codigo",
+   "descripcion": "5 x 1.6 m, sin vela",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "ancla",
+   "tipo": "modelo original por codigo",
+   "descripcion": "andesita, forma supuesta",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "incensario_felino",
+   "tipo": "modelo original por codigo",
+   "descripcion": "25 x 36 x 15 cm, seis ondas",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "medallon",
+   "tipo": "modelo original por codigo",
+   "descripcion": "6 cm supuesto, rostro con rayos",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "placa_llama_puma",
+   "tipo": "modelo original por codigo",
+   "descripcion": "5-7 cm supuesto",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "tiwanaku",
+   "tipo": "modelo original por codigo",
+   "descripcion": "tunica roja en bandas, gorro de cuatro puntas",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "inca",
+   "tipo": "modelo original por codigo",
+   "descripcion": "unku, llautu",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "caja_inca",
+   "tipo": "modelo original por codigo",
+   "descripcion": "36 x 27 x 16.5 cm, tapon redondo",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "llamita_spondylus",
+   "tipo": "modelo original por codigo",
+   "descripcion": "3.8 cm",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "cilindro_oro",
+   "tipo": "modelo original por codigo",
+   "descripcion": "2.3 cm",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "llama_joven",
+   "tipo": "modelo original por codigo",
+   "descripcion": "75-85 cm al lomo, supuesto",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  },
+  {
+   "id": "arrecife",
+   "tipo": "modelo original por codigo",
+   "descripcion": "rocas, limo, chara",
+   "archivo": null,
+   "estado": "por modelar",
+   "licencia": "creacion propia",
+   "rotulo": "Recreacion"
+  }
+ ],
+ "referencias_solo_consulta": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486741/",
+  "https://www.metmuseum.org/art/collection/search/310552"
+ ],
+ "nota": "No se descargaron ni usan fotos de terceros."
+}
