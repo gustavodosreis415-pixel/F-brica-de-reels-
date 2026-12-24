@@ -1,0 +1,21 @@
+{
+  "title": "¿Qué hay en el fondo del lago Titicaca?",
+  "scope": "script",
+  "inputs": [],
+  "script_approval": "pending-user",
+  "timing_basis": "estimated_script",
+  "budget": {
+    "external_paid_generation": "not-authorized",
+    "hook_effort_share": 0.4
+  },
+  "stages": {
+    "research": "done",
+    "hooks": "done",
+    "structure": "done",
+    "draft": "done",
+    "audit": "done",
+    "voice": "waiting-user"
+  },
+  "blockers": [],
+  "outputs": []
+}
