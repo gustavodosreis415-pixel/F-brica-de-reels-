@@ -1,0 +1,11 @@
+{
+  "title": "",
+  "scope": "full",
+  "inputs": [],
+  "script_approval": "not-started",
+  "timing_basis": "estimated_script",
+  "budget": {"external_paid_generation": "not-authorized", "hook_effort_share": 0.4},
+  "stages": {},
+  "blockers": [],
+  "outputs": []
+}

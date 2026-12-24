@@ -119,3 +119,12 @@ npm run setup        # npm install + modelo de transcripción Parakeet (una vez 
 - CLI: `npx -y sculta-3d eval --strict ...` (ejecutar desde fuera del repo o con rutas absolutas).
 - Skill en `.claude/skills/sculta/SKILL.md`. Unidad por defecto: metros.
 - Archivos de prueba en `/tmp/sculta-setup-check`, nunca en el repo.
+
+## Estudio de geografía (14 agentes)
+
+- Para cualquier pedido de geografía, mapas, fronteras o misterios geográficos (video, guion, ganchos,
+  plan, análisis de viral, edición), usa la skill `producir-video`: Claude es el director y **delega
+  en los agentes** de `.claude/agents/`. El usuario ya pidió este reparto; no hace falta volver a preguntar.
+- Protocolo en `estudio-geografia/ESTUDIO.md` y `estudio-geografia/workflow/`; cada trabajo va en
+  `estudio-geografia/jobs/<slug>/`.
+- El flujo por reel de arriba (fotos + HyperFrames) sigue valiendo para los demás temas.

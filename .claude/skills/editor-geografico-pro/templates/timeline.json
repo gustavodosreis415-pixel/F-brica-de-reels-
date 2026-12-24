@@ -1,0 +1,40 @@
+{
+  "title": "Example placeholder — replace with actual project",
+  "mode": "plan",
+  "language": "es-Latn",
+  "duration_s": 4,
+  "timing_basis": "estimated_script",
+  "frame_rate": 30,
+  "width": 1080,
+  "height": 1920,
+  "narration_file": null,
+  "issues": [],
+  "assets": [
+    {
+      "id": "map01",
+      "type": "map",
+      "source": "Pending: verified map geometry",
+      "license_status": "pending",
+      "path": null,
+      "status": "pending",
+      "notes": "Use accurate geography or clearly labeled schematic"
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "start_s": 0,
+      "end_s": 4,
+      "narration": "Example narration. Replace with exact approved text.",
+      "purpose": "Establish hook visually.",
+      "visual": "Original 3D map with labeled river.",
+      "camera": "Subtle overhead push-in.",
+      "motion": "Highlight relevant channel; keep land fixed.",
+      "on_screen": "Replace with factual, readable text",
+      "transition": "Cut",
+      "audio": "Narration only if supplied.",
+      "factual_check": "Verify place names and river geometry; label schematic when needed.",
+      "assets": ["map01"]
+    }
+  ]
+}

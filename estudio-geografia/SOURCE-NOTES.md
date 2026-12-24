@@ -1,0 +1,3 @@
+# Procedencia del proyecto
+
+Los archivos guionista-geografia-natural/SKILL.md, viral-intelligence-ai/ y editor-geografico-pro/ son las habilidades creadas previamente para Gustavo. Se incluyen como referencias reutilizables; los agentes del nuevo proyecto restringen la función de cada una, para que la redacción final sea responsabilidad de un solo agente aunque el equipo de guion tenga varios especialistas. El protocolo y nuevos agentes se diseñaron específicamente para este proyecto. No incluyen credenciales ni material audiovisual de terceros. Uso condicionado a las herramientas, permisos y datos disponibles.

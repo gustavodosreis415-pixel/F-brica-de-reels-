@@ -1,0 +1,7 @@
+# Lo pesado se regenera; investigación, guiones y planes sí se suben.
+jobs/*/renders/
+jobs/*/output/*.mp4
+jobs/**/*.png
+__pycache__/
+*.pyc
+*.blend1
