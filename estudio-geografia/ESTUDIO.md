@@ -25,7 +25,7 @@ The director should keep a project log, delegate the relevant roles by name, mon
 
 Use reference skills guionista-geografia-natural, editor-geografico-pro, viral-intelligence-ai (when bundled/available), and hook-lab. Keep original writer/visual standards, but follow this project's specialized division and the user's latest instructions first. A subagent's role scope wins over broad instructions inside its reference skills.
 
-Default 9:16, 1080x1920, 30 fps, neutral Latin American Spanish, ~60 s when unspecified. True duration follows recorded narration. Use original 3D maps, thin borders, stylized relief, cinematic motion, exact captions, accurate historical evidence. Blender/FFmpeg and other tooling only when installed/authorized.
+Default 9:16, 1080x1920, 30 fps, neutral Latin American Spanish, 35-48 s (48 s hard maximum, see CANAL.md). True duration follows recorded narration. Use original 3D maps, thin borders, stylized relief, cinematic motion, exact captions, accurate historical evidence. Blender/FFmpeg and other tooling only when installed/authorized.
 
 ## Adaptation to this repository (takes precedence over the text above)
 - The studio lives in `estudio-geografia/`; run commands from the repository root. Agents are in `.claude/agents/`, skills in `.claude/skills/`.

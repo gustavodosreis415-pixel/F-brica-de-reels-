@@ -1,7 +1,7 @@
 # Production pipeline and checkpoints
 
 ## 0. Intake (director)
-Identify topic, approved script, recording, existing video, or reference URL(s). Record requested output and budget. Default one ~60 s Spanish vertical short. Locate input assets and tool availability. Select the earliest missing stage; avoid duplicate research/audio/rendering. Do not publish or spend paid credits without the user's permission.
+Identify topic, approved script, recording, existing video, or reference URL(s). Record requested output and budget. Default one 35-48 s Spanish vertical short. Locate input assets and tool availability. Select the earliest missing stage; avoid duplicate research/audio/rendering. Do not publish or spend paid credits without the user's permission.
 
 ## 1. Writing room (if the user needs a new script)
 The hook receives approximately 40% of the **editorial work**, not duration. For a normal run keep a 10-unit effort budget: hook lab 4 (research patterns 1, candidate generation 2, comparative test/repair 1), rest of script 6 (fact research 2, narrative architecture and loops 2, writing 1, final audit 1). Actual compute time varies; document the chosen approach. Use lighter variants for small revisions and expand for difficult factual topics. No fabricated stopwatch figures.

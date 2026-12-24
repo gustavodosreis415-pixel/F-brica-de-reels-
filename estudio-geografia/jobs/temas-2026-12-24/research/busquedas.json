@@ -1,0 +1,3236 @@
+{
+ "porque el pais vasco se quiere independizar": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "porque fracaso la isla olvidada": {
+  "semilla": "por que la isla",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "por la frontera viernes es puro bailar": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "por que argentina": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 1,
+   "AR": 2,
+   "CO": 4,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "por que chile se llama asi": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 1,
+   "AR": 9,
+   "CO": 3,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "por qué chile": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 5,
+   "AR": 4,
+   "CO": 4,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "porque brasil dejo de dar miedo": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 2
+  }
+ },
+ "por que bolivia perdio su mar": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "que pasaria si mexico gana el mundial 2026": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 1,
+   "AR": 2,
+   "CO": 4,
+   "PE": 3,
+   "CL": 9
+  }
+ },
+ "que pasaria si mexico ganara un mundial": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 2,
+   "AR": 1,
+   "CO": 2,
+   "PE": 1,
+   "CL": 2
+  }
+ },
+ "que pasaria si mexico": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 3,
+   "AR": 3,
+   "CO": 1,
+   "PE": 2,
+   "CL": 3
+  }
+ },
+ "qué pasaría si méxico muriera": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 6,
+   "AR": 5,
+   "CO": 6,
+   "PE": 4,
+   "CL": 1
+  }
+ },
+ "que pasaria si argentina vs portugal": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 1,
+   "AR": 2,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "que pasaria si argentina gana el mundial 2026": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 2,
+   "AR": 1,
+   "CO": 2,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "qué hay en el fondo del mar": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "el lugar mas frio del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 2,
+   "CL": 3
+  }
+ },
+ "el pais mas pobre del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 1,
+   "AR": 2,
+   "CO": 1,
+   "PE": 1,
+   "CL": 3
+  }
+ },
+ "el pais mas frio del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 2,
+   "AR": 1,
+   "CO": 2,
+   "PE": 2,
+   "CL": 1
+  }
+ },
+ "la ciudad mas fria del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "la isla mas remota del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 3,
+   "PE": 2,
+   "CL": 1
+  }
+ },
+ "la isla mas pequeña del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 2,
+   "AR": 3,
+   "CO": 2,
+   "PE": 1,
+   "CL": 2
+  }
+ },
+ "la isla mas poblada del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 3,
+   "AR": 2,
+   "CO": 1,
+   "PE": 3,
+   "CL": 3
+  }
+ },
+ "la frontera mas peligrosa del mundo": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 2
+  }
+ },
+ "lugares que no parecen reales": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "lugares prohibidos en el mundo": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 2,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "porque nadie vive en el centro de australia": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 1,
+   "AR": 2,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "porque nadie vive en wyoming": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 4,
+   "AR": 1,
+   "CO": 5,
+   "PE": 6,
+   "CL": 7
+  }
+ },
+ "geografia curiosidades": {
+  "semilla": "geografia curiosidades",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "donde queda cabo verde": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 1,
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "mapa de xp fortnite": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 3,
+   "AR": 1,
+   "CO": 2,
+   "PE": 2,
+   "CL": 1
+  }
+ },
+ "porque el pais vasco es tan rico": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 2,
+   "AR": 2,
+   "CO": 2,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "isla mujeres porque": {
+  "semilla": "por que la isla",
+  "paises": {
+   "MX": 2,
+   "AR": 2,
+   "CO": 2,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "por la frontera vamos circulando el komander": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 2,
+   "AR": 2,
+   "CO": 2,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "por que mexico perdio territorio": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 4,
+   "AR": 2,
+   "CO": 8,
+   "PE": 3,
+   "CL": 7
+  }
+ },
+ "porque bolivia no tiene mar": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 2,
+   "AR": 2,
+   "CO": 2,
+   "PE": 2,
+   "CL": 3
+  }
+ },
+ "porque bolivia perdio el mar": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 3,
+   "AR": 3,
+   "CO": 3,
+   "PE": 4,
+   "CL": 2
+  }
+ },
+ "que hay en el fondo de la fosa de las marianas": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 2,
+   "AR": 5,
+   "CO": 3,
+   "PE": 6,
+   "CL": 3
+  }
+ },
+ "que hay en el fondo de la tierra": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 3,
+   "AR": 2,
+   "CO": 2,
+   "PE": 3,
+   "CL": 7
+  }
+ },
+ "que hay en el fondo del lago titicaca": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 10,
+   "AR": 4,
+   "CO": 7,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "la frontera mas transitada del mundo": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 2,
+   "AR": 4,
+   "CO": 3,
+   "PE": 6,
+   "CL": 5
+  }
+ },
+ "lugares que no parecen reales mexico": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 2,
+   "AR": 3,
+   "CO": 3,
+   "PE": 4,
+   "CL": 3
+  }
+ },
+ "lugares que no parecen reales let go": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 3,
+   "AR": 2,
+   "CO": 2,
+   "PE": 3,
+   "CL": 2
+  }
+ },
+ "lugares que no parecen reales peru": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 4,
+   "AR": 4,
+   "CO": 4,
+   "PE": 2,
+   "CL": 4
+  }
+ },
+ "lugares prohibidos": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 2,
+   "AR": 2,
+   "CO": 3,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "porque nadie vive en esta enorme costa de australia": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 2,
+   "AR": 3,
+   "CO": 6,
+   "PE": 4,
+   "CL": 2
+  }
+ },
+ "porque nadie vive en": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 3,
+   "AR": 7,
+   "CO": 2,
+   "PE": 2,
+   "CL": 4
+  }
+ },
+ "curiosidades geografia mundo": {
+  "semilla": "geografia curiosidades",
+  "paises": {
+   "MX": 2,
+   "AR": 2,
+   "CO": 2,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "donde queda nepal": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 2,
+   "AR": 3,
+   "CO": 2,
+   "PE": 2,
+   "CL": 2
+  }
+ },
+ "donde queda curazao": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 10,
+   "AR": 2,
+   "CO": 8,
+   "PE": 5,
+   "CL": 3
+  }
+ },
+ "mapa del mundo": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 4,
+   "AR": 5,
+   "CO": 6,
+   "PE": 3,
+   "CL": 2
+  }
+ },
+ "porque el pais vasco se hizo rico y andalucia no": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 3,
+   "AR": 3,
+   "CO": 3,
+   "PE": 3,
+   "CL": 3
+  }
+ },
+ "por la isla del sueño": {
+  "semilla": "por que la isla",
+  "paises": {
+   "MX": 3,
+   "AR": 3,
+   "CO": 3,
+   "PE": 3,
+   "CL": 3
+  }
+ },
+ "por la frontera verde": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 3,
+   "AR": 3,
+   "CO": 3,
+   "PE": 3,
+   "CL": 3
+  }
+ },
+ "por qué méxico": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 3,
+   "AR": 4,
+   "CO": 3,
+   "PE": 4,
+   "CL": 3
+  }
+ },
+ "por que brasil perdio 7 a 1": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 3,
+   "AR": 3,
+   "CO": 4,
+   "PE": 3,
+   "CL": 5
+  }
+ },
+ "por qué brasil": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 4,
+   "AR": 5,
+   "CO": 3,
+   "PE": 9,
+   "CL": 7
+  }
+ },
+ "por qué brasil fue eliminado": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 8,
+   "AR": 10,
+   "CO": 8,
+   "PE": 6,
+   "CL": 3
+  }
+ },
+ "porque bolivia esta en crisis": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 5,
+   "AR": 5,
+   "CO": 6,
+   "PE": 3,
+   "CL": 5
+  }
+ },
+ "que pasaria si mexico desaparece": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 4,
+   "AR": 6,
+   "CO": 3,
+   "PE": 5,
+   "CL": 4
+  }
+ },
+ "qué pasaría si argentina muriera": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 6,
+   "AR": 3,
+   "CO": 9,
+   "PE": 4,
+   "CL": 3
+  }
+ },
+ "que hay en el fondo del lago baikal": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 9,
+   "AR": 3,
+   "CO": 5,
+   "PE": 9,
+   "CL": 5
+  }
+ },
+ "el lugar mas peligroso del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 5,
+   "AR": 3,
+   "CO": 5,
+   "PE": 5,
+   "CL": 7
+  }
+ },
+ "el pais mas contaminado del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 3,
+   "AR": 3,
+   "CO": 5,
+   "PE": 3,
+   "CL": 4
+  }
+ },
+ "la ciudad mas avanzada del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 3,
+   "AR": 4,
+   "CO": 3,
+   "PE": 5,
+   "CL": 4
+  }
+ },
+ "la frontera más peligrosa": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 4,
+   "AR": 5,
+   "CO": 4,
+   "PE": 3,
+   "CL": 7
+  }
+ },
+ "la frontera mas remota del mundo": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 7,
+   "AR": 3,
+   "CO": 10,
+   "PE": 10,
+   "CL": 10
+  }
+ },
+ "la frontera mas extraña del mundo": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 10,
+   "AR": 6,
+   "CO": 6,
+   "PE": 4,
+   "CL": 3
+  }
+ },
+ "lugares prohibidos de cada país": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 4,
+   "AR": 3,
+   "CO": 4,
+   "PE": 3,
+   "CL": 3
+  }
+ },
+ "porque nadie vive en esta enorme parte de la costa de africa": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 5,
+   "AR": 4,
+   "CO": 3,
+   "PE": 3,
+   "CL": 5
+  }
+ },
+ "porque nadie vive en bolivia": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 9,
+   "AR": 6,
+   "CO": 9,
+   "PE": 9,
+   "CL": 3
+  }
+ },
+ "mapa de karnaugh": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 9,
+   "AR": 3,
+   "CO": 10,
+   "PE": 4,
+   "CL": 10
+  }
+ },
+ "porque paises bajos": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 4,
+   "AR": 4,
+   "CO": 4,
+   "PE": 4,
+   "CL": 4
+  }
+ },
+ "por la isla": {
+  "semilla": "por que la isla",
+  "paises": {
+   "MX": 4,
+   "AR": 4,
+   "CO": 4,
+   "PE": 4,
+   "CL": 4
+  }
+ },
+ "por la frontera ya me vieron pasar": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 4,
+   "AR": 4,
+   "CO": 4,
+   "PE": 4,
+   "CL": 4
+  }
+ },
+ "porque brasil es tan grande": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 6,
+   "AR": 7,
+   "CO": 5,
+   "PE": 7,
+   "CL": 4
+  }
+ },
+ "porque brasil no se dividio": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 7,
+   "AR": 9,
+   "CO": 6,
+   "PE": 4,
+   "CL": 8
+  }
+ },
+ "porque brasileiro gosta tanto de reality show": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 9,
+   "AR": 4,
+   "CO": 9,
+   "PE": 10,
+   "CL": 9
+  }
+ },
+ "porque bolivia tiene dos capitales": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 4,
+   "AR": 6,
+   "CO": 4,
+   "PE": 6,
+   "CL": 6
+  }
+ },
+ "porque bolivia no tiene salida al mar": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 7,
+   "AR": 4,
+   "CO": 5,
+   "PE": 7,
+   "CL": 7
+  }
+ },
+ "que hay en el fondo del mar documental": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 4,
+   "AR": 6,
+   "CO": 4,
+   "PE": 4,
+   "CL": 6
+  }
+ },
+ "que hay en el fondo del oceano para niños": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 7,
+   "AR": 10,
+   "CO": 8,
+   "PE": 10,
+   "CL": 4
+  }
+ },
+ "el pais mas rico del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 4,
+   "AR": 8,
+   "CO": 6,
+   "PE": 4,
+   "CL": 6
+  }
+ },
+ "el pais mas sucio del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 5,
+   "AR": 4,
+   "CO": 8,
+   "PE": 5,
+   "CL": 10
+  }
+ },
+ "la isla mas alejada del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 5,
+   "AR": 4,
+   "CO": 5,
+   "PE": 4,
+   "CL": 4
+  }
+ },
+ "porque nadie vive en tasmania": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 8,
+   "AR": 9,
+   "CO": 4,
+   "PE": 8,
+   "CL": 9
+  }
+ },
+ "porque paisano mato a paisano": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 5,
+   "AR": 5,
+   "CO": 5,
+   "PE": 5,
+   "CL": 5
+  }
+ },
+ "porque islam": {
+  "semilla": "por que la isla",
+  "paises": {
+   "MX": 5,
+   "AR": 5,
+   "CO": 5,
+   "PE": 5,
+   "CL": 5
+  }
+ },
+ "por la frontera mas transitada": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 5,
+   "AR": 5,
+   "CO": 5,
+   "PE": 5,
+   "CL": 5
+  }
+ },
+ "porque brasil rechaza": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 5,
+   "AR": 8,
+   "CO": 7,
+   "PE": 5,
+   "CL": 6
+  }
+ },
+ "la frontera mas peligrosa de mexico": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 5,
+   "AR": 7,
+   "CO": 5,
+   "PE": 7,
+   "CL": 6
+  }
+ },
+ "lugares que no parecen reales de ecuador": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 5,
+   "AR": 5,
+   "CO": 5,
+   "PE": 5,
+   "CL": 5
+  }
+ },
+ "porque nadie vive en la isla mas grande de indonesia": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 6,
+   "AR": 5,
+   "CO": 7,
+   "PE": 5,
+   "CL": 6
+  }
+ },
+ "por mirar el paisaje los piojos": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 6,
+   "AR": 6,
+   "CO": 6,
+   "PE": 6,
+   "CL": 6
+  }
+ },
+ "por isla de flores": {
+  "semilla": "por que la isla",
+  "paises": {
+   "MX": 6,
+   "AR": 6,
+   "CO": 6,
+   "PE": 6,
+   "CL": 6
+  }
+ },
+ "por la frontera manu chao": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 6,
+   "AR": 6,
+   "CO": 6,
+   "PE": 6,
+   "CL": 6
+  }
+ },
+ "por que brasil fue eliminado del mundial": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 10,
+   "AR": 6,
+   "CO": 10,
+   "PE": 8,
+   "CL": 10
+  }
+ },
+ "lugares que no parecen reales en guatemala": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 6,
+   "AR": 6,
+   "CO": 6,
+   "PE": 6,
+   "CL": 6
+  }
+ },
+ "por clave el paisa": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 7,
+   "AR": 7,
+   "CO": 7,
+   "PE": 7,
+   "CL": 7
+  }
+ },
+ "por isla de flores desfile ella": {
+  "semilla": "por que la isla",
+  "paises": {
+   "MX": 7,
+   "AR": 7,
+   "CO": 7,
+   "PE": 7,
+   "CL": 7
+  }
+ },
+ "por la frontera me veran": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 7,
+   "AR": 7,
+   "CO": 7,
+   "PE": 7,
+   "CL": 7
+  }
+ },
+ "visitando lugares que no parecen reales": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 7,
+   "AR": 7,
+   "CO": 7,
+   "PE": 7,
+   "CL": 7
+  }
+ },
+ "porque nadie vive en galicia": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 7,
+   "AR": 8,
+   "CO": 8,
+   "PE": 7,
+   "CL": 8
+  }
+ },
+ "porque los paises piden mochila de emergencia": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 8,
+   "AR": 8,
+   "CO": 8,
+   "PE": 8,
+   "CL": 8
+  }
+ },
+ "porque sera frontera": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 8,
+   "AR": 8,
+   "CO": 8,
+   "PE": 8,
+   "CL": 8
+  }
+ },
+ "la frontera mas mortifera del mundo": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 8,
+   "AR": 9,
+   "CO": 9,
+   "PE": 9,
+   "CL": 9
+  }
+ },
+ "la frontera mas extraña entre estados unidos y canada": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 9,
+   "AR": 8,
+   "CO": 8,
+   "PE": 8,
+   "CL": 8
+  }
+ },
+ "lugares de china que no parecen reales": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 8,
+   "AR": 8,
+   "CO": 8,
+   "PE": 8,
+   "CL": 8
+  }
+ },
+ "porque hablas paisa": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 9,
+   "AR": 9,
+   "CO": 9,
+   "PE": 9,
+   "CL": 9
+  }
+ },
+ "porque sera frontera letra": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 9,
+   "AR": 9,
+   "CO": 9,
+   "PE": 9,
+   "CL": 9
+  }
+ },
+ "lugares de venezuela que no parecen reales": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 9,
+   "AR": 9,
+   "CO": 9,
+   "PE": 9,
+   "CL": 9
+  }
+ },
+ "porque mi pais esta feo": {
+  "semilla": "por que el pais",
+  "paises": {
+   "MX": 10,
+   "AR": 10,
+   "CO": 10,
+   "PE": 10,
+   "CL": 10
+  }
+ },
+ "porque sera frontera karaoke": {
+  "semilla": "por que la frontera",
+  "paises": {
+   "MX": 10,
+   "AR": 10,
+   "CO": 10,
+   "PE": 10,
+   "CL": 10
+  }
+ },
+ "lugares de colombia que no parecen reales": {
+  "semilla": "lugares que no parecen reales",
+  "paises": {
+   "MX": 10,
+   "AR": 10,
+   "CO": 10,
+   "PE": 10,
+   "CL": 10
+  }
+ },
+ "porque casi nadie vive en uruguay": {
+  "semilla": "por que nadie vive en",
+  "paises": {
+   "MX": 10,
+   "AR": 10,
+   "CO": 10,
+   "PE": 10,
+   "CL": 10
+  }
+ },
+ "por que mexico es tan peligroso": {
+  "semilla": "por que mexico",
+  "paises": {
+   "AR": 7,
+   "CO": 9,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "porque chile no fue al mundial 2026": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 2,
+   "AR": 5,
+   "CO": 1,
+   "PE": 8
+  }
+ },
+ "el lugar mas bonito del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 9,
+   "CO": 2,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "geografia basico": {
+  "semilla": "geografia imposible",
+  "paises": {
+   "AR": 1,
+   "CO": 1,
+   "PE": 1,
+   "CL": 1
+  }
+ },
+ "porque argentina no mejora": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 3,
+   "CO": 2,
+   "PE": 6,
+   "CL": 7
+  }
+ },
+ "el lugar mas caluroso del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 3,
+   "AR": 2,
+   "PE": 4,
+   "CL": 4
+  }
+ },
+ "la ciudad mas contaminada del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 2,
+   "CO": 2,
+   "PE": 3,
+   "CL": 2
+  }
+ },
+ "la ciudad mas alta del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 6,
+   "CO": 9,
+   "PE": 2,
+   "CL": 9
+  }
+ },
+ "porque argentina no gano el mundial": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 7,
+   "CO": 6,
+   "PE": 3,
+   "CL": 3
+  }
+ },
+ "porque chile no va al mundial": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 3,
+   "AR": 6,
+   "CO": 10,
+   "CL": 9
+  }
+ },
+ "porque chile no clasificó al mundial": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 7,
+   "AR": 3,
+   "CO": 9,
+   "CL": 7
+  }
+ },
+ "que pasaria si argentina vs españa": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 5,
+   "CO": 7,
+   "PE": 3,
+   "CL": 5
+  }
+ },
+ "porque no se puede": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 10,
+   "AR": 4,
+   "PE": 3,
+   "CL": 3
+  }
+ },
+ "por qué argentina perdió el mundial": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 8,
+   "AR": 10,
+   "CO": 8,
+   "PE": 4
+  }
+ },
+ "porque chile es inalcanzable": {
+  "semilla": "por que chile",
+  "paises": {
+   "AR": 10,
+   "CO": 5,
+   "PE": 6,
+   "CL": 4
+  }
+ },
+ "qué pasaría si argentina": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 4,
+   "AR": 4,
+   "CO": 4,
+   "PE": 8
+  }
+ },
+ "la ciudad mas grande del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 4,
+   "AR": 6,
+   "CO": 4,
+   "PE": 8
+  }
+ },
+ "la isla mas oscura del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 4,
+   "AR": 5,
+   "CO": 7,
+   "PE": 5
+  }
+ },
+ "la isla mas bonita": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 10,
+   "CO": 4,
+   "PE": 8,
+   "CL": 5
+  }
+ },
+ "lugares prohibidos de google maps": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 7,
+   "AR": 5,
+   "CO": 7,
+   "PE": 4
+  }
+ },
+ "donde queda punta cana": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 7,
+   "CO": 4,
+   "PE": 4,
+   "CL": 8
+  }
+ },
+ "el pais mas peligroso del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 7,
+   "AR": 5,
+   "PE": 6,
+   "CL": 7
+  }
+ },
+ "la ciudad mas caliente del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 5,
+   "AR": 10,
+   "CO": 5,
+   "PE": 6
+  }
+ },
+ "mapa de europa": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 10,
+   "CO": 5,
+   "PE": 6,
+   "CL": 6
+  }
+ },
+ "porque chile no fue al mundial": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 6,
+   "AR": 8,
+   "CO": 8,
+   "PE": 10
+  }
+ },
+ "qué hay en el fondo de las marianas": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 8,
+   "AR": 9,
+   "CO": 6,
+   "PE": 7
+  }
+ },
+ "el pais mas barato del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 6,
+   "AR": 10,
+   "PE": 7,
+   "CL": 8
+  }
+ },
+ "la isla mas peligrosa de brasil": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 8,
+   "AR": 6,
+   "PE": 7,
+   "CL": 8
+  }
+ },
+ "mapa de gta 6": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 7,
+   "AR": 6,
+   "CO": 8,
+   "CL": 8
+  }
+ },
+ "porque bolivia perdió la guerra del chaco": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "AR": 7,
+   "CO": 7,
+   "PE": 8,
+   "CL": 8
+  }
+ },
+ "que hay en el fondo del mar para niños": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "AR": 7,
+   "CO": 9,
+   "PE": 8,
+   "CL": 8
+  }
+ },
+ "la ciudad mas futurista del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 7,
+   "AR": 8,
+   "CO": 7,
+   "PE": 7
+  }
+ },
+ "mapa de america": {
+  "semilla": "mapa de",
+  "paises": {
+   "AR": 9,
+   "CO": 9,
+   "PE": 9,
+   "CL": 7
+  }
+ },
+ "porque bolivia perdio territorio": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 10,
+   "AR": 10,
+   "CO": 9,
+   "CL": 10
+  }
+ },
+ "por que mexico no gana el mundial": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 1,
+   "AR": 6,
+   "CL": 8
+  }
+ },
+ "por que argentina perdio el mundial 2026": {
+  "semilla": "por que argentina",
+  "paises": {
+   "AR": 1,
+   "CO": 1,
+   "PE": 7
+  }
+ },
+ "porque brasil no gano el mundial 2006": {
+  "semilla": "por que brasil",
+  "paises": {
+   "AR": 2,
+   "PE": 2,
+   "CL": 1
+  }
+ },
+ "la frontera mas corta del mundo": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 3,
+   "AR": 2,
+   "CL": 1
+  }
+ },
+ "porque no se puede predecir un terremoto": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "CO": 1,
+   "PE": 9,
+   "CL": 7
+  }
+ },
+ "por que mexico no es bueno en el futbol": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 7,
+   "CO": 7,
+   "CL": 2
+  }
+ },
+ "porque no se puede decir mundial": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 2,
+   "AR": 5,
+   "CL": 9
+  }
+ },
+ "porque no se puede enviar imagenes por whatsapp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "AR": 3,
+   "CO": 2,
+   "PE": 2
+  }
+ },
+ "porque chile nos supera": {
+  "semilla": "por que chile",
+  "paises": {
+   "CO": 7,
+   "PE": 9,
+   "CL": 3
+  }
+ },
+ "porque bolivia se retiro de la guerra del pacifico": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 6,
+   "PE": 5,
+   "CL": 4
+  }
+ },
+ "la frontera mas vigilada del mundo": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "CO": 7,
+   "PE": 5,
+   "CL": 4
+  }
+ },
+ "mapa de xp": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 8,
+   "AR": 4,
+   "CL": 5
+  }
+ },
+ "por que mexico no es potencia mundial": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 5,
+   "AR": 8,
+   "CL": 10
+  }
+ },
+ "porque argentina juega tan mal": {
+  "semilla": "por que argentina",
+  "paises": {
+   "AR": 6,
+   "CO": 5,
+   "CL": 9
+  }
+ },
+ "porque chile no es latino": {
+  "semilla": "por que chile",
+  "paises": {
+   "CO": 6,
+   "PE": 7,
+   "CL": 5
+  }
+ },
+ "que pasaria si argentina ganaba el mundial 2014": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "AR": 6,
+   "CO": 8,
+   "PE": 5
+  }
+ },
+ "que hay en el fondo del amazonas": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 6,
+   "AR": 8,
+   "PE": 5
+  }
+ },
+ "la ciudad mas calurosa del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "AR": 5,
+   "PE": 10,
+   "CL": 5
+  }
+ },
+ "porque no se puede viajar al pasado": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 9,
+   "CO": 5,
+   "CL": 8
+  }
+ },
+ "la isla mas lejana del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 7,
+   "AR": 8,
+   "CO": 6
+  }
+ },
+ "porque argentina esta en crisis": {
+  "semilla": "por que argentina",
+  "paises": {
+   "CO": 7,
+   "PE": 8,
+   "CL": 10
+  }
+ },
+ "que pasaria si argentina vs francia": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 7,
+   "PE": 7,
+   "CL": 9
+  }
+ },
+ "el lugar mas pobre del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 8,
+   "AR": 7,
+   "PE": 9
+  }
+ },
+ "la ciudad mas obesa del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 9,
+   "AR": 7,
+   "CL": 7
+  }
+ },
+ "donde queda aruba": {
+  "semilla": "donde queda",
+  "paises": {
+   "AR": 7,
+   "PE": 8,
+   "CL": 10
+  }
+ },
+ "porque bolivia no tiene mcdonald's": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 8,
+   "AR": 9,
+   "CO": 8
+  }
+ },
+ "por qué méxico odia argentina": {
+  "semilla": "por que mexico",
+  "paises": {
+   "AR": 1,
+   "CL": 5
+  }
+ },
+ "porque mexico se escribe con x": {
+  "semilla": "por que mexico",
+  "paises": {
+   "CO": 1,
+   "PE": 2
+  }
+ },
+ "por que argentina jugo mal": {
+  "semilla": "por que argentina",
+  "paises": {
+   "AR": 4,
+   "PE": 1
+  }
+ },
+ "por qué argentina perdió la final": {
+  "semilla": "por que argentina",
+  "paises": {
+   "AR": 5,
+   "CL": 1
+  }
+ },
+ "porque chile no esta en el mundial": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 4,
+   "AR": 1
+  }
+ },
+ "porque no se pueden enviar fotos por whatsapp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 6,
+   "CL": 1
+  }
+ },
+ "porque no se pueden tapar la boca en el mundial": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "AR": 1,
+   "CO": 3
+  }
+ },
+ "por que mexico esta a punto de dominar el futbol": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 2,
+   "CL": 9
+  }
+ },
+ "porque chile no juega mundiales": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 10,
+   "AR": 2
+  }
+ },
+ "por que chile es un pais sismico": {
+  "semilla": "por que chile",
+  "paises": {
+   "CO": 2,
+   "PE": 5
+  }
+ },
+ "el lugar mas bonito del mundo audiolibro": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "PE": 8,
+   "CL": 2
+  }
+ },
+ "el pais mas pequeño del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "CO": 4,
+   "CL": 2
+  }
+ },
+ "la frontera mas pequeña del mundo": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "CO": 2,
+   "PE": 2
+  }
+ },
+ "porque chile es tan largo": {
+  "semilla": "por que chile",
+  "paises": {
+   "PE": 3,
+   "CL": 10
+  }
+ },
+ "qué pasaría si argentina ganaba el mundial": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "AR": 10,
+   "CO": 3
+  }
+ },
+ "el lugar mas feliz del mundo mike bahia": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CO": 3,
+   "PE": 6
+  }
+ },
+ "la ciudad mas bella gaita": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "CO": 6,
+   "CL": 3
+  }
+ },
+ "porque no se pueden enviar fotos en whatsapp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 3,
+   "CO": 6
+  }
+ },
+ "por que mexico ama a cr7": {
+  "semilla": "por que mexico",
+  "paises": {
+   "PE": 5,
+   "CL": 4
+  }
+ },
+ "porque argentina dio la espalda": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 6,
+   "CL": 4
+  }
+ },
+ "porque chile no tiene sentido": {
+  "semilla": "por que chile",
+  "paises": {
+   "PE": 4,
+   "CL": 8
+  }
+ },
+ "que pasaria si mexico le gana a inglaterra": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 5,
+   "AR": 4
+  }
+ },
+ "qué pasaría si argentina gana el mundial": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "PE": 10,
+   "CL": 4
+  }
+ },
+ "donde queda el tacon en gta 6": {
+  "semilla": "donde queda",
+  "paises": {
+   "AR": 4,
+   "CO": 7
+  }
+ },
+ "porque no se puede dibujar springfield": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "AR": 9,
+   "CL": 4
+  }
+ },
+ "porque no se puede enviar fotos por whatsapp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "CO": 8,
+   "PE": 4
+  }
+ },
+ "por que mexico es tan aterrador": {
+  "semilla": "por que mexico",
+  "paises": {
+   "CO": 5,
+   "PE": 9
+  }
+ },
+ "porque argentina entro en decadencia": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 5,
+   "CO": 9
+  }
+ },
+ "qué pasaría si méxico y corea del sur intercambiaran lugares": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "CO": 9,
+   "CL": 5
+  }
+ },
+ "que pasaria si argentina se enoja": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "AR": 5,
+   "CL": 10
+  }
+ },
+ "el lugar más bonito del mundo resumen": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "PE": 10,
+   "CL": 5
+  }
+ },
+ "el pais mas caluroso del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "AR": 7,
+   "CL": 5
+  }
+ },
+ "lugares prohibidos de visitar en el mundo": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "PE": 5,
+   "CL": 8
+  }
+ },
+ "porque no se puede dar dislike": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "PE": 8,
+   "CL": 5
+  }
+ },
+ "porque mexico se escribe con a de mujer": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 6,
+   "CO": 6
+  }
+ },
+ "por que mexico es el pais mas envidiado del mundo": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 8,
+   "CL": 6
+  }
+ },
+ "porque chile se llama chile": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 8,
+   "CL": 6
+  }
+ },
+ "que pasaria si mexico ganara a inglaterra": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "CO": 7,
+   "CL": 6
+  }
+ },
+ "la frontera mas transitada del mundo cumbia": {
+  "semilla": "la frontera mas",
+  "paises": {
+   "MX": 6,
+   "AR": 10
+  }
+ },
+ "que pasaria si mexico compra minecraft": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 9,
+   "PE": 7
+  }
+ },
+ "que pasaria si mexico y corea del sur": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "AR": 8,
+   "CL": 7
+  }
+ },
+ "que pasaria si argentina compra minecraft": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 8,
+   "AR": 7
+  }
+ },
+ "el lugar mas bonito del mundo pelicula completa en español": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "PE": 7,
+   "CL": 8
+  }
+ },
+ "la isla mas vacia del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 9,
+   "AR": 7
+  }
+ },
+ "la isla mas rara del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "AR": 9,
+   "CL": 7
+  }
+ },
+ "porque no se puede compartir internet": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "CO": 9,
+   "PE": 7
+  }
+ },
+ "porque bolivia es el trabajo y la esperanza de crecer": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "AR": 8,
+   "CL": 9
+  }
+ },
+ "que pasaria si mexico fuera campeon del mundo": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 8,
+   "AR": 9
+  }
+ },
+ "qué pasaría si argentina hubiera ganado el mundial 2026": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 9,
+   "CL": 8
+  }
+ },
+ "el pais mas limpio del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 8,
+   "PE": 9
+  }
+ },
+ "el pais mas feliz del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "CO": 10,
+   "PE": 8
+  }
+ },
+ "la ciudad mas gorda del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 10,
+   "CL": 8
+  }
+ },
+ "lugares prohibidos por dios": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 8,
+   "AR": 8
+  }
+ },
+ "lugares prohibidos de gta v": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CO": 8,
+   "PE": 9
+  }
+ },
+ "lugares prohibidos en google": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "PE": 8,
+   "CL": 10
+  }
+ },
+ "que hay en el fondo del oceano": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "CO": 10,
+   "CL": 9
+  }
+ },
+ "el lugar mas sucio del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 10,
+   "AR": 9
+  }
+ },
+ "la isla mas remota": {
+  "semilla": "la isla mas",
+  "paises": {
+   "AR": 10,
+   "CL": 9
+  }
+ },
+ "porque bolivia se separo del peru": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "CO": 10,
+   "PE": 10
+  }
+ },
+ "que pasaria si mexico vs inglaterra": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "CO": 10,
+   "CL": 10
+  }
+ },
+ "lugares prohibidos en el mundo que no puedes visitar": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 10,
+   "PE": 10
+  }
+ },
+ "porque no se puede instalar roblox": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "AR": 10,
+   "CO": 10
+  }
+ },
+ "lugares prohibidos de colombia": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CO": 1
+  }
+ },
+ "porque no se puede amar a dos": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 1
+  }
+ },
+ "porque no se puede enviar foto en whatsapp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "PE": 1
+  }
+ },
+ "mapa de mexico": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 1
+  }
+ },
+ "mapa de colombia": {
+  "semilla": "mapa de",
+  "paises": {
+   "CO": 1
+  }
+ },
+ "mapa del peru": {
+  "semilla": "mapa de",
+  "paises": {
+   "PE": 1
+  }
+ },
+ "por que mexico y colombia son novios": {
+  "semilla": "por que mexico",
+  "paises": {
+   "CO": 2
+  }
+ },
+ "porque argentina dio la espalda a españa": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 2
+  }
+ },
+ "porque brasil no gano el mundial de 2006": {
+  "semilla": "por que brasil",
+  "paises": {
+   "MX": 2
+  }
+ },
+ "porque brasil no gano el mundial": {
+  "semilla": "por que brasil",
+  "paises": {
+   "CO": 2
+  }
+ },
+ "el lugar mas frio de mexico": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 2
+  }
+ },
+ "la ciudad mas sucia del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "AR": 2
+  }
+ },
+ "porque no se pueden mandar fotos por whatsapp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "AR": 2
+  }
+ },
+ "porque no se puede vivir del amor maelo ruiz": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "CL": 2
+  }
+ },
+ "mapa de la republica mexicana": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 2
+  }
+ },
+ "mapa de argentina": {
+  "semilla": "mapa de",
+  "paises": {
+   "AR": 2
+  }
+ },
+ "porque mexico odia a argentina reaccion": {
+  "semilla": "por que mexico",
+  "paises": {
+   "AR": 3
+  }
+ },
+ "por que argentina fue la colonia mas rebelde de españa": {
+  "semilla": "por que argentina",
+  "paises": {
+   "AR": 3
+  }
+ },
+ "porque argentina no despega": {
+  "semilla": "por que argentina",
+  "paises": {
+   "CO": 3
+  }
+ },
+ "que pasaria si argentina vs mexico": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 3
+  }
+ },
+ "el lugar mas peligroso de peru": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "PE": 3
+  }
+ },
+ "el pais mas feliz del mundo pelicula completa": {
+  "semilla": "el pais mas",
+  "paises": {
+   "CO": 3
+  }
+ },
+ "la ciudad mas linda del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "AR": 3
+  }
+ },
+ "lugares prohibidos en mexico": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 3
+  }
+ },
+ "donde quedaron las flores": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 3
+  }
+ },
+ "donde queda uzbekistan": {
+  "semilla": "donde queda",
+  "paises": {
+   "CO": 3
+  }
+ },
+ "donde quedaron las promesas de amor": {
+  "semilla": "donde queda",
+  "paises": {
+   "PE": 3
+  }
+ },
+ "mapa de colombia con sus departamentos": {
+  "semilla": "mapa de",
+  "paises": {
+   "CO": 3
+  }
+ },
+ "mapa de chile": {
+  "semilla": "mapa de",
+  "paises": {
+   "CL": 3
+  }
+ },
+ "porque mexico nunca sera campeon del mundo": {
+  "semilla": "por que mexico",
+  "paises": {
+   "CO": 4
+  }
+ },
+ "por que argentina jugo asi": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 4
+  }
+ },
+ "el lugar mas contaminado del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 4
+  }
+ },
+ "el lugar mas aterrador de argentina": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "AR": 4
+  }
+ },
+ "el lugar mas caliente del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CO": 4
+  }
+ },
+ "la ciudad mas peligrosa del peru": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "PE": 4
+  }
+ },
+ "lugares prohibidos de argentina": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "AR": 4
+  }
+ },
+ "lugares prohibidos de chile": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CL": 4
+  }
+ },
+ "donde quedaron las flores el esparza": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 4
+  }
+ },
+ "donde queda requinoa": {
+  "semilla": "donde queda",
+  "paises": {
+   "CL": 4
+  }
+ },
+ "porque no se puede tapar la boca en el mundial": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 4
+  }
+ },
+ "porque no se puede reactivar el uss enterprise": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "CO": 4
+  }
+ },
+ "mapa de": {
+  "semilla": "mapa de",
+  "paises": {
+   "CO": 4
+  }
+ },
+ "mapa de chile para niños": {
+  "semilla": "mapa de",
+  "paises": {
+   "CL": 4
+  }
+ },
+ "por qué méxico perdió texas": {
+  "semilla": "por que mexico",
+  "paises": {
+   "AR": 5
+  }
+ },
+ "porque argentina juega tan mal la final": {
+  "semilla": "por que argentina",
+  "paises": {
+   "PE": 5
+  }
+ },
+ "porque argentina no crece": {
+  "semilla": "por que argentina",
+  "paises": {
+   "CL": 5
+  }
+ },
+ "que pasaria si mexico y vietnam intercambian lugares": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "CO": 5
+  }
+ },
+ "qué pasaría si argentina hubiera ganado el mundial": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "CO": 5
+  }
+ },
+ "que hay en el fondo del cañon del sumidero": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "MX": 5
+  }
+ },
+ "el lugar mas silencioso del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "AR": 5
+  }
+ },
+ "lugares prohibidos en yucatan": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 5
+  }
+ },
+ "lugares prohibidos en cali": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CO": 5
+  }
+ },
+ "lugares prohibidos en google maps": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CL": 5
+  }
+ },
+ "donde queda cuetzalan": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 5
+  }
+ },
+ "donde queda bangladesh pais": {
+  "semilla": "donde queda",
+  "paises": {
+   "AR": 5
+  }
+ },
+ "donde queda indonesia": {
+  "semilla": "donde queda",
+  "paises": {
+   "CO": 5
+  }
+ },
+ "dónde queda": {
+  "semilla": "donde queda",
+  "paises": {
+   "CL": 5
+  }
+ },
+ "porque no se puede registrar mi linea telcel": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 5
+  }
+ },
+ "porque no se puede instalar whatsapp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "PE": 5
+  }
+ },
+ "mapa de estados unidos": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 5
+  }
+ },
+ "mapa de america del sur": {
+  "semilla": "mapa de",
+  "paises": {
+   "PE": 5
+  }
+ },
+ "por qué méxico perdió": {
+  "semilla": "por que mexico",
+  "paises": {
+   "PE": 6
+  }
+ },
+ "por que argentina ganara el mundial": {
+  "semilla": "por que argentina",
+  "paises": {
+   "CL": 6
+  }
+ },
+ "qué pasaría si méxico le ganará a inglaterra": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "PE": 6
+  }
+ },
+ "qué pasaría si argentina desaparece": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "CO": 6
+  }
+ },
+ "que pasaria si argentina ganara": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "PE": 6
+  }
+ },
+ "que pasaria si argentina pierde el mundial 2022": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "CL": 6
+  }
+ },
+ "el lugar mas contaminado de mexico": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 6
+  }
+ },
+ "el lugar mas frio": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "AR": 6
+  }
+ },
+ "el lugar mas peligroso de internet": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CO": 6
+  }
+ },
+ "el lugar mas bonito del mundo libro resumen": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CL": 6
+  }
+ },
+ "el pais mas chico del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "AR": 6
+  }
+ },
+ "la ciudad mas bella": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "CL": 6
+  }
+ },
+ "la isla mas debil": {
+  "semilla": "la isla mas",
+  "paises": {
+   "MX": 6
+  }
+ },
+ "la isla mas vacia": {
+  "semilla": "la isla mas",
+  "paises": {
+   "PE": 6
+  }
+ },
+ "la isla mas misteriosa del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "CL": 6
+  }
+ },
+ "lugares prohibidos en veracruz": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 6
+  }
+ },
+ "lugares prohibidos de buenos aires": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "AR": 6
+  }
+ },
+ "lugares prohibidos de bogota": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CO": 6
+  }
+ },
+ "lugares prohibidos en perú": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "PE": 6
+  }
+ },
+ "lugares prohibidos de super bear adventure": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CL": 6
+  }
+ },
+ "dónde quedaron tus promesas": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 6
+  }
+ },
+ "donde quedaron los besos ozuna": {
+  "semilla": "donde queda",
+  "paises": {
+   "AR": 6
+  }
+ },
+ "donde quedaron las promesas": {
+  "semilla": "donde queda",
+  "paises": {
+   "CO": 6
+  }
+ },
+ "donde queda huancaya": {
+  "semilla": "donde queda",
+  "paises": {
+   "PE": 6
+  }
+ },
+ "donde quedarse en florianopolis": {
+  "semilla": "donde queda",
+  "paises": {
+   "CL": 6
+  }
+ },
+ "porque no se puede entrar a telegram": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "AR": 6
+  }
+ },
+ "porque no se puede instalar minecraft": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "PE": 6
+  }
+ },
+ "porque no se puede salir de un agujero negro": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "CL": 6
+  }
+ },
+ "mapa de mexico con nombres": {
+  "semilla": "mapa de",
+  "paises": {
+   "MX": 6
+  }
+ },
+ "por que mexico no puede ganar el mundial": {
+  "semilla": "por que mexico",
+  "paises": {
+   "PE": 7
+  }
+ },
+ "porque argentina si y mexico no": {
+  "semilla": "por que argentina",
+  "paises": {
+   "AR": 7
+  }
+ },
+ "porque chile tiene tanta energia solar": {
+  "semilla": "por que chile",
+  "paises": {
+   "AR": 7
+  }
+ },
+ "que pasaria si mexico estados unidos y canada se unieran": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 7
+  }
+ },
+ "que pasaria si mexico y canada atacara a estados unidos": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "AR": 7
+  }
+ },
+ "que pasaria si argentina no gana el mundial 2022": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "CL": 7
+  }
+ },
+ "el lugar mas feliz de la tierra tijuana": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "MX": 7
+  }
+ },
+ "el lugar mas feliz del mundo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CO": 7
+  }
+ },
+ "el pais mas hermoso del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "CO": 7
+  }
+ },
+ "lugares prohibidos en la plata": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "AR": 7
+  }
+ },
+ "lugares prohibidos de japón": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "PE": 7
+  }
+ },
+ "lugares prohibidos en gta 6": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CL": 7
+  }
+ },
+ "donde quedaron tus besos de amor": {
+  "semilla": "donde queda",
+  "paises": {
+   "PE": 7
+  }
+ },
+ "donde quedaron los de la foto": {
+  "semilla": "donde queda",
+  "paises": {
+   "CL": 7
+  }
+ },
+ "porque no se puede descargar la curp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 7
+  }
+ },
+ "porque no se pueden tapar la boca": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "AR": 7
+  }
+ },
+ "porque no se puede actualizar xuper hydra": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "CO": 7
+  }
+ },
+ "mapa de sebas": {
+  "semilla": "mapa de",
+  "paises": {
+   "AR": 7
+  }
+ },
+ "mapa de venezuela": {
+  "semilla": "mapa de",
+  "paises": {
+   "CO": 7
+  }
+ },
+ "mapa de empatia": {
+  "semilla": "mapa de",
+  "paises": {
+   "PE": 7
+  }
+ },
+ "por que mexico cae tan mal": {
+  "semilla": "por que mexico",
+  "paises": {
+   "PE": 8
+  }
+ },
+ "por qué argentina perdió contra españa": {
+  "semilla": "por que argentina",
+  "paises": {
+   "AR": 8
+  }
+ },
+ "por que argentina perdio la final del mundial 2026": {
+  "semilla": "por que argentina",
+  "paises": {
+   "CL": 8
+  }
+ },
+ "qué pasaría si méxico hubiera ganado el mundial": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "CO": 8
+  }
+ },
+ "qué pasaría si méxico y vietnam intercambian lugares": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "PE": 8
+  }
+ },
+ "qué pasaría si méxico y corea del norte intercambian lugares": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "CL": 8
+  }
+ },
+ "que pasaria si argentina recupera las malvinas": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "AR": 8
+  }
+ },
+ "el lugar mas profundo del mar": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "AR": 8
+  }
+ },
+ "el lugar mas feliz del mundo mike bahia letra": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CO": 8
+  }
+ },
+ "la ciudad mas peligrosa de mexico": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "MX": 8
+  }
+ },
+ "la ciudad mas loca de china": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "CO": 8
+  }
+ },
+ "la isla mas poblada del mundo colombia": {
+  "semilla": "la isla mas",
+  "paises": {
+   "CO": 8
+  }
+ },
+ "donde quedaron tus promesas cumbia": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 8
+  }
+ },
+ "donde queda ceuta": {
+  "semilla": "donde queda",
+  "paises": {
+   "AR": 8
+  }
+ },
+ "porque no se pueden tapar la boca en el futbol": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "MX": 8
+  }
+ },
+ "porque no se pueden tapar la boca los jugadores": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "AR": 8
+  }
+ },
+ "mapa de amantes": {
+  "semilla": "mapa de",
+  "paises": {
+   "AR": 8
+  }
+ },
+ "mapa del peru para niños": {
+  "semilla": "mapa de",
+  "paises": {
+   "PE": 8
+  }
+ },
+ "por que mexico y argentina se odian": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 9
+  }
+ },
+ "por que mexico no le gano a inglaterra": {
+  "semilla": "por que mexico",
+  "paises": {
+   "AR": 9
+  }
+ },
+ "porque argentina juega para messi": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 9
+  }
+ },
+ "porque argentina le dio la espalda a españa": {
+  "semilla": "por que argentina",
+  "paises": {
+   "AR": 9
+  }
+ },
+ "porque argentina juega tan retrasada": {
+  "semilla": "por que argentina",
+  "paises": {
+   "PE": 9
+  }
+ },
+ "porque chile quiere la antártida": {
+  "semilla": "por que chile",
+  "paises": {
+   "MX": 9
+  }
+ },
+ "porque bolivia es el pais mas pobre de sudamerica": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "MX": 9
+  }
+ },
+ "porque bolivia abandonó a perú en la guerra del pacífico": {
+  "semilla": "por que bolivia",
+  "paises": {
+   "PE": 9
+  }
+ },
+ "qué pasaría si méxico ganará el pinche mundial": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "PE": 9
+  }
+ },
+ "qué pasaría si argentina no existiera": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "AR": 9
+  }
+ },
+ "que pasaria si argentina vs portugal 2026": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "PE": 9
+  }
+ },
+ "el lugar mas santo": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CO": 9
+  }
+ },
+ "el lugar mas peligroso de chile": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CL": 9
+  }
+ },
+ "el pais mas viejo del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 9
+  }
+ },
+ "el pais mas antiguo del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "AR": 9
+  }
+ },
+ "el pais mas hermoso del mundo david sanchez juliao": {
+  "semilla": "el pais mas",
+  "paises": {
+   "CO": 9
+  }
+ },
+ "el pais mas raro del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "CL": 9
+  }
+ },
+ "la ciudad mas obesa de estados unidos": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "AR": 9
+  }
+ },
+ "la ciudad masacre": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "PE": 9
+  }
+ },
+ "la isla más poblada de colombia": {
+  "semilla": "la isla mas",
+  "paises": {
+   "CO": 9
+  }
+ },
+ "la isla mas lejos del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "PE": 9
+  }
+ },
+ "lugares prohibidos en oaxaca": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "MX": 9
+  }
+ },
+ "lugares prohibidos en gta 5": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "AR": 9
+  }
+ },
+ "lugares prohibidos de visitar": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CO": 9
+  }
+ },
+ "lugares prohibidos de venezuela": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CL": 9
+  }
+ },
+ "donde queda monterrey": {
+  "semilla": "donde queda",
+  "paises": {
+   "MX": 9
+  }
+ },
+ "donde queda jordania": {
+  "semilla": "donde queda",
+  "paises": {
+   "AR": 9
+  }
+ },
+ "donde queda el infierno": {
+  "semilla": "donde queda",
+  "paises": {
+   "CO": 9
+  }
+ },
+ "donde queda el amor": {
+  "semilla": "donde queda",
+  "paises": {
+   "PE": 9
+  }
+ },
+ "donde queda lota": {
+  "semilla": "donde queda",
+  "paises": {
+   "CL": 9
+  }
+ },
+ "mapa de experiencia fortnite": {
+  "semilla": "mapa de",
+  "paises": {
+   "CL": 9
+  }
+ },
+ "por que mexico pide mochila de emergencia": {
+  "semilla": "por que mexico",
+  "paises": {
+   "MX": 10
+  }
+ },
+ "por que mexico no fue al mundial 1990": {
+  "semilla": "por que mexico",
+  "paises": {
+   "AR": 10
+  }
+ },
+ "por que mexico se llama asi": {
+  "semilla": "por que mexico",
+  "paises": {
+   "CO": 10
+  }
+ },
+ "por que mexico no pasa de octavos de final": {
+  "semilla": "por que mexico",
+  "paises": {
+   "PE": 10
+  }
+ },
+ "porque argentina no quiere a mexico": {
+  "semilla": "por que argentina",
+  "paises": {
+   "MX": 10
+  }
+ },
+ "porque argentina jugó tan mal": {
+  "semilla": "por que argentina",
+  "paises": {
+   "CO": 10
+  }
+ },
+ "porque argentina no jugo bien": {
+  "semilla": "por que argentina",
+  "paises": {
+   "PE": 10
+  }
+ },
+ "que pasaria si mexico y estados unidos entra en guerra": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "MX": 10
+  }
+ },
+ "que pasaria si mexico pierde el mundial": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "AR": 10
+  }
+ },
+ "qué pasaría si méxico ganará contra inglaterra": {
+  "semilla": "que pasaria si mexico",
+  "paises": {
+   "PE": 10
+  }
+ },
+ "que pasaria si argentina gana el mundial 2026 edit": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "MX": 10
+  }
+ },
+ "qué pasaría si argentina hubiera ganado": {
+  "semilla": "que pasaria si argentina",
+  "paises": {
+   "CO": 10
+  }
+ },
+ "que hay en el fondo del abismo made in abyss": {
+  "semilla": "que hay en el fondo de",
+  "paises": {
+   "CL": 10
+  }
+ },
+ "el lugar mas alla de los pinos pelicula completa": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "AR": 10
+  }
+ },
+ "el lugar más alto": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CO": 10
+  }
+ },
+ "el lugar más bonito": {
+  "semilla": "el lugar mas",
+  "paises": {
+   "CL": 10
+  }
+ },
+ "el pais mas caliente del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "MX": 10
+  }
+ },
+ "el pais mas seguro del mundo": {
+  "semilla": "el pais mas",
+  "paises": {
+   "PE": 10
+  }
+ },
+ "la ciudad mas rica del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "CO": 10
+  }
+ },
+ "la ciudad mas tecnologica del mundo": {
+  "semilla": "la ciudad mas",
+  "paises": {
+   "CL": 10
+  }
+ },
+ "la isla massianello": {
+  "semilla": "la isla mas",
+  "paises": {
+   "CO": 10
+  }
+ },
+ "la isla mas contaminada del mundo": {
+  "semilla": "la isla mas",
+  "paises": {
+   "PE": 10
+  }
+ },
+ "la isla mas bonita guaracha": {
+  "semilla": "la isla mas",
+  "paises": {
+   "CL": 10
+  }
+ },
+ "lugares prohibidos gta 6": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "AR": 10
+  }
+ },
+ "lugares prohibidos donde no puedes entrar": {
+  "semilla": "lugares prohibidos",
+  "paises": {
+   "CO": 10
+  }
+ },
+ "donde queda argelia": {
+  "semilla": "donde queda",
+  "paises": {
+   "AR": 10
+  }
+ },
+ "donde queda el tacon en gta san andreas": {
+  "semilla": "donde queda",
+  "paises": {
+   "CO": 10
+  }
+ },
+ "donde queda callahuanca": {
+  "semilla": "donde queda",
+  "paises": {
+   "PE": 10
+  }
+ },
+ "porque no se puede actualizar dls 2027": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "PE": 10
+  }
+ },
+ "porque no se puede añadir estados en whatsapp": {
+  "semilla": "por que no se puede",
+  "paises": {
+   "CL": 10
+  }
+ },
+ "mapa de tu amor spinetta": {
+  "semilla": "mapa de",
+  "paises": {
+   "AR": 10
+  }
+ },
+ "mapa del perú y sus departamentos": {
+  "semilla": "mapa de",
+  "paises": {
+   "PE": 10
+  }
+ }
+}
